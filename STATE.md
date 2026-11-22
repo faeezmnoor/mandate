@@ -1,6 +1,6 @@
 # STATE — mandate
 <!-- layer: state · status: living · budget: 80 lines -->
-verified: 2026-11-22 at 0000000 by the full verification command on this tree   <!-- written last; COMMIT is the merge-base with the default branch (STANDARD.md §7), never the branch head -->
+verified: 2026-11-22 at 5040baa by the full verification command on this tree   <!-- written last; COMMIT is the merge-base with the default branch (STANDARD.md §7), never the branch head -->
 
 ## Now
 - 0.1.0: the standard's text (FOUNDATIONS.md and STANDARD.md), the Claude Code plugin (nine roles, fourteen skills, three hooks), the lint with its fixtures and bundle, gate-check, the generators, the scaffold, the templates and the public documents (README.md, docs/quick-start.md, the worked example, the architecture overview, CREDITS.md, CONTRIBUTING.md, SECURITY.md). The full verification passes on this tree.
