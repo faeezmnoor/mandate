@@ -1,0 +1,22 @@
+# Required checks on main: build, standard-check.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun test
+  standard-check:
+    name: standard-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the lint compares STATE.md's verified commit with history
+      - uses: oven-sh/setup-bun@v2
+      - run: bun .standard/standard-check.mjs .

@@ -1,0 +1,45 @@
+---
+name: abc-review
+description: "fixture agent"
+---
+- rule line 1
+- rule line 2
+- rule line 3
+- rule line 4
+- rule line 5
+- rule line 6
+- rule line 7
+- rule line 8
+- rule line 9
+- rule line 10
+- rule line 11
+- rule line 12
+- rule line 13
+- rule line 14
+- rule line 15
+- rule line 16
+- rule line 17
+- rule line 18
+- rule line 19
+- rule line 20
+- rule line 21
+- rule line 22
+- rule line 23
+- rule line 24
+- rule line 25
+- rule line 26
+- rule line 27
+- rule line 28
+- rule line 29
+- rule line 30
+- rule line 31
+- rule line 32
+- rule line 33
+- rule line 34
+- rule line 35
+- rule line 36
+- rule line 37
+- rule line 38
+- rule line 39
+- rule line 40
+- rule line 41

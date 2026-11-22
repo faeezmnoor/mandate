@@ -1,0 +1,12 @@
+{
+  "$comment": "Project settings for this repository. Shared hooks come from the plugin once installed (hooks/hooks.json); nothing project-specific here yet.",
+  "permissions": {
+    "allow": [
+      "Bash(bun test:*)",
+      "Bash(bun run scripts/standard-check.ts:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ]
+  }
+}

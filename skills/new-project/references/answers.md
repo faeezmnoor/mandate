@@ -1,0 +1,21 @@
+<!-- layer: knowledge · status: living · verified: 2026-10-07 -->
+# The five answers
+
+| Answer | Values | Effect |
+| --- | --- | --- |
+| tier | minimal, standard, full | the file set (STANDARD.md §3, §4) |
+| name | free text | fills every `<project>` placeholder |
+| UI | yes, no | Standard adds DESIGN.md; Full adds docs/product/flows.md and docs/design/ (Minimal adds nothing, STANDARD.md §3) |
+| DB | yes, no | Standard and Full add docs/architecture/schema.md (generated; a header-only placeholder until the first migration) |
+| visibility | public, private | recorded on the docs/README.md declaration line; a public repository needs a LICENSE and runs the owner-name, e-mail and phone checks as FAIL |
+
+## Recommending a tier
+- Minimal: a single-purpose tool or a one-page site; one agent, PR with green CI.
+- Standard: a product with a backend or more than one kind of work; orchestrator plus fresh subagents, slices, owner queue.
+- Full: an app with design and release gates (store builds, screens judged at viewports); adds design and experience gates and runbooks.
+- Start low only if the project is small for good reason: moving a tier up later needs a decision record.
+
+## Public repositories
+- Ask for the licence or "all rights reserved" before the first commit; write LICENSE only from the owner's choice.
+- docs/workflow.md `owner-names:` lists the words the lint treats as the owner's name; fill it from the owner's answer, but never write those words in a committed prose file.
+- No internal queue text in README.md; the README states what the project is, for whom, and how to run it.

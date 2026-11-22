@@ -1,0 +1,40 @@
+# CI template for every tier, copied by the scaffold to .github/workflows/ci.yml. Required checks on main: build, standard-check.
+# build and lint-report are placeholders: replace their steps with your stack's install, build and lint. Until then build
+# runs the full verification command declared in AGENTS.md section 2, or passes with a notice while none is declared.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the verification command may run the standard check, which reads history
+      - uses: oven-sh/setup-bun@v2
+      - name: Full verification (AGENTS.md section 2)
+        run: |
+          cmd=$(sed -n 's/^- Full verification[^`]*`\([^`]*\)`.*/\1/p' AGENTS.md | head -1)
+          case "$cmd" in
+            ""|"<"*) echo "::notice title=build::no full verification command is declared in AGENTS.md section 2 yet; replace this job with your build"; exit 0 ;;
+          esac
+          echo "running: $cmd"
+          bash -c "$cmd"
+  standard-check:
+    name: standard-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the lint compares STATE.md's verified commit with history
+      - uses: oven-sh/setup-bun@v2
+      - run: bun .standard/standard-check.mjs .
+  # A lint the repository does not yet pass: report-only, green with a warning annotation (never continue-on-error).
+  # Placeholder: replace the echo with your linter, for example `<lint command> || echo "::warning title=lint::..."`.
+  lint-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "::notice title=lint-report::placeholder; replace this step with your linter (see the comment above this job)"

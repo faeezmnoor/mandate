@@ -1,0 +1,26 @@
+<!-- layer: state · status: living · verified: 2026-11-22 · budget: 30 lines -->
+# Roadmap — mandate
+
+Direction: a first public release, 0.1.0, that an outside developer can install, adopt and trust (FOUNDATIONS.md §1; decision 0004).
+
+## Now
+- nothing
+
+## Next
+- nothing; the items under Later are taken in the order listed
+
+## Later
+- The lint groups marked "not yet built" in scripts/README-lint.md: Planning (Mermaid parses, cited flow ids exist) and Design (DESIGN.md tokens)
+- The other parts STANDARD.md marks "not yet built": docs-gc, gen-fleet and FLEET.md, the standard-check and docs-gc skills, generators in project CI, a sync command for a plugin copy
+
+## Known gaps (requirements known to lack a full mechanism, and what each means for an adopter; kept by hand, so a gap not listed here is not proof that one is covered)
+- T3.1 — the plan template asks what was looked up, but no check refuses a build whose plan leaves it empty: your reviewers must notice.
+- T4.1 — docs/workflow.md lists the irreversible actions, but no check proves each is denied in .claude/settings.json: verify the deny rules yourself.
+- T4.4 — nothing stops an agent from holding a credential that can spend money: keep such credentials out of the agent's environment.
+- T5.3 — gates are seeded when created, but no audit step seeds every gate again: a gate that stopped failing stays green until someone seeds it.
+- T7.2 — no script moves closed work and stale documents to the archive (docs-gc): the bookkeeper moves them by hand, or they accumulate.
+- T9.3 — only the harness audit is checked for being overdue: the monthly cold-start test, archive move and measurement read depend on your calendar.
+- T9.4 — no regression set of recorded tasks: a change to the harness cannot yet be compared against earlier runs.
+
+## Not planned
+- Verification under Codex; an update pull-request bot; whole-app implementation plans; design tokens shared across repositories (deferred to a decision).

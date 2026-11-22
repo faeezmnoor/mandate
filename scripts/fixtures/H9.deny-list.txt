@@ -1,0 +1,4 @@
+# Sample deny-list for the H9 fixtures (invented terms only).
+
+globexcorp
+acmecorp

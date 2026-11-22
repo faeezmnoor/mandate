@@ -1,0 +1,213 @@
+<!-- layer: knowledge · status: living · verified: 2026-11-22 -->
+# Quick start
+
+This page takes you from an empty folder to a first unit of work merged and closed in a new repository; [docs/example/](example/README.md) keeps the same unit of work in full, so you can compare each file you produce with a finished one.
+
+## 1. Install
+
+You need Claude Code with plugin support (tested with 2.1.221), [Bun](https://bun.sh), git and jq. The hooks need no coreutils: they use `timeout` or `gtimeout` when one is installed and a bash watchdog otherwise. For the Ship step through a pull request you also need a GitHub account and the [GitHub CLI](https://cli.github.com) (`gh`), signed in; section 2 says when to connect the repository. Without them you merge locally (section 4, Ship).
+
+In a Claude Code session:
+
+```text
+/plugin marketplace add faeezmnoor/mandate
+/plugin install mandate@mandate
+```
+
+The second command opens the plugin panel, where you choose the scope (user, project or local). From a shell the same two steps install at user scope:
+
+```sh
+claude plugin marketplace add faeezmnoor/mandate
+claude plugin install mandate@mandate
+```
+
+```text
+Adding marketplace…✔ Successfully added marketplace: mandate (declared in user settings)
+Installing plugin "mandate@mandate"...✔ Successfully installed plugin: mandate@mandate (scope: user)
+```
+
+Confirm what loaded:
+
+```sh
+claude plugin details mandate@mandate
+```
+
+```text
+mandate 0.1.0
+...
+Component inventory
+  Skills (14)  audit-instructions, audit-memory, audit-skills, bookkeeping, build-wave, cold-start, council, deliver, design-process, fix-pass, gates, improve, new-project, review
+  Agents (9)  reviewer, search, builder, debugger, designer, qa, challenger, planner, bookkeeper
+  Hooks (2)  PreToolUse, Stop  (harness-only — no model context cost)
+...
+Projected token cost
+  Always-on:   ~2,067 tok   added to every session
+```
+
+The two hook events carry three hooks: two on PreToolUse (destructive git commands; dispatches without a task brief) and one on Stop (unmet gates).
+
+## 2. Scaffold a repository
+
+The installed plugin holds the scaffold, but the commands below run it from a clone of this repository, in a folder named `mandate`; later paths such as `../mandate/scripts/` assume that name. The five answers are the tier, the name, whether it has a user interface, whether it has a database, and whether it is public; `--slice` names the first unit of work.
+
+```sh
+git clone https://github.com/faeezmnoor/mandate
+cd mandate
+bun run scripts/scaffold.ts ../unitconv --tier standard --name unitconv --ui no --db no --visibility public --slice add-length-units
+```
+
+```text
+Cloning into 'mandate'...
+...
+created  README.md
+created  AGENTS.md
+...
+created  docs/slices/001-add-length-units/brief.md
+created  .standard/standard-check.mjs
+created  .standard/VERSION
+created  .github/workflows/ci.yml
+
+32 created, 0 kept. LICENSE: not written; the owner chooses (a public repository needs one).
+| file | line | rule | spec | level | message |
+| --- | --- | --- | --- | --- | --- |
+| LICENSE | 1 | S1 | STANDARD.md §3, §4 | WARN | LICENSE missing (required if the repo is public; visibility is not machine-readable) |
+
+0 FAIL, 1 WARN
+```
+
+The scaffold never overwrites: a file that already exists is reported as `kept`. Commit the result. In a terminal `git add .` works; inside a Claude Code session the plugin's git hook refuses it, so the files are staged by path, which works in both:
+
+```sh
+cd ../unitconv
+git init -b main
+git add -- $(git ls-files --others --exclude-standard)
+git commit -m "Scaffold from Mandate 0.1.0"
+bun .standard/standard-check.mjs .
+```
+
+```text
+...
+| STATE.md | 3 | T2 | STANDARD.md §7, §12 | FAIL | commit 0000000 is not in this repository |
+
+1 FAIL, 1 WARN
+```
+
+This failure is expected. STATE.md's verified line names the commit its contents were checked against, and the scaffold wrote `0000000` because no commit existed yet. Put the first commit's short hash in its place (this form of `sed` works on macOS and Linux), commit, and run the check again:
+
+```sh
+sed -i.bak "3s/0000000/$(git rev-parse --short HEAD)/" STATE.md
+rm STATE.md.bak
+git commit -am "STATE.md: verified line names the first commit"
+bun .standard/standard-check.mjs .
+```
+
+```text
+...
+| LICENSE | 1 | S1 | STANDARD.md §3, §4 | WARN | LICENSE missing (required if the repo is public; visibility is not machine-readable) |
+
+0 FAIL, 1 WARN
+```
+
+Add a LICENSE of your choice to clear the warning.
+
+If you will ship through pull requests, connect GitHub now, before the first unit of work: `gh repo create unitconv --public --source . --push` creates the repository from this folder and pushes main. Then, in the repository's branch settings, protect main and require the `build` and `standard-check` checks to pass. Once the repository has a remote, the verified commit is `git merge-base origin/main HEAD` (STANDARD.md §7).
+
+## 3. What the scaffold created
+
+| File | What it is for |
+| --- | --- |
+| README.md | The public description: what it is, for whom, how to run it. Never agent instructions. |
+| AGENTS.md | What every agent reads first: stack, commands, the one full-verification command, boundaries, where facts live. |
+| CLAUDE.md | `@AGENTS.md` plus lines only Claude Code understands. |
+| STATE.md | Done, next and blocked, with the commit it was verified against. Rewritten at every close. |
+| CHANGELOG.md | One entry per merged unit of work. |
+| docs/README.md | The map of where each fact lives; the declared tier, flags and standard version. |
+| docs/OWNER-QUEUE.md | The only page that asks the owner for anything. |
+| docs/roadmap.md | Now, next and later, one line each. |
+| docs/workflow.md | This repository's verification command, roles, irreversible actions and hygiene declarations. |
+| docs/inbox.md | Feedback captured during work; empty after every close. |
+| docs/lessons.md | Failures with their cost and the rule each produced. |
+| docs/product/brief.md | Who it is for, the job, non-goals, success measures. |
+| docs/architecture/overview.md | System context, containers and key flows in Mermaid. |
+| docs/decisions/ | Decision records in MADR format; 0001 is the stack. |
+| docs/slices/ | Open units of work, one folder each; `_template/` holds the files a slice starts from. |
+| docs/records/ | Closed slices, reviews and measurements; not read by default. |
+| docs/_archive/ | Superseded files, moved and indexed, never deleted. |
+| .claude/rules/README.md | How to add rule files scoped to paths. |
+| .standard/ | The copied standard check and its version. Do not edit. |
+| .github/workflows/ci.yml | A CI template with three jobs. `standard-check` runs the copied lint. `build` is a placeholder that runs the full verification command from AGENTS.md section 2, and passes with a notice while none is declared. `lint-report` is a placeholder for your linter. Replace both placeholders with your stack's steps. |
+
+Before the first unit of work, fill AGENTS.md sections 1, 2, 4 and 8, README.md and docs/workflow.md. Compare the example's filled [AGENTS.md](example/unitconv/AGENTS.md) and [docs/workflow.md](example/unitconv/docs/workflow.md): its verification command is `bun test && bun .standard/standard-check.mjs .`, and it declares no irreversible actions. Write "none yet" for a command that does not exist yet; never invent one.
+
+## 4. The first unit of work
+
+Start Claude Code in the repository. Each stage below names what to type, who acts, and what you should find afterwards. The orchestrator is your main session running the `deliver` skill, which starts on a request such as "build this…" or "fix this…", or when you type `/mandate:deliver`; the subagents it dispatches each start in a fresh context.
+
+**Intake.** Type a request:
+
+```text
+Build this: unitconv <value> <from> <to> converts a length between m, km, mi and ft.
+```
+
+The orchestrator assigns a model tier (the class of model the work needs, with its reason), restates the goal, assumptions, scope and definition of done at the top of `docs/slices/001-add-length-units/brief.md`, and asks you to confirm. Reply with a confirmation or a correction; your reply is recorded on the Goal line. Compare [the example's brief](example/unitconv/docs/records/slices/001-add-length-units/brief.md).
+
+**Plan.** The planner adds open questions to the brief, each with a recommended answer, then writes spec.md, plan.md, tasks.md and gates.md from the slice template. The orchestrator rules each question; a question about direction or money comes to you as a decision record linked from docs/OWNER-QUEUE.md. Read the [gate ledger](example/unitconv/docs/records/slices/001-add-length-units/gates.md) before any code exists: each gate is a command and a decisive expected result, with an empty EVIDENCE cell.
+
+**Build.** A builder works on its own branch, writes a failing test, then the code, one commit per green step. You should see commits such as `001 convert: exact factors, round trips, unknown unit refused (tests first)` and, at the end, the verification command from AGENTS.md passing.
+
+**Review.** Reviewers, one per concern, each plant at least six faults in a scratch copy and write `docs/records/reviews/001-add-length-units-<lane>.md` with one `VERDICT:` line. In the example the correctness reviewer blocked: a deleted not-a-number check survived every test. One fix round added the missing test and a second review approved ([round 1](example/unitconv/docs/records/reviews/001-add-length-units-correctness.md), [round 2](example/unitconv/docs/records/reviews/001-add-length-units-correctness-r2.md)).
+
+**Gates.** The evidence cells are written only by gate-check. The orchestrator runs it at the end of the build; to run it yourself from the repository root, on the slice branch, with the Mandate clone beside it:
+
+```sh
+bun ../mandate/scripts/gate-check.ts docs/slices/001-add-length-units/gates.md
+```
+
+```text
+gate-check: G1 met
+...
+gate-check: G6 met
+gate-check: 6/6 met at 9b4652a
+```
+
+Each cell now holds the commit, the time and the exit code, as in the example's ledger. On a slice/* branch the Stop hook refuses the first attempt to end the session while any cell is empty, unstamped or stamped at a commit that is not an ancestor of HEAD; a second attempt straight after is allowed with a warning, so that a gate that cannot be met does not trap the session. Its other main check is on a close/* branch, which must carry a committed STATE.md change.
+
+**Ship.** Type `ship it`. Before a deploy, migration, paid run or publication, the pre-flight reviewer must return PROCEED.
+
+- *With a GitHub remote and `gh`:* the orchestrator opens the pull request and merges only when `gh pr checks` lists every required check (`build` and `standard-check`) as passed on the exact head commit.
+- *Without a remote:* the orchestrator cannot see CI, so it does not merge. Run the verification command from AGENTS.md yourself, then merge locally as the example did (the output below is from a slice branch holding one commit; yours lists the slice's files):
+
+```sh
+git switch main
+git merge --squash slice/001-add-length-units
+git commit -m "001 add-length-units (squash of slice/001-add-length-units)"
+```
+
+```text
+Switched to branch 'main'
+Updating ad3a0ee..e23c3db
+Fast-forward
+Squash commit -- not updating HEAD
+ docs/slices/001-add-length-units/brief.md | 1 +
+ 1 file changed, 1 insertion(+)
+[main cb6b809] 001 add-length-units (squash of slice/001-add-length-units)
+ 1 file changed, 1 insertion(+)
+```
+
+Without CI nothing checks the merge on a clean machine: the `build` and `standard-check` jobs do not run, and no branch protection holds the default branch.
+
+**Close.** The bookkeeper moves the slice folder to docs/records/slices/, rewrites STATE.md, the roadmap and the change log, appends the measurements, writes the verified line last, and lands all of it through its own pull request (or a local merge, as above). Afterwards the standard check reports 0 FAIL. The `cold-start` skill tests the result: a fresh agent given only AGENTS.md, STATE.md, docs/README.md and the task brief must say what is live, what is next and what waits on you. The example shows the [closed STATE.md](example/unitconv/STATE.md).
+
+## 5. Adopting an existing repository
+
+An existing repository is migrated, never scaffolded over. STANDARD.md §13 gives thirteen steps, each ending at a gate:
+
+1. Freeze (step 1): open one migration slice, `docs/slices/<id>-adopt-standard/`, with the gates in `templates/docs/slices/_migration/gates.md`; no other slice is open.
+2. Inventory (step 2): the planner lists every tracked file with its fate (keep, move, merge or retire), and rule M1 checks the list against the tree.
+3. Rehome rules (step 3): every rule that lives only in a handover note, CLAUDE.md or a risk register becomes an AGENTS.md section 6 line with a lesson, before anything is archived.
+4. Canonical files (step 4): add the files from templates/ and write STATE.md from the live code and CI, never from a handover.
+5. Moves and generators (steps 5 and 6): move documents word for word to their canonical paths until rule H2 reports no dead link, then run the generators.
+6. Agents and settings (steps 7 and 8): enable the plugin, delete local copies of shared roles and skills, and deny each irreversible action in `.claude/settings.json`.
+7. CI, cold start, close (steps 9 to 13): add the `standard-check` job and protect the default branch on it, run the cold-start test, reconcile any issue tracker, close and archive, and turn every finding into a lesson, template change, fix or decision.
+
+A minimal repository runs steps 2, 3, 4, 9, 10, 12 and 13.

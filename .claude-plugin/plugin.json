@@ -1,0 +1,11 @@
+{
+  "name": "mandate",
+  "version": "0.1.0",
+  "description": "Mandate: a written standard for directing coding agents, delivered as shared roles, skills, hooks and checks for every adopting repository.",
+  "author": {
+    "name": "the Mandate contributors"
+  },
+  "homepage": "https://github.com/faeezmnoor/mandate",
+  "repository": "https://github.com/faeezmnoor/mandate",
+  "license": "MIT"
+}

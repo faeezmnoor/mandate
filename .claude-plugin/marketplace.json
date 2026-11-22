@@ -1,0 +1,19 @@
+{
+  "name": "mandate",
+  "owner": {
+    "name": "the Mandate contributors"
+  },
+  "metadata": {
+    "description": "The Mandate plugin marketplace (single plugin)."
+  },
+  "plugins": [
+    {
+      "name": "mandate",
+      "source": "./",
+      "description": "Shared roles, skills, hooks and checks for every repository that adopts Mandate.",
+      "version": "0.1.0",
+      "homepage": "https://github.com/faeezmnoor/mandate",
+      "repository": "https://github.com/faeezmnoor/mandate"
+    }
+  ]
+}

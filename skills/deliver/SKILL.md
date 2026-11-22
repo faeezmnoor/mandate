@@ -1,0 +1,27 @@
+---
+name: deliver
+description: "The single entry point for delivering work in a repository on Mandate: a request goes through INTAKE, PLAN, BUILD, REVIEW, VERIFY, SHIP and CLOSE, with the cast scaled to the repository tier and the work type, halting at owner gates. At the Minimal tier one session runs every stage itself. Use for 'fix this', 'build this feature', 'ship it', 'deploy' or 'merge', and for any fix, feature, epic, design, incident, content or harness change. Not for a repository whose docs/workflow.md names another entry point."
+---
+# deliver
+
+Implements: T1.1, T1.3, T2.1, T3.2, T4.2, T5.2, T5.5 (FOUNDATIONS.md).
+
+Precedence on disagreement: the precedence sentence in STANDARD.md §11.
+
+Read docs/workflow.md first: tier, enabled roles, specialists, viewports, verification command, project gates, references path. Then STATE.md. Never read a whole plan to brief an agent.
+
+## Stages
+1. **INTAKE.** Work type (fix | feature | epic | design | incident | content | harness), and the model tier the work needs (tier A work, STANDARD.md section 11): you assign it here, by the risk classes of T7.3, with a reason; the planner may propose raising it and never lowers it. Bookkeeper creates the slice folder, and the slice's issue if docs/workflow.md names an issue tracker. Restate the goal and write it, with the assumptions, the scope (in and out) and the definition of done, as the opening section of brief.md, under its Tier line, before you dispatch the planner. Minimal tier (no slice folder): do this yourself, and put the same four items and the tier at the top of the pull request description. The owner confirms the goal and definition of done before PLAN, and you record the reply on the Goal line (Minimal: in the pull request description), except for a routine change (a revert undoes it, no new dependency, nothing a user sees). A new feature, an epic or anything hard to reverse gets a structured interview: one question at a time, each with a recommended answer.
+2. **PLAN.** Dispatch the planner (tier A) with the request and brief.md. It completes brief.md, adding its open-questions table first and leaving your opening section unchanged, then writes spec.md, plan.md, tasks.md and gates.md. Rule each open question yourself and write the ruling into the table; a question about direction or money goes to the owner as one decision brief (a proposed decision record linked from docs/OWNER-QUEUE.md), and the work halts until the owner rules. Convene a council (council skill) for each decision T2.3 lists, at every tier; an epic note is one.
+3. **BUILD.** Dispatch one builder with brief.md on one branch; tier from the brief; never two writers on one branch. The builder follows the build-wave skill for a feature of three or more tasks or a data-model migration, and the fix-pass skill for two to eight known fixes. Minimal: build yourself, gates first.
+4. **REVIEW.** Dispatch reviewers in parallel, one lane each, per the cast table in references/cast.md; wait for all; one combined fix round by a fresh builder; cap two rounds. Re-run only the lanes whose subject changed. Minimal tier (one session runs every stage): one reviewer, correctness lane, only for tier A work; otherwise green CI on the exact head is the review.
+5. **VERIFY.** Dispatch qa (and designer evidence for screens). Gates certified only by the gate-check script.
+6. **SHIP.** Open the PR; merge only when CI is green on that exact commit. Before anything irreversible (release, deploy, destructive migration), at every tier, the pre-flight reviewer (role file: challenger) must return PROCEED; at Minimal the single session dispatches it as a separate subagent. Full tier: SHIP is owner-gated.
+7. **CLOSE.** Dispatch bookkeeper to run the bookkeeping skill's CLOSE list (the one order; it lands through its own pull request). Minimal: run that list yourself. STATE.md is written here, after the merge, and at any halt (STANDARD.md §7); the Stop hook does not ask for it on the slice branch.
+
+## Dispatch rules
+Every dispatch carries: role, tier and reason, model, worktree/branch/base, read-first list with line ranges, do and do-not, stop condition, rules, final gates, never list, report format (references/briefs.md). Resume an agent only within five minutes, while its cached context is still valid; otherwise dispatch a fresh one with the brief and the findings. Watch a running agent by its output files and by the timestamp of the last record in its transcript (a file's modification time also changes when nothing new was recorded). An agent quiet for ten minutes with no handback has stalled and cannot read a message: stop it and dispatch a fresh one for what is missing. Do not judge progress by searching the transcript for a string, because the agent's own tool listing contains the same strings. Orchestrator stays on one model and effort for the session. Record the token cost of each dispatch in its gate-log row (COST). Every decision you make that is not the owner's goes into the slice's notes.md with its reason and how to reverse it, and into the next report to the owner. Before money is spent on a paid service or a large run, try the method on a small sample and record the result in notes.md.
+
+Test output is read by its pass and fail count lines or by the exit code, never by the last line alone, which some runners fill with a trailing message.
+
+Merging: `gh pr checks <branch> --json name,bucket` must list every required context for the exact head and all must be `pass`; empty or pending output blocks the merge.
