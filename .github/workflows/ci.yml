@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the lint compares STATE.md's verified commit with history
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.14
