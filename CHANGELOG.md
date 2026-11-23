@@ -6,7 +6,7 @@ Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachang
 ## 0.1.0 - Unreleased
 
 ### Added
-- The rules: FOUNDATIONS.md, version 0.6.1 (purpose, glossary, goals and ranked tenets), and HARNESS.md, the operating rules, each citing the requirement it implements (decisions 0002 and 0006).
+- The rules: FOUNDATIONS.md, version 0.6.1 (purpose, glossary, goals and ranked tenets), and HARNESS.md, the operating rules, in which each rule cites the requirement it implements (decisions 0002 and 0006).
 - The Claude Code plugin: nine shared roles, fourteen skills and three hooks (block-dangerous-git, the dispatch guard and the Stop hook).
 - mandate-check, a lint of 52 rules, each with a fixture it must fail or warn on, bundled as one file that each adopting repository copies (decision 0001).
 - gate-check, the generators, the scaffold and the templates an adopting repository starts from.

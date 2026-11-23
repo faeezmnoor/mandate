@@ -24,7 +24,7 @@ The rules rest on four assumptions. Where one does not hold, parts of Mandate wi
 
 | Term | Meaning |
 | --- | --- |
-| Harness | Everything around a model that steers it or checks its work. Claude Code is itself an agent harness, the one built around the model; Mandate is an outer harness, Birgitta Böckeler's term for the harness a coding agent's users build around it for their own use case (CREDITS.md): the instructions, subagents, skills, hooks and checks, and the written rules they enforce. Mandate is not an agent runtime. |
+| Harness | Everything around a model that steers it or checks its work. Claude Code is itself an agent harness, the one built around the model; Mandate is an outer harness, Birgitta Böckeler's term for the harness a coding agent's users build around it for their own use case (CREDITS.md). Mandate's parts are the instructions, subagents, skills, hooks and checks, and the written rules they enforce. Mandate is not an agent runtime. |
 | Harness engineering | The practice of building a harness and changing it whenever an agent fails, so that the failure cannot recur (T9). |
 | Guide | A control that steers the agent before it acts. The rule documents (this file and HARNESS.md), AGENTS.md, a brief, a role file, a skill file and the templates the scaffold writes are inferential guides; the scaffold, which writes those templates, is a computational guide. "Guide" and "sensor" are the terms of the source credited in CREDITS.md. |
 | Guard | Mandate's word for a control that refuses a single action at the moment the agent attempts it: a tool call, such as a Bash command or a subagent dispatch, or finishing its response. The guards are block-dangerous-git, a Claude Code hook that runs before each Bash command in a session; the dispatch guard, a Claude Code hook that runs before each subagent dispatch; the Stop hook, a Claude Code hook that runs each time the agent finishes responding; and the permission denies in a project's .claude/settings.json. Every guard is computational. SECURITY.md states what each hook refuses. |
@@ -47,7 +47,7 @@ The rules rest on four assumptions. Where one does not hold, parts of Mandate wi
 | Routine change | A slice that a revert undoes, adds no dependency, and changes nothing a user sees. |
 | Brief | The file brief.md that scopes a slice for a subagent. It holds the restated goal and names the exact files and line ranges needed; every dispatch carries it. |
 | Structured interview | Questions put one at a time, each with a recommended answer, until the goal, assumptions, scope and definition of done are written down. |
-| Decision brief | One decision put to the owner: context, options, the trade-offs of each, a recommendation, and what happens if no answer comes. It is a decision record with the status proposed (HARNESS.md §6). |
+| Decision brief | One decision put to the owner: context, options, the trade-offs of each, a recommendation, and what happens if no answer comes. |
 | Owner item | Anything only the owner can do or decide. All open owner items for a repository are listed in one file. |
 | Gate | A check that must pass before work moves on. A slice's gates each have a command and an expected result and live in its gate ledger; the gate before each stage of section 4, and an owner gate, is passed by a recorded verdict or ruling. A verdict comes from a script or from an agent that did not produce the work, and is stored as a record a script can read. |
 | Gate ledger | The table of a slice's gates, gates.md: for each gate its CHECK command, its EXPECT result and its EVIDENCE column. It is written before any code. |
@@ -64,7 +64,7 @@ The rules rest on four assumptions. Where one does not hold, parts of Mandate wi
 | Single source of truth | The one file where a fact is written. Other files cite it by path and do not copy it. |
 | Cold start | Starting a session with no memory of the last one. The cold-start test checks that the read-first files are enough to resume (G1). |
 | Fleet | The repositories one owner runs on Mandate. |
-| Decision record | A numbered record of one decision: context, options, outcome, consequences. A proposed record may be edited until it is accepted or rejected; an accepted record is never edited, and a later record supersedes it. A decision brief is a proposed decision record that asks the owner for a ruling. These are architecture decision records (ADRs) in MADR format. |
+| Decision record | A numbered record of one decision: context, options, outcome, consequences. A proposed record may be edited until it is accepted or rejected; an accepted record is never edited, and a later record supersedes it. A decision brief is a proposed decision record that asks the owner for a ruling (HARNESS.md §6). These are architecture decision records (ADRs) in MADR format. |
 | Lesson | A recorded failure with its cost, the rule it produced, and the artefact that now holds the rule. |
 | Archive | Closed work, reviews and evidence (docs/records/) and superseded files (docs/_archive/): the RECORDS layer. Kept, indexed, and not loaded by default. |
 | mandate-check | The lint: the command that checks a repository's required files, budgets and headers against the rules. Its rules have ids such as S1, H9 or ST7. It runs in CI (HARNESS.md §11). |

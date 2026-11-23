@@ -11,7 +11,7 @@ If you do not read the diffs, something else has to check the work. In Mandate e
 - One accountable owner per product: it will not fit several owners, or agents with no owner.
 - Claude Code is the only runtime tested (2.1.221).
 - Every repository needs Bun. Decision 0001 chose it over an npm package on Node.js so that CI runs one copied file.
-- The profile (minimal, standard or full) sets how many files and stages a repository carries. At the standard profile a one-line fix passes a planner, a builder, a reviewer and a bookkeeper; the minimal profile runs one session.
+- The profile (minimal, standard or full) sets how many files and stages a repository carries. At the standard profile a one-line fix goes through a planner, a builder, a reviewer and a bookkeeper; the minimal profile runs one session.
 - The plugin's skill and agent descriptions enter every session's context before any work starts. `claude plugin details` reports `Always-on:   ~2,123 tok   added to every session`.
 - Apart from the worked example's one slice, this repository holds no measurement of rework, defects or token use; HARNESS.md §11 says what to record.
 

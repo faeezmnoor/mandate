@@ -31,7 +31,7 @@ B was not chosen because it gives one thing two category nouns, and a reader mus
 
 C was not chosen because a toolkit is a set of tools a person picks from, as Spec Kit describes itself; Mandate is rules plus checks that refuse work (hooks, gates, the lint).
 
-D was not chosen because Superpowers and BMAD use methodology and method for a way of working the agent is taught; Mandate also enforces its method with guards and sensors, and the label would hide the enforcement.
+D was not chosen because Superpowers and the BMAD Method (an open-source framework of agent roles and workflows) use methodology and method for a way of working the agent is taught; Mandate also enforces its method with guards and sensors, and the label would hide the enforcement.
 
 Sources: openai.com/index/harness-engineering; martinfowler.com/articles/exploring-gen-ai/harness-engineering.html; mitchellh.com/writing/my-ai-adoption-journey ("engineer the harness"); anthropic.com/engineering/effective-harnesses-for-long-running-agents and /building-effective-agents (orchestrator and workers); code.claude.com/docs (subagent, skill, hook, main conversation); agents.md; the self-descriptions of Spec Kit, Superpowers and BMAD. CREDITS.md credits the first two.
 
