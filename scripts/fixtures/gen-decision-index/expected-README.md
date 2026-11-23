@@ -9,5 +9,5 @@
 | 0002 | Keep one owner queue | accepted | 2026-09-10 |
 | 0001 | Use Bun for scripts | accepted | 2026-09-01 |
 
-## Cast (generated)
+## Roster (generated)
 <!-- gen-roster -->

@@ -39,4 +39,4 @@ One five-part block per finding with its S-id and goal-alignment line. Owner-ins
 - Verify: the frontmatter test (scripts/frontmatter.test.ts) and the lint pass; the session listing in a fresh session shows a description for every Mandate skill; a fresh session asked each mapped request loads the skill the map says should own it (record pass or fail per row).
 
 ## 6. Fresh-session check before any claim
-Run the cold-start skill in a fresh session; no improvement is claimed until it passes. Set the `audit:` line in the standard's docs/README.md (lint T7; STANDARD.md §12 "Harness audit").
+Run the cold-start skill in a fresh session; no improvement is claimed until it passes. Set the `audit:` line in the standard's docs/README.md (lint ST7; STANDARD.md §12 "Harness audit").

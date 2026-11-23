@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 const script = join(import.meta.dir, "gen-schema.ts");
 const fx = join(import.meta.dir, "fixtures");
-const pin = { STANDARD_GEN_COMMIT: "abc1234", STANDARD_GEN_DATE: "2026-10-06" };
+const pin = { MANDATE_GEN_COMMIT: "abc1234", MANDATE_GEN_DATE: "2026-10-06" };
 const run = (dir: string, ...a: string[]) => Bun.spawnSync(["bun", "run", script, dir, ...a], { env: { ...process.env, ...pin } });
 const SCHEMA = "docs/architecture/schema.md";
 function tmp(setup: (d: string) => void) { const d = mkdtempSync(join(tmpdir(), "gs-")); setup(d); return d; }

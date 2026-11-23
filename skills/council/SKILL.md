@@ -1,12 +1,12 @@
 ---
 name: council
-description: "Convenes a council on Mandate: when it is required, how independent advisors, a devil's advocate and a chair deliberate, and where the verdict is filed. Use for 'council this' or 'pressure-test this plan', and at any repository tier for a plan spanning several slices, a technology or vendor choice, a decision that is hard to reverse, or anything the owner will rule on. Not for a decision T2.3 does not list."
+description: "Convenes a council on Mandate: when it is required, how independent advisors, a devil's advocate and a chair deliberate, and where the verdict is filed. Use for 'council this' or 'pressure-test this plan', and at any profile for a plan spanning several slices, a technology or vendor choice, a decision that is hard to reverse, or anything the owner will rule on. Not for a decision T2.3 does not list."
 ---
 # council
 
 Implements: T2.3, T2.4, T2.5, T1.2 (FOUNDATIONS.md).
 
-The orchestrator convenes a council, at every repository tier, for each decision T2.3 lists: a plan spanning several slices (an epic note is one), a technology or vendor choice, a decision that is hard to reverse, and anything the owner will be asked to rule on. It convenes none for any other decision.
+The orchestrator convenes a council, at every profile, for each decision T2.3 lists: a plan spanning several slices (an epic note is one), a technology or vendor choice, a decision that is hard to reverse, and anything the owner will be asked to rule on. It convenes none for any other decision.
 
 A council recommends; it never settles a question of direction or money, and it never states a fact about the owner or the market that no source states.
 

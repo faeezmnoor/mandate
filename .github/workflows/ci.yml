@@ -19,8 +19,8 @@ jobs:
       - name: Run all script tests (fixtures must fail, templates must pass)
         run: |
           if ls scripts/*.test.ts scripts/**/*.test.ts >/dev/null 2>&1; then bun test scripts/; else echo "no tests yet"; fi
-      - name: Lint this repository with its own standard-check
-        run: bun run scripts/standard-check.ts .
+      - name: Lint this repository with its own mandate-check
+        run: bun run scripts/mandate-check.ts .
       - name: Every version file agrees with VERSION
         run: |
           v="$(cat VERSION)"
@@ -28,7 +28,7 @@ jobs:
           test "$(jq -r '.plugins[0].version' .claude-plugin/marketplace.json)" = "$v"
           test "$(cat dist/VERSION)" = "$v"
           grep -m1 '^## ' CHANGELOG.md | grep -qE "^## $v( |\$)"
-          grep -q "^Standard: mandate $v " docs/README.md
+          grep -q "^Harness: mandate $v " docs/README.md
       - name: Lint bundle is current (rebuild and diff dist/)
         run: |
           bun run scripts/build-lint-bundle.ts

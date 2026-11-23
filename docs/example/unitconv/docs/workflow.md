@@ -1,9 +1,9 @@
 <!-- layer: knowledge · status: living (by decision) · verified: 2026-11-22 · budget: 120 lines -->
 # Workflow — unitconv
 
-Tier: standard. The generic contract (stages, roles, review, gates, model tiers) is Mandate; this file declares only what is specific here.
+Profile: standard. The generic contract (stages, roles, review, gates, model tiers) is Mandate; this file declares only what is specific here.
 
-## Cast
+## Roster
 - Shared roles enabled: planner, builder, reviewer, challenger, qa, designer, debugger, bookkeeper, search
 - Specialists (.claude/agents/): none
 - Overrides (.claude/agents/, ≤ 40 lines each): none
@@ -11,7 +11,7 @@ Tier: standard. The generic contract (stages, roles, review, gates, model tiers)
 - local-overrides: []  <!-- local agents or skills over 40 lines that override a shared one on purpose -->
 
 ## Project facts shared agents read
-- Verification command: `bun test && bun .standard/standard-check.mjs .`  · Runtime checks: none (command line only)  · Viewports: none
+- Verification command: `bun test && bun .mandate/mandate-check.mjs .`  · Runtime checks: none (command line only)  · Viewports: none
 - Gate-check: `bun <plugin>/scripts/gate-check.ts docs/slices/<id>/gates.md`, where <plugin> is the Mandate plugin's folder
 
 ## Project stages and gates

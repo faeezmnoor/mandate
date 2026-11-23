@@ -3,7 +3,7 @@
 ## Decisions (generated)
 <!-- gen-decision-index -->
 
-## Cast (generated)
+## Roster (generated)
 <!-- gen-roster -->
 | Agent | Model | Tier | Kind |
 | --- | --- | --- | --- |

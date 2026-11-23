@@ -9,15 +9,15 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { Project, readDeclaration } from "./lib/common";
 
-const PLUGIN_BUNDLE = join(import.meta.dir, "../dist/standard-check.mjs");
+const PLUGIN_BUNDLE = join(import.meta.dir, "../dist/mandate-check.mjs");
 const args = process.argv.slice(2);
 if (!args.length) { console.error("usage: bun scripts/fleet-check.ts <list-file | repository path...>"); process.exit(2); }
 const repos = args.length === 1 && existsSync(args[0]) && statSync(args[0]).isFile()
   ? readFileSync(args[0], "utf8").split("\n").map((l) => l.replace(/#.*$/, "").trim()).filter(Boolean)
   : args;
-const today = process.env.STANDARD_GEN_DATE ?? new Date().toISOString().slice(0, 10);
+const today = process.env.MANDATE_GEN_DATE ?? new Date().toISOString().slice(0, 10);
 const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
-const MODELS = process.env.STANDARD_MODELS_FILE ?? join(import.meta.dir, "../docs/workflow-models.md");
+const MODELS = process.env.MANDATE_MODELS_FILE ?? join(import.meta.dir, "../docs/workflow-models.md");
 
 /** The models line: the date and its age, a WARN past 90 days, or a WARN when the line is missing. */
 export function modelsLine(text: string, on: string): string {
@@ -36,10 +36,10 @@ export function lint(bundle: string, repo: string): string {
 }
 
 function bundleVersion(repo: string): string {
-  const v = join(repo, ".standard/VERSION");
+  const v = join(repo, ".mandate/VERSION");
   if (existsSync(v)) return readFileSync(v, "utf8").trim();
-  const b = join(repo, ".standard/standard-check.mjs");
-  return existsSync(b) ? readFileSync(b, "utf8").match(/standard-check-version: (\S+)/)?.[1] ?? "unknown" : "none";
+  const b = join(repo, ".mandate/mandate-check.mjs");
+  return existsSync(b) ? readFileSync(b, "utf8").match(/mandate-check-version: (\S+)/)?.[1] ?? "unknown" : "none";
 }
 
 console.log(modelsLine(existsSync(MODELS) ? readFileSync(MODELS, "utf8") : "", today) + "\n");
@@ -50,5 +50,5 @@ for (const raw of repos) {
   if (!existsSync(repo) || !statSync(repo).isDirectory()) { console.log(`| ${basename(repo)} | missing | — | — | — | — |`); continue; }
   const dec = readDeclaration(new Project(repo));
   const verified = (existsSync(join(repo, "STATE.md")) ? readFileSync(join(repo, "STATE.md"), "utf8") : "").match(/^verified:\s*(\d{4}-\d{2}-\d{2})/m)?.[1];
-  console.log(`| ${basename(repo)} | ${dec.version ?? "none"} | ${bundleVersion(repo)} | ${lint(join(repo, ".standard/standard-check.mjs"), repo)} | ${lint(PLUGIN_BUNDLE, repo)} | ${verified ? days(verified, today) : "no verified line"} |`);
+  console.log(`| ${basename(repo)} | ${dec.version ?? "none"} | ${bundleVersion(repo)} | ${lint(join(repo, ".mandate/mandate-check.mjs"), repo)} | ${lint(PLUGIN_BUNDLE, repo)} | ${verified ? days(verified, today) : "no verified line"} |`);
 }

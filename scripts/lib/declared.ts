@@ -18,7 +18,7 @@ export const globRe = (g: string) => {
 export function pinnedRecords(p: Project): RegExp[] { return entries(p, "pinned-records").map(globRe); }
 
 /** Folders docs/workflow.md declares under `examples: [docs/example/toy]`: each holds a separate repository kept as an example, which the root's
- *  S3, S4, E5 and O1 skip (its own STATE.md, roadmap and AGENTS.md belong to it); the Hygiene rules still read it, and the standard check runs on the
+ *  S3, S4, E5 and O1 skip (its own STATE.md, roadmap and AGENTS.md belong to it); the Hygiene rules still read it, and mandate-check runs on the
  *  folder as its own root. */
 export function exampleDirs(p: Project): string[] { return entries(p, "examples").map((d) => d.replace(/^\.\//, "").replace(/\/+$/, "")); }
 export const inExample = (dirs: string[], rel: string) => dirs.some((d) => rel.startsWith(d + "/"));

@@ -5,10 +5,10 @@
 A reader of Mandate who wants to see one unit of work carried through the standard's stages in a repository small enough to read in full. Not for anyone who needs a unit converter.
 
 ## The job and the promise
-The job: show what each file of a standard-tier repository holds after one real change. The promise: every file is the one the scaffold wrote, filled in, and every gate record was stamped by the gate-check script.
+The job: show what each file of a standard-profile repository holds after one real change. The promise: every file is the one the scaffold wrote, filled in, and every gate record was stamped by the gate-check script.
 
 ## How it earns its keep
-It is an example inside Mandate's repository and is not maintained as a tool. It works when the standard check reports 0 FAIL on it.
+It is an example inside Mandate's repository and is not maintained as a tool. It works when mandate-check reports 0 FAIL on it.
 
 ## Non-goals
 - Units other than length — the example needs one change, not a product.

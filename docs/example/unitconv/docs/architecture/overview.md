@@ -38,4 +38,4 @@ None stored.
 - none
 
 ## Code map
-Not generated at the standard tier.
+Not generated at the standard profile.

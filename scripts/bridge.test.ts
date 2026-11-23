@@ -6,24 +6,24 @@ import { join } from "node:path";
 import { assemble, repoVersion } from "./assemble";
 import { fixtures, makeRun, fails } from "./lib/fixture-suite";
 
-const script = join(import.meta.dir, "standard-check.ts");
+const script = join(import.meta.dir, "mandate-check.ts");
 const run = makeRun(script);
 const tmpd = (p: string) => mkdtempSync(join(tmpdir(), p));
 const setLine = (dir: string, line: string) => {
   const f = join(dir, "docs/README.md");
-  writeFileSync(f, readFileSync(f, "utf8").replace(/^Standard:.*$/m, line));
+  writeFileSync(f, readFileSync(f, "utf8").replace(/^Harness:.*$/m, line));
 };
 
-test("only a `mandate` declaration line is read: S5 fires a major apart, any other standard name is S6", () => {
+test("only a `mandate` declaration line is read: S5 fires a major apart, any other name is S6", () => {
   const dir = tmpd("br-");
   try {
-    assemble(dir, { tier: "standard" });
+    assemble(dir, { profile: "standard" });
     const v = repoVersion();
-    setLine(dir, `Standard: mandate ${v} · Tier: standard · UI: no · DB: no`);
+    setLine(dir, `Harness: mandate ${v} · Profile: standard · UI: no · DB: no`);
     expect(fails(run(dir, {})).map((x) => x.rule)).not.toContain("S6");
-    setLine(dir, `Standard: mandate ${Number(v.split(".")[0]) + 1}.0.0 · Tier: standard · UI: no · DB: no`); // a major apart: S5 must fire
+    setLine(dir, `Harness: mandate ${Number(v.split(".")[0]) + 1}.0.0 · Profile: standard · UI: no · DB: no`); // a major apart: S5 must fire
     expect(fails(run(dir, {})).map((x) => x.rule)).toContain("S5");
-    setLine(dir, `Standard: unknown-name ${v} · Tier: standard · UI: no · DB: no`);
+    setLine(dir, `Harness: unknown-name ${v} · Profile: standard · UI: no · DB: no`);
     expect(fails(run(dir, {})).map((x) => x.rule)).toContain("S6");
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
@@ -56,7 +56,7 @@ function denyCase(readme: string, list: string) {
 test("H9: reports file and line, never the term; names the deny-list line; ignores comments and blanks; case-insensitive whole word", () => {
   const { dir, lf } = denyCase("\nGlobexCorp built it.\nglobexcorporation is a different word.\n", "# a comment\n\nacmecorp\nglobexcorp\n");
   try {
-    const r = Bun.spawnSync(["bun", "run", script, dir, "--deny-list", lf], { env: { ...process.env, ...{ STANDARD_VERSION_FILE: join(fixtures, "VERSION") } } });
+    const r = Bun.spawnSync(["bun", "run", script, dir, "--deny-list", lf], { env: { ...process.env, ...{ MANDATE_VERSION_FILE: join(fixtures, "VERSION") } } });
     const out = r.stdout.toString();
     const h9 = out.split("\n").filter((l) => l.includes("| H9 |"));
     expect(r.exitCode).toBe(1);
@@ -76,7 +76,7 @@ test("H9: without the option nothing changes (the same tree passes), and a missi
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 test("H9: the committed sample list is not scanned as a tracked file of a fixture and the passing twin stays clean", () => {
-  const r = Bun.spawnSync(["bun", "run", script, join(fixtures, "pass-H9"), "--deny-list", denyList], { env: { ...process.env, STANDARD_VERSION_FILE: join(fixtures, "VERSION") } });
+  const r = Bun.spawnSync(["bun", "run", script, join(fixtures, "pass-H9"), "--deny-list", denyList], { env: { ...process.env, MANDATE_VERSION_FILE: join(fixtures, "VERSION") } });
   expect(r.exitCode).toBe(0);
 });
 test("H9 scans every tracked text file, this repository's scripts/fixtures/ included", () => {
@@ -90,7 +90,7 @@ test("H9 scans every tracked text file, this repository's scripts/fixtures/ incl
     mkdirSync(join(d, "scripts/fixtures/x"), { recursive: true });
     writeFileSync(join(d, "scripts/fixtures/x/notes.txt"), "made by GlobexCorp\n");
     Bun.spawnSync(["/bin/bash", "-c", "git init -q -b main && git add . && git -c user.name=t -c user.email=t@t commit -q -m x"], { cwd: d });
-    const out = Bun.spawnSync(["bun", "run", script, d, "--deny-list", denyList], { env: { ...process.env, STANDARD_VERSION_FILE: join(fixtures, "VERSION") } }).stdout.toString();
+    const out = Bun.spawnSync(["bun", "run", script, d, "--deny-list", denyList], { env: { ...process.env, MANDATE_VERSION_FILE: join(fixtures, "VERSION") } }).stdout.toString();
     expect(out).toContain("| scripts/fixtures/x/notes.txt | 1 | H9 |");
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
@@ -99,7 +99,7 @@ test("H9 decides binary by content (a NUL byte in the first 8,000 bytes), not by
   try {
     writeFileSync(join(dir, "store.db"), Buffer.concat([Buffer.from("globexcorp"), Buffer.from([0]), Buffer.from(" globexcorp\n")]));
     writeFileSync(join(dir, "picture.png"), "globexcorp, text under a binary-looking name\n");
-    const out = Bun.spawnSync(["bun", "run", script, dir, "--deny-list", lf], { env: { ...process.env, STANDARD_VERSION_FILE: join(fixtures, "VERSION") } }).stdout.toString();
+    const out = Bun.spawnSync(["bun", "run", script, dir, "--deny-list", lf], { env: { ...process.env, MANDATE_VERSION_FILE: join(fixtures, "VERSION") } }).stdout.toString();
     const files = out.split("\n").filter((l) => l.includes("| H9 |")).map((l) => l.split("|")[1].trim());
     expect(files).toEqual(["picture.png"]);
   } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -115,12 +115,12 @@ test("an unreadable deny-list file exits 2 with one line and no stack trace", ()
     expect(err).toContain("--deny-list");
   } finally { chmodSync(lf, 0o644); rmSync(dir, { recursive: true, force: true }); }
 });
-test("a public repository declaring `Standard: mandate X` keeps the public-only FAILs (H6)", () => {
+test("a public repository declaring `Harness: mandate X` keeps the public-only FAILs (H6)", () => {
   const d = tmpd("br-h6-");
   try {
     cpSync(join(fixtures, "H6"), d, { recursive: true });
-    setLine(d, readFileSync(join(d, "docs/README.md"), "utf8").match(/^Standard:.*$/m)![0]);
-    expect(readFileSync(join(d, "docs/README.md"), "utf8")).toContain("Standard: mandate ");
+    setLine(d, readFileSync(join(d, "docs/README.md"), "utf8").match(/^Harness:.*$/m)![0]);
+    expect(readFileSync(join(d, "docs/README.md"), "utf8")).toContain("Harness: mandate ");
     expect(fails(run(d)).filter((x) => x.rule === "H6").length).toBeGreaterThan(0);
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
@@ -128,7 +128,7 @@ test("a public repository declaring `Standard: mandate X` keeps the public-only 
 // Which files H1 to H8 and H9 read: text extensions, NUL bytes, unreadable entries.
 const hits = (out: string, rule: string) => out.split("\n").filter((l) => l.includes(`| ${rule} |`)).map((l) => l.split("|")[1].trim()).sort();
 const lintOut = (dir: string, extra: string[] = []) =>
-  Bun.spawnSync(["bun", "run", script, dir, ...extra], { env: { ...process.env, STANDARD_VERSION_FILE: join(fixtures, "VERSION") } }).stdout.toString();
+  Bun.spawnSync(["bun", "run", script, dir, ...extra], { env: { ...process.env, MANDATE_VERSION_FILE: join(fixtures, "VERSION") } }).stdout.toString();
 const commitAll = (d: string) => Bun.spawnSync(["/bin/bash", "-c", "git init -q -b main && git add . && git -c user.name=t -c user.email=t@t commit -q -m x"], { cwd: d });
 test("a NUL byte does not hide a Markdown file from H4 and H8 (walked or tracked), as on main", () => {
   const leak = "Write to jane@example.org or call +1555010012.\n";
@@ -173,7 +173,7 @@ test("the text-detection helper calls a missing or unreadable file not text, and
     expect(textual(p, "locked.bin")).toBe(false);
     expect(textual(p, "gone.txt")).toBe(false);
     expect(textual(p, "README.md")).toBe(true);
-    const r = Bun.spawnSync(["bun", "run", script, dir, "--deny-list", lf], { env: { ...process.env, STANDARD_VERSION_FILE: join(fixtures, "VERSION") } });
+    const r = Bun.spawnSync(["bun", "run", script, dir, "--deny-list", lf], { env: { ...process.env, MANDATE_VERSION_FILE: join(fixtures, "VERSION") } });
     expect(r.stderr.toString()).not.toContain("EACCES");
     expect(hits(r.stdout.toString(), "H9")).toEqual([]);
   } finally { chmodSync(join(dir, "locked.bin"), 0o644); rmSync(dir, { recursive: true, force: true }); }

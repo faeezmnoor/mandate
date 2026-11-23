@@ -1,8 +1,8 @@
 <!-- layer: knowledge · status: living · verified: YYYY-MM-DD · budget: 100 lines -->
 # Documents — <project>
 
-Standard: mandate <version> · Tier: <minimal|standard|full> · UI: <yes|no> · DB: <yes|no> · Visibility: <public|private> · Lint: `bun .standard/standard-check.mjs .`
-Harness audit (STANDARD.md §12, standard check rule T7): audit: last YYYY-MM-DD · next YYYY-MM-DD
+Harness: mandate <version> · Profile: <minimal|standard|full> · UI: <yes|no> · DB: <yes|no> · Visibility: <public|private> · Lint: `bun .mandate/mandate-check.mjs .`
+Harness audit (STANDARD.md §12, mandate-check rule ST7): audit: last YYYY-MM-DD · next YYYY-MM-DD
 
 ## Read first
 1. AGENTS.md (and CLAUDE.md) · 2. STATE.md · 3. this file · 4. the current slice's docs/slices/<id>/brief.md
@@ -29,5 +29,5 @@ Harness audit (STANDARD.md §12, standard check rule T7): audit: last YYYY-MM-DD
 ## Decisions (generated)
 <!-- gen-decision-index -->
 
-## Cast (generated)
+## Roster (generated)
 <!-- gen-roster -->

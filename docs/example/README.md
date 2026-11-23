@@ -1,10 +1,10 @@
 <!-- layer: knowledge · status: living · verified: 2026-11-22 -->
 # Worked example: unitconv
 
-[unitconv/](unitconv/) is a small repository kept here in full: a command-line converter of lengths between metres, kilometres, miles and feet, scaffolded at the standard tier and taken through one unit of work, slice 001, from intake to close. It shows what each file holds once real work has passed through it. Run the standard check on it from the root of this repository:
+[unitconv/](unitconv/) is a small repository kept here in full: a command-line converter of lengths between metres, kilometres, miles and feet, scaffolded at the standard profile and taken through one unit of work, slice 001, from intake to close. It shows what each file holds once real work has passed through it. Run mandate-check on it from the root of this repository:
 
 ```text
-$ bun run scripts/standard-check.ts docs/example/unitconv
+$ bun run scripts/mandate-check.ts docs/example/unitconv
 | file | line | rule | spec | level | message |
 | --- | --- | --- | --- | --- | --- |
 
@@ -13,7 +13,7 @@ $ bun run scripts/standard-check.ts docs/example/unitconv
 
 ## How it was made
 
-The files are reproduced by a replay script: it creates the repository with `scripts/scaffold.ts`, commits each file version in order, and runs every test, planted fault, gate-check and lint live, so every output and stamp in the files comes from a command that ran. No pull request, CI run or separate subagent was involved; the merges are local squash merges, and the owner's confirmation on the brief's Goal line is part of the replayed text. In normal use each role is a separate subagent, and the review comes from an agent that did not build the work (FOUNDATIONS.md T5.2). The files were then copied here without `.git` and without `.standard/`, which is a copy of dist/standard-check.mjs.
+The files are reproduced by a replay script: it creates the repository with `scripts/scaffold.ts`, commits each file version in order, and runs every test, planted fault, gate-check and lint live, so every output and stamp in the files comes from a command that ran. No pull request, CI run or separate subagent was involved; the merges are local squash merges, and the owner's confirmation on the brief's Goal line is part of the replayed text. In normal use each role is a separate subagent, and the review comes from an agent that did not build the work (FOUNDATIONS.md T5.2). The files were then copied here without `.git` and without `.mandate/`, which is a copy of dist/mandate-check.mjs.
 
 The intake exchange, with the request as docs/quick-start.md gives it and the reply as the brief's Goal line records it:
 
@@ -26,7 +26,7 @@ You:          yes, those four units
 
 ## The files, in the order the work touched them
 
-**Scaffold and entry files.** [README.md](unitconv/README.md), [AGENTS.md](unitconv/AGENTS.md) and [docs/workflow.md](unitconv/docs/workflow.md) were filled from the templates: AGENTS.md section 2 names the one verification command, `bun test && bun .standard/standard-check.mjs .`; docs/workflow.md declares that the repository has no irreversible actions and no owner names. [Decision 0001](unitconv/docs/decisions/0001-stack.md) records the stack, with Node.js and an npm test framework as the option not taken.
+**Scaffold and entry files.** [README.md](unitconv/README.md), [AGENTS.md](unitconv/AGENTS.md) and [docs/workflow.md](unitconv/docs/workflow.md) were filled from the templates: AGENTS.md section 2 names the one verification command, `bun test && bun .mandate/mandate-check.mjs .`; docs/workflow.md declares that the repository has no irreversible actions and no owner names. [Decision 0001](unitconv/docs/decisions/0001-stack.md) records the stack, with Node.js and an npm test framework as the option not taken.
 
 **Intake.** The top section of the [brief](unitconv/docs/records/slices/001-add-length-units/brief.md) is the orchestrator's: tier B with its reason, the goal restated, two assumptions (one verified against the definition of the international yard), scope, a stop condition and four checkable conditions for done.
 

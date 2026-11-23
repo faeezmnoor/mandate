@@ -6,11 +6,11 @@ const repo = join(import.meta.dir, "..");
 const today = () => new Date().toISOString().slice(0, 10);
 export const repoVersion = () => readFileSync(join(repo, "VERSION"), "utf8").trim();
 
-type Opts = { tier: "minimal" | "standard" | "full"; ui?: "yes" | "no"; db?: "yes" | "no"; version?: string };
+type Opts = { profile: "minimal" | "standard" | "full"; ui?: "yes" | "no"; db?: "yes" | "no"; version?: string };
 
 function fill(text: string, o: Required<Opts>) {
   return text.replace(/<version>/g, o.version).replace(/<commit>/g, "abc1234").replace(/<one link>/g, "[page](https://example.com/decision)").replace(/YYYY-MM-DD/g, today())
-    .replace(/<?minimal\|standard\|full>?/g, o.tier)
+    .replace(/<?minimal\|standard\|full>?/g, o.profile)
     .replace(/\b(ui|UI):\s*<?yes\|no>?/g, `$1: ${o.ui}`).replace(/\b(db|DB):\s*<?yes\|no>?/g, `$1: ${o.db}`);
 }
 
@@ -29,7 +29,7 @@ function walk(dir: string, base = ""): string[] {
 export function assemble(dest: string, opts: Opts) {
   const o = { ui: "no", db: "no", version: repoVersion(), ...opts } as Required<Opts>;
   const t = join(repo, "templates");
-  const rootOnly = o.tier === "minimal";
+  const rootOnly = o.profile === "minimal";
   for (const rel of walk(t)) {
     const isDocs = rel.startsWith("docs/") || rel.startsWith(".claude/");
     if (rootOnly && isDocs) continue;

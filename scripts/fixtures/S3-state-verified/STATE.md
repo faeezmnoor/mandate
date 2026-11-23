@@ -15,7 +15,7 @@
 - <one line> (decision 00NN)
 
 ## Owner items
-<Minimal tier: items only the owner can do, most urgent first. Standard and Full: "see docs/OWNER-QUEUE.md".>
+<Minimal profile: items only the owner can do, most urgent first. Standard and Full: "see docs/OWNER-QUEUE.md".>
 
 ## Measurements
 | Slice | Builder tokens | Reviewer tokens | Fix rounds |

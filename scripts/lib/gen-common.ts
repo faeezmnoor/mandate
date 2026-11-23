@@ -16,14 +16,14 @@ export function parseArgs(name: string, argv = process.argv.slice(2)) {
   return { root, check, fromJson, adapter: argv.find((a) => a.startsWith("--adapter="))?.slice(10) };
 }
 
-/** Short commit that last touched the given project-relative paths (STANDARD_GEN_COMMIT overrides; "unknown" outside git). */
+/** Short commit that last touched the given project-relative paths (MANDATE_GEN_COMMIT overrides; "unknown" outside git). */
 export function shortCommit(root: string, paths: string[] = []): string {
-  if (process.env.STANDARD_GEN_COMMIT) return process.env.STANDARD_GEN_COMMIT;
+  if (process.env.MANDATE_GEN_COMMIT) return process.env.MANDATE_GEN_COMMIT;
   const p = Bun.spawnSync(["git", "log", "-1", "--format=%h", "--", ...paths], { cwd: root });
   return p.exitCode === 0 && p.stdout.toString().trim() ? p.stdout.toString().trim() : "unknown";
 }
 
-export const today = () => process.env.STANDARD_GEN_DATE ?? new Date().toISOString().slice(0, 10);
+export const today = () => process.env.MANDATE_GEN_DATE ?? new Date().toISOString().slice(0, 10);
 
 export const header = (source: string, commit: string) =>
   `<!-- layer: knowledge · status: living · generated: ${source} @ ${commit} · verified: ${today()} -->`;

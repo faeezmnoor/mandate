@@ -1,6 +1,6 @@
 ---
 name: bookkeeping
-description: "Runs the records work at INTAKE and CLOSE on Mandate: STATE.md, docs/OWNER-QUEUE.md, docs/roadmap.md, CHANGELOG.md, the inbox drain, the generators, the standard check, moving the slice folder to the records, removing the worktree and updating the optional issue tracker. Use for 'close the slice', 'update the records' or 'update STATE'; the bookkeeper (tier C) runs it, or the single session at the Minimal tier. Not for writing a handover."
+description: "Runs the records work at INTAKE and CLOSE on Mandate: STATE.md, docs/OWNER-QUEUE.md, docs/roadmap.md, CHANGELOG.md, the inbox drain, the generators, mandate-check, moving the slice folder to the records, removing the worktree and updating the optional issue tracker. Use for 'close the slice', 'update the records' or 'update STATE'; the bookkeeper (tier C) runs it, or the single session at the Minimal profile. Not for writing a handover."
 ---
 # bookkeeping
 
@@ -13,7 +13,7 @@ The slice's issue, if docs/workflow.md names an issue tracker; roadmap "Now" row
 
 ## At CLOSE (after the slice's pull request merges), in this order
 1. Branch: `git switch -c close/<id> origin/<default>` (CLOSE never pushes to the default branch directly).
-2. Drain docs/inbox.md first of all edits: each item to a slice, a lesson (docs/lessons.md with its rule), a decision, the owner queue or the archive; it is empty on the CLOSE commit (lint T6 reads it).
+2. Drain docs/inbox.md first of all edits: each item to a slice, a lesson (docs/lessons.md with its rule), a decision, the owner queue or the archive; it is empty on the CLOSE commit (lint ST6 reads it).
 3. STATE.md: Now, Next, Blocked, Direction, Owner items or the pointer, Measurements. Measurements come from the figures the orchestrator reports at CLOSE (tokens per role, fix rounds, owner minutes); if none were given, write "not recorded". Keep the rows STANDARD.md §7 allows (seven slices; section budget 10 lines); fold older rows into one line that cites the slice notes.
 4. Append one row per role to docs/records/measurements.csv (columns from templates/docs/records/measurements.csv).
 5. docs/OWNER-QUEUE.md: add the items the slice raised; delete rows that were ruled, after confirming the decision record exists.
@@ -22,7 +22,7 @@ The slice's issue, if docs/workflow.md names an issue tracker; roadmap "Now" row
 8. Generators, from the plugin root: `bun <plugin root>/scripts/gen-schema.ts <project>` and `gen-code-map.ts` when the project has them, `gen-decision-index.ts` and `gen-roster.ts` (write mode; `--check` verifies).
 9. Move docs/slices/<id>/ unchanged to docs/records/slices/.
 10. Verified line, written last, by the one definition in STANDARD.md §7 (`git merge-base origin/<default> HEAD`, never the branch head).
-11. Lint on this commit, before pushing: `bun .standard/standard-check.mjs .` in a project (`bun run scripts/standard-check.ts .` in the Mandate repository); 0 FAIL.
+11. Lint on this commit, before pushing: `bun .mandate/mandate-check.mjs .` in a project (`bun run scripts/mandate-check.ts .` in the Mandate repository); 0 FAIL.
 12. Push `close/<id>`, open its pull request, merge only when CI is green on that exact head.
 13. Remove the slice's worktree with `git worktree remove <path>` (never `--force`); a worktree holding uncommitted work is listed in STATE.md Blocked instead.
 14. The issue tracker docs/workflow.md names, if any: slice issue state; owner-queue rows as issues assigned to the owner; a PR link comment; on conflict the repo wins and the tracker is fixed.

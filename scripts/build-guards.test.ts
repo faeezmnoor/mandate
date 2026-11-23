@@ -35,15 +35,15 @@ test("a vendored real bundle (banner on line 3) passes S9 and the banner is on l
   const out = mkdtempSync(join(tmpdir(), "vend-"));
   try {
     await buildBundle(join(out, "b"));
-    const bundle = readFileSync(join(out, "b/standard-check.mjs"), "utf8");
-    expect(bundle.split("\n")[2]).toMatch(/^\/\/ standard-check-version: \d+\.\d+\.\d+$/);
+    const bundle = readFileSync(join(out, "b/mandate-check.mjs"), "utf8");
+    expect(bundle.split("\n")[2]).toMatch(/^\/\/ mandate-check-version: \d+\.\d+\.\d+$/);
     const proj = join(out, "p");
     cpSync(join(fixtures, "pass-bundle-current"), proj, { recursive: true });
-    cpSync(join(out, "b/standard-check.mjs"), join(proj, ".standard/standard-check.mjs"));
+    cpSync(join(out, "b/mandate-check.mjs"), join(proj, ".mandate/mandate-check.mjs"));
     const version = readFileSync(join(import.meta.dir, "../VERSION"), "utf8").trim();
     const a = join(proj, "AGENTS.md");
     writeFileSync(a, readFileSync(a, "utf8").replace("0.8.0", version));
-    const r = makeRun(join(import.meta.dir, "standard-check.ts"))(proj, { STANDARD_VERSION_FILE: join(import.meta.dir, "../VERSION") });
+    const r = makeRun(join(import.meta.dir, "mandate-check.ts"))(proj, { MANDATE_VERSION_FILE: join(import.meta.dir, "../VERSION") });
     expect(fails(r)).toEqual([]);
   } finally { rmSync(out, { recursive: true, force: true }); }
 });

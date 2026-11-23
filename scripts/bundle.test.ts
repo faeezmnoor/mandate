@@ -1,4 +1,4 @@
-// The lint bundle must behave like the source: the whole fixture suite runs against dist/standard-check.mjs with the same expectations.
+// The lint bundle must behave like the source: the whole fixture suite runs against dist/mandate-check.mjs with the same expectations.
 import { test, expect } from "bun:test";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -7,11 +7,11 @@ import { buildBundle, declaredOwnerNames } from "./build-lint-bundle";
 import { fixtureSuite } from "./lib/fixture-suite";
 
 const out = mkdtempSync(join(tmpdir(), "bundle-"));
-const bundle = join(out, "standard-check.mjs");
+const bundle = join(out, "mandate-check.mjs");
 test("the bundle builds as one file with no externals", async () => {
   await buildBundle(out);
   const text = await Bun.file(bundle).text();
-  expect(text.split("\n").slice(0, 5).join("\n")).toMatch(/^\/\/ standard-check-version: \d+\.\d+\.\d+$/m);
+  expect(text.split("\n").slice(0, 5).join("\n")).toMatch(/^\/\/ mandate-check-version: \d+\.\d+\.\d+$/m);
   for (const n of declaredOwnerNames()) expect(text.toLowerCase()).not.toContain(n.toLowerCase());
 });
 test("--version prints the embedded version", () => {

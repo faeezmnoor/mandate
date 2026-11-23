@@ -1,9 +1,9 @@
 <!-- layer: knowledge · status: living (by decision) · verified: 2026-10-06 · budget: 120 lines -->
 # Workflow — <project>
 
-Tier: standard. The generic contract (stages, roles, review, gates, model tiers) is Mandate; this file declares only what is specific here.
+Profile: standard. The generic contract (stages, roles, review, gates, model tiers) is Mandate; this file declares only what is specific here.
 
-## Cast
+## Roster
 - Shared roles enabled: planner, builder, reviewer, challenger, qa, designer, debugger, bookkeeper, search
 - Specialists (.claude/agents/): <name — job>
 - Overrides (.claude/agents/, ≤ 40 lines each): <name — what differs>

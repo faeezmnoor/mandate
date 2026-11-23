@@ -1,4 +1,4 @@
-// Shared fixture suite: every committed fixture against a given standard-check entry point (source or bundle), same expectations.
+// Shared fixture suite: every committed fixture against a given mandate-check entry point (source or bundle), same expectations.
 // Fixture folder `<id>` or `<id>-<case>` must FAIL rule <id> and no other rule (unless listed in `also`); `pass-*` folders must have 0 FAIL.
 import { test, expect } from "bun:test";
 import { readdirSync, existsSync } from "node:fs";
@@ -8,19 +8,19 @@ import { withHistory } from "./fixture-git";
 
 export const fixtures = join(import.meta.dir, "../fixtures");
 // Fixtures run against a pinned plugin version so a VERSION bump does not break them; the assembled templates use the real VERSION file.
-export const pinned = { STANDARD_VERSION_FILE: join(fixtures, "VERSION") };
+export const pinned = { MANDATE_VERSION_FILE: join(fixtures, "VERSION") };
 
 // B5 cannot exceed 600 while every file stays inside its own budget (the maximum chain is exactly 600), so its fixture also breaks B1.
-// S1-notier: no tier declared still checks the Minimal set, so S8 and S1 both fire.
-// S3-state-verified: a STATE.md with no verified line breaks the S3 header rule and T1, which parses that same line.
-const also: Record<string, string[]> = { B5: ["B1", "B5"], "S1-notier": ["S1", "S8"], "S3-state-verified": ["S3", "T1"], "K1-email": ["H4", "K1"] };
+// S1-noprofile: no profile declared still checks the Minimal set, so S8 and S1 both fire.
+// S3-state-verified: a STATE.md with no verified line breaks the S3 header rule and ST1, which parses that same line.
+const also: Record<string, string[]> = { B5: ["B1", "B5"], "S1-noprofile": ["S1", "S8"], "S3-state-verified": ["S3", "ST1"], "K1-email": ["H4", "K1"] };
 // K1-email: the address in decision-makers is also an e-mail address anywhere (H4).
 // B7 is a WARN rule: its fixture must warn and exit 0.
 const warnOnly = new Set(["B7"]);
 // H9 needs the committed sample deny-list: the fixture pair runs with --deny-list; every other fixture runs without it.
 const denyList = ["--deny-list", join(fixtures, "H9.deny-list.txt")];
 const extraArgs = (name: string) => (name === "H9" || name === "pass-H9" ? denyList : []);
-const env: Record<string, Record<string, string>> = { "S5-noversion": { STANDARD_VERSION_FILE: join(fixtures, "no-such-VERSION") } };
+const env: Record<string, Record<string, string>> = { "S5-noversion": { MANDATE_VERSION_FILE: join(fixtures, "no-such-VERSION") } };
 
 export function makeRun(script: string) {
   return function run(dir: string, e: Record<string, string> = pinned, extra: string[] = []) {

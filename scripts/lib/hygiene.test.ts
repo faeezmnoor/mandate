@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fixtures, makeRun, fails } from "./fixture-suite";
 
-const run = makeRun(join(import.meta.dir, "../standard-check.ts"));
+const run = makeRun(join(import.meta.dir, "../mandate-check.ts"));
 const HEX = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
 
 /** Append one line to the README of a passing fixture and return the H5 and H8 FAIL rules that fire. */

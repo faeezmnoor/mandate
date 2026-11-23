@@ -4,55 +4,55 @@ import { git } from "./git";
 const VERIFIED = /^verified:\s*(\d{4}-\d\d-\d\d) at ([0-9a-f]{7,40}) by (\S.*?)\s*(?:<!--.*)?$/;
 const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 
-/** State group, STANDARD.md §7 and §12: T1 verified line parses, T2 commit exists and is within 20 commits, T3 within 14 days of HEAD,
- *  T4 no owner items in STATE.md above Minimal, T5 owner-queue rows linked and not struck through, T6 inbox empty on a CLOSE commit,
- *  T7 the harness-audit line (STANDARD.md §12 "Harness audit"). */
+/** State group, STANDARD.md §7 and §12: ST1 verified line parses, ST2 commit exists and is within 20 commits, ST3 within 14 days of HEAD,
+ *  ST4 no owner items in STATE.md above Minimal, ST5 owner-queue rows linked and not struck through, ST6 inbox empty on a CLOSE commit,
+ *  ST7 the harness-audit line (STANDARD.md §12 "Harness audit"). */
 export function state(p: Project) {
   const g = git(p);
   if (p.exists("STATE.md")) {
     const lines = p.read("STATE.md").split("\n");
     const at = lines.findIndex((l) => /^verified:/.test(l));
     const m = at >= 0 ? lines[at].match(VERIFIED) : null;
-    if (!m) p.add("STATE.md", at + 1 || 1, "T1", "FAIL", "verified line must read `verified: YYYY-MM-DD at <7-40 hex commit> by <evidence>`");
+    if (!m) p.add("STATE.md", at + 1 || 1, "ST1", "FAIL", "verified line must read `verified: YYYY-MM-DD at <7-40 hex commit> by <evidence>`");
     else if (g) {
       const behind = g.commitExists(m[2]) ? g.behind(m[2]) : null;
-      if (behind === null) p.add("STATE.md", at + 1, "T2", "FAIL", `commit ${m[2]} is not in this repository`);
-      else if (behind > 20) p.add("STATE.md", at + 1, "T2", "FAIL", `verified commit is ${behind} commits behind the default branch (limit 20)`);
+      if (behind === null) p.add("STATE.md", at + 1, "ST2", "FAIL", `commit ${m[2]} is not in this repository`);
+      else if (behind > 20) p.add("STATE.md", at + 1, "ST2", "FAIL", `verified commit is ${behind} commits behind the default branch (limit 20)`);
       const head = g.headDate();
-      if (head && days(m[1], head) > 14) p.add("STATE.md", at + 1, "T3", "FAIL", `verified ${m[1]} is ${days(m[1], head)} days behind HEAD (${head}); limit 14`);
+      if (head && days(m[1], head) > 14) p.add("STATE.md", at + 1, "ST3", "FAIL", `verified ${m[1]} is ${days(m[1], head)} days behind HEAD (${head}); limit 14`);
     }
-    const tier = readDeclaration(p).tier;
-    if (tier === "standard" || tier === "full") {
+    const profile = readDeclaration(p).profile;
+    if (profile === "standard" || profile === "full") {
       const own = section(lines, "owner items").filter((l) => !/OWNER-QUEUE\.md/.test(l.text));
-      if (own.length) p.add("STATE.md", own[0].line, "T4", "FAIL", `owner items above Minimal live in docs/OWNER-QUEUE.md; STATE.md keeps only a pointer (found ${own.length} other line(s))`);
+      if (own.length) p.add("STATE.md", own[0].line, "ST4", "FAIL", `owner items above Minimal live in docs/OWNER-QUEUE.md; STATE.md keeps only a pointer (found ${own.length} other line(s))`);
     }
   }
   audit(p, g?.headDate() ?? new Date().toISOString().slice(0, 10));
   if (p.exists("docs/OWNER-QUEUE.md")) queue(p);
   if (g && p.exists("docs/inbox.md") && /^CLOSE/.test(g.headMessage() ?? "")) {
     const l = p.read("docs/inbox.md").split("\n").findIndex((x) => /^\s*([-*+]|\d+[.)])\s/.test(x));
-    if (l >= 0) p.add("docs/inbox.md", l + 1, "T6", "FAIL", "inbox must be empty on a CLOSE commit; drain it into a slice, lesson, decision, owner item or archive line");
+    if (l >= 0) p.add("docs/inbox.md", l + 1, "ST6", "FAIL", "inbox must be empty on a CLOSE commit; drain it into a slice, lesson, decision, owner item or archive line");
   }
 }
 
 const AUDIT = /(?<![\w-])audit:\s*last\s+(\d{4}-\d\d-\d\d)\s*·\s*next\s+(\d{4}-\d\d-\d\d)(?![\w-])/i;
-/** T7: docs/README.md (Minimal: the AGENTS.md header, its first 12 lines) carries `audit: last YYYY-MM-DD · next YYYY-MM-DD`.
+/** ST7: docs/README.md (Minimal: the AGENTS.md header, its first 12 lines) carries `audit: last YYYY-MM-DD · next YYYY-MM-DD`.
  *  Missing at Standard and Full, or unparsable, warns; a `next` date before `today` (HEAD's date, else the clock) warns for 30 days, then fails. */
 function audit(p: Project, auditAsOf: string) {
-  const tier = readDeclaration(p).tier;
-  const file = tier === "minimal" || (!tier && !p.exists("docs/README.md")) ? "AGENTS.md" : "docs/README.md";
+  const profile = readDeclaration(p).profile;
+  const file = profile === "minimal" || (!profile && !p.exists("docs/README.md")) ? "AGENTS.md" : "docs/README.md";
   const lines = p.read(file).split("\n").slice(0, file === "AGENTS.md" ? 12 : undefined);
   const at = lines.findIndex((l) => /(?<![\w-])audit:\s*last\b/i.test(l));
   const how = "`audit: last YYYY-MM-DD · next YYYY-MM-DD`";
   if (at < 0) {
-    if (tier === "standard" || tier === "full") p.add(file, 1, "T7", "WARN", `no harness-audit line ${how}; the harness audit has no due date`);
+    if (profile === "standard" || profile === "full") p.add(file, 1, "ST7", "WARN", `no harness-audit line ${how}; the harness audit has no due date`);
     return;
   }
   const m = lines[at].match(AUDIT);
-  if (!m) { p.add(file, at + 1, "T7", "WARN", `harness-audit line does not parse; write ${how}`); return; }
+  if (!m) { p.add(file, at + 1, "ST7", "WARN", `harness-audit line does not parse; write ${how}`); return; }
   const late = days(m[2], auditAsOf);
-  if (late > 30) p.add(file, at + 1, "T7", "FAIL", `harness audit was due ${m[2]}, ${late} days before ${auditAsOf} (limit 30); run audit-instructions, audit-skills and audit-memory, then set the next date`);
-  else if (late > 0) p.add(file, at + 1, "T7", "WARN", `harness audit was due ${m[2]}, ${late} days before ${auditAsOf}; it fails after 30 days`);
+  if (late > 30) p.add(file, at + 1, "ST7", "FAIL", `harness audit was due ${m[2]}, ${late} days before ${auditAsOf} (limit 30); run audit-instructions, audit-skills and audit-memory, then set the next date`);
+  else if (late > 0) p.add(file, at + 1, "ST7", "WARN", `harness audit was due ${m[2]}, ${late} days before ${auditAsOf}; it fails after 30 days`);
 }
 
 /** Non-blank, non-comment lines under a `## <name>` heading, with their 1-based line numbers. */
@@ -74,10 +74,10 @@ function queue(p: Project) {
   const cells = (t: string) => t.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
   const head = rows.find((r) => /decision page/i.test(r.text));
   const col = head ? cells(head.text).findIndex((c) => /^decision page$/i.test(c)) : -1;
-  if (!head || col < 0) { p.add("docs/OWNER-QUEUE.md", 1, "T5", "FAIL", 'table has no "Decision page" column'); return; }
+  if (!head || col < 0) { p.add("docs/OWNER-QUEUE.md", 1, "ST5", "FAIL", 'table has no "Decision page" column'); return; }
   for (const r of rows) {
     if (r === head || /^\|[\s|:-]+\|?$/.test(r.text.trim())) continue;
-    if (r.text.includes("~~")) p.add("docs/OWNER-QUEUE.md", r.line, "T5", "FAIL", "struck-through row; a ruled item leaves the queue and becomes a decision record");
-    if (!/\]\([^)\s]+\)|https?:\/\/\S/.test(cells(r.text)[col] ?? "")) p.add("docs/OWNER-QUEUE.md", r.line, "T5", "FAIL", "row has no link in the Decision page column");
+    if (r.text.includes("~~")) p.add("docs/OWNER-QUEUE.md", r.line, "ST5", "FAIL", "struck-through row; a ruled item leaves the queue and becomes a decision record");
+    if (!/\]\([^)\s]+\)|https?:\/\/\S/.test(cells(r.text)[col] ?? "")) p.add("docs/OWNER-QUEUE.md", r.line, "ST5", "FAIL", "row has no link in the Decision page column");
   }
 }

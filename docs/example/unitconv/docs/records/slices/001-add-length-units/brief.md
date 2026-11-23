@@ -17,7 +17,7 @@ Done when: (1) `bun src/cli.ts 5 km mi` prints `3.10686`; (2) every pair of the 
 | Q2 | Are unit names case-sensitive? | Yes, lower case only: "Mm" and "mm" differ in SI, so folding case would be wrong once more units arrive | as recommended |
 
 ## Rules that apply (copied in, with source)
-- Full verification (the gate for "done"): `bun test && bun .standard/standard-check.mjs .` (AGENTS.md §2)
+- Full verification (the gate for "done"): `bun test && bun .mandate/mandate-check.mjs .` (AGENTS.md §2)
 - Stay inside the task named in the brief. Report a needed scope change; do not make it. (AGENTS.md §4)
 
 ## Approved wording

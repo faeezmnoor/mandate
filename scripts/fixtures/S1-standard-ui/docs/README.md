@@ -1,7 +1,7 @@
 <!-- layer: knowledge · status: living · verified: 2026-10-06 · budget: 100 lines -->
 # Documents — <project>
 
-Standard: mandate 0.8.0 · Tier: standard · UI: yes · DB: no · Lint: `bunx standard-check`
+Harness: mandate 0.8.0 · Profile: standard · UI: yes · DB: no · Lint: `bunx mandate-check`
 
 ## Read first
 1. AGENTS.md (and CLAUDE.md) · 2. STATE.md · 3. this file · 4. the current slice's docs/slices/<id>/brief.md
@@ -28,5 +28,5 @@ Standard: mandate 0.8.0 · Tier: standard · UI: yes · DB: no · Lint: `bunx st
 ## Decisions (generated)
 <!-- gen-decision-index -->
 
-## Cast (generated)
+## Roster (generated)
 <!-- gen-roster -->

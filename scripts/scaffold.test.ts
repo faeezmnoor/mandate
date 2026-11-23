@@ -9,11 +9,11 @@ const dirs: string[] = [];
 const tmp = () => { const d = mkdtempSync(join(tmpdir(), "scaffold-")); dirs.push(d); return d; };
 afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })));
 
-const run = (dir: string, tier: string, ui = "yes", db = "yes", extra: string[] = []) =>
-  Bun.spawnSync(["bun", script, dir, "--tier", tier, "--name", "demo-app", "--ui", ui, "--db", db, "--visibility", "private", "--stack", "Bun, TypeScript", ...extra]);
+const run = (dir: string, profile: string, ui = "yes", db = "yes", extra: string[] = []) =>
+  Bun.spawnSync(["bun", script, dir, "--profile", profile, "--name", "demo-app", "--ui", ui, "--db", db, "--visibility", "private", "--stack", "Bun, TypeScript", ...extra]);
 const summary = (r: { stdout: Buffer }) => r.stdout.toString().match(/(\d+) FAIL, (\d+) WARN/)!;
 
-const MINIMAL = ["README.md", "AGENTS.md", "CLAUDE.md", "STATE.md", ".standard/standard-check.mjs", ".standard/VERSION", ".github/workflows/ci.yml"];
+const MINIMAL = ["README.md", "AGENTS.md", "CLAUDE.md", "STATE.md", ".mandate/mandate-check.mjs", ".mandate/VERSION", ".github/workflows/ci.yml"];
 const STANDARD = ["CHANGELOG.md", "docs/README.md", "docs/OWNER-QUEUE.md", "docs/roadmap.md", "docs/workflow.md", "docs/inbox.md", "docs/lessons.md",
   "docs/product/brief.md", "docs/architecture/overview.md", "docs/decisions/0001-stack.md", "docs/slices/.gitkeep", "docs/records/.gitkeep", "docs/records/measurements.csv", "docs/records/improve/_template.md",
   ".claude/rules/README.md", "docs/slices/001-first-slice/brief.md"];
@@ -34,10 +34,10 @@ test("Minimal: five files plus lint and CI, no docs/, lint 0 FAIL", () => {
   expect(existsSync(join(d, "DESIGN.md"))).toBe(false);
   expect(summary(r)[1]).toBe("0");
   const agents = readFileSync(join(d, "AGENTS.md"), "utf8");
-  expect(agents).toContain(`standard: ${version} · tier: minimal · ui: yes · db: yes · verified: `);
+  expect(agents).toContain(`mandate: ${version} · profile: minimal · ui: yes · db: yes · verified: `);
   expect(agents).toContain("# AGENTS.md — demo-app");
   expect(agents).toContain("Runtime and package manager: Bun, TypeScript");
-  expect(readFileSync(join(d, ".standard/VERSION"), "utf8").trim()).toBe(version);
+  expect(readFileSync(join(d, ".mandate/VERSION"), "utf8").trim()).toBe(version);
 });
 
 test("Standard with UI and DB: Standard set plus DESIGN.md and schema.md, every docs file has a header, lint 0 FAIL", () => {
@@ -49,7 +49,7 @@ test("Standard with UI and DB: Standard set plus DESIGN.md and schema.md, every 
   expect(headerless(d)).toEqual([]);
   expect(summary(r)[1]).toBe("0");
   const readme = readFileSync(join(d, "docs/README.md"), "utf8");
-  expect(readme).toContain(`Standard: mandate ${version} · Tier: standard · UI: yes · DB: yes · Visibility: private`);
+  expect(readme).toContain(`Harness: mandate ${version} · Profile: standard · UI: yes · DB: yes · Visibility: private`);
   expect(readme).toContain("| 0001 | Stack and runtime | proposed |");
   expect(readme).toMatch(/^Harness audit .*audit: last \d{4}-\d\d-\d\d · next \d{4}-\d\d-\d\d$/m);
   const [, last, next] = readme.match(/audit: last (\S+) · next (\S+)/)!;
@@ -92,7 +92,7 @@ test("a second run keeps every file and changes nothing", () => {
   for (const [f, text] of before) expect(readFileSync(join(d, f), "utf8")).toBe(text);
 });
 
-test("an existing file is kept with its content, and an existing ci.yml gains the standard-check job", () => {
+test("an existing file is kept with its content, and an existing ci.yml gains the mandate-check job", () => {
   const d = tmp();
   writeFileSync(join(d, "README.md"), "mine\n");
   mkdirSync(join(d, ".github/workflows"), { recursive: true });
@@ -102,15 +102,15 @@ test("an existing file is kept with its content, and an existing ci.yml gains th
   expect(readFileSync(join(d, "README.md"), "utf8")).toBe("mine\n");
   const ci = readFileSync(join(d, ".github/workflows/ci.yml"), "utf8");
   expect(ci).toContain("  test:");
-  expect(ci).toContain("  standard-check:\n    name: standard-check");
+  expect(ci).toContain("  mandate-check:\n    name: mandate-check");
   expect(ci).not.toContain("lint-report");
-  expect(run(d, "minimal").stdout.toString().match(/standard-check:/g)).toBeNull();
-  expect(readFileSync(join(d, ".github/workflows/ci.yml"), "utf8").match(/standard-check:/g)!.length).toBe(1);
+  expect(run(d, "minimal").stdout.toString().match(/mandate-check:/g)).toBeNull();
+  expect(readFileSync(join(d, ".github/workflows/ci.yml"), "utf8").match(/mandate-check:/g)!.length).toBe(1);
 });
 
 test("bad arguments exit 2 and write nothing", () => {
   const d = join(tmp(), "never");
-  const r = Bun.spawnSync(["bun", script, d, "--tier", "huge", "--name", "x", "--ui", "yes", "--db", "no", "--visibility", "public"]);
+  const r = Bun.spawnSync(["bun", script, d, "--profile", "huge", "--name", "x", "--ui", "yes", "--db", "no", "--visibility", "public"]);
   expect(r.exitCode).toBe(2);
   expect(existsSync(d)).toBe(false);
 });
@@ -134,13 +134,13 @@ const verifyStep = (ci: string) => {
   for (const l of lines.slice(at + 2)) { if (!l.startsWith("          ")) break; body.push(l.slice(10)); }
   return body.join("\n");
 };
-test("the CI template names its tier honestly, has no npm step, and its verification passes on a fresh scaffold", () => {
-  for (const tier of ["minimal", "standard", "full"]) {
+test("the CI template names its profile honestly, has no npm step, and its verification passes on a fresh scaffold", () => {
+  for (const profile of ["minimal", "standard", "full"]) {
     const d = tmp();
-    run(d, tier);
+    run(d, profile);
     const ci = readFileSync(join(d, ".github/workflows/ci.yml"), "utf8");
     expect(ci).not.toMatch(/npm/i);
-    expect(ci.split("\n")[0]).not.toMatch(/minimal-tier/i);
+    expect(ci.split("\n")[0]).not.toMatch(/minimal-profile/i);
     const step = verifyStep(ci);
     expect(step).toContain("AGENTS.md");
     const fresh = Bun.spawnSync(["/bin/bash", "-e", "-c", step], { cwd: d });

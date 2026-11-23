@@ -21,7 +21,7 @@
 // - The second-level headings from "## 2." on are exactly SECTIONS, in order, because FOUNDATIONS.md cites them by number.
 // - A role is agents/*.md, a skill is skills/*/SKILL.md: each holds a line "Implements: T<n>.<m>[, T<n>.<m>…]" within
 //   its first 15 lines after the frontmatter.
-// - A check is a rule id of the standard check (RULES in scripts/lib/common.ts): scripts/README-lint.md holds a table
+// - A check is a rule id of mandate-check (RULES in scripts/lib/common.ts): scripts/README-lint.md holds a table
 //   row "| <id> | … |" for each, naming at least one requirement.
 // - A requirement exists when FOUNDATIONS.md defines it as a list item "- **T<n>.<m>**".
 // What it cannot catch, and a reviewer must: a rule written in plain prose with no normative word in capitals inside a
@@ -277,7 +277,7 @@ describe("the standard's text, roles, skills and checks cite requirements that e
   test("STANDARD.md's sections 2 to 13 carry the titles FOUNDATIONS.md cites, in order", () =>
     expect(headingProblems(read("STANDARD.md"))).toEqual([]));
   for (const f of [...agents, ...skills]) test(`${f} has an Implements line`, () => expect(implementsLine(read(f))).not.toBeNull());
-  test("every rule id of the standard check has a README-lint row naming a requirement", () =>
+  test("every rule id of mandate-check has a README-lint row naming a requirement", () =>
     expect(ruleIdProblems(read("scripts/README-lint.md"), Object.keys(RULES))).toEqual([]));
   test("every cited requirement exists in FOUNDATIONS.md", () => {
     const files = ["STANDARD.md", "scripts/README-lint.md", ...agents, ...skills];

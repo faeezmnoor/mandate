@@ -11,7 +11,7 @@ const RUNBOOK_SECTIONS: [string, RegExp][] = [
   ["When to use", /^when to use/i], ["Preconditions", /^preconditions/i], ["Steps", /^steps/i],
   ["Verification", /^verification/i], ["Rollback", /^rollback/i], ["Last run", /^last run/i],
 ];
-export const today = () => process.env.STANDARD_GEN_DATE ?? new Date().toISOString().slice(0, 10);
+export const today = () => process.env.MANDATE_GEN_DATE ?? new Date().toISOString().slice(0, 10);
 const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 
 /** Words docs/workflow.md declares under `owner-names: [a, b]`; template placeholders (`<...>`) are not names. */

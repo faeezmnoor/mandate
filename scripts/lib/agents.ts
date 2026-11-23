@@ -2,7 +2,7 @@ import { Project, readDeclaration } from "./common";
 import { entries } from "./declared";
 
 // Agents and skills group A1–A3 (STANDARD.md §11; detail in scripts/README-lint.md).
-// The shared cast and skills, by name. scripts/agents-lint.test.ts keeps these lists equal to agents/ and skills/.
+// The shared roster and skills, by name. scripts/agents-lint.test.ts keeps these lists equal to agents/ and skills/.
 export const SHARED_ROLES = ["bookkeeper", "builder", "challenger", "debugger", "designer", "planner", "qa", "reviewer", "search"];
 export const SHARED_SKILLS = ["audit-instructions", "audit-memory", "audit-skills", "bookkeeping", "build-wave", "cold-start", "council",
   "deliver", "design-process", "fix-pass", "gates", "improve", "new-project", "review"];
@@ -30,10 +30,10 @@ function bodyLines(text: string): number {
 }
 
 export function agentsAndSkills(p: Project) {
-  const tier = readDeclaration(p).tier;
+  const profile = readDeclaration(p).profile;
   const declared = new Set(entries(p, "local-overrides").map((s) => s.toLowerCase()));
   const specialists = new Set(entries(p, "specialists").map((s) => s.toLowerCase()));
-  const strict = tier === "standard" || tier === "full";
+  const strict = profile === "standard" || profile === "full";
   const agents = p.walk(".claude/agents").filter((f) => /^\.claude\/agents\/[^/]+\.md$/.test(f) && !f.endsWith("/README.md"));
   const skills = p.walk(".claude/skills").filter((f) => /^\.claude\/skills\/[^/]+\/SKILL\.md$/.test(f));
   const local = [...agents.map((f) => ({ f, name: f.split("/")[2].replace(/\.md$/, ""), kind: "agent" as const })),

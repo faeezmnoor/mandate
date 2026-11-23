@@ -7,15 +7,15 @@ import { join } from "node:path";
 const script = join(import.meta.dir, "fleet-check.ts");
 const fx = join(import.meta.dir, "fixtures");
 const run = (args: string[], env: Record<string, string> = {}) =>
-  Bun.spawnSync(["bun", script, ...args], { env: { ...process.env, STANDARD_GEN_DATE: "2026-11-11", ...env } });
+  Bun.spawnSync(["bun", script, ...args], { env: { ...process.env, MANDATE_GEN_DATE: "2026-11-11", ...env } });
 const rows = (out: string) => out.split("\n").filter((l) => l.startsWith("| ")).slice(1).filter((l) => !l.startsWith("| ---")).map((l) => l.split("|").map((c) => c.trim()).slice(1, -1));
 
 function repo(withBundle: boolean) {
   const d = join(mkdtempSync(join(tmpdir(), "fleet-")), "demo");
   cpSync(join(fx, "pass-minimal"), d, { recursive: true });
   if (withBundle) {
-    mkdirSync(join(d, ".standard"));
-    writeFileSync(join(d, ".standard/standard-check.mjs"), "// standard-check-version: 1.1.0\nconsole.log('\\n0 FAIL, 2 WARN');\n");
+    mkdirSync(join(d, ".mandate"));
+    writeFileSync(join(d, ".mandate/mandate-check.mjs"), "// mandate-check-version: 1.1.0\nconsole.log('\\n0 FAIL, 2 WARN');\n");
   }
   return d;
 }
@@ -58,7 +58,7 @@ test("no arguments: usage, exit 2", () => expect(run([]).exitCode).toBe(2));
 // The models table's verified date is printed and warns past 90 days (a model upgrade is a harness-audit trigger).
 test("prints models-verified with its age; 90 days is quiet, 91 warns, a missing or lookalike line warns", () => {
   const f = join(mkdtempSync(join(tmpdir(), "fleet-models-")), "workflow-models.md");
-  const first = (text: string) => { writeFileSync(f, text); return run([repo(false)], { STANDARD_MODELS_FILE: f }).stdout.toString().split("\n")[0]; };
+  const first = (text: string) => { writeFileSync(f, text); return run([repo(false)], { MANDATE_MODELS_FILE: f }).stdout.toString().split("\n")[0]; };
   expect(first("# Models\n\nmodels-verified: 2026-08-13\n")).toBe("models-verified: 2026-08-13 (90 days)");
   expect(first("# Models\n\nmodels-verified: 2026-08-12\n")).toMatch(/^WARN models-verified: 2026-08-12 \(91 days, limit 90\)/);
   expect(first("# Models\n")).toMatch(/^WARN models-verified: no date/);

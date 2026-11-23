@@ -1,8 +1,8 @@
 <!-- layer: knowledge · status: living · verified: 2026-11-22 · budget: 100 lines -->
 # Documents — unitconv
 
-Standard: mandate 0.1.0 · Tier: standard · UI: no · DB: no · Visibility: public · Lint: `bun .standard/standard-check.mjs .`
-Harness audit (STANDARD.md §12, standard check rule T7): audit: last 2026-11-22 · next 2027-05-22
+Harness: mandate 0.1.0 · Profile: standard · UI: no · DB: no · Visibility: public · Lint: `bun .mandate/mandate-check.mjs .`
+Harness audit (STANDARD.md §12, mandate-check rule ST7): audit: last 2026-11-22 · next 2027-05-22
 
 ## Read first
 1. AGENTS.md (and CLAUDE.md) · 2. STATE.md · 3. this file · 4. the current slice's docs/slices/<id>/brief.md
@@ -30,7 +30,7 @@ Harness audit (STANDARD.md §12, standard check rule T7): audit: last 2026-11-22
 | --- | --- | --- | --- |
 | 0001 | Stack and runtime | accepted | 2026-11-22 |
 
-## Cast (generated)
+## Roster (generated)
 <!-- gen-roster -->
 | Agent | Model | Tier | Kind |
 | --- | --- | --- | --- |

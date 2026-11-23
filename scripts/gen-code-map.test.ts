@@ -6,7 +6,7 @@ import { withHistory } from "./lib/fixture-git";
 
 const script = join(import.meta.dir, "gen-code-map.ts");
 const fx = join(import.meta.dir, "fixtures/gen-code-map");
-const pin = { STANDARD_GEN_COMMIT: "abc1234", STANDARD_GEN_DATE: "2026-10-06" };
+const pin = { MANDATE_GEN_COMMIT: "abc1234", MANDATE_GEN_DATE: "2026-10-06" };
 const run = (dir: string, ...a: string[]) => Bun.spawnSync(["bun", "run", script, dir, ...a], { env: { ...process.env, ...pin } });
 const MAP = "docs/architecture/code-map.md";
 
@@ -22,7 +22,7 @@ test("the fixture (workspaces, TS and Python, history) renders byte for byte to 
 test("--check passes on the generated output (header commit and date ignored) and fails on drift or when missing", () => {
   const d = withHistory(fx);
   try {
-    expect(Bun.spawnSync(["bun", "run", script, d, "--check"], { env: { ...process.env, ...pin, STANDARD_GEN_COMMIT: "fffffff" } }).exitCode).toBe(0);
+    expect(Bun.spawnSync(["bun", "run", script, d, "--check"], { env: { ...process.env, ...pin, MANDATE_GEN_COMMIT: "fffffff" } }).exitCode).toBe(0);
     writeFileSync(join(d, MAP), readFileSync(join(d, MAP), "utf8").replace("# Code map", "# Code map\n\nhand edit"));
     expect(run(d, "--check").exitCode).toBe(1);
     rmSync(join(d, MAP));
@@ -73,8 +73,8 @@ test("--check passes on an unchanged tree a week later (the date window is not i
   const d = withHistory(fx);
   try {
     rmSync(join(d, MAP), { force: true });
-    expect(Bun.spawnSync(["bun", "run", script, d], { env: { ...process.env, ...pin, STANDARD_GEN_DATE: "2026-10-01" } }).exitCode).toBe(0);
-    expect(Bun.spawnSync(["bun", "run", script, d, "--check"], { env: { ...process.env, ...pin, STANDARD_GEN_DATE: "2026-10-08" } }).exitCode).toBe(0);
+    expect(Bun.spawnSync(["bun", "run", script, d], { env: { ...process.env, ...pin, MANDATE_GEN_DATE: "2026-10-01" } }).exitCode).toBe(0);
+    expect(Bun.spawnSync(["bun", "run", script, d, "--check"], { env: { ...process.env, ...pin, MANDATE_GEN_DATE: "2026-10-08" } }).exitCode).toBe(0);
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
 

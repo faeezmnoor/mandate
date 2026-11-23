@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fixtures, makeRun, fails } from "./lib/fixture-suite";
 
-const script = join(import.meta.dir, "standard-check.ts");
+const script = join(import.meta.dir, "mandate-check.ts");
 
 test("H8: public-phones declared with spaces matches the number written with hyphens", () => {
   const d = mkdtempSync(join(tmpdir(), "h8-"));

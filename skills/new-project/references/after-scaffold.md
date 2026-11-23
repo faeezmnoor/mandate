@@ -2,22 +2,22 @@
 # After the scaffold
 
 ## What the script wrote
-- Minimal: README.md, AGENTS.md, CLAUDE.md, STATE.md, `.standard/` (the vendored lint and its VERSION), `.github/workflows/ci.yml`. No LICENSE (the owner chooses).
+- Minimal: README.md, AGENTS.md, CLAUDE.md, STATE.md, `.mandate/` (the vendored lint and its VERSION), `.github/workflows/ci.yml`. No LICENSE (the owner chooses).
 - Standard: plus CHANGELOG.md, docs/ (README, OWNER-QUEUE, roadmap, workflow, inbox, lessons, product/brief, architecture/overview, _archive/index, decisions/_template and 0001-stack, records/.gitkeep, slices/.gitkeep, slices/_template/), `.claude/rules/README.md`, slice `001-<slug>` in PLANNING; DESIGN.md when UI is yes; docs/architecture/schema.md when DB is yes.
 - Full: plus docs/runbooks/_template.md, docs/architecture/code-map.md, and with UI yes docs/product/flows.md and docs/design/*.
 - Generated blocks (decision index, roster) are filled by the generators; schema.md and code-map.md are header-only placeholders (`generated: ... @ 0000000`) until a generator has a source: run gen-schema after the first migration and gen-code-map after the first code, from the plugin's scripts/.
-- The STATE.md verified line carries `0000000` until step 5; with git present the lint reports T2 FAIL until that line is rewritten. That is expected and is the reason step 5 exists.
+- The STATE.md verified line carries `0000000` until step 5; with git present the lint reports ST2 FAIL until that line is rewritten. That is expected and is the reason step 5 exists.
 
 ## When the script cannot finish
-- Exit 2: bad arguments or the plugin's dist/standard-check.mjs missing; fix the call.
+- Exit 2: bad arguments or the plugin's dist/mandate-check.mjs missing; fix the call.
 - Exit 1: the lint FAILs on an empty target after scaffolding; that is a defect in templates/ or the script. Do not patch the generated files around it; report the rule id, file and line.
-- A repository with an existing ci.yml: the standard-check job is appended when `jobs:` is the last key, else the script prints the block for you to place under `jobs:`.
+- A repository with an existing ci.yml: the mandate-check job is appended when `jobs:` is the last key, else the script prints the block for you to place under `jobs:`.
 
 ## Branch protection (needs `gh`, admin on the repository)
 Read the job names from the first run: `gh run list --workflow ci.yml --limit 1` then `gh run view <id> --json jobs --jq '.jobs[].name'`. Then:
 ```
 gh api -X PUT repos/<owner>/<repo>/branches/<default>/protection --input - <<'JSON'
-{"required_status_checks":{"strict":true,"contexts":["standard-check","build"]},"enforce_admins":false,"required_pull_request_reviews":null,"restrictions":null}
+{"required_status_checks":{"strict":true,"contexts":["mandate-check","build"]},"enforce_admins":false,"required_pull_request_reviews":null,"restrictions":null}
 JSON
 ```
 Private repositories on a free plan cannot be protected; say so and record it as an owner item.

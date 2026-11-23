@@ -36,4 +36,4 @@ One five-part block per finding with its M-id and goal-alignment line. Group as 
 
 ## 6. Verify, then the fresh-session check
 - Every index link resolves; every pointer names an existing repository file; every binding rule's clauses are still present somewhere (grep each clause).
-- Run the cold-start skill in a fresh session started in the affected folder; no improvement is claimed until it passes. Set the `audit:` line in the standard's docs/README.md (lint T7; STANDARD.md §12 "Harness audit").
+- Run the cold-start skill in a fresh session started in the affected folder; no improvement is claimed until it passes. Set the `audit:` line in the standard's docs/README.md (lint ST7; STANDARD.md §12 "Harness audit").

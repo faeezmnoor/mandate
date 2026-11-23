@@ -84,7 +84,7 @@ export function budgets(p: Project, chainClock: () => Date = () => new Date()) {
   if (chain > 600) p.add("AGENTS.md", 1, "B5", "FAIL", `read-first chain is ${chain} lines, budget 600${slice ? ` (current slice ${slice.split("/")[2]})` : ""}`);
 
   // A line budget is gamed by long lines: B8 bounds the line, B9 the words. WARN before 2026-12-14, FAIL from it;
-  // the date is HEAD's commit date, else the clock, as T7 reads it.
+  // the date is HEAD's commit date, else the clock, as ST7 reads it.
   const chainAsOf = git(p)?.headDate() ?? chainClock().toISOString().slice(0, 10);
   const chainLevel = chainAsOf >= READ_FIRST_FAIL_FROM ? "FAIL" : "WARN";
   const chainWhen = chainLevel === "WARN" ? `; it fails from ${READ_FIRST_FAIL_FROM}` : "";

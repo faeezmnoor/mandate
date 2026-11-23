@@ -9,7 +9,7 @@ If you do not read the diffs, something else has to check the work. In Mandate e
 - One accountable owner per product: it will not fit several owners, or agents with no owner.
 - Claude Code is the only runtime tested (2.1.221).
 - Every repository needs Bun. Decision 0001 chose it over an npm package on Node.js so that CI runs one copied file.
-- The tier (minimal, standard or full) sets how many files and stages a repository carries. At the standard tier a one-line fix passes a planner, a builder, a reviewer and a bookkeeper; the minimal tier runs one session.
+- The tier (minimal, standard or full) sets how many files and stages a repository carries. At the standard profile a one-line fix passes a planner, a builder, a reviewer and a bookkeeper; the minimal profile runs one session.
 - `claude plugin details` reports `Always-on:   ~2,067 tok   added to every session`.
 - Apart from the worked example's one unit of work, this repository holds no measurement of rework, defects or token use; STANDARD.md §12 says what to record.
 
@@ -28,9 +28,9 @@ Spec Kit gives a repository a spec, a plan and tasks; Kiro writes requirements, 
 | The standard | Ten ranked tenets split into numbered requirements; operating rules that cite them | FOUNDATIONS.md, STANDARD.md |
 | Roles and skills | Nine subagent roles; fourteen skills, such as deliver, review and council | agents/, skills/ |
 | Hooks | Refuse destructive git commands, a dispatch without a brief and tier, and, on a slice branch, ending the session while a gate is unmet (a second attempt passes with a warning); exceptions in [SECURITY.md](SECURITY.md) | scripts/hooks/ |
-| Standard check | A lint of 52 rules (required files, budgets, stale state, private data), each with fixtures it must fail or warn on ([counts](docs/architecture/overview.md#containers-c4-level-2)) | scripts/standard-check.ts |
+| Standard check | A lint of 52 rules (required files, budgets, stale state, private data), each with fixtures it must fail or warn on ([counts](docs/architecture/overview.md#containers-c4-level-2)) | scripts/mandate-check.ts |
 | Gate ledger | gate-check runs each gate's command and stamps its evidence; a hand-typed stamp in the right form is not detected | scripts/gate-check.ts |
-| Scaffold and templates | Creates a tier's files, copies the lint into `.standard/`, adds a CI workflow | scripts/scaffold.ts, templates/ |
+| Scaffold and templates | Creates a tier's files, copies the lint into `.mandate/`, adds a CI workflow | scripts/scaffold.ts, templates/ |
 
 ## How work flows
 
@@ -41,7 +41,7 @@ flowchart LR
   P -->|council and owner gate when large or hard to reverse| B[Build: builder, tests first]
   B -->|verification command exits 0| R[Review: one reviewer per concern]
   R -->|BLOCK: fix round, two at most| B
-  R -->|APPROVE| V[Verify: QA checks behaviour, full tier only]
+  R -->|APPROVE| V[Verify: QA checks behaviour, full profile only]
   V --> S[Ship: merge after CI passes on the exact head]
   S -->|merged| C[Close: bookkeeper rewrites STATE.md]
   S -.->|before any irreversible action| X[Pre-flight review returns PROCEED]
@@ -60,7 +60,7 @@ The rank matters only when two tenets cannot both be met (FOUNDATIONS.md §7). S
 | 3 | Quality before speed and cost | The definition of done (convention); the verification command, run by CI (checked) |
 | 4 | No irreversible action on one agent's judgement | The git hook (checked); pre-flight review (convention). The list of irreversible actions in docs/workflow.md is not yet enforced |
 | 5 | Evidence over assertion | gate-check and the Stop hook (checked); reviewers that did not build, planted faults, merge after CI on the exact head (convention) |
-| 6 | State lives in the repository | STATE.md's verified line, lint rules T1, T2 and O1 (checked) |
+| 6 | State lives in the repository | STATE.md's verified line, lint rules ST1, ST2 and O1 (checked) |
 | 7 | Context is a budget | Read-first files within 600 lines, rule B5; a tier on every dispatch, the dispatch guard (checked) |
 | 8 | One layout and one set of roles | Lint rules S1 to S9, and A1 against local copies of shared roles (checked) |
 | 9 | Failures change the harness | docs/lessons.md (convention); a fixture for every lint rule, the test suite (checked) |
@@ -101,7 +101,7 @@ The scaffold runs from a clone of this repository and creates the new one beside
 ```sh
 git clone https://github.com/faeezmnoor/mandate
 cd mandate
-bun run scripts/scaffold.ts ../unitconv --tier standard --name unitconv --ui no --db no --visibility public --slice add-length-units
+bun run scripts/scaffold.ts ../unitconv --profile standard --name unitconv --ui no --db no --visibility public --slice add-length-units
 ```
 
 ```text

@@ -8,10 +8,10 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 |---|---|---|
 | slice | unit of work | a unit of work, kept in a folder docs/slices/<id>-<slug>/ while it is open |
 | pre-flight reviewer | pre-flight reviewer | the role that runs the pre-flight review; its role file is `challenger` and its verdict line is `CHALLENGER: PROCEED` or `CHALLENGER: STOP` |
-| standard check | standard check | the command `standard-check`, also called the lint; its rules have ids such as S1 or H9, and its State rules T1 to T7 are not tenets |
+| mandate-check | mandate-check | the command `mandate-check`, also called the lint; its rules have ids such as S1 or H9, and its State rules ST1 to T7 are not tenets |
 | RECORDS layer | archive | docs/records/ (closed slices, reviews, evidence) together with docs/_archive/, the superseded-files folder |
 | tier A, B, C | model tier (strongest, mid, small) | section 11; "tier A work" is work that needs a tier A model |
-| Minimal, Standard, Full | repository tier | section 4 |
+| Minimal, Standard, Full | profile | section 4 |
 | the plugin | the shared part of the harness | agents/, skills/, hooks/ and scripts/ of Mandate's repository, installed as a Claude Code plugin |
 | request | — | what the owner asks for, before the orchestrator restates it in a task brief |
 | dispatch prompt | — | the prompt with which the orchestrator starts a subagent, filled from the task brief (section 11) |
@@ -28,11 +28,11 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 **One home.** Each fact lives in one layer and one file, and other files cite it by path. (T6.2)
 
-**Verification dates.** STATE.md states when, and against which commit, it was last verified. Each KNOWLEDGE file carries its verified date, section 12 sets the limits after which the standard check flags it, and a flagged file stays where it is until someone verifies, updates or archives it. (T6.1, T9.3)
+**Verification dates.** STATE.md states when, and against which commit, it was last verified. Each KNOWLEDGE file carries its verified date, section 12 sets the limits after which mandate-check flags it, and a flagged file stays where it is until someone verifies, updates or archives it. (T6.1, T9.3)
 
 ## 3. Canonical file map
 
-**File map.** File names and locations are fixed by the table below, which is the one statement of each file's layer, tier and budget; other sections refer to it. The Tier column gives the repository tier from which each file is required (M Minimal, S Standard, F Full) and, for some files, the flag that adds it. Root files are upper case and files under `docs/` lower case. A budget is a maximum line count that the standard check enforces, and generated files follow section 9. (T6.2, T7.1, T8.1)
+**File map.** File names and locations are fixed by the table below, which is the one statement of each file's layer, tier and budget; other sections refer to it. The Tier column gives the profile from which each file is required (M Minimal, S Standard, F Full) and, for some files, the flag that adds it. Root files are upper case and files under `docs/` lower case. A budget is a maximum line count that mandate-check enforces, and generated files follow section 9. (T6.2, T7.1, T8.1)
 
 | Path | Layer | Tier | Budget | Holds | Requirement |
 |---|---|---|---|---|---|
@@ -67,11 +67,11 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 **Flags.** A project declares `UI: yes|no` and `DB: yes|no` on the declaration line of docs/README.md (Minimal: `ui:` and `db:` in the AGENTS.md header). The Tier column of the table above states which files each flag adds at each tier. (T8.1)
 
-**Paths in committed files.** Task briefs, gate ledgers and every other committed document use relative paths or the `$STANDARD_DIR` placeholder and never an absolute home path, because they may be committed to public repositories. (T4.5)
+**Paths in committed files.** Task briefs, gate ledgers and every other committed document use relative paths or the `$MANDATE_DIR` placeholder and never an absolute home path, because they may be committed to public repositories. (T4.5)
 
 **Open formats.** Documents use AGENTS.md, Agent Skills, MADR decision records, Mermaid diagrams and the Google DESIGN.md format, and nothing else for those purposes. (T8.3)
 
-**Retired paths.** A repository keeps none of these files, whose content has a home in the file map: HANDOVER.md, workflow-state.md, AGENT_TEAM.md, risky_areas.md, a project gates.md and a root GATES.md. Rule S2 of the standard check fails on each. (T6.2, T8.1)
+**Retired paths.** A repository keeps none of these files, whose content has a home in the file map: HANDOVER.md, workflow-state.md, AGENT_TEAM.md, risky_areas.md, a project gates.md and a root GATES.md. Rule S2 of mandate-check fails on each. (T6.2, T8.1)
 
 ## 4. Tiers
 
@@ -100,7 +100,7 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 9. docs/architecture/schema.md, after the first migration.
 10. docs/slices/001-<slug>/.
 
-**The scaffold.** The plugin skill `new-project` runs this order. It asks for five answers (tier, name, UI, DB and visibility) and calls `scripts/scaffold.ts`, which copies the tier's files from templates/, fills the placeholders, copies the standard-check bundle into `.standard/`, adds the CI job, opens slice 001 at its planning stage and runs the standard check. (T8.5)
+**The scaffold.** The plugin skill `new-project` runs this order. It asks for five answers (tier, name, UI, DB and visibility) and calls `scripts/scaffold.ts`, which copies the tier's files from templates/, fills the placeholders, copies the mandate-check bundle into `.mandate/`, adds the CI job, opens slice 001 at its planning stage and runs mandate-check. (T8.5)
 
 **Reaching the scaffold.** The pointer lines that templates/user-claude-md-snippet.md gives, which the owner places in the user-level instruction file (section 6), route a request to start a new project to the `new-project` skill. The dispatch guard, a shared hook (section 11), refuses agent dispatches in a repository that has no task brief, so a session that skipped the skill stops at its first dispatch. (T8.5, T7.2)
 
@@ -151,7 +151,7 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 | Next | 10 | the next slices by id, each with what it waits on | T6.1 |
 | Blocked | 10 | what is blocked, by what, and since when | T6.1 |
 | Direction in force | 10 | one line per direction, each with its decision id | T1.5 |
-| Owner items | 15 | at the Minimal tier, the items only the owner can act on; at other tiers, the line "see docs/OWNER-QUEUE.md" | T1.4, T6.2 |
+| Owner items | 15 | at the Minimal profile, the items only the owner can act on; at other tiers, the line "see docs/OWNER-QUEUE.md" | T1.4, T6.2 |
 | Measurements | 10 | builder tokens, reviewer tokens and fix rounds for each of the last seven slices; owner minutes this week; the last cold-start result | T3.5, T7.5 |
 
 **Verified line.** The commit in the verified line is `git merge-base origin/<default> HEAD`, taken at the time of verification, because that commit survives a squash merge; it is never the branch head. Before the records pull request is pushed, `git merge-base --is-ancestor <commit> origin/<default>` must succeed. (T6.1, T5.1)
@@ -160,7 +160,7 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 **What STATE.md never holds.** STATE.md never holds history, rules, the file map, plans or lessons, because each of these has its own home in section 3. (T6.2)
 
-**Freshness check.** Rule T2 of the standard check fails when the verified commit is more than 20 commits behind the default branch, and rule T3 fails when the verified date is more than 14 days before the date of HEAD. (T6.1, T9.3)
+**Freshness check.** Rule ST2 of mandate-check fails when the verified commit is more than 20 commits behind the default branch, and rule ST3 fails when the verified date is more than 14 days before the date of HEAD. (T6.1, T9.3)
 
 **docs/OWNER-QUEUE.md.** docs/OWNER-QUEUE.md (section 3) is the only page that addresses the owner. It lists open items only, the most urgent first. (T1.4, T6.2)
 
@@ -219,9 +219,9 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 **Architecture overview.** The sections and budgets of docs/architecture/overview.md (section 3) are: what it is (10); the system context, C4 level 1, as a Mermaid `flowchart` with one sentence per external system (30); the containers, C4 level 2, as a `flowchart` with subgraphs plus a table of container, technology, code location and deploy target (50); two to five key runtime flows as `sequenceDiagram`s citing F-ids (60); the data, in words, linking schema.md (20); cross-cutting concerns: authentication and roles, configuration and secrets handling, errors and logging, observability, jobs and flags (50); environments and the deploy path (30); constraints and debts, each with its issue id and the decision that accepted it (30); and a link to the code map (5). (T6.2, T8.1)
 
-**Overview diagrams and upkeep.** The overview draws no C4 level 3; a slice plan draws one when it needs it. Its diagrams are plain flowcharts in C4 vocabulary rather than Mermaid's C4 syntax. The slice that changes a container or a boundary updates the overview, which is also read through quarterly, and the standard check warns when it is 120 days old. (T6.2, T9.3)
+**Overview diagrams and upkeep.** The overview draws no C4 level 3; a slice plan draws one when it needs it. Its diagrams are plain flowcharts in C4 vocabulary rather than Mermaid's C4 syntax. The slice that changes a container or a boundary updates the overview, which is also read through quarterly, and mandate-check warns when it is 120 days old. (T6.2, T9.3)
 
-**Generated documents.** Generated documents live in docs/architecture/. Each header names the source and the commit, and the standard check fails when a document is older than its source. (T6.2)
+**Generated documents.** Generated documents live in docs/architecture/. Each header names the source and the commit, and mandate-check fails when a document is older than its source. (T6.2)
 - **schema.md** is generated from the real schema (Drizzle schema files, Supabase migrations or `pg_dump --schema-only`, Prisma, or data-file headers): a Mermaid `erDiagram` per group of at most 12 tables, one table per entity (columns, types, nullability, keys), and the row-level-security policies and roles. It is stale when a migration or schema file is newer. The Supabase adapter reads tables, columns, row-level security and policies (including `drop policy`) inside `do $$ ... $$` blocks and literal `execute '...'` strings, and lists an `execute format(...)` built from variables as "Dynamic policy, read the migration". (T6.2)
 - **code-map.md** is generated from the repository and git: per top-level folder, its modules, exports and lines, the ten busiest files in 90 days, and the container each folder belongs to. It is stale when it is 50 commits behind HEAD. (T6.2, T7.2)
 
@@ -235,9 +235,9 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 **Decision content.** The title of a decision record is the decision as a sentence. The body holds the context and problem statement, the options considered, the decision outcome and the consequences, and names the requirements of FOUNDATIONS.md that the decision serves. A decision that changes the product brief, the overview or DESIGN.md writes its id beside the changed line. (T1.3, T6.3)
 
-**Decision numbering.** Decision numbers are sequential and never reused, and a withdrawn draft stays as rejected. A superseding decision never edits the text of the one it replaces. Rule K2 of the standard check flags a decision that has been proposed for more than 30 days, and the decision index in docs/README.md is generated. (T1.5, T6.3)
+**Decision numbering.** Decision numbers are sequential and never reused, and a withdrawn draft stays as rejected. A superseding decision never edits the text of the one it replaces. Rule K2 of mandate-check flags a decision that has been proposed for more than 30 days, and the decision index in docs/README.md is generated. (T1.5, T6.3)
 
-**Runbooks.** A runbook, docs/runbooks/<operation>.md (section 3), covers one operation. Its sections are: when to use it and when not to; the preconditions, each with its check command and expected output; numbered steps, each one command block followed by the exact expected output; the verification command and its output; the rollback, or the word **irreversible** with what to do instead; and the last run (date, who, outcome), which the standard check flags after 180 days. (T4.3, T6.3)
+**Runbooks.** A runbook, docs/runbooks/<operation>.md (section 3), covers one operation. Its sections are: when to use it and when not to; the preconditions, each with its check command and expected output; numbered steps, each one command block followed by the exact expected output; the verification command and its output; the rollback, or the word **irreversible** with what to do instead; and the last run (date, who, outcome), which mandate-check flags after 180 days. (T4.3, T6.3)
 
 **Runbook limits.** A script replaces a runbook that it performs end to end. A runbook holds no secret value, only the place where a secret lives. (T4.5, T6.2)
 
@@ -288,14 +288,14 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 | qa | B | runs runtime checks against the acceptance criteria and owns VERIFY | treats tests as proof of a screen | T5.1 |
 | designer | B | produces tokens, mock-ups and components under DESIGN.md and the design-process skill, with evidence at the declared viewports | reviews its own design | T3.3 |
 | debugger | B (A on data or money paths) | finds the root cause first, reading the error tracker first, and ships a minimal fix with a regression test | patches symptoms | T9.1 |
-| bookkeeper | C | runs INTAKE and CLOSE: STATE.md, docs/OWNER-QUEUE.md, docs/roadmap.md, CHANGELOG.md, the optional issue tracker, the generators, the standard check and the inbox drain | judges content | T6.1 |
+| bookkeeper | C | runs INTAKE and CLOSE: STATE.md, docs/OWNER-QUEUE.md, docs/roadmap.md, CHANGELOG.md, the optional issue tracker, the generators, mandate-check and the inbox drain | judges content | T6.1 |
 | search | C | makes read-only lookups and returns paths and line ranges; starts without the project instruction file, while the user-level file still loads | edits | T7.4 |
 
 **Shared agents.** A shared agent file contains no project name, no path outside the file map, and no viewport, command or vocabulary of a project. It reads these from AGENTS.md sections 2 and 4, docs/workflow.md and the task brief. (T8.2, T10.1)
 
 **Overrides.** A project override is a local agent in the project's .claude/agents/, at most 40 lines long, that states what differs from the shared role and why. (T8.2)
 
-**Rule A1.** Rule A1 of the standard check fails, at the Standard and Full tiers, a local agent or skill over 40 lines whose name matches a shared one after removing at most one prefix ending in a hyphen, unless docs/workflow.md lists it under `local-overrides:` or, for an agent, under `specialists:`. A shared role's own name declared under `specialists:` also fails rule A1, because a shared role cannot be declared a specialist. The detail is in scripts/README-lint.md. (T8.2)
+**Rule A1.** Rule A1 of mandate-check fails, at the Standard and Full profiles, a local agent or skill over 40 lines whose name matches a shared one after removing at most one prefix ending in a hyphen, unless docs/workflow.md lists it under `local-overrides:` or, for an agent, under `specialists:`. A shared role's own name declared under `specialists:` also fails rule A1, because a shared role cannot be declared a specialist. The detail is in scripts/README-lint.md. (T8.2)
 
 **Specialists.** A specialist is a local agent that carries a job specific to its repository and is not a shared role, for example a fact-checker on a marketing site. A repository keeps a specialist only when the job cannot be a rule, a skill or an overview section, and declares it under `specialists:` in docs/workflow.md. A specialist has the shape of a role and at most 80 lines, and rule A2 warns above that. A Minimal repository keeps at most two specialists, both of the reviewer kind. (T8.2)
 
@@ -303,7 +303,7 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 **Shared skills.** The shared skills use the Agent Skills format with strict-YAML frontmatter. Each description says what the skill does and when to use it, with its trigger phrases, and holds at most one "Not for" clause, which names a situation and never another tool. A description stays under 600 characters. A skill's body is at most 150 lines with the rest in references/, and rule A3 warns about a project skill whose body is longer. (T8.2, T7.4)
 
-**The fourteen shared skills.** The shared skills are deliver, bookkeeping, gates, review, design-process, council, build-wave, fix-pass, cold-start, improve, new-project, audit-instructions, audit-skills and audit-memory. A project enables only the skills its tier and work types use. The standard check runs as a script; a standard-check skill is not yet built. (T8.2, T7.4)
+**The fourteen shared skills.** The shared skills are deliver, bookkeeping, gates, review, design-process, council, build-wave, fix-pass, cold-start, improve, new-project, audit-instructions, audit-skills and audit-memory. A project enables only the skills its tier and work types use. mandate-check runs as a script; a mandate-check skill is not yet built. (T8.2, T7.4)
 
 **Project skills.** A project skill stays local only for the project's own platform or pipeline. A duplicate of a shared skill is deleted rather than kept under another name. A project adds its own rules to a shared skill through a references file at the path docs/workflow.md names, which the shared skill reads. (T8.2, T6.2)
 
@@ -311,9 +311,9 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 ### Intake and decisions
 
-**Intake.** At intake, after answering what the code, the records and research can answer, the orchestrator restates the goal and records it with the assumptions, the scope and the definition of done. At the Standard and Full tiers these four items are the opening section of the slice's brief.md, written before the planner is dispatched; the planner completes the brief and leaves that section unchanged. At the Minimal tier, which keeps no slice folder, the same four items open the pull request description. (T2.1, T2.2)
+**Intake.** At intake, after answering what the code, the records and research can answer, the orchestrator restates the goal and records it with the assumptions, the scope and the definition of done. At the Standard and Full profiles these four items are the opening section of the slice's brief.md, written before the planner is dispatched; the planner completes the brief and leaves that section unchanged. At the Minimal profile, which keeps no slice folder, the same four items open the pull request description. (T2.1, T2.2)
 
-**Owner confirmation.** Before planning starts, the owner confirms the restated goal and definition of done by a reply that the orchestrator records beside them: on the task brief's Goal line, or at the Minimal tier in the pull request description. A routine change needs no confirmation. (T1.1)
+**Owner confirmation.** Before planning starts, the owner confirms the restated goal and definition of done by a reply that the orchestrator records beside them: on the task brief's Goal line, or at the Minimal profile in the pull request description. A routine change needs no confirmation. (T1.1)
 
 **Structured interview.** For a new feature, an epic or anything hard to reverse, the orchestrator runs a structured interview with the owner: one question at a time, each with a recommended answer. (T2.1, T2.2)
 
@@ -323,17 +323,17 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 ### How work runs
 
-**Work at the Minimal tier.** One session runs the deliver skill alone and does the planning, building and bookkeeping itself. It merges through a pull request with green CI, and it dispatches a reviewer only for tier A work. (T5.2, T5.5)
+**Work at the Minimal profile.** One session runs the deliver skill alone and does the planning, building and bookkeeping itself. It merges through a pull request with green CI, and it dispatches a reviewer only for tier A work. (T5.2, T5.5)
 
-**Work at the Standard tier.** The orchestrator stays on one model and effort for the whole session. It dispatches fresh single-purpose subagents in sequence: the planner, one builder, the reviewers in parallel with one lane each, one combined fix round by a fresh builder (two rounds at most), and the bookkeeper. (T5.2, T7.4)
+**Work at the Standard profile.** The orchestrator stays on one model and effort for the whole session. It dispatches fresh single-purpose subagents in sequence: the planner, one builder, the reviewers in parallel with one lane each, one combined fix round by a fresh builder (two rounds at most), and the bookkeeper. (T5.2, T7.4)
 
-**Work at the Full tier.** The orchestrator works as at the Standard tier. It also dispatches the designer for screens and the qa role at VERIFY, and it stops at SHIP until the owner approves each release. (T3.3, T5.1)
+**Work at the Full profile.** The orchestrator works as at the Standard profile. It also dispatches the designer for screens and the qa role at VERIFY, and it stops at SHIP until the owner approves each release. (T3.3, T5.1)
 
-**Council.** At every repository tier, the orchestrator convenes a council for each decision T2.3 lists: a plan spanning several slices, a technology or vendor choice, a decision that is hard to reverse, and anything the owner will be asked to rule on; it convenes none for any other decision. The council skill describes how the council runs. (T2.3)
+**Council.** At every profile, the orchestrator convenes a council for each decision T2.3 lists: a plan spanning several slices, a technology or vendor choice, a decision that is hard to reverse, and anything the owner will be asked to rule on; it convenes none for any other decision. The council skill describes how the council runs. (T2.3)
 
 **Council independence.** Council members who read the same material count as one opinion, whatever their reasoning methods. Where independence matters, the orchestrator gives each advisor a different body of evidence, and the chair states in the verdict when the advisors' agreement rests on one shared body of material. (T2.5, T2.4)
 
-**Pre-flight review.** At every repository tier, the pre-flight reviewer returns PROCEED before each irreversible action. At the Minimal tier the single session dispatches the pre-flight reviewer as a separate subagent. (T4.2)
+**Pre-flight review.** At every profile, the pre-flight reviewer returns PROCEED before each irreversible action. At the Minimal profile the single session dispatches the pre-flight reviewer as a separate subagent. (T4.2)
 
 **Independent verdict.** A builder never issues the verdict that accepts its own work, and a reviewer never runs on a weaker model tier than the builder whose work it reviews. (T5.2)
 
@@ -345,7 +345,7 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 **Merging.** The orchestrator merges only when CI has passed on that exact commit. (T5.5)
 
-**Cast by work type.** The roles dispatched for each type of work (fix, feature, epic, design, incident, content, harness) are listed in skills/deliver/references/cast.md, which is their one home. (T6.2)
+**Roster by work type.** The roles dispatched for each type of work (fix, feature, epic, design, incident, content, harness) are listed in skills/deliver/references/roster.md, which is their one home. (T6.2)
 
 ### Model tiers and reports
 
@@ -353,7 +353,7 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 **Tier by risk.** Tier A serves security, privacy, money, migrations, access rules, the core path, public claims and the reviews of these, the planner and the pre-flight reviewer. Tier B serves screens, the wiring of copy, tests, refactors, documents and design reviews. Tier C serves bookkeeping, search and watching CI. (T7.3)
 
-**Assigning a tier.** The orchestrator assigns the model tier of each unit of work at intake, by the risk classes of T7.3 that the rule above lists, and records it with its reason on the task brief's Tier line (at the Minimal tier, beside the intake items in the pull request description); the dispatch prompt repeats it. The planner may propose a higher tier and never a lower one. A task brief may raise an agent's default tier and never lowers it. A tier B agent that meets tier A work stops and reports `HALTED: tier A work`. (T7.3)
+**Assigning a tier.** The orchestrator assigns the model tier of each unit of work at intake, by the risk classes of T7.3 that the rule above lists, and records it with its reason on the task brief's Tier line (at the Minimal profile, beside the intake items in the pull request description); the dispatch prompt repeats it. The planner may propose a higher tier and never a lower one. A task brief may raise an agent's default tier and never lowers it. A tier B agent that meets tier A work stops and reports `HALTED: tier A work`. (T7.3)
 
 **New model generation.** When a new model generation arrives, because an alias moves or a new model is adopted for a tier, the three harness audits run before docs/workflow-models.md changes. (T9.2)
 
@@ -387,9 +387,9 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 **Declared generated files.** A file named under `generated:` in docs/workflow.md carries the `generated:` header too. When the declaration adds `(source: <path>)`, rule K4 fails if that source was committed after the header's commit. (T6.2)
 
-**Frozen files.** A change to a frozen file fails the standard check unless the commit message names a decision id. (T1.5)
+**Frozen files.** A change to a frozen file fails mandate-check unless the commit message names a decision id. (T1.5)
 
-**Staleness.** The standard check applies the limits in the table below. The default branch is the remote's default branch, or HEAD when the repository has no remote; scripts/README-lint.md, at rule T2, gives the order in which the rule looks for it. (T9.3)
+**Staleness.** mandate-check applies the limits in the table below. The default branch is the remote's default branch, or HEAD when the repository has no remote; scripts/README-lint.md, at rule ST2, gives the order in which the rule looks for it. (T9.3)
 
 | File | Limit | Result | Requirement |
 |---|---|---|---|
@@ -401,15 +401,15 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 **Records and superseded files.** Files under docs/records/ and docs/_archive/ are checked for place and hygiene only: the Entry file and One home groups skip them, while the Hygiene rules and rule S3 still read them. (T7.2)
 
-### The standard check
+### mandate-check
 
-**The standard check.** The standard check is one command, run from a project root. It reads the tier and version from docs/README.md (Minimal: AGENTS.md), prints each finding with its file, line, rule id (linking to this document) and FAIL or WARN, and exits 1 on any FAIL. (T8.1, T5.4)
+**mandate-check.** mandate-check is one command, run from a project root. It reads the tier and version from docs/README.md (Minimal: AGENTS.md), prints each finding with its file, line, rule id (linking to this document) and FAIL or WARN, and exits 1 on any FAIL. (T8.1, T5.4)
 
 **Rule detail.** The detail of each rule (shapes, exemptions, declarations) and the requirement it enforces are in scripts/README-lint.md, beside the code and its fixtures. The list below gives one line per group of rules, and the Hygiene table after it one row per Hygiene rule. (T7.1, T6.2)
 - Structure (S1–S9) checks, over tracked files only, that the files the tier and flags require exist, that no retired path exists, that headers are valid, and that the declared and vendored versions are within one minor version of the plugin. (T8.1, T8.4)
 - Budgets (B1–B9) checks every line budget in sections 3 and 6 to 10, the unscoped rules and the read-first chain; B8 and B9 flag a read-first line over 600 characters and a chain over 6,000 words, WARN before 2026-12-14 and FAIL from it. (T7.1)
 - Entry file (E1–E6) checks the rules of section 6 on AGENTS.md, CLAUDE.md and nested files. (T6.1, T8.3)
-- State (T1–T7) checks the verified line, the owner items' one home and the empty inbox of section 7, and (rule T7) the harness-audit line below. (T6.1, T6.2, T9.3)
+- State (ST1–ST7) checks the verified line, the owner items' one home and the empty inbox of section 7, and (rule ST7) the harness-audit line below. (T6.1, T6.2, T9.3)
 - One home (O1–O3) checks that no second status or owner section exists, that the roadmap holds no status prose, and that spec.md and plan.md hold no verdicts. (T6.2)
 - Technical (K1–K5) checks decision frontmatter and age, the decision index, the freshness of generated documents, and the sections of runbooks. (T1.5, T6.2)
 - Agents and skills (A1–A3) checks the rules A1, A2 and A3 of section 11. (T8.2)
@@ -438,9 +438,9 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 - gen-schema, with adapters for Drizzle, Supabase, Prisma and CSV files, and gen-code-map write the documents of section 9. (T6.2)
 - gen-changelog writes CHANGELOG.md from the merged pull requests, which it reads with the GitHub CLI. (T6.2)
 - gen-decision-index and gen-roster write their tables in docs/README.md. (T6.2)
-- gen-fleet is not yet built; it will write FLEET.md, a table of every repository the user keeps under the standard (repository, tier, version, last standard check, last cold-start test, open owner items), in the checkout that runs it, regenerated daily. (T8.4)
+- gen-fleet is not yet built; it will write FLEET.md, a table of every repository the user keeps under the standard (repository, tier, version, last mandate-check, last cold-start test, open owner items), in the checkout that runs it, regenerated daily. (T8.4)
 
-**Fleet check.** Until gen-fleet exists, `scripts/fleet-check.ts <list of repository paths>` prints, for each repository, the declared version, the version of the copied bundle, the standard-check result under its own bundle and under the current one, and the age of STATE.md. The improve skill runs it. (T8.4, T9.3)
+**Fleet check.** Until gen-fleet exists, `scripts/fleet-check.ts <list of repository paths>` prints, for each repository, the declared version, the version of the copied bundle, the mandate-check result under its own bundle and under the current one, and the age of STATE.md. The improve skill runs it. (T8.4, T9.3)
 
 ### Archiving
 
@@ -466,7 +466,7 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 ### Measurement
 
-**Measurements.** docs/records/measurements.csv holds every slice (STATE.md §Measurements holds the last seven), one row per role per slice, which the bookkeeper appends at CLOSE from templates/docs/records/measurements.csv. The file records tokens per role per slice, fix rounds, defects after merge, owner minutes per week, the cold-start result, standard-check findings by rule, gate fire-rates and finding classes. (T7.5, T3.5)
+**Measurements.** docs/records/measurements.csv holds every slice (STATE.md §Measurements holds the last seven), one row per role per slice, which the bookkeeper appends at CLOSE from templates/docs/records/measurements.csv. The file records tokens per role per slice, fix rounds, defects after merge, owner minutes per week, the cold-start result, mandate-check findings by rule, gate fire-rates and finding classes. (T7.5, T3.5)
 
 **Reading the measurements.** The improve skill reads the measurements monthly and reports in docs/records/improve/. (T9.3, T3.5)
 
@@ -480,13 +480,13 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 **Report-only CI jobs.** A CI job for a check that the repository does not yet pass exits 0 and emits a `::warning` annotation. Such a job does not use `continue-on-error`, because that shows a red check. (T5.5)
 
-**The standard-check job.** Every adopted repository runs a CI job named `standard-check`. It checks out the full history (`fetch-depth: 0`), because the State rules read commits, and runs the copied single-file bundle `.standard/standard-check.mjs`, which comes with its VERSION from the plugin's dist/ and needs no secret and no access to Mandate's repository. Running the generators in verify mode in project CI is not yet built. (T5.4, T8.4)
+**The mandate-check job.** Every adopted repository runs a CI job named `mandate-check`. It checks out the full history (`fetch-depth: 0`), because the State rules read commits, and runs the copied single-file bundle `.mandate/mandate-check.mjs`, which comes with its VERSION from the plugin's dist/ and needs no secret and no access to Mandate's repository. Running the generators in verify mode in project CI is not yet built. (T5.4, T8.4)
 
-**Branch protection.** Branch protection requires the standard-check job and the project's verification job to pass on the exact head commit. (T5.5)
+**Branch protection.** Branch protection requires the mandate-check job and the project's verification job to pass on the exact head commit. (T5.5)
 
 **The Stop hook.** The Stop hook keeps a session from ending while the work on its branch is unrecorded. Once it has found jq and git, it lets a stop that Claude Code marks as a repeat pass with one warning line before any check of the branch or its gates, so that an unmet gate cannot trap the session; it also lets a stop pass when the session's folder does not exist. Otherwise, on a slice/<id> branch it refuses when docs/slices/<id>/gates.md is missing or a gate's EVIDENCE cell is empty or holds no gate-check stamp naming a commit in HEAD's history, or in the target repository's for a `--target` stamp; on a close/* branch, when STATE.md has no committed change since the branch left the default branch. A stamp typed by hand in that form and naming such a commit gets past the hook, which does not re-run the gates. Its script, scripts/hooks/state-and-gates-guard.sh, is the authority on the forms it accepts. (T5.4, T6.1)
 
-**Mandate's own CI.** Mandate's CI runs every check against its fixtures, which must fail, and runs the standard check on the templates, which must pass. (T5.3)
+**Mandate's own CI.** Mandate's CI runs every check against its fixtures, which must fail, and runs mandate-check on the templates, which must pass. (T5.3)
 
 ### Harness audit
 
@@ -502,7 +502,7 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 **Audit schedule.** The audits run after every model upgrade and at least every six months, and the improve skill's signals can call one earlier. (T9.2)
 
-**Overdue audits.** docs/README.md (Minimal: the AGENTS.md header) carries `audit: last YYYY-MM-DD · next YYYY-MM-DD`. Rule T7 warns when the line is missing at Standard and Full or when the next date has passed, and it fails 30 days after that date, so that CI turns red. (T9.3)
+**Overdue audits.** docs/README.md (Minimal: the AGENTS.md header) carries `audit: last YYYY-MM-DD · next YYYY-MM-DD`. Rule ST7 warns when the line is missing at Standard and Full or when the next date has passed, and it fails 30 days after that date, so that CI turns red. (T9.3)
 
 **Model check date.** docs/workflow-models.md carries `models-verified: YYYY-MM-DD`, and scripts/fleet-check.ts prints that date and warns when it is more than 90 days old. (T9.3)
 
@@ -512,13 +512,13 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 
 **Order of repositories.** Repositories adopt the standard one at a time, never in parallel: Minimal repositories first, then Standard, then Full. Among the Standard repositories, the one with the least ongoing work migrates first, and a repository with pending deploys waits until they are done. (T6.4)
 
-**The migration slice.** Each migration is a slice in the repository being migrated, docs/slices/<id>-adopt-standard/, with a task brief, a gate ledger and a reviewer who did not make the moves. (T6.4, T5.2)
+**The migration slice.** Each migration is a slice in the repository being migrated, docs/slices/<id>-adopt-mandate/, with a task brief, a gate ledger and a reviewer who did not make the moves. (T6.4, T5.2)
 
-**Planning a migration.** At the Standard and Full tiers the planner (tier A) first completes the task brief with its open questions, then writes the spec, the disposition table and the tasks. The disposition table lists every tracked file with its fate: keep, move, merge or retire. The orchestrator rules the open questions before any builder starts. (T6.4, T2.2)
+**Planning a migration.** At the Standard and Full profiles the planner (tier A) first completes the task brief with its open questions, then writes the spec, the disposition table and the tasks. The disposition table lists every tracked file with its fate: keep, move, merge or retire. The orchestrator rules the open questions before any builder starts. (T6.4, T2.2)
 
-**Pull requests.** Every pull request of a migration has the standard check green on its exact head. (T5.5)
+**Pull requests.** Every pull request of a migration has mandate-check green on its exact head. (T5.5)
 
-**Switching agents.** A repository switches its agents to the plugin only after its documents are on the canonical paths; at the Full tier the pre-flight reviewer must also return PROCEED first. (T6.4, T4.2)
+**Switching agents.** A repository switches its agents to the plugin only after its documents are on the canonical paths; at the Full profile the pre-flight reviewer must also return PROCEED first. (T6.4, T4.2)
 
 **Budget.** A repository whose migration exceeds the token or owner-time budgets of goal G7 is paused, and the orchestrator reports it to the owner before the next repository starts. (T6.4, T7.5)
 
@@ -531,12 +531,12 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 1. **Freeze.** The orchestrator confirms that no other slice is open in the repository. A repository with bot commits to its default branch cannot be frozen, so for it step 9 rebases onto the default branch immediately before the pull request and carries any upstream addition to a moved or replaced document into its new home. Gate: the only open slice folder is the migration's. (T6.4)
 2. **Inventory.** The planner writes the disposition table and checks it against the tree; a tracked symbolic link counts as present whatever its target, and a dangling one adds a WARN. The builder then runs the repository's verification commands and dependency audit locally, and a failing default branch or an open advisory is fixed in its own slice before the migration continues. Gate: rule M1 passes and the verification command exits 0. (T6.4, T5.1)
 3. **Rehome rules.** The builder turns every rule that lives only in a handover, CLAUDE.md or a risk register into an AGENTS.md section 6 line with a lesson, before anything is archived. Gate: each rule the disposition table marks for rehoming is found in AGENTS.md section 6 or docs/lessons.md. (T6.4, T9.1)
-4. **Canonical files.** The builder adds the canonical files from templates/, including the .gitkeep files that keep docs/slices/ and docs/records/ in git, and adds the copied `.standard/` bundle to the project's own lint and format ignore lists so that the verification command does not read it. The builder writes STATE.md from the live code, CI and the issue tracker if there is one, never from a handover. Gate: rule S1 passes. (T8.1, T6.1)
+4. **Canonical files.** The builder adds the canonical files from templates/, including the .gitkeep files that keep docs/slices/ and docs/records/ in git, and adds the copied `.mandate/` bundle to the project's own lint and format ignore lists so that the verification command does not read it. The builder writes STATE.md from the live code, CI and the issue tracker if there is one, never from a handover. Gate: rule S1 passes. (T8.1, T6.1)
 5. **Moves.** The builder moves plans to slices or records, decisions to MADR records, engineering notes to the architecture overview or runbooks, and design rules to DESIGN.md, whose tokens follow the two phases of section 10. Domain folders stay where they are, with headers, and older archives move under docs/_archive/<yyyy-mm>/. Links in README.md, in docs and in code comments are updated by path only, so that nothing points at a moved file. A move keeps the content word for word apart from the header, redactions and path fixes, and any correction to a moved document is its own slice. Gate: rule H2 reports no dead link and rule M1 passes. (T6.4, T6.2)
 6. **Generators.** The builder runs the generators the repository's flags call for. Gate: each generator's `--check` mode passes. (T6.2)
 7. **Agents and skills.** The builder enables the plugin, deletes duplicates of shared roles and skills, keeps specialists and overrides within the limits of section 11, completes docs/workflow.md, and checks that no agent or skill file points at a missing path. Gate: rules A1 to A3 report nothing. (T8.2)
 8. **Hooks and settings.** The builder reduces the project's settings to permissions and project hooks, each failing closed. Gate: settings.json denies each irreversible action that docs/workflow.md lists. (T4.1)
-9. **CI and branch protection.** The builder adds the CI job named `standard-check`, and branch protection lists the required jobs by their display names. Gate: the pull request shows the standard-check job passing on its exact head. (T5.5)
+9. **CI and branch protection.** The builder adds the CI job named `mandate-check`, and branch protection lists the required jobs by their display names. Gate: the pull request shows the mandate-check job passing on its exact head. (T5.5)
 10. **Cold-start test.** The orchestrator runs the cold-start skill. Gate: the fresh agent answers all three questions correctly. (T6.1)
 11. **Issue tracker.** If docs/workflow.md names an issue tracker, the bookkeeper reconciles it with the repository, and the repository is correct where they differ. Gate: the tracker holds one open issue per open slice and per owner item. (T6.2)
 12. **CLOSE and archive.** The bookkeeper runs the CLOSE list and archives the superseded files. Gate: rule H7 passes. (T7.2)
@@ -545,7 +545,7 @@ Section 1 of the standard is FOUNDATIONS.md, with its terms, goals G1 to G7 and 
 ### Gates and secrets
 
 **Migration gate ledger.** Every migration's gate ledger includes the following gates, whose commands are in templates/docs/slices/_migration/gates.md. (T5.4)
-- The standard check exits 0. (T8.1)
+- mandate-check exits 0. (T8.1)
 - The verification command of AGENTS.md section 2 exits 0. (T5.4)
 - The committed files hold no personal name, no home path and no secret value, and each grep gate first asserts with `test -e` that every file it scans exists, because `! grep` passes on a missing file. (T4.5, T5.3)
 - The project's build command exits 0 where it can run locally; otherwise CI's build job is the gate. (T5.4)

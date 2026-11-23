@@ -45,7 +45,7 @@ It rests on four assumptions. Where one does not hold, parts of the standard wil
 | Lesson | A recorded failure with its cost, the rule it produced, and the artefact that now holds the rule. |
 | Archive | Closed work, reviews and evidence. Kept, indexed, and not loaded by default. |
 | Standard check | The lint that verifies a repository's required files, budgets and headers against the standard. It runs in CI (STANDARD.md §12). |
-| Repository tier | Minimal, standard or full: which files and stages a repository carries (STANDARD.md §4). |
+| Profile | Minimal, standard or full: which files and stages a repository carries (STANDARD.md §4). |
 | Model tier | Strongest, mid or small: which class of language model a role runs on (STANDARD.md §11). |
 
 ## 3. The problems this addresses
@@ -66,7 +66,7 @@ T9 and T10 are preventive. They exist so that the first eight keep holding as mo
 
 ## 4. How the work flows
 
-Most tenets attach to a stage of this flow. A repository's tier decides how many roles and stages it uses; the order is fixed.
+Most tenets attach to a stage of this flow. A repository's profile decides how many roles and stages it uses; the order is fixed.
 
 | Stage | Who acts | What it produces | Gate before the next stage |
 | --- | --- | --- | --- |
@@ -88,7 +88,7 @@ Most tenets attach to a stage of this flow. A repository's tier decides how many
 | G2 | Status and owner items each have one home | No status section or owner-item section exists in two files | T6 |
 | G3 | The owner sees open items on one page per repository | All open owner items for a repository are in one file, and no other file lists any | T1 |
 | G4 | Shared roles come from one source | No role is defined in two repositories | T8 |
-| G5 | Drift is caught by a script | The standard check runs in CI in every repository and fails on a seeded defect | T5, T8 |
+| G5 | Drift is caught by a script | mandate-check runs in CI in every repository and fails on a seeded defect | T5, T8 |
 | G6 | Adoption loses no rule and breaks no agent | Every rule has a home before its old file is retired | T6 |
 | G7 | The standard stays within its token and owner-time budgets | Tokens per unit of work stay under the T7 threshold and owner time under the T1 threshold | T1, T7 |
 
@@ -154,7 +154,7 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 - **T4.2** Before any irreversible action a pre-flight review by a separate agent MUST return "proceed", from checks it ran itself, and the verdict is recorded.
 - **T4.3** A migration MUST have a tested rollback or a backup before it runs.
 - **T4.4** Agents MUST NOT hold a credential that can spend money without the owner's recorded go-ahead for that run.
-- **T4.5** Secrets, personal data and private paths MUST NOT enter a public artefact, because publication cannot be undone. The standard check enforces this on every commit.
+- **T4.5** Secrets, personal data and private paths MUST NOT enter a public artefact, because publication cannot be undone. mandate-check enforces this on every commit.
 
 **Measured by.** Irreversible actions, as logged by the hook or the deploy provider, without a recorded pre-flight verdict: zero. Secrets or personal data found in public files: zero.
 
@@ -184,7 +184,7 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 - **T6.3** Owner rulings and lessons MUST be committed to the repository. Memory held outside it (tool memory, chat history) is not authoritative.
 - **T6.4** When a repository adopts the standard, every rule MUST have a new home before its old file is retired (STANDARD.md §13).
 
-**Measured by.** The cold-start test (G1): pass in every repository, run at adoption and monthly. Status or owner-item sections found in more than one file by the standard check: zero.
+**Measured by.** The cold-start test (G1): pass in every repository, run at adoption and monthly. Status or owner-item sections found in more than one file by mandate-check: zero.
 
 ### T7. Context is a budget
 
@@ -192,7 +192,7 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 
 **Why.** Tokens cost money, and surplus context degrades output. The largest saving comes from not sending context in the first place: a task brief that cites files by line range, in place of an instruction to read the plan. Compression techniques come a distant second.
 
-- **T7.1** Files loaded in every session MUST stay within line and length budgets that the standard check enforces (STANDARD.md §3).
+- **T7.1** Files loaded in every session MUST stay within line and length budgets that mandate-check enforces (STANDARD.md §3).
 - **T7.2** A subagent reads its task brief (at most 200 lines) and the files it cites by line range. Closed work moves to the archive.
 - **T7.3** The model tier is chosen by risk: the strongest for security, privacy, money, migrations and public claims; mid for routine building; small for bookkeeping and search (STANDARD.md §11). A repository MAY raise a model tier for a role and MUST NOT lower one.
 - **T7.4** Subagents isolate context: each returns a report of at most 300 words, not a transcript. Skills and long documents load on demand.
@@ -206,13 +206,13 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 
 **Why.** Instructions, hooks and checks refer to file paths and role names. When these differ per repository, each instruction must be rewritten per repository and a check written for one cannot run in another.
 
-- **T8.1** File names and locations MUST follow the file map (STANDARD.md §3). The repository tier decides which files and stages exist (STANDARD.md §4).
+- **T8.1** File names and locations MUST follow the file map (STANDARD.md §3). The profile decides which files and stages exist (STANDARD.md §4).
 - **T8.2** The roles (planner, builder, reviewer, pre-flight reviewer, QA, designer, debugger, bookkeeper, search) are defined once and installed everywhere. A repository MAY keep a local role only where its instructions depend on that repository's domain (STANDARD.md §11).
 - **T8.3** Formats MUST be open ones: AGENTS.md, Agent Skills, MADR decision records, Mermaid diagrams.
 - **T8.4** The standard is versioned. Each repository MUST record the version it follows.
 - **T8.5** A new repository MUST start from the scaffold, the command that creates the required files for its tier.
 
-**Measured by.** The standard check in CI: green in every repository. Roles defined in more than one place: zero.
+**Measured by.** mandate-check in CI: green in every repository. Roles defined in more than one place: zero.
 
 ### T9. Failures change the harness
 
@@ -236,14 +236,14 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 - **T10.1** The public repository MUST carry what an adopter needs, and no private detail from the originating projects (names, people, credentials, rulings).
 - **T10.2** Every term is defined once, in section 2, and used with that meaning.
 
-**Measured by.** A fresh agent given only the public README brings a new repository to a passing standard check: yes, tested at each release.
+**Measured by.** A fresh agent given only the public README brings a new repository to a passing mandate-check: yes, tested at each release.
 
 ## 7. Precedence
 
 1. All ten tenets apply at all times. Rank is consulted only when two of them cannot both be met.
 2. The higher-ranked tenet prevails. The agent records which tenet gave way and why: in the unit's close record for a routine conflict, in a decision record when the owner rules.
 3. T1 refers to what the owner has actually said. An agent MUST NOT infer that the owner would trade away T2 to T5 for speed. Only an explicit instruction from the owner, for the case in hand or as a standing ruling, sets a lower tenet aside.
-4. A repository's tier decides which files and stages it carries (T8.1). Any other relaxation of a tenet needs the owner's ruling and a decision record.
+4. A repository's profile decides which files and stages it carries (T8.1). Any other relaxation of a tenet needs the owner's ruling and a decision record.
 
 | Conflict | Prevails | Reason |
 | --- | --- | --- |
@@ -253,7 +253,7 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 | A cheaper model or a thinner brief (T7) against output quality (T3) | T3 | T3.5 applies: the change is reverted if escaped defects rise. |
 | Independent review and seeded defects (T5) against token cost (T7) | T5 | The owner does not read diffs, so an unverified result reaches the owner as fact. |
 | A task brief quoting a rule (T7) against one home per fact (T6) | T6 | A brief cites by path and line range, and copies a rule only with its source. |
-| A uniform layout (T8) against a small repository's overhead (T7) | T8 | The repository tier sets the minimum; T7 decides that nothing beyond it is added. |
+| A uniform layout (T8) against a small repository's overhead (T7) | T8 | The profile sets the minimum; T7 decides that nothing beyond it is added. |
 | An audit removing a rule (T9) against a rule the owner made (T1) | T1 | An audit proposes; the owner rules. |
 | Rulings kept in the repository (T6) against a public repository (T10) | T4 (T4.5) | Private detail is redacted, or the record stays in a private repository. |
 

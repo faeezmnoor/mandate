@@ -1,13 +1,13 @@
 # AGENTS.md — mandate
-<!-- standard: 0.1.0 · tier: standard · ui: no · db: no · verified: 2026-11-22 -->
+<!-- mandate: 0.1.0 · profile: standard · ui: no · db: no · verified: 2026-11-22 -->
 
 ## 1. What this is
-Mandate: a written standard for directing coding agents across repositories, and the Claude Code plugin that delivers it. FOUNDATIONS.md and STANDARD.md are the text of record; templates/ holds every canonical file an adopting repository starts from; agents/, skills/, hooks/ and scripts/ are the plugin (shared roles, recipes, the lint `standard-check`, gate-check, generators, scaffold). This is version 0.1.0 (VERSION; CHANGELOG.md lists what it holds).
+Mandate: a written standard for directing coding agents across repositories, and the Claude Code plugin that delivers it. FOUNDATIONS.md and STANDARD.md are the text of record; templates/ holds every canonical file an adopting repository starts from; agents/, skills/, hooks/ and scripts/ are the plugin (shared roles, recipes, the lint `mandate-check`, gate-check, generators, scaffold). This is version 0.1.0 (VERSION; CHANGELOG.md lists what it holds).
 
 ## 2. Stack and commands
 - Runtime: Bun (TypeScript, no dependencies beyond Bun; guard scripts in bash with jq)
-- Test: `bun test scripts/` · Lint this repo: `bun run scripts/standard-check.ts .` · Build the lint bundle: `bun run scripts/build-lint-bundle.ts`
-- Full verification (the gate for "done"): `bun test scripts/ && bun run scripts/standard-check.ts .`
+- Test: `bun test scripts/` · Lint this repo: `bun run scripts/mandate-check.ts .` · Build the lint bundle: `bun run scripts/build-lint-bundle.ts`
+- Full verification (the gate for "done"): `bun test scripts/ && bun run scripts/mandate-check.ts .`
 
 ## 3. Read first, in this order (nothing else unless a brief cites it)
 1. STATE.md — what is done, next, blocked
@@ -16,7 +16,7 @@ Mandate: a written standard for directing coding agents across repositories, and
 
 ## 4. Boundaries
 - Never: push to main directly (pull requests only, CI green on the exact head) · force-push, reset --hard, rm -rf, `git add -A` · edit an accepted decision record (supersede it) · put a private person's name (credited authors in CREDITS.md excepted), a home path or a private project's name in any file
-- Generated, do not edit by hand: dist/ (scripts/build-lint-bundle.ts); the decision index and cast blocks in docs/README.md; EVIDENCE cells in any gates.md
+- Generated, do not edit by hand: dist/ (scripts/build-lint-bundle.ts); the decision index and roster blocks in docs/README.md; EVIDENCE cells in any gates.md
 - Stay inside the slice named in the brief. Report a needed scope change; do not make it.
 
 ## 5. Where facts live
@@ -33,7 +33,7 @@ Mandate: a written standard for directing coding agents across repositories, and
 - VERSION, dist/VERSION and both files in .claude-plugin/ move together; CI fails otherwise (skills/bookkeeping).
 
 ## 7. How work is done here
-- Tier: standard. Workflow declaration: docs/workflow.md.
+- Profile: standard. Workflow declaration: docs/workflow.md.
 - Merge only through a pull request whose CI passed on that exact commit; squash merge.
 - Done means: the full verification command exits 0 at the final commit, and STATE.md is updated.
 

@@ -9,7 +9,7 @@ export const RULES: Record<string, string> = {
   S1: "§3, §4", S2: "§3", S3: "§3, §12", S4: "§3, §12", S5: "§12", S6: "§4", S7: "§4", S8: "§4", S9: "§11, §12",
   B1: "§3, §8", B2: "§6", B3: "§7", B4: "§6", B5: "§3, §6", B6: "§8, §9", B7: "§6", H1: "§12", H2: "§12", H3: "§12",
   E1: "§6", E2: "§6", E3: "§6", E4: "§6", E5: "§6", E6: "§6, §12",
-  T1: "§7, §12", T2: "§7, §12", T3: "§7, §12", T4: "§7, §12", T5: "§7, §12", T6: "§7, §12", T7: "§12",
+  ST1: "§7, §12", ST2: "§7, §12", ST3: "§7, §12", ST4: "§7, §12", ST5: "§7, §12", ST6: "§7, §12", ST7: "§12",
   O1: "§7, §12", O2: "§7, §12", O3: "§8, §12",
   K1: "§9, §12", K2: "§9, §12", K3: "§9, §12", K4: "§9, §12", K5: "§9, §12",
   H4: "§12", H5: "§12", H6: "§12", H7: "§12", H8: "§12", H9: "§12", M1: "§13",
@@ -17,8 +17,8 @@ export const RULES: Record<string, string> = {
 };
 export const LAYERS = ["state", "knowledge", "records"];
 export const STATUSES = ["living", "frozen", "record", "archived"];
-export const TIERS = ["minimal", "standard", "full"] as const;
-export type Tier = (typeof TIERS)[number];
+export const PROFILES = ["minimal", "standard", "full"] as const;
+export type Profile = (typeof PROFILES)[number];
 
 export class Project {
   private trackedSet?: Set<string> | null;
@@ -73,11 +73,11 @@ export function countLines(text: string) {
   return text.endsWith("\n") ? n - 1 : n;
 }
 
-/** Parse "key: value · key: value" pairs from the first HTML comment containing `layer:` or `standard:`. */
+/** Parse "key: value · key: value" pairs from the first HTML comment containing `layer:` or `mandate:`. */
 export function parseHeader(text: string): { fields: Record<string, string>; line: number } | null {
   const lines = text.split("\n");
   for (let i = 0; i < Math.min(lines.length, 12); i++) {
-    const m = lines[i].match(/^<!--\s*((?:layer|standard):.*?)\s*-->/);
+    const m = lines[i].match(/^<!--\s*((?:layer|mandate):.*?)\s*-->/);
     if (!m) continue;
     const fields: Record<string, string> = {};
     for (const part of m[1].split("·")) {
@@ -90,40 +90,40 @@ export function parseHeader(text: string): { fields: Record<string, string>; lin
 }
 
 export type Declaration = {
-  tier?: string; version?: string; ui?: string; db?: string; source: string;
-  agentsTier?: string; docsTier?: string; docsMalformed: boolean;
+  profile?: string; version?: string; ui?: string; db?: string; source: string;
+  agentsProfile?: string; docsProfile?: string; docsMalformed: boolean;
   docsUi?: string; docsDb?: string; agentsUi?: string; agentsDb?: string;
 };
 
-/** Tier, version and UI/DB flags: docs/README.md declaration line first, AGENTS.md header comment as fallback (STANDARD.md §3, §4). */
+/** Profile, version and UI/DB flags: docs/README.md declaration line first, AGENTS.md header comment as fallback (STANDARD.md §3, §4). */
 export function readDeclaration(p: Project): Declaration {
   const docsText = p.read("docs/README.md");
   const kv = parseDeclLine(docsText);
   const f = parseHeader(p.read("AGENTS.md"))?.fields ?? {};
-  const agentsTier = f.tier?.toLowerCase();
-  const docsTier = kv?.tier;
+  const agentsProfile = f.profile?.toLowerCase();
+  const docsProfile = kv?.profile;
   const flag = (a?: string) => (a === "yes" || a === "no" ? a : undefined);
   const lc = (a?: string) => a?.toLowerCase();
   return {
-    tier: docsTier ?? agentsTier, version: kv?.version ?? f.standard, source: kv ? "docs/README.md" : "AGENTS.md",
-    ui: flag(kv?.ui ?? lc(f.ui)), db: flag(kv?.db ?? lc(f.db)), agentsTier, docsTier,
+    profile: docsProfile ?? agentsProfile, version: kv?.version ?? f.mandate, source: kv ? "docs/README.md" : "AGENTS.md",
+    ui: flag(kv?.ui ?? lc(f.ui)), db: flag(kv?.db ?? lc(f.db)), agentsProfile, docsProfile,
     docsUi: flag(kv?.ui), docsDb: flag(kv?.db), agentsUi: flag(lc(f.ui)), agentsDb: flag(lc(f.db)),
     docsMalformed: !kv && docsText !== "",
   };
 }
 
-/** The docs/README.md declaration: an unordered set of `Key: value` pairs separated by `·`, `|` or `,`; keys case-insensitive. Needs a Standard version and a Tier. */
-function parseDeclLine(text: string): { version: string; tier: string; ui?: string; db?: string } | null {
+/** The docs/README.md declaration: an unordered set of `Key: value` pairs separated by `·`, `|` or `,`; keys case-insensitive. Needs a Harness version and a Profile. */
+function parseDeclLine(text: string): { version: string; profile: string; ui?: string; db?: string } | null {
   for (const line of text.split("\n")) {
-    if (!/^\s*standard:\s*mandate\s/i.test(line)) continue;
+    if (!/^\s*harness:\s*mandate\s/i.test(line)) continue;
     const kv: Record<string, string> = {};
     for (const part of line.split(/[·|,]/)) {
       const m = part.trim().match(/^([a-z]+):\s*(.*)$/i);
       if (m) kv[m[1].toLowerCase()] = m[2].trim();
     }
-    const version = kv.standard?.match(/^mandate\s+(\S+)/i)?.[1];
-    if (!version || !kv.tier) return null;
-    return { version, tier: kv.tier.toLowerCase().split(/\s/)[0], ui: kv.ui?.toLowerCase(), db: kv.db?.toLowerCase() };
+    const version = kv.harness?.match(/^mandate\s+(\S+)/i)?.[1];
+    if (!version || !kv.profile) return null;
+    return { version, profile: kv.profile.toLowerCase().split(/\s/)[0], ui: kv.ui?.toLowerCase(), db: kv.db?.toLowerCase() };
   }
   return null;
 }

@@ -1,4 +1,4 @@
-// Agents and skills A1–A3, the read-first budgets B8, B9 and the harness-audit line T7: each fail fixture has a passing twin
+// Agents and skills A1–A3, the read-first budgets B8, B9 and the harness-audit line ST7: each fail fixture has a passing twin
 // at the boundary that reports nothing for the same rule; names compare whole, never by prefix.
 import { expect, test } from "bun:test";
 import { cpSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
@@ -10,11 +10,11 @@ import { READ_FIRST_FAIL_FROM, budgets } from "./lib/budgets";
 import { Project } from "./lib/common";
 import { withHistory } from "./lib/fixture-git";
 
-const run = makeRun(join(import.meta.dir, "standard-check.ts"));
+const run = makeRun(join(import.meta.dir, "mandate-check.ts"));
 const twins: [string, string[]][] = [
   ["pass-b8-600", ["B8"]], ["pass-b9-6000", ["B9"]], ["pass-a1-declared", ["A1", "A2"]], ["pass-a1-40", ["A1", "A2", "A3"]], ["pass-a1-specialist", ["A1", "A2"]], ["pass-a1-specialist-lookalike", ["A1", "A2"]],
   ["pass-a2-80", ["A2"]], ["pass-a3-150", ["A3"]], ["pass-a1-kinds", ["A1"]],
-  ["pass-t7-current", ["T7"]], ["pass-t7-standard", ["T7"]], ["pass-minimal", ["T7"]],
+  ["pass-st7-current", ["ST7"]], ["pass-st7-standard", ["ST7"]], ["pass-minimal", ["ST7"]],
   ["pass-h6-plugin", ["H6"]],
 ];
 for (const [name, rules] of twins)

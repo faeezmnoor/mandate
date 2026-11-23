@@ -16,7 +16,7 @@ const sh = (cwd: string, cmd: string) => {
 test("a ledger copied from the slice template is read by the Stop hook and gate-check, and its notes pass S3", () => {
   const root = mkdtempSync(join(tmpdir(), "tpl-ledger-")); dirs.push(root);
   const d = join(root, "demo");
-  const s = Bun.spawnSync(["bun", join(here, "scaffold.ts"), d, "--tier", "standard", "--name", "demo", "--ui", "no", "--db", "no", "--visibility", "private"]);
+  const s = Bun.spawnSync(["bun", join(here, "scaffold.ts"), d, "--profile", "standard", "--name", "demo", "--ui", "no", "--db", "no", "--visibility", "private"]);
   expect(s.exitCode).toBe(0);
   sh(d, "git init -q -b main && git ls-files --others -z | xargs -0 git add -- && git commit -q -m scaffold && git checkout -q -b slice/001-demo");
   const slice = join(d, "docs/slices/001-demo");
@@ -38,6 +38,6 @@ test("a ledger copied from the slice template is read by the Stop hook and gate-
   expect(gc.stderr.toString()).not.toContain("cannot run");
   expect(gc.exitCode).not.toBe(5);
 
-  const lint = Bun.spawnSync(["bun", join(d, ".standard/standard-check.mjs"), "."], { cwd: d, env }).stdout.toString();
+  const lint = Bun.spawnSync(["bun", join(d, ".mandate/mandate-check.mjs"), "."], { cwd: d, env }).stdout.toString();
   expect(lint).not.toMatch(/001-demo\/notes\.md.*S3/);
 });

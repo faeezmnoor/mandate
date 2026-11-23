@@ -36,7 +36,7 @@ const shortE164 = (n: string) => n.startsWith("+") && n.length - 1 < 10;
 const HEX64 = /(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])/, SECRET_WORD = /secret|token|key|password|webhook|bearer/i, HASH_WORD = /sha-?256|sha-?512|hash|checksum|digest/i;
 
 export function visibility(p: Project): "public" | "private" | undefined {
-  const line = p.read("docs/README.md").split("\n").find((l) => /^\s*standard:\s*mandate\s/i.test(l)) ?? "";
+  const line = p.read("docs/README.md").split("\n").find((l) => /^\s*harness:\s*mandate\s/i.test(l)) ?? "";
   return line.match(/\bvisibility:\s*(public|private)\b/i)?.[1].toLowerCase() as "public" | "private" | undefined;
 }
 

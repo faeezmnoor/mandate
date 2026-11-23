@@ -20,7 +20,7 @@ The instructions audit, one of the three harness audits (STANDARD.md §12 "Harne
 - In each adopted repository named by the slice: AGENTS.md, CLAUDE.md, unscoped .claude/rules/*.md, docs/workflow.md, the head of STATE.md, the lesson ids.
 
 ## 2. Measure the always-loaded cost
-For each file in each read-first chain and for the user-level file: lines, words, characters, the longest line. Run the lint (`bun .standard/standard-check.mjs .` in a project) and note B8 and B9. Write the table in the output's "Always-loaded cost" section; it is the baseline the next audit compares against.
+For each file in each read-first chain and for the user-level file: lines, words, characters, the longest line. Run the lint (`bun .mandate/mandate-check.mjs .` in a project) and note B8 and B9. Write the table in the output's "Always-loaded cost" section; it is the baseline the next audit compares against.
 
 ## 3. Ask each instruction the four questions
 What exact behaviour should it change? Where should it apply? Does another file disagree? Does the original problem still exist? Then the checks that found most drift in earlier audits:
@@ -47,4 +47,4 @@ In a build slice, one small commit per finding group. Each applied id gets one l
 - The protected list is intact (the goals G1 to G7 in FOUNDATIONS.md §5 unchanged, every owner ruling unchanged, every lesson id still present).
 
 ## 8. Fresh-session check before any claim
-Run the cold-start skill in a fresh session. Do not claim the harness improved until it passes; record the result in STATE.md, and set the `audit: last … · next …` line in docs/README.md (Minimal: the AGENTS.md header; lint T7), with the next date as STANDARD.md §12 "Harness audit" sets it (at most six months on).
+Run the cold-start skill in a fresh session. Do not claim the harness improved until it passes; record the result in STATE.md, and set the `audit: last … · next …` line in docs/README.md (Minimal: the AGENTS.md header; lint ST7), with the next date as STANDARD.md §12 "Harness audit" sets it (at most six months on).

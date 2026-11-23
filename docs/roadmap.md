@@ -11,7 +11,7 @@ Direction: a first public release, 0.1.0, that an outside developer can install,
 
 ## Later
 - The lint groups marked "not yet built" in scripts/README-lint.md: Planning (Mermaid parses, cited flow ids exist) and Design (DESIGN.md tokens)
-- The other parts STANDARD.md marks "not yet built": docs-gc, gen-fleet and FLEET.md, the standard-check and docs-gc skills, generators in project CI, a sync command for a plugin copy
+- The other parts STANDARD.md marks "not yet built": docs-gc, gen-fleet and FLEET.md, the mandate-check and docs-gc skills, generators in project CI, a sync command for a plugin copy
 
 ## Known gaps (requirements known to lack a full mechanism, and what each means for an adopter; kept by hand, so a gap not listed here is not proof that one is covered)
 - T3.1 — the plan template asks what was looked up, but no check refuses a build whose plan leaves it empty: your reviewers must notice.

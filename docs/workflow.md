@@ -1,15 +1,15 @@
 <!-- layer: knowledge · status: living (by decision) · verified: 2026-11-22 · budget: 120 lines -->
 # Workflow — mandate
 
-Tier: standard. The generic contract (stages, roles, review, gates, model tiers) is Mandate itself (STANDARD.md); this file declares only what is specific here.
+Profile: standard. The generic contract (stages, roles, review, gates, model tiers) is Mandate itself (STANDARD.md); this file declares only what is specific here.
 
-## Cast
+## Roster
 - Shared roles enabled: planner, builder, reviewer, challenger, qa, designer, debugger, bookkeeper, search
 - Specialists (.claude/agents/): none
 - Overrides (.claude/agents/, ≤ 40 lines each): none
 
 ## Project facts shared agents read
-- Verification command: `bun test scripts/ && bun run scripts/standard-check.ts .` · Runtime checks: none (no user interface) · Viewports: none
+- Verification command: `bun test scripts/ && bun run scripts/mandate-check.ts .` · Runtime checks: none (no user interface) · Viewports: none
 - Gate-check: `bun scripts/gate-check.ts docs/slices/<id>/gates.md` (this repository's own copy)
 - The lint bundle: `bun run scripts/build-lint-bundle.ts` rebuilds dist/; CI fails when the committed bundle differs
 
@@ -22,7 +22,7 @@ Tier: standard. The generic contract (stages, roles, review, gates, model tiers)
 - public-phones: []
 - pinned-records: []
 - generated: []
-- examples: [docs/example/unitconv]  <!-- the worked example, a separate repository: the standard check runs on it as its own root (scripts/README-lint.md, Declared examples) -->
+- examples: [docs/example/unitconv]  <!-- the worked example, a separate repository: mandate-check runs on it as its own root (scripts/README-lint.md, Declared examples) -->
 
 ## Tracking
 - Issue tracker: none · Mirror: none

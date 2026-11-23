@@ -1,4 +1,4 @@
-// Fixtures that need git history (state rules T2, T3, T6) carry a `fixture.git` file: one line per commit, oldest first, `YYYY-MM-DD [message]`.
+// Fixtures that need git history (state rules ST2, ST3, ST6) carry a `fixture.git` file: one line per commit, oldest first, `YYYY-MM-DD [message]`.
 // A token `add:<path>` in a line stages that fixture file in the commit (so a commit can touch real files).
 // A token `touch:<path>` appends one comment line to that file first (`#` for .py, `//` otherwise) and stages it, so a file can change across commits.
 // A token `repeat:<n>` makes n commits from that line. A token `branch:<name>` switches to a new branch before the commit.
