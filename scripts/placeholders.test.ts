@@ -22,7 +22,7 @@ describe("the checker, on samples", () => {
     expect(tokens("A span `ends\n\nat a blank line` <id>")).toEqual(["<id>"]);
   });
   test("a placeholder in a fenced block is not, backtick or tilde, indented or not", () => {
-    expect(tokens("```bash\nmv docs/slices/<id>/ x\n```\nafter")).toEqual([]);
+    expect(tokens("```bash\nmv docs/slices/<id>-<slug>/ x\n```\nafter")).toEqual([]);
     expect(tokens("1. Step\n   ~~~\n   <id>\n   ~~~\n")).toEqual([]);
     expect(tokens("```\n<id>\n```\n<slug>")).toEqual(["<slug>"]);
   });
