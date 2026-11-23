@@ -32,6 +32,11 @@ describe("the checker, on samples", () => {
       words("a", "written", S), `| ${Sc} check | 0 FAIL |`, words("the", "main", "agent", "session"), words("the", "evidence", "cells"),
       words("units", "of", "work"), words("the", "verification", "commands"),
       words("a", "full", "verification", "gate"), words("Claude", "Code's", "lead", "agents"), words("the", "plugin's", "git", "hook"),
+      // slice 031: hyphenated and possessive forms, the Stop hook's retired event wording, the plural noun
+      words("no", "lead" + "-agent", "here"), words("Mandate's", "git", "hook"), words("Mandate’s", "git", "hooks"), words("our", "git", "hook"),
+      words("runs", "when", "the", "session", "tries", "to", "end"), words("refuses", "ending", "the", "session"),
+      words("the", "first", "attempt", "to", "end", "the", "session"), words("The", "Full", "Verification", "Gates", "pass"),
+      words("the", "full", "verification", "gates."),
     ];
     for (const p of probes) expect(hits(p).length).toBeGreaterThan(0);
   });
@@ -43,7 +48,8 @@ describe("the checker, on samples", () => {
       "MANDATE_GEN_DATE", "rule ST7 warns", "tenet T7", "the roster", "a slice", "the brief", "a gate", "a seeded defect", "the pre-flight check",
       "the single source of truth", "the orchestrator", "one review lane each", "the review\nlanes", "a list: ...STANDARD", "the Standard profile", "standard error",
       "Tier: B", "model tier A", "the full verification command", "Full verification commands", "the full\nverification command", "broadcast", "the main conversation", "block-dangerous-git",
-      "a git-guardrails hook", "the full verification command gates the merge"])
+      "a git-guardrails hook", "the full verification command gates the merge", "the full verification gates every merge",
+      "a git hook such as pre-commit", "the agent finishes its response", "the session ends when you close it"])
       expect(fires(s)).toEqual([]);
   });
   test("an exempt plain-English phrase does not shield a lookalike that only shares its first letters", () => {
