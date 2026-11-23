@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living (while open) · verified: 2026-11-22 -->
+<!-- layer: knowledge · status: living (while open) · verified: 2026-11-23 -->
 # 001 · add-length-units — notes
 
 ## Builder decisions

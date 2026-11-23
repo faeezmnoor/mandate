@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living (changes with boundaries, same PR) · verified: 2026-11-22 · budget: 300 lines -->
+<!-- layer: knowledge · status: living (changes with boundaries, same PR) · verified: 2026-11-23 · budget: 300 lines -->
 # Architecture — unitconv
 
 ## What it is

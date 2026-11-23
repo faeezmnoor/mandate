@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living (changes only by decision) · verified: 2026-11-22 · budget: 200 lines -->
+<!-- layer: knowledge · status: living (changes only by decision) · verified: 2026-11-23 · budget: 200 lines -->
 # Product brief — unitconv
 
 ## Who it is for

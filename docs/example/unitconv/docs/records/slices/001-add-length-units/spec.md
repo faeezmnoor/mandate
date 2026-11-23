@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living (while open) · verified: 2026-11-22 · budget: 300 lines -->
+<!-- layer: knowledge · status: living (while open) · verified: 2026-11-23 · budget: 300 lines -->
 # 001 · add-length-units — spec
 
 ## Goal

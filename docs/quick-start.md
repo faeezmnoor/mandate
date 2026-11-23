@@ -169,7 +169,7 @@ bun ../mandate/scripts/gate-check.ts docs/slices/001-add-length-units/gates.md
 gate-check: G1 met
 ...
 gate-check: G6 met
-gate-check: 6/6 met at 9b4652a
+gate-check: 6/6 met at 6fa2621
 ```
 
 Each stamp in the EVIDENCE column now holds the commit, the time and the exit code, as in the example's ledger. On a slice/* branch the Stop hook refuses the first attempt to end the session while any EVIDENCE column is empty, unstamped or stamped at a commit that is not an ancestor of HEAD; a second attempt straight after is allowed with a warning, so that a gate that cannot be met does not trap the session. Its other main check is on a close/* branch, which must carry a committed STATE.md change.

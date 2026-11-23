@@ -1,7 +1,7 @@
-<!-- layer: records · status: record · verified: 2026-11-22 -->
+<!-- layer: records · status: record · verified: 2026-11-23 -->
 # 001 · add-length-units — review, correctness review lane
 
-Subject: branch slice/001-add-length-units at ac3b1f2. Read: brief.md, spec.md, notes.md, gates.md, src/convert.ts, src/convert.test.ts, src/cli.ts.
+Subject: branch slice/001-add-length-units at 4470ec2. Read: brief.md, spec.md, notes.md, gates.md, src/convert.ts, src/convert.test.ts, src/cli.ts.
 
 VERDICT: BLOCK
 
@@ -10,7 +10,7 @@ VERDICT: BLOCK
 ### P2 · confidence 95 · a value that is not a number is accepted when its check is removed, and nothing notices (src/cli.ts:8)
 spec.md lists `bun src/cli.ts abc km mi` → "not a number: abc", exit 1, as an edge case, but no test and no gate runs the command line with a bad value. Seed S6 below removed the check: the command printed `NaN` and exited 0, and every test and gate still passed. Fix: a test that runs src/cli.ts with `abc` and with two arguments and asserts the message and the exit code.
 
-## Seeded defects (each in a scratch copy of ac3b1f2, restored from a saved copy)
+## Seeded defects (each in a scratch copy of 4470ec2, restored from a saved copy)
 | Seed | Change | Caught by |
 | --- | --- | --- |
 | S1 | mile factor 1609.344 → 1609.34 | `bun test`, 1 fail |

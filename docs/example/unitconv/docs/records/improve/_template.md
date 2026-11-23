@@ -1,4 +1,4 @@
-<!-- layer: records · status: record · verified: 2026-11-22 -->
+<!-- layer: records · status: record · verified: 2026-11-23 -->
 # Improve report — YYYY-MM (copy to docs/records/improve/<date>.md; under 300 words)
 
 - What fired: <gates that fired, from closed slices' gates.md>

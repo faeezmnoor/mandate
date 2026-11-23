@@ -28,7 +28,7 @@ Harness audit (HARNESS.md §11, mandate-check rule ST7): audit: last 2026-11-22 
 <!-- gen-decision-index -->
 | No. | Title | Status | Date |
 | --- | --- | --- | --- |
-| 0001 | Stack and runtime | accepted | 2026-11-22 |
+| 0001 | Stack and runtime | accepted | 2026-11-23 |
 
 ## Roster (generated)
 <!-- gen-roster -->

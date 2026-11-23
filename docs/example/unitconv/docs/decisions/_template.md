@@ -1,6 +1,6 @@
 ---
 status: proposed | accepted | rejected | deprecated | superseded
-date: 2026-11-22
+date: 2026-11-23
 decision-makers: <role, e.g. "the owner (ruled by owner)" or "the orchestrator"; never a person's name>
 consulted: <optional>
 supersedes: <optional NNNN>

@@ -1,9 +1,9 @@
 ---
 status: accepted
-date: 2026-11-22
+date: 2026-11-23
 decision-makers: the orchestrator
 ---
-<!-- layer: knowledge · status: frozen once accepted · verified: 2026-11-22 · budget: 80 lines -->
+<!-- layer: knowledge · status: frozen once accepted · verified: 2026-11-23 · budget: 80 lines -->
 # Stack and runtime
 
 ## Context and problem statement

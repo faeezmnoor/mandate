@@ -1,5 +1,5 @@
 # AGENTS.md — unitconv
-<!-- mandate: 0.1.0 · profile: standard · ui: no · db: no · verified: 2026-11-22 -->
+<!-- mandate: 0.1.0 · profile: standard · ui: no · db: no · verified: 2026-11-23 -->
 
 ## 1. What this is
 A command-line length converter (metres, kilometres, miles, feet) kept as Mandate's worked example. Nothing is deployed; the code runs locally under Bun.
@@ -30,7 +30,7 @@ A command-line length converter (metres, kilometres, miles, feet) kept as Mandat
 ## 7. How work is done here
 - Profile: standard. Workflow declaration: docs/workflow.md.
 - Merge only through a pull request whose CI passed on that exact commit.
-- Done means: the full-verification gate exits 0 at the final commit, and STATE.md is updated.
+- Done means: the full verification command exits 0 at the final commit, and STATE.md is updated.
 
 ## 8. Repo map
 - src/ — the converter and its command-line entry · docs/ — state, decisions, slices, records · .mandate/ — the copied mandate-check · .github/workflows/ — CI

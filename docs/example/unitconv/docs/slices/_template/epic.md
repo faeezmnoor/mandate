@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living (while any child open) · verified: 2026-11-22 · budget: 150 lines -->
+<!-- layer: knowledge · status: living (while any child open) · verified: 2026-11-23 · budget: 150 lines -->
 # <epic-id> · <slug> — epic
 
 ## Goal

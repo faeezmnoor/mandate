@@ -1,9 +1,9 @@
 # STATE — unitconv
 <!-- layer: state · status: living · budget: 80 lines -->
-verified: 2026-11-22 at 7687505 by the full-verification gate (6 tests pass, mandate-check 0 FAIL)
+verified: 2026-11-23 at 09d7f4c by the full verification command (6 tests pass, mandate-check 0 FAIL)
 
 ## Now
-- Merged: `bun src/cli.ts <value> <from> <to>` converts a length between m, km, mi and ft (slice 001, 7687505). Not deployed: local only.
+- Merged: `bun src/cli.ts <value> <from> <to>` converts a length between m, km, mi and ft (slice 001, 09d7f4c). Not deployed: local only.
 
 ## Next
 1. none planned

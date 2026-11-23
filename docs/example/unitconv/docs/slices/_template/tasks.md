@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living (while open) · verified: 2026-11-22 · budget: 150 lines -->
+<!-- layer: knowledge · status: living (while open) · verified: 2026-11-23 · budget: 150 lines -->
 # <id> · <slug> — tasks
 
 | Id | Task | Paths | Serves | Parallel | Done |

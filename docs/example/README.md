@@ -40,7 +40,7 @@ You:          yes, those four units
 
 **Fix round and review, round 2.** One commit added [src/cli.test.ts](unitconv/src/cli.test.ts), which runs the command line for a bad value and for missing arguments. The [second review](unitconv/docs/records/reviews/001-add-length-units-correctness-r2.md) seeded again the two faults the tests had missed (S5 and S6); both now fail the tests, and the verdict is APPROVE. G6 was changed to read the round-2 record, with a note under the ledger saying why.
 
-**Gates stamped.** gate-check ran all six gates at the slice's last commit before the stamps were committed, 9b4652a ("001 gates: G6 reads the round-2 review record"), and wrote each stamp in the EVIDENCE column as the commit, the time and the exit code; G3 expects exit 1 with the approved error message.
+**Gates stamped.** gate-check ran all six gates at the slice's last commit before the stamps were committed, 6fa2621 ("001 gates: G6 reads the round-2 review record"), and wrote each stamp in the EVIDENCE column as the commit, the time and the exit code; G3 expects exit 1 with the approved error message.
 
 **Ship and close.** The repository has no remote, so the pull request and its CI run were replaced by a local squash merge after the full verification command passed (docs/quick-start.md, Ship, without a remote). The close then ran on its own branch: the slice folder moved to docs/records/slices/, [STATE.md](unitconv/STATE.md) gained the merged change under Now and a verified line naming the merge commit, and the [roadmap](unitconv/docs/roadmap.md), [change log](unitconv/CHANGELOG.md) and [measurements](unitconv/docs/records/measurements.csv) were updated. Token counts were not recorded, and the files say so.
 
@@ -48,6 +48,6 @@ You:          yes, those four units
 
 - The brief's intake section exists before the planner's questions, and the owner's confirmation is written on the Goal line.
 - gates.md is in a commit earlier than the first code commit (`git log --follow` on both shows it).
-- Every EVIDENCE column is a stamp, never typed text.
+- Every stamp in the EVIDENCE column comes from gate-check, never typed text.
 - A review that finds nothing should still list its seeded defects and which of them were caught.
 - After the close, docs/slices/ holds only `_template/` and STATE.md's verified commit is on the default branch.

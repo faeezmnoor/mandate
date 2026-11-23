@@ -11,7 +11,7 @@ Profile: standard. The generic contract (stages, roles, review, gates, model tie
 - local-overrides: []  <!-- local agents or skills over 40 lines that override a shared one on purpose -->
 
 ## Project facts shared agents read
-- Full-verification gate: `bun test && bun .mandate/mandate-check.mjs .`  · Runtime checks: none (command line only)  · Viewports: none
+- Full verification command: `bun test && bun .mandate/mandate-check.mjs .`  · Runtime checks: none (command line only)  · Viewports: none
 - Gate-check: `bun <plugin>/scripts/gate-check.ts docs/slices/<id>/gates.md`, where <plugin> is the Mandate plugin's folder
 
 ## Project stages and gates
