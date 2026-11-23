@@ -21,7 +21,7 @@ mandate-check adds a second line of defence in CI. Its hygiene rules fail a comm
 
 - **Commands block-dangerous-git cannot read.** Arguments built at run time (`F=--force; git push $F`), command substitutions inside an argument, scripts run by path, text piped into a shell, deletes fed through `git update-ref --stdin`, and code run by an interpreter (`python3 -c`, `node -e` and the like) pass it. A wrapper it does not list is not unwrapped. The full list is in scripts/hooks/README.md.
 - **A read-only dispatch that is not read-only.** The guard trusts the `Role:` line: a general-purpose agent dispatched with `Role: search` passes without a brief and can still write files.
-- **Anything outside a Claude Code session with the plugin enabled.** Your own terminal, other agent tools and CI are not guarded by the hooks.
+- **Anything outside a Claude Code session with the plugin enabled.** The hooks do not run in your own terminal, in other agent tools or in CI.
 - **Reading files and reaching the network.** The hooks do not sandbox the agent. "Never read .env" in a repository's AGENTS.md is an instruction to the agent, not a control; use Claude Code's permission settings for that.
 - **Untrusted content.** An agent that holds private data, reads untrusted content and can send data out can be steered into leaking it (Simon Willison's "lethal trifecta", credited in CREDITS.md). Mandate does nothing to separate these three.
 - **Irreversible actions you have not listed.** Each repository lists its irreversible actions in docs/workflow.md and must deny each one in `.claude/settings.json`; no check yet proves that every listed action is blocked (docs/roadmap.md, T4.1).
