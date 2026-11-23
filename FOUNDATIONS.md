@@ -1,17 +1,19 @@
 <!-- layer: knowledge · status: living (changes only by decision) · verified: 2026-11-23 -->
 # Foundations
 
-Mandate is a harness for Claude Code: the instructions, subagents, skills, hooks and checks that surround the agent, and the written rules they enforce. It is for one person who directs coding agents across several repositories and does not review their code line by line.
+This document states why Mandate exists, defines its terms, and sets the goals and the ten ranked tenets that every rule of [HARNESS.md](HARNESS.md) implements; [README.md](README.md) says what Mandate is and how to install it.
 
-Public edition · version 0.6.0 · changed only by the maintainer (section 9)
+Version 0.6.1 · changed only by the maintainer (section 9)
 
-Every numbered requirement in section 6 is mandatory unless it says SHOULD or MAY. SHOULD is the default, and departing from it needs a recorded reason. MAY is permitted. The key words MUST, MUST NOT, SHOULD and MAY are used as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in capitals.
+This document carries its own version, separate from the version of Mandate as a whole (0.1.0, in VERSION); a change to it is released in a new version of Mandate (section 9).
+
+The key words MUST, MUST NOT, SHOULD and MAY are used as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in capitals. Every numbered requirement in section 6 is mandatory unless it says SHOULD or MAY; a departure from a SHOULD needs a recorded reason, and MAY marks what is permitted.
 
 ## 1. Purpose and scope
 
 These rules describe how one person directs coding agents across several repositories. They exist so that the owner can delegate planning, building, review and record-keeping to agents while keeping control of what is built, how good it is and what it costs.
 
-It rests on four assumptions. Where one does not hold, parts of Mandate will not fit.
+The rules rest on four assumptions. Where one does not hold, parts of Mandate will not fit.
 
 - **One owner.** A single person is accountable for each product and makes the decisions reserved in T1. Teams with several owners are out of scope.
 - **The owner judges outcomes, not diffs.** The owner approves goals, designs, decisions and releases, and does not review code line by line. This is why independent verification (T5) carries so much weight.
@@ -22,11 +24,11 @@ It rests on four assumptions. Where one does not hold, parts of Mandate will not
 
 | Term | Meaning |
 | --- | --- |
-| Harness | Everything around a coding agent that steers it or checks its work: the instructions, subagents, skills, hooks and checks, and the written rules they enforce. Mandate is a harness for Claude Code; it is not an agent runtime. |
+| Harness | Everything around a coding agent that steers it or checks its work: the instructions, subagents, skills, hooks and checks, and the written rules they enforce. Claude Code is itself an agent harness, the one built around the model; Mandate is an outer harness, Birgitta Böckeler's term for the harness a coding agent's users build around it for their own use case (CREDITS.md). Mandate is not an agent runtime. |
 | Harness engineering | The practice of building a harness and changing it whenever an agent fails, so that the failure cannot recur (T9). |
-| Guide | A control that steers the agent before it acts: AGENTS.md, a brief, a role file or a skill file, which a model interprets (inferential), or the scaffold and its templates, which a script writes (computational). "Guide" and "sensor" are the terms of the source credited in CREDITS.md. |
+| Guide | A control that steers the agent before it acts: the rule documents (this file and HARNESS.md), AGENTS.md, a brief, a role file or a skill file, which a model interprets (inferential), or the scaffold and its templates, which a script writes (computational). "Guide" and "sensor" are the terms of the source credited in CREDITS.md. |
 | Guard | Mandate's word for a control that refuses a single action at the moment the agent attempts it: a tool call, such as a Bash command or a subagent dispatch, or, on a slice or close branch, the agent finishing its response. The guards are block-dangerous-git, a Claude Code hook that runs before each Bash command in a session; the dispatch guard, a Claude Code hook that runs before each subagent dispatch; the Stop hook, a Claude Code hook that runs each time the agent finishes responding; and the permission denies in a project's .claude/settings.json. Every guard is computational. SECURITY.md states what each hook refuses. |
-| Sensor | A control that inspects what the agent has produced before the work moves on (to review, merge, release or close) and reports a verdict: mandate-check, a gate, a review or the pre-flight check, which inspects the state the work has reached before an irreversible step. A computational sensor is decided by a script (mandate-check, gates); an inferential sensor is decided by a model (reviews, the pre-flight check). |
+| Sensor | A control that inspects what the agent has produced before the work moves on (to review, merge, release or close) and reports a verdict: mandate-check, a slice's gate, a review or the pre-flight check, which inspects the state the work has reached before an irreversible step. A computational sensor is decided by a script (mandate-check, a slice's gates); an inferential sensor is decided by a model (reviews, the pre-flight check). |
 | Owner | The person accountable for a product. Decides direction and money, and approves work at the owner gates. An adopter of Mandate is the owner of their own repositories. |
 | Adopter | A person who installs Mandate and brings their repositories onto it. |
 | Maintainer | The person who maintains Mandate. |
@@ -41,12 +43,12 @@ It rests on four assumptions. Where one does not hold, parts of Mandate will not
 | Routine change | A slice that a revert undoes, adds no dependency, and changes nothing a user sees. |
 | Brief | The file brief.md that scopes a slice for a subagent. It holds the restated goal and names the exact files and line ranges needed; every dispatch carries it. |
 | Structured interview | Questions put one at a time, each with a recommended answer, until the goal, assumptions, scope and definition of done are written down. |
-| Decision brief | One decision put to the owner: context, options, the trade-offs of each, a recommendation, and what happens if no answer comes. |
+| Decision brief | One decision put to the owner: context, options, the trade-offs of each, a recommendation, and what happens if no answer comes. It is a decision record with the status proposed (HARNESS.md §6). |
 | Owner item | Anything only the owner can do or decide. All open owner items for a repository are listed in one file. |
-| Gate | A check that must pass before work moves on. A slice's gates each have a command and an expected result and live in its gate ledger; a stage gate or an owner gate is passed by a recorded verdict or ruling. A verdict comes from a script or from an agent that did not produce the work, and is stored as a record a script can read. |
+| Gate | A check that must pass before work moves on. A slice's gates each have a command and an expected result and live in its gate ledger; the gate before each stage of section 4, and an owner gate, is passed by a recorded verdict or ruling. A verdict comes from a script or from an agent that did not produce the work, and is stored as a record a script can read. |
 | Gate ledger | The table of a slice's gates, gates.md: for each gate its CHECK command, its EXPECT result and its EVIDENCE column. It is written before any code. |
-| Stamp | What the gate-check script writes when a gate is met: the commit, the time and the exit code. Only the script writes a stamp. |
-| EVIDENCE column | The column of the gate ledger that holds each gate's stamp; it is empty until the gate is met. |
+| Stamp | What the gate-check script writes for a gate whose command gave the expected result: the commit, the time and the exit code. Only the script writes a stamp. A gate is met only when it is stamped at a commit in HEAD's history; a gate without a stamp, or stamped at a commit outside that history, is unmet, and a gate stamped at an earlier commit than the one it must certify is unmet for that commit (skills/gates). |
+| EVIDENCE column | The column of the gate ledger that holds one stamp per gate; a gate's entry is empty until gate-check stamps it. |
 | Owner gate | A point where work stops for the owner's approval: the plan of a large piece of work, a design, a release. |
 | Pre-flight check | A go or no-go check before an irreversible action, run by the challenger role in a separate subagent. |
 | Irreversible action | A production deploy, a data migration, a run billed to a paid account, or publishing anything outside the repository. Each repository lists its own. |
@@ -58,7 +60,7 @@ It rests on four assumptions. Where one does not hold, parts of Mandate will not
 | Single source of truth | The one file where a fact is written. Other files cite it by path and do not copy it. |
 | Cold start | Starting a session with no memory of the last one. The cold-start test checks that the read-first files are enough to resume (G1). |
 | Fleet | The repositories one owner runs on Mandate. |
-| Decision record | A numbered, immutable record of one decision: context, options, outcome, consequences. These are architecture decision records (ADRs) in MADR format. |
+| Decision record | A numbered record of one decision: context, options, outcome, consequences. A proposed record, which is what a decision brief is, may be edited until it is accepted or rejected; an accepted record is never edited, and a later record supersedes it. These are architecture decision records (ADRs) in MADR format. |
 | Lesson | A recorded failure with its cost, the rule it produced, and the artefact that now holds the rule. |
 | Archive | Closed work, reviews and evidence (docs/records/) and superseded files (docs/_archive/): the RECORDS layer. Kept, indexed, and not loaded by default. |
 | mandate-check | The lint: the command that checks a repository's required files, budgets and headers against the rules. Its rules have ids such as S1, H9 or ST7; the State rules ST1 to ST7 are not tenets. It runs in CI (HARNESS.md §11). |
@@ -105,7 +107,7 @@ Most tenets attach to a stage of this flow. A repository's profile decides how m
 | G2 | Status and owner items each have a single source of truth | No status section or owner-item section exists in two files | T6 |
 | G3 | The owner sees open items on one page per repository | All open owner items for a repository are in one file, and no other file lists any | T1 |
 | G4 | Shared roles come from one source | No role is defined in two repositories | T8 |
-| G5 | Drift is caught by a script | mandate-check runs in CI in every repository and fails on a seeded defect | T5, T8 |
+| G5 | Drift is caught by a script | In every repository the lint, mandate-check, runs in CI and fails on a seeded defect | T5, T8 |
 | G6 | Adoption loses no rule and breaks no agent | Every rule has a home before its old file is retired | T6 |
 | G7 | Mandate stays within its token and owner-time budgets | Tokens per slice stay under the T7 threshold and owner time under the T1 threshold | T1, T7 |
 
@@ -171,7 +173,7 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 - **T4.2** Before any irreversible action a pre-flight check by the challenger, a separate subagent, MUST return "proceed", from checks it ran itself, and the verdict is recorded.
 - **T4.3** A migration MUST have a tested rollback or a backup before it runs.
 - **T4.4** Agents MUST NOT hold a credential that can spend money without the owner's recorded go-ahead for that run.
-- **T4.5** Secrets, personal data and private paths MUST NOT enter a public artefact, because publication cannot be undone. mandate-check enforces this on every commit.
+- **T4.5** Secrets, personal data and private paths MUST NOT enter a public artefact, because publication cannot be undone. The lint, mandate-check, enforces this on every commit.
 
 **Measured by.** Irreversible actions, as logged by the hook or the deploy provider, without a recorded pre-flight verdict: zero. Secrets or personal data found in public files: zero.
 
@@ -229,7 +231,7 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 - **T8.4** Mandate is versioned. Each repository MUST record the version it follows.
 - **T8.5** A new repository MUST start from the scaffold, the command that creates the required files for its profile.
 
-**Measured by.** mandate-check in CI: green in every repository. Roles defined in more than one place: zero.
+**Measured by.** The lint, mandate-check, in CI: green in every repository. Roles defined in more than one place: zero.
 
 ### T9. Failures change the harness
 
@@ -238,9 +240,9 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 **Why.** Correcting the output alone leaves the next session free to repeat the mistake. Rules written to work around an older model's weaknesses also go on constraining a newer one, so the harness needs pruning as well as additions.
 
 - **T9.1** Every recorded lesson MUST name the artefact it changed.
-- **T9.2** The harness MUST be audited after each model upgrade and at least every six months: instructions, skills and memory. Findings that change a rule the owner made, or the rules of Mandate themselves, go to the owner; the orchestrator decides the rest.
+- **T9.2** The harness MUST be audited after each model upgrade and at least every six months: instructions, skills and memory. Findings that change a rule the owner made, or one of Mandate's own rules, go to the owner; the orchestrator decides the rest.
 - **T9.3** A scheduled duty MUST be enforced by a check that turns red when it is overdue.
-- **T9.4** A harness change SHOULD be tested by re-running a small set of recorded tasks and comparing outcomes and token counts (not yet built).
+- **T9.4** A harness change SHOULD be tested by re-running a small set of recorded runs and comparing outcomes and token counts (not yet built).
 
 **Measured by.** Recurrence of a failure already covered by a lesson: zero. Owner corrections per month: falling. Age of the last audit: within six months.
 
@@ -265,7 +267,7 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 | Conflict | Prevails | Reason |
 | --- | --- | --- |
 | Sharpening an instruction (T2) against the owner's time (T1) | T1 | If a structured interview would cost the owner more time than the work risks, the agent records its assumptions in the brief and proceeds; the owner corrects them at the plan gate. |
-| A stronger review (T3) against the owner's time (T1) | T1 | A new check is added as an agent gate, not as an owner gate, unless it concerns direction or money. |
+| A stronger review (T3) against the owner's time (T1) | T1 | A new check is added as a gate that an agent's verdict passes, not as an owner gate, unless it concerns direction or money. |
 | Launching sooner against a spend or privacy limit (T4) | T4 | Speed is not a tenet and overrides none. |
 | A cheaper model or a thinner brief (T7) against output quality (T3) | T3 | T3.5 applies: the change is reverted if escaped defects rise. |
 | Independent review and seeded defects (T5) against token cost (T7) | T5 | The owner does not read diffs, so an unverified result reaches the owner as fact. |
@@ -276,9 +278,7 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 
 ## 8. Traceability
 
-Every section of HARNESS.md, and every rule, role, skill and check, cites the requirement it implements (for example T5.3). Rules that implement no requirement are removed at the next audit. A requirement with no mechanism is listed as a gap on the roadmap.
-
-Known gaps are listed on the public roadmap.
+Every section of HARNESS.md, and every rule, role, skill and check, cites the requirement it implements (for example T5.3). Rules that implement no requirement are removed at the next audit. A requirement with no mechanism is listed as a known gap on the roadmap, docs/roadmap.md.
 
 ## 9. Change control
 
