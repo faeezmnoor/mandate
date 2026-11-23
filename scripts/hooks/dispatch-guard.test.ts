@@ -1,4 +1,4 @@
-// dispatch-guard.sh (PreToolUse Agent|Task): the prompt cites an existing docs/slices/<..>/brief.md
+// dispatch-guard.sh (PreToolUse Agent|Task): the prompt cites an existing docs/slices/<id>-<slug>/brief.md
 // whose realpath is under cwd or a worktree of its repository, and carries a "Tier: A|B|C" marker.
 import { describe, expect, test } from "bun:test";
 import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
@@ -82,6 +82,9 @@ describe("dispatch-guard", () => {
     expect(r.code).toBe(2);
     expect(r.err).toContain("BLOCKED [dispatch-guard]");
   });
+  // The refusals name the brief by the slice's folder, docs/slices/<id>-<slug>/ (HARNESS.md §7).
+  test("a refusal for a missing brief path names the slice's folder in full", () =>
+    expect(guard(agent("Tier: B\ngo")).err).toContain("prompt cites no docs/slices/<id>-<slug>/brief.md path"));
   // A27: a read-only dispatch with no open slice (cold-start, audits) passes on its first line plus a tier.
   const empty = tmp("dg-ro-");
   const ro = (prompt: string, subagent_type?: string) =>
@@ -125,6 +128,8 @@ describe("dispatch-guard", () => {
     expect(r.code).toBe(2);
     expect(r.err).toContain("BLOCKED [dispatch-guard]");
   });
+  test("read-only: the refusal of a writing role names the slice's brief in full", () =>
+    expect(ro(`${RO}\nTier: B\nRole: builder for 001.`).err).toContain("cite a docs/slices/<id>-<slug>/brief.md"));
   // A session started in the folder above the repositories resolves a relative brief path against each worktree
   // of a repository directly under it, and the refusal names every path it tried.
   test("resolves a relative brief path against the worktrees of repositories directly under cwd", () => {

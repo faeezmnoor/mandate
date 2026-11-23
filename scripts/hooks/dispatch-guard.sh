@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PreToolUse Agent|Task: a dispatch must cite an existing docs/slices/<..>/brief.md (absolute, or
+# PreToolUse Agent|Task: a dispatch must cite an existing docs/slices/<id>-<slug>/brief.md (absolute, or
 # relative to the payload cwd or to a worktree of a repository directly under cwd) as a whole path whose
 # realpath (symlinks and ".." resolved) is under cwd, a worktree of cwd's repository or one of those
 # worktrees, and carry "Tier: A|B|C" at a line start or after a space, "." or ";". Other tools pass through.
@@ -26,7 +26,7 @@ first=${prompt%%$'\n'*}; first=${first%$'\r'}
 if [ "$first" = "Brief: none (read-only)" ]; then
   role=$(jq -r '.tool_input.subagent_type // empty | tostring' <<<"$INPUT")
   grep -Eiq '(^|[^A-Za-z0-9_])(builder|designer|debugger)([^A-Za-z0-9_]|$)' <<<"$prompt"$'\n'"$role" \
-    && die "a 'Brief: none (read-only)' dispatch names the builder, designer or debugger role; cite a docs/slices/<..>/brief.md"
+    && die "a 'Brief: none (read-only)' dispatch names the builder, designer or debugger role; cite a docs/slices/<id>-<slug>/brief.md"
   case $READONLY_TYPES in *" $role "*) exit 0 ;; esac
   grep -Eiq '^Role:[[:space:]]*(reviewer|challenger|qa|search)([^A-Za-z0-9_-]|$)' <<<"$prompt" && exit 0
   die "a 'Brief: none (read-only)' dispatch must be a read-only role: subagent_type search, Explore, claude-code-guide or mandate:search|reviewer|challenger|qa, or a 'Role:' line naming reviewer, challenger, qa or search"
@@ -65,7 +65,7 @@ while IFS= read -r m; do
   done
 done < <(grep -oE "(^|$B)(/$P*/)?($P+/)?docs/slices/$P+/brief\.md($E|\$)" <<<"$prompt")
 [ -n "$found" ] && exit 0
-[ ${#tried[@]} -gt 0 ] || die "prompt cites no docs/slices/<..>/brief.md path"
+[ ${#tried[@]} -gt 0 ] || die "prompt cites no docs/slices/<id>-<slug>/brief.md path"
 # The refusal names every path tried, so it is not cut at die's 300 characters (one line, at most 2000).
 msg="brief not found at ${tried[*]} (or outside cwd and the worktrees of its repositories)"
 printf 'BLOCKED [%s]: %s\n' "$RULE" "${msg:0:2000}" >&2
