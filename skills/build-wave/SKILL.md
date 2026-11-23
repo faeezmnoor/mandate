@@ -1,6 +1,6 @@
 ---
 name: build-wave
-description: "The vertical-slice build recipe under strict test-first development for a feature of three or more tasks or any data-model migration: data model, store or API, screen, component, with a failing test first at every step and one commit per green step. The deliver skill's BUILD stage names it. Use when a builder starts such a feature. Not for a single fix or a bug of unknown cause."
+description: "The build skill for a feature of three or more tasks or any data-model migration, built through its layers under strict test-first development: data model, store or API, screen, component, with a failing test first at every step and one commit per green step. The deliver skill's BUILD stage names it. Use when a builder starts such a feature. Not for a single fix or a bug of unknown cause."
 ---
 # build-wave
 

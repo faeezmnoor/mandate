@@ -1,6 +1,6 @@
 ---
 name: audit-skills
-description: "Audits, read-only, the skills and agents a session can be offered on Mandate: the trigger map, overlapping or over-broad descriptions, dead references to paths, hosts or tools, superseded or unused copies, skills with side effects that the model can start, and the cost of descriptions. Each finding gets an id S01… for approval, and only approved ids are applied. Use for 'audit my setup', 'harness audit' or 'audit the skills', and after a model upgrade. Not for writing a new skill."
+description: "Audits, read-only, the skills and agents a session can be offered in a repository that uses Mandate: the trigger map, overlapping or over-broad descriptions, dead references to paths, hosts or tools, superseded or unused copies, skills with side effects that the model can start, and the cost of descriptions. Each finding gets an id S01… for approval, and only approved ids are applied. Use for 'audit my setup', 'harness audit' or 'audit the skills', and after a model upgrade. Not for writing a new skill."
 ---
 # audit-skills
 
@@ -26,7 +26,7 @@ For the owner's common requests (review this PR, review this slice, ship it, dep
 ## 3. Check each skill and agent
 - Description: says what the skill does and when to use it, with its trigger phrases; at most one "Not for" clause, naming a situation and never another tool; under 600 characters; strict YAML (quoted when it holds `: `).
 - Dead references: every path, host, tool, script and folder it names exists on this machine (`ls`, `test -e`); a path from another machine is dead here.
-- Superseded or duplicated: the same recipe under another name; a project-local copy of a shared role or skill (lint A1 catches prefixed names); a body over 150 lines (A3) or a specialist over 80 (A2).
+- Superseded or duplicated: the same skill under another name; a project-local copy of a shared role or skill (lint A1 catches prefixed names); a body over 150 lines (A3) or a specialist over 80 (A2).
 - Unused: no workflow, skill or agent names it, and its description still loads in every session.
 - Side effects: skills the model may start that push, deploy, spend money or publish, and whether a gate stands in front of them.
 - Review skills that edit code: a review or QA skill that edits code, against "reviewer and qa never fix".

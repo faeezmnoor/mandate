@@ -1,6 +1,6 @@
 ---
 name: design-process
-description: "The shared design process on Mandate: the gated phases from direction to review, the default taste bar as checks, the evidence rules, the mandatory accessibility minimums and the Before/After/Why verdict. Load it before 'design this screen' and before any visual work, mock-up, component or interface review. Not for choosing a project's tokens or brand, which live in its DESIGN.md."
+description: "The shared design process for repositories that use Mandate: the gated phases from direction to review, the default taste bar as checks, the evidence rules, the mandatory accessibility minimums and the Before/After/Why verdict. Load it before 'design this screen' and before any visual work, mock-up, component or interface review. Not for choosing a project's tokens or brand, which live in its DESIGN.md."
 ---
 # design-process
 

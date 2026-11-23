@@ -1,6 +1,6 @@
 ---
 name: deliver
-description: "The single entry point for delivering work in a repository on Mandate: a request goes through INTAKE, PLAN, BUILD, REVIEW, VERIFY, SHIP and CLOSE, with the roster scaled to the profile and the work type, halting at owner gates. At the Minimal profile one session runs every stage itself. Use for 'fix this', 'build this feature', 'ship it', 'deploy' or 'merge', and for any fix, feature, epic, design, incident, content or harness change. Not for a repository whose docs/workflow.md names another entry point."
+description: "The single entry point for delivering work in a repository that uses Mandate: a request goes through INTAKE, PLAN, BUILD, REVIEW, VERIFY, SHIP and CLOSE, with the roster scaled to the profile and the work type, halting at owner gates. At the Minimal profile one session runs every stage itself. Use for 'fix this', 'build this feature', 'ship it', 'deploy' or 'merge', and for any fix, feature, epic, design, incident, content or harness change. Not for a repository whose docs/workflow.md names another entry point."
 ---
 # deliver
 

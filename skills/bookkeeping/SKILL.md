@@ -1,6 +1,6 @@
 ---
 name: bookkeeping
-description: "Runs the records work at INTAKE and CLOSE on Mandate: STATE.md, docs/OWNER-QUEUE.md, docs/roadmap.md, CHANGELOG.md, the inbox drain, the generators, mandate-check, moving the slice folder to the records, removing the worktree and updating the optional issue tracker. Use for 'close the slice', 'update the records' or 'update STATE'; the bookkeeper (tier C) runs it, or the single session at the Minimal profile. Not for writing a handover."
+description: "Runs the records work at INTAKE and CLOSE in a repository that uses Mandate: STATE.md, docs/OWNER-QUEUE.md, docs/roadmap.md, CHANGELOG.md, the inbox drain, the generators, mandate-check, moving the slice folder to the records, removing the worktree and updating the optional issue tracker. Use for 'close the slice', 'update the records' or 'update STATE'; the bookkeeper (tier C) runs it, or the single session at the Minimal profile. Not for writing a handover."
 ---
 # bookkeeping
 

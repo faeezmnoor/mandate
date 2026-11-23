@@ -1,6 +1,6 @@
 ---
 name: review
-description: "Reviews any diff on Mandate, read-only: one review lane per dispatch (correctness; security and privacy; performance and accessibility; design; words), findings scored by severity and confidence, seeded defects, a delete list and one VERDICT line, with a second reviewer confirming each P0 and P1. Use for 'review this PR', 'review this slice' and the REVIEW stage. Not for fixing the findings."
+description: "Reviews any diff in a repository that uses Mandate, read-only: one review lane per dispatch (correctness; security and privacy; performance and accessibility; design; words), findings scored by severity and confidence, seeded defects, a delete list and one VERDICT line, with a second reviewer confirming each P0 and P1. Use for 'review this PR', 'review this slice' and the REVIEW stage. Not for fixing the findings."
 ---
 # review
 

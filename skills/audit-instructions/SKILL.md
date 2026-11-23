@@ -1,6 +1,6 @@
 ---
 name: audit-instructions
-description: "Audits, read-only, the instructions an agent receives in a repository on Mandate: HARNESS.md, the entry files, path-scoped rules, agent and skill bodies, hooks, lessons and the user-level instruction block. It finds collisions, vague or stale rules and present-tense text for machinery that does not exist, gives each finding an id A01… for approval, and applies only approved ids. Use for 'audit my setup', 'harness audit' or 'audit the instructions', and after a model upgrade. Not for a review of a code change."
+description: "Audits, read-only, the instructions an agent receives in a repository that uses Mandate: HARNESS.md, the entry files, path-scoped rules, agent and skill bodies, hooks, lessons and the user-level instruction block. It finds collisions, vague or stale rules and present-tense text for machinery that does not exist, gives each finding an id A01… for approval, and applies only approved ids. Use for 'audit my setup', 'harness audit' or 'audit the instructions', and after a model upgrade. Not for a review of a code change."
 ---
 # audit-instructions
 

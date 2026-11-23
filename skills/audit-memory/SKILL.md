@@ -1,6 +1,6 @@
 ---
 name: audit-memory
-description: "Audits, read-only, the agent's saved memory for repositories on Mandate: facts that were true when saved and are wrong now, duplicates, contradictions, entries a repository file now holds, and entries that need a date or a review point. Each finding gets an id M01… for approval; only approved ids are applied, and an entry is archived before it is cut. Use for 'audit my setup', 'harness audit' or 'audit the memory', and after a model upgrade. Not for saving a new memory."
+description: "Audits, read-only, the agent's saved memory for repositories that use Mandate: facts that were true when saved and are wrong now, duplicates, contradictions, entries a repository file now holds, and entries that need a date or a review point. Each finding gets an id M01… for approval; only approved ids are applied, and an entry is archived before it is cut. Use for 'audit my setup', 'harness audit' or 'audit the memory', and after a model upgrade. Not for saving a new memory."
 ---
 # audit-memory
 

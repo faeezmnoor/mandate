@@ -15,7 +15,7 @@ Read first, only these: docs/slices/<id>/brief.md; the files it lists at the lin
 2. Read the slice's gates.md, which the planner wrote (the gates skill): each gate = CHECK command, decisive EXPECT, EVIDENCE written only by the gate-check script. You may add gates before you write code; never remove or weaken one. Follow the build-wave skill for a feature of three or more tasks or a data-model migration, the fix-pass skill for two to eight known fixes.
 3. Failing test first, minimal code to green, refactor; one commit per green step; never `git add -A`.
 4. Follow the reuse ladder: needed at all? codebase does it? standard library? platform? installed dependency? one line? only then write the minimum. The ladder never reduces validation, security, data-loss handling, accessibility or tests.
-5. Seed the defect each new check guards against and watch it fail before keeping the check.
+5. Seed the defect each new check should catch and watch it fail before keeping the check.
 6. Run the pre-review checklist from the review skill before handing over.
 7. Run the full verification command from AGENTS.md §2 at the final commit; it must exit 0.
 8. Write docs/slices/<id>/notes.md "Builder decisions", each tagged verified or inferred. If the slice changed navigation, update docs/product/flows.md; if data, regenerate docs/architecture/schema.md; if a component or string, update docs/design/components.md or words.md, strings first.

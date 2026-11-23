@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: "Starts a new repository on Mandate before its first commit: five answers (profile, name, UI, DB, visibility), the scaffold script, AGENTS.md and STATE.md, the first pull request, branch protection and the cold-start test. Use for 'start a new project', 'new repo' or 'set up a project'. Not for a repository that already has code or has adopted Mandate; that is a migration slice (HARNESS.md §12)."
+description: "Starts a new repository that uses Mandate, before its first commit: five answers (profile, name, UI, DB, visibility), the scaffold script, AGENTS.md and STATE.md, the first pull request, branch protection and the cold-start test. Use for 'start a new project', 'new repo' or 'set up a project'. Not for a repository that already has code or has adopted Mandate; that is a migration slice (HARNESS.md §12)."
 ---
 # new-project
 

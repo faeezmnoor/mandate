@@ -1,6 +1,6 @@
 ---
 name: improve
-description: "The self-improvement run on Mandate: reads gate fire-rates, recurring findings, fix rounds, tokens per slice, owner minutes, cold-start results, mandate-check findings and version drift across repositories, and proposes changes without applying them. Run it at every epic's CLOSE and when rule ST7 or fleet-check warns; it calls a harness audit when its signals say so. Not for a review of a code change."
+description: "The self-improvement run across the repositories that use Mandate: reads gate fire-rates, recurring findings, fix rounds, tokens per slice, owner minutes, cold-start results, mandate-check findings and version drift across repositories, and proposes changes without applying them. Run it at every epic's CLOSE and when rule ST7 or fleet-check warns; it calls a harness audit when its signals say so. Not for a review of a code change."
 ---
 # improve
 
