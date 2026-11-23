@@ -1,7 +1,7 @@
-<!-- layer: knowledge · status: living · verified: 2026-11-22 -->
+<!-- layer: knowledge · status: living · verified: 2026-11-23 -->
 # Contributing
 
-Mandate's written rules come first and its code second, so most changes are changes of rule, and a change of rule is decided before it is written. Policy: every pull request is reviewed against the rules on this page before it is merged. Not every proposal will be accepted, and the reasons a proposal is likely to be declined are listed below so that you can judge before you spend time on it.
+Mandate's written rules come first and its code second, so most changes are changes of rule, and a change of rule is decided before it is written. Every pull request is reviewed against this page before it is merged, and the last section lists the proposals that will be declined and why, so that you can judge before you spend time on one.
 
 ## Before you start
 
@@ -9,7 +9,7 @@ A typo or a broken link can go straight to a pull request. For anything else, [o
 
 ## How a change is proposed
 
-**A change of rule.** Write a decision record in docs/decisions/ from `docs/decisions/_template.md` (MADR format) with `status: proposed`: the context and the evidence, the options with the trade-offs of each, the outcome you recommend, and its consequences, including what an adopter has to change. Name the tenets and requirements it affects. An accepted record is never edited; a later change supersedes it with a new record. The change itself then lands in HARNESS.md, with the requirement ids at the end of each rule it adds or alters, and in the agents, skills and templates that carry the rule.
+**A change of rule.** Write a decision record in docs/decisions/ from `docs/decisions/_template.md` (MADR format) with `status: proposed`: the context and the evidence, the options with the trade-offs of each, the outcome you recommend, and its consequences, including what an adopter has to change. Name the tenets and requirements it affects. A proposed record may be revised while it is discussed; an accepted record is never edited, and a later change supersedes it with a new record. The change itself then lands in HARNESS.md, with the requirement ids at the end of each rule it adds or alters, and in the agents, skills and templates that carry the rule.
 
 **A new check.** Every rule of mandate-check ships with a committed fixture under `scripts/fixtures/<rule-id>/` on which it must fail (a rule that only warns has fixtures on which it must warn), and a check without one is not merged (HARNESS.md §11). A rule with an exemption also gets a `pass-` fixture that shows the exemption holding and a lookalike that does not get through. Add the rule id to `RULES` in scripts/lib/common.ts, its detail and requirement to scripts/README-lint.md, and rebuild the bundle with `bun run scripts/build-lint-bundle.ts`; CI fails when the committed dist/ differs from a fresh build. Each script and test file stays at most 300 lines, with helpers in scripts/lib/; scripts/size.test.ts checks it.
 
