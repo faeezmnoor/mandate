@@ -1,19 +1,19 @@
 # AGENTS.md — mandate
-<!-- mandate: 0.1.0 · profile: standard · ui: no · db: no · verified: 2026-11-22 -->
+<!-- mandate: 0.1.0 · profile: standard · ui: no · db: no · verified: 2026-11-23 -->
 
 ## 1. What this is
-Mandate is a harness for Claude Code; README.md opens with its full description, which names Claude-only parts that this file may not (HARNESS.md §5).
-FOUNDATIONS.md and HARNESS.md are the text of record; templates/ holds every canonical file an adopting repository starts from; agents/, skills/, hooks/ and scripts/ are the plugin (shared roles, recipes, the lint `mandate-check`, gate-check, generators, scaffold). This is version 0.1.0 (VERSION; CHANGELOG.md lists what it holds).
+Mandate is a harness for Claude Code; README.md opens with its full description.
+FOUNDATIONS.md and HARNESS.md are the text of record; templates/ holds every canonical file an adopting repository starts from; agents/, skills/, hooks/ and scripts/ are the plugin (shared roles and skills, the lint `mandate-check`, gate-check, generators, scaffold). This is version 0.1.0 (VERSION; CHANGELOG.md lists what it holds).
 
 ## 2. Stack and commands
 - Runtime: Bun (TypeScript, no dependencies beyond Bun; guard scripts in bash with jq)
 - Test: `bun test scripts/` · Lint this repo: `bun run scripts/mandate-check.ts .` · Build the lint bundle: `bun run scripts/build-lint-bundle.ts`
-- Full verification (the gate for "done"): `bun test scripts/ && bun run scripts/mandate-check.ts .`
+- Full verification: `bun test scripts/ && bun run scripts/mandate-check.ts .`
 
 ## 3. Read first, in this order (nothing else unless a brief cites it)
 1. STATE.md — what is done, next, blocked
 2. docs/README.md — where every fact lives
-3. The brief of the current slice. Slice folders, reviews and measurements for work on Mandate are kept outside this repository, because they hold private detail (T4.5 over T6; decision 0005); an outside contributor works from an issue and the decision record it cites (CONTRIBUTING.md)
+3. The brief of the current slice, kept outside this repository with the reviews and measurements (decision 0005); an outside contributor works from an issue and the decision record it cites (CONTRIBUTING.md)
 
 ## 4. Boundaries
 - Never: push to main directly (pull requests only, CI green on the exact head) · force-push, reset --hard, rm -rf, `git add -A` · edit an accepted decision record (supersede it) · put a private person's name (credited authors in CREDITS.md excepted), a home path or a private project's name in any file
