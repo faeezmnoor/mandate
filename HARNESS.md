@@ -1,10 +1,10 @@
 # The harness reference
 
-Mandate is a harness for Claude Code: the instructions, subagents, skills, hooks and checks that surround the agent, and the written rules they enforce. It is for one person who directs coding agents across several repositories and does not review their code line by line.
-
-This document is the harness reference: its sections 1 to 12 state the operating rules, and FOUNDATIONS.md states the purpose, the terms (its §2), the goals G1 to G7 and the tenets T1 to T10 that the rules implement. The terms of FOUNDATIONS.md §2 apply. Every rule here is binding unless it says SHOULD or MAY, and it ends with the requirements it implements, as in (T6.1). The rules are written in the present tense, and a rule in the present tense binds as MUST does in FOUNDATIONS.md. The version is in VERSION, and the changes in each release are in CHANGELOG.md.
+This document is the harness reference, the operating rules of Mandate ([README.md](README.md) says what Mandate is). Its sections 1 to 12 state the rules, and FOUNDATIONS.md states the purpose, the terms (its §2), the goals G1 to G7 and the tenets T1 to T10 that the rules implement. The terms of FOUNDATIONS.md §2 apply. Every rule here is binding unless it says SHOULD or MAY, and it ends with the requirements it implements, as in (T6.1). The rules are written in the present tense, and a rule in the present tense binds as MUST does in FOUNDATIONS.md. The version is in VERSION, and the changes in each release are in CHANGELOG.md.
 
 ## 1. Layers
+
+**Scope.** This section governs the three layers a document can belong to, and how each layer is written and read. (T6.2, T7.2)
 
 **Layers.** Every document under docs/, and every root file except README.md and LICENSE, belongs to exactly one layer, which its header declares (section 11). (T6.2, T7.2)
 
@@ -19,6 +19,8 @@ This document is the harness reference: its sections 1 to 12 state the operating
 **Verification dates.** STATE.md states when, and against which commit, it was last verified. Each KNOWLEDGE file carries its verified date, section 11 sets the limits after which mandate-check flags it, and a flagged file stays where it is until someone verifies, updates or archives it. (T6.1, T9.3)
 
 ## 2. Canonical file map
+
+**Scope.** This section governs where each file lives, which profile requires it and how long it may grow. (T8.1, T7.1)
 
 **File map.** File names and locations are fixed by the table below, which is the one statement of each file's layer, profile and budget; other sections refer to it. The Profile column gives the profile from which each file is required (M Minimal, S Standard, F Full) and, for some files, the flag that adds it. Root files are upper case and files under `docs/` lower case. A budget is a maximum line count that mandate-check enforces, and generated files follow section 8. (T6.2, T7.1, T8.1)
 
@@ -63,6 +65,8 @@ This document is the harness reference: its sections 1 to 12 state the operating
 
 ## 3. Profiles
 
+**Scope.** This section governs the three profiles and the files and stages each one carries. (T8.1)
+
 **Profiles.** A repository carries the files and stages of its profile, the stages run in the order of FOUNDATIONS.md §4, and section 10 says how work runs at each profile. (T8.1)
 
 | Profile | Required set | Typical repositories | Requirement |
@@ -74,6 +78,8 @@ This document is the harness reference: its sections 1 to 12 state the operating
 **Declaration.** A project declares its profile and the Mandate version it follows in docs/README.md (Minimal: AGENTS.md). A profile changes only by a decision record. (T8.1, T8.4)
 
 ## 4. Greenfield kickoff order
+
+**Scope.** This section governs the order in which a new repository's files are created, and the scaffold that creates them. (T8.5)
 
 **Order.** A new repository is created in the following order, and a Minimal repository stops after step 3. (T8.5)
 
@@ -93,6 +99,8 @@ This document is the harness reference: its sections 1 to 12 state the operating
 **Reaching the scaffold.** The pointer lines that templates/user-claude-md-snippet.md gives, which the owner places in the user-level instruction file (section 5), route a request to start a new project to the `new-project` skill. The dispatch guard, a shared hook (section 10), refuses agent dispatches in a repository that has no brief, so a session that skipped the skill stops at its first dispatch. (T8.5, T7.2)
 
 ## 5. The entry file
+
+**Scope.** This section governs AGENTS.md, CLAUDE.md and the rule files, which an agent loads when it starts. (T7.1, T8.3)
 
 **AGENTS.md.** AGENTS.md is the only file every agent reads on every start. It has eight numbered sections and a header line (AGENTS.md section 0), in a fixed order, within its budget in section 2. It holds concrete commands and paths, never aspirations. Every rule in it is one line, and its reasoning is linked in docs/lessons.md or a decision record and never copied. Nothing in AGENTS.md depends on a Claude-only feature such as slash commands, hooks or model names. (T6.1, T6.2, T7.1, T8.3)
 
@@ -125,6 +133,8 @@ This document is the harness reference: its sections 1 to 12 state the operating
 **Other runtimes.** AGENTS.md is plain Markdown and stays well under 32 KiB, the most that Codex reads from its instruction files. A repository keeps no `.codex/` folder and no `AGENTS.override.md`, and behaviour under Codex is not verified (FOUNDATIONS.md §1). (T8.3)
 
 ## 6. State and handover
+
+**Scope.** This section governs the files that carry state between sessions: STATE.md, the owner queue, the roadmap, the inbox and the change log. (T6.1, T6.2)
 
 **STATE.md.** STATE.md (section 2) says what is done, what is next and what is blocked. (T6.1, T7.1)
 
@@ -180,6 +190,8 @@ This document is the harness reference: its sections 1 to 12 state the operating
 
 ## 7. Planning documents
 
+**Scope.** This section governs the planning documents: the product brief, the app flows, a slice's files and epics. (T2.1, T7.2)
+
 **Product brief.** A Minimal repository keeps one paragraph in README.md instead of docs/product/brief.md (section 2), whose sections and budgets are: who it is for (20), the job and the promise (20), how it earns its keep (15), non-goals (20), constraints (20), success measures (15), bets in force with decision ids (20), and glossary (30). It changes only by a decision record, whose id is written beside the changed line, and it is not a feature list. (T1.5, T6.2)
 
 **App flows.** docs/product/flows.md (section 2) holds Mermaid diagrams only: a `flowchart` for navigation, one per core job; a `sequenceDiagram` for each flow that crosses a service boundary, such as authentication, payment or upload; a `stateDiagram-v2` for each object lifecycle; and optionally a `journey`. Each diagram has a title, a one-sentence reading and an id (F-NN) that slice specs cite. The file changes in the same pull request as the navigation it describes, and a slice that changes navigation without changing flows.md fails review. (T3.3, T6.2)
@@ -204,6 +216,8 @@ This document is the harness reference: its sections 1 to 12 state the operating
 **Visualisation.** Diagrams are Mermaid only, with no image files. The product brief has none, and the roadmap has none except a `gantt` for a dated commitment. A slice spec draws a flowchart only when navigation changes, and a slice plan cites a sequence or ER fragment from docs/architecture/ instead of redrawing it. A diagram has at most 25 nodes, 8 participants or 12 states. (T8.3, T6.2)
 
 ## 8. Technical documents
+
+**Scope.** This section governs the technical documents: the architecture overview, the generated documents, decision records and runbooks. (T6.2, T1.5)
 
 **Architecture overview.** The sections and budgets of docs/architecture/overview.md (section 2) are: what it is (10); the system context, C4 level 1, as a Mermaid `flowchart` with one sentence per external system (30); the containers, C4 level 2, as a `flowchart` with subgraphs plus a table of container, technology, code location and deploy target (50); two to five key runtime flows as `sequenceDiagram`s citing F-ids (60); the data, in words, linking schema.md (20); cross-cutting concerns: authentication and roles, configuration and secrets handling, errors and logging, observability, jobs and flags (50); environments and the deploy path (30); constraints and debts, each with its issue id and the decision that accepted it (30); and a link to the code map (5). (T6.2, T8.1)
 
@@ -232,6 +246,8 @@ This document is the harness reference: its sections 1 to 12 state the operating
 **No technical requirements document.** A repository keeps no technical requirements document, because each of its parts has a home: the stack and commands in AGENTS.md section 2, the reasons for the stack in docs/decisions/0001-stack.md, the system shape and interfaces in the overview, the schema and authorisation model in schema.md, technical rules in AGENTS.md section 6 linking docs/lessons.md, the design of each feature in its slice plan, and operations in runbooks. (T6.2)
 
 ## 9. Design documents
+
+**Scope.** This section governs DESIGN.md, the documents under docs/design/ and the evidence a design is judged on. (T3.3, T3.4)
 
 **DESIGN.md.** DESIGN.md (section 2) follows Google Labs' DESIGN.md format. Its YAML frontmatter holds the tokens (`colors` with semantic roles, `typography` scales, `spacing`, `rounded`, `shadows`, `motion`, `components`). Its prose follows in the format's order: Overview (the direction, the single impression the product should leave, and what it must never look like), Colors (WCAG AA pairs), Typography, Layout (the grid and the viewports the design is judged at), Elevation and depth, Shapes, Components (names and tokens, with details in docs/design/components.md), Do's and don'ts (each with its decision id), and then iconography, imagery, motion and accessibility. (T3.3, T8.3)
 
@@ -263,6 +279,8 @@ This document is the harness reference: its sections 1 to 12 state the operating
 
 ## 10. Agents and skills
 
+**Scope.** This section governs the shared roles and skills, how work runs at each profile, model tiers, reports, and how the plugin is delivered. (T8.2, T7.3)
+
 ### Roles
 
 **Shared roles.** Nine roles are defined once in the plugin, and the table below lists them. Each dispatch of a role starts a fresh context for one job and returns the role's fixed report. No role leads the others: the orchestrator is the Claude Code session that plans and dispatches (Claude Code's documentation calls it the main conversation), running the deliver skill. (T8.2, T7.4)
@@ -291,7 +309,7 @@ This document is the harness reference: its sections 1 to 12 state the operating
 
 **Shared skills.** The shared skills use the Agent Skills format with strict-YAML frontmatter. Each description says what the skill does and when to use it, with its trigger phrases, and holds at most one "Not for" clause, which names a situation and never another tool. A description stays under 600 characters. A skill's body is at most 150 lines with the rest in references/, and rule A3 warns about a project skill whose body is longer. (T8.2, T7.4)
 
-**The fourteen shared skills.** The shared skills are deliver, bookkeeping, gates, review, design-process, council, build-wave, fix-pass, cold-start, improve, new-project, audit-instructions, audit-skills and audit-memory. A project enables only the skills its profile and work types use. mandate-check runs as a script; a mandate-check skill is not yet built. (T8.2, T7.4)
+**The fourteen shared skills.** The shared skills are deliver, bookkeeping, gates, review, design-process, council, build-wave, fix-pass, cold-start, improve, new-project, audit-instructions, audit-skills and audit-memory. A project enables only the skills its profile and work types use. The lint, mandate-check, runs as a script; a skill for it is not yet built. (T8.2, T7.4)
 
 **Project skills.** A project skill stays local only for the project's own platform or pipeline. A duplicate of a shared skill is deleted rather than kept under another name. A project adds its own rules to a shared skill through a references file at the path docs/workflow.md names, which the shared skill reads. (T8.2, T6.2)
 
@@ -353,9 +371,9 @@ This document is the harness reference: its sections 1 to 12 state the operating
 
 ### Delivery
 
-**Installing the plugin.** Each adopter installs the plugin once, at user scope, from Mandate's repository added as a local plugin marketplace. The plugin consists of `.claude-plugin/plugin.json`, `agents/`, `skills/`, `hooks/hooks.json` and `scripts/`. (T8.2)
+**Installing the plugin.** Each adopter installs the plugin once, at user scope, from Mandate's repository added as a plugin marketplace, either from GitHub or from a local clone. The plugin consists of `.claude-plugin/plugin.json`, `agents/`, `skills/`, `hooks/hooks.json` and `scripts/`. (T8.2)
 
-**Shared hooks.** The plugin ships three shared hooks; each needs jq, refuses without it or past its time limit, and names the rule in every refusal. block-dangerous-git runs before each Bash command and refuses destructive commands such as `git reset --hard` and `rm -rf`. Its script, scripts/hooks/block-dangerous-git.sh, is the authority on the forms it refuses. The dispatch guard runs before each agent dispatch and refuses one without a tier marker such as `Tier: B`, or without the path of an existing brief unless it is a read-only dispatch. A dispatch passes with a tier marker on a line of its own and, as a separate word, the path of an existing docs/slices/<id>/brief.md relative to the session's folder and within it, unless it opens with the read-only line. Its script, scripts/hooks/dispatch-guard.sh, is the authority on the forms it accepts. The Stop hook (state-and-gates-guard) is described in section 11. (T4.1, T5.4, T7.2)
+**Shared hooks.** The plugin ships three shared hooks; each needs jq, refuses without it or past its time limit, and names the rule in every refusal. The first, block-dangerous-git, a Claude Code hook that runs before each Bash command in a session, refuses destructive commands such as `git reset --hard` and `rm -rf`. Its script, scripts/hooks/block-dangerous-git.sh, is the authority on the forms it refuses. The dispatch guard runs before each agent dispatch and refuses one without a tier marker such as `Tier: B`, or without the path of an existing brief unless it is a read-only dispatch. A dispatch passes with a tier marker on a line of its own and, as a separate word, the path of an existing docs/slices/<id>/brief.md relative to the session's folder and within it, unless it opens with the read-only line. Its script, scripts/hooks/dispatch-guard.sh, is the authority on the forms it accepts. The Stop hook (state-and-gates-guard) is described in section 11. (T4.1, T5.4, T7.2)
 
 **Read-only dispatches.** A dispatch whose first line is exactly `Brief: none (read-only)` needs a tier marker and no brief. The dispatch guard refuses it, even with a brief, when the prompt or the subagent type names builder, designer or debugger as a whole word. Otherwise it lets it through for a read-only role, named by a subagent type such as mandate:reviewer or by a prompt line `Role: reviewer`, `Role: challenger`, `Role: qa` or `Role: search`, and it trusts that line as written. Its script, scripts/hooks/dispatch-guard.sh, is the authority on the forms it accepts. (T7.2, T5.2)
 
@@ -367,6 +385,8 @@ This document is the harness reference: its sections 1 to 12 state the operating
 
 ## 11. Hygiene and enforcement
 
+**Scope.** This section governs what mandate-check enforces, the generators, archiving, lessons, measurement, CI wiring, the Stop hook and the harness audits. (T6.2, T9.3)
+
 ### Headers and staleness
 
 **Header line.** Every file under docs/ opens with `<!-- layer: state|knowledge|records · status: living|frozen|record|archived · verified: YYYY-MM-DD -->`. A root file carries the same fields in its first comment, and a generated file adds `generated: <source> @ <commit>`. (T6.2, T6.1)
@@ -377,7 +397,7 @@ This document is the harness reference: its sections 1 to 12 state the operating
 
 **Frozen files.** A change to a frozen file fails mandate-check unless the commit message names a decision id. (T1.5)
 
-**Staleness.** mandate-check applies the limits in the table below. The default branch is the remote's default branch, or HEAD when the repository has no remote; scripts/README-lint.md, at rule ST2, gives the order in which the rule looks for it. (T9.3)
+**Staleness.** The lint, mandate-check, applies the limits in the table below. The default branch is the remote's default branch, or HEAD when the repository has no remote; scripts/README-lint.md, at rule ST2, gives the order in which the rule looks for it. (T9.3)
 
 | File | Limit | Result | Requirement |
 |---|---|---|---|
@@ -387,11 +407,11 @@ This document is the harness reference: its sections 1 to 12 state the operating
 | docs/architecture/overview.md | not read through for 120 days | WARN | T9.3 |
 | runbook | not run for 180 days | WARN | T9.3 |
 
-**Records and superseded files.** Files under docs/records/ and docs/_archive/ are checked for place and hygiene only: the Entry file and Single-source-of-truth groups skip them, while the Hygiene rules and rule S3 still read them. (T7.2)
+**Records and superseded files.** Files under docs/records/ and docs/_archive/ are checked for place and hygiene only: the Entry file group and the Single source of truth group skip them, while the Hygiene rules and rule S3 still read them. (T7.2)
 
 ### mandate-check
 
-**mandate-check.** mandate-check is one command, run from a project root. It reads the profile and version from docs/README.md (Minimal: AGENTS.md), prints each finding with its file, line, rule id (linking to this document) and FAIL or WARN, and exits 1 on any FAIL. (T8.1, T5.4)
+**One command.** The lint, mandate-check, is one command, run from a project root. It reads the profile and version from docs/README.md (Minimal: AGENTS.md), prints each finding with its file, line, rule id (linking to this document) and FAIL or WARN, and exits 1 on any FAIL. (T8.1, T5.4)
 
 **Rule detail.** The detail of each rule (shapes, exemptions, declarations) and the requirement it enforces are in scripts/README-lint.md, beside the code and its fixtures. The list below gives one line per group of rules, and the Hygiene table after it one row per Hygiene rule. (T7.1, T6.2)
 - Structure (S1–S9) checks, over tracked files only, that the files the profile and flags require exist, that no retired path exists, that headers are valid, and that the declared and vendored versions are within one minor version of the plugin. (T8.1, T8.4)
@@ -495,6 +515,8 @@ This document is the harness reference: its sections 1 to 12 state the operating
 **Model check date.** docs/workflow-models.md carries `models-verified: YYYY-MM-DD`, and scripts/fleet-check.ts prints that date and warns when it is more than 90 days old. (T9.3)
 
 ## 12. Migration
+
+**Scope.** This section governs how an existing repository adopts Mandate: the order of repositories, the thirteen-step procedure and its gates. (T6.4)
 
 ### Before a migration
 
