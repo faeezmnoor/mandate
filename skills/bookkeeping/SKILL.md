@@ -12,7 +12,7 @@ This file is the single source of truth for the CLOSE order; every other file po
 The slice's issue, if docs/workflow.md names an issue tracker; roadmap "Now" row; slice folder from templates.
 
 ## At CLOSE (after the slice's pull request merges), in this order
-1. Branch: `git switch -c close/<id> origin/<default>` (CLOSE never pushes to the default branch directly).
+1. Branch: `git switch -c close/<id>-<slug> origin/<default>` (CLOSE never pushes to the default branch directly).
 2. Drain docs/inbox.md first of all edits: each item to a slice, a lesson (docs/lessons.md with its rule), a decision, the owner queue or the archive; it is empty on the CLOSE commit (lint ST6 reads it).
 3. STATE.md: Now, Next, Blocked, Direction, Owner items or the pointer, Measurements. Measurements come from the figures the orchestrator reports at CLOSE (tokens per role, fix rounds, owner minutes); if none were given, write "not recorded". Keep the rows HARNESS.md §6 allows (seven slices; section budget 10 lines); fold older rows into one line that cites the slice notes.
 4. Append one row per role to docs/records/measurements.csv (columns from templates/docs/records/measurements.csv).
