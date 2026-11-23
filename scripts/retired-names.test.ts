@@ -35,7 +35,7 @@ export const RETIRED: { name: string; re: RegExp }[] = [
   { name: j("main ses~sion (now orchestrator)"), re: new RegExp(j("\\bmain ses~sion\\b"), "i") },
   { name: `bare ${La} (now review ${La})`, re: new RegExp(`(?<!review[ -])\\b${La}s?\\b`, "i") },
   { name: "the names table (now the glossary)", re: new RegExp(j("Names used in th~is document")) },
-  { name: `the ${S} as a name for Mandate`, re: new RegExp(`\\bthe ${S}(['’]s)?\\b(?! (profile|and full|files|set|repositories|error|output|input|library|tool))`, "i") },
+  { name: `the ${S} as a name for Mandate`, re: new RegExp(`\\bthe ${S}(['’]s)?\\b(?! (profile|and full|files|set|repositories|error|output|input|library|tool)\\b)`, "i") },
 ];
 
 /** An accepted decision record: under docs/decisions/, frontmatter status accepted. */
@@ -77,6 +77,11 @@ describe("the checker, on samples", () => {
       "MANDATE_GEN_DATE", "rule ST7 warns", "tenet T7", "the roster", "a slice", "the brief", "a gate", "a seeded defect", "the pre-flight check",
       "the single source of truth", "the orchestrator", "one review lane each", "the Standard profile", "standard error", "Tier: B", "model tier A"])
       expect(RETIRED.filter((r) => r.re.test(s)).map((r) => r.name)).toEqual([]);
+  });
+  test("an exempt plain-English phrase does not shield a lookalike that only shares its first letters", () => {
+    const last = RETIRED[RETIRED.length - 1].re;
+    expect([`the ${S} settles it`, `the ${S} filesystem`, `the ${S} tooling`].map((x) => last.test(x))).toEqual([true, true, true]);
+    expect([`the ${S} set`, `the ${S} files`, `the ${S} tool`].map((x) => last.test(x))).toEqual([false, false, false]);
   });
   test("accepted decision records and their index rows are exempt; a proposed record is not", () => {
     const rec = (status: string) => `---\nstatus: ${status}\ndate: 2026-11-22\n---\n# Keep ${ST}.md\n`;
