@@ -7,7 +7,7 @@
 | name | free text | fills every `<project>` placeholder |
 | UI | yes, no | Standard adds DESIGN.md; Full adds docs/product/flows.md and docs/design/ (Minimal adds nothing, HARNESS.md §2) |
 | DB | yes, no | Standard and Full add docs/architecture/schema.md (generated; a header-only placeholder until the first migration) |
-| visibility | public, private | recorded on the docs/README.md declaration line; a public repository needs a LICENSE, and its owner-name and e-mail checks FAIL (the phone check FAILs in every repository) |
+| visibility | public, private | recorded on the docs/README.md declaration line; a public repository needs a LICENSE, and its owner-name check FAILs (the e-mail and phone checks FAIL in every repository; an e-mail address in a pinned record of a private repository is a WARN) |
 
 ## Recommending a profile
 - Minimal: a single-purpose tool or a one-page site; one agent, PR with green CI.
