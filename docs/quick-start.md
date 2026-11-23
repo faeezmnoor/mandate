@@ -77,7 +77,7 @@ created  .github/workflows/ci.yml
 0 FAIL, 1 WARN
 ```
 
-The scaffold never overwrites: a file that already exists is reported as `kept`. Commit the result. In a terminal `git add .` works; inside a Claude Code session the plugin's git hook refuses it, so the files are staged by path, which works in both:
+The scaffold never overwrites: a file that already exists is reported as `kept`. Commit the result. In a terminal `git add .` works; inside a Claude Code session block-dangerous-git, a Claude Code hook that runs before each Bash command in a session, refuses it, so the files are staged by path, which works in both:
 
 ```sh
 cd ../unitconv
@@ -172,7 +172,7 @@ gate-check: G6 met
 gate-check: 6/6 met at 6fa2621
 ```
 
-Each stamp in the EVIDENCE column now holds the commit, the time and the exit code, as in the example's ledger. On a slice/* branch the Stop hook refuses the first attempt to end the session while any EVIDENCE column is empty, unstamped or stamped at a commit that is not an ancestor of HEAD; a second attempt straight after is allowed with a warning, so that a gate that cannot be met does not trap the session. Its other main check is on a close/* branch, which must carry a committed STATE.md change.
+Each stamp in the EVIDENCE column now holds the commit, the time and the exit code, as in the example's ledger. On a slice/* branch the Stop hook refuses the first attempt to end the session while gates.md is missing or any gate is unstamped (its EVIDENCE entry is empty or not in gate-check's stamp form) or stamped at a commit that is not an ancestor of HEAD (of the target repository's HEAD for a `--target` stamp); a second attempt straight after is allowed with a warning, so that a gate that cannot be met does not trap the session. Its other main check is on a close/* branch, which must carry a committed STATE.md change.
 
 **Ship.** Type `ship it`. Before a deploy, migration, paid run or publication, the challenger must return PROCEED.
 

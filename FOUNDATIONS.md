@@ -25,8 +25,8 @@ It rests on four assumptions. Where one does not hold, parts of Mandate will not
 | Harness | Everything around a coding agent that steers it or checks its work: the instructions, subagents, skills, hooks and checks, and the written rules they enforce. Mandate is a harness for Claude Code; it is not an agent runtime. |
 | Harness engineering | The practice of building a harness and changing it whenever an agent fails, so that the failure cannot recur (T9). |
 | Guide | A control that steers the agent before it acts: AGENTS.md, a brief, a role file or a skill file, which a model interprets (inferential), or the scaffold and its templates, which a script writes (computational). "Guide" and "sensor" are the terms of the source credited in CREDITS.md. |
-| Guard | Mandate's word for a control that refuses an action as the agent attempts it: the git hook, the dispatch guard, or a permission deny in a project's .claude/settings.json. Guards are computational. |
-| Sensor | A control that observes the agent's work after it has acted: the Stop hook, mandate-check, a gate or a review. A computational sensor is decided by a script (the Stop hook, mandate-check, gates); an inferential sensor is decided by a model (reviews, the pre-flight check). |
+| Guard | Mandate's word for a control that refuses a single action at the moment the agent attempts it: a command, a dispatch, a tool call, or ending the session. The guards are block-dangerous-git, a Claude Code hook that runs before each Bash command in a session; the dispatch guard, a Claude Code hook that runs before each subagent dispatch; the Stop hook, a Claude Code hook that runs when the session tries to end; and the permission denies in a project's .claude/settings.json. Every guard is computational. |
+| Sensor | A control that inspects what the agent has produced before the work moves on (to review, merge, release or close) and reports a verdict: mandate-check, a gate, a review or the pre-flight check, which inspects the state the work has reached before an irreversible step. A computational sensor is decided by a script (mandate-check, gates); an inferential sensor is decided by a model (reviews, the pre-flight check). |
 | Owner | The person accountable for a product. Decides direction and money, and approves work at the owner gates. An adopter of Mandate is the owner of their own repositories. |
 | Adopter | A person who installs Mandate and brings their repositories onto it. |
 | Maintainer | The person who maintains Mandate. |
@@ -266,7 +266,7 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 | --- | --- | --- |
 | Sharpening an instruction (T2) against the owner's time (T1) | T1 | If a structured interview would cost the owner more time than the work risks, the agent records its assumptions in the brief and proceeds; the owner corrects them at the plan gate. |
 | A stronger review (T3) against the owner's time (T1) | T1 | A new check is added as an agent gate, not as an owner gate, unless it concerns direction or money. |
-| Launching sooner against a spend or privacy guard (T4) | T4 | Speed is not a tenet and overrides none. |
+| Launching sooner against a spend or privacy limit (T4) | T4 | Speed is not a tenet and overrides none. |
 | A cheaper model or a thinner brief (T7) against output quality (T3) | T3 | T3.5 applies: the change is reverted if escaped defects rise. |
 | Independent review and seeded defects (T5) against token cost (T7) | T5 | The owner does not read diffs, so an unverified result reaches the owner as fact. |
 | A brief quoting a rule (T7) against a single source of truth per fact (T6) | T6 | A brief cites by path and line range, and copies a rule only with its source. |

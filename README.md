@@ -25,14 +25,14 @@ Spec Kit gives a repository a spec, a plan and tasks; Kiro writes requirements, 
 
 ## What you get
 
-A guide steers the agent before it acts; a guard refuses an action as the agent attempts it; a sensor observes its work after it has acted. Each is computational when a script decides or inferential when a model decides. "Guide" and "sensor" are the terms of the source credited in CREDITS.md; "guard" is Mandate's word for a control that blocks at the moment of action ([docs/architecture/overview.md](docs/architecture/overview.md#guides-guards-and-sensors)).
+A guide steers the agent before it acts. A guard refuses a single action at the moment the agent attempts it: a command, a dispatch, a tool call, or ending the session; every guard is computational. A sensor inspects what the agent has produced before the work moves on (to review, merge, release or close) and reports a verdict. A guide or a sensor is computational when a script decides and inferential when a model decides. "Guide" and "sensor" are the terms of the source credited in CREDITS.md; "guard" is Mandate's word for the third class ([docs/architecture/overview.md](docs/architecture/overview.md#guides-guards-and-sensors)).
 
 | Part | What it is | Guide, guard or sensor | Where |
 | --- | --- | --- | --- |
 | The rules | Ten ranked tenets split into numbered requirements; operating rules that cite them | Guide, inferential | FOUNDATIONS.md, HARNESS.md |
 | Roles and skills | Nine subagent roles; fourteen skills, such as deliver, review and council | Guide, inferential | agents/, skills/ |
-| Git hook, dispatch guard and permission denies | Refuse destructive git commands, a dispatch without a brief and tier, and each irreversible action a project's settings deny; exceptions in [SECURITY.md](SECURITY.md) | Guard, computational | scripts/hooks/, a project's .claude/settings.json |
-| Stop hook | On a slice branch, refuses ending the session while a gate is unmet (a second attempt passes with a warning) | Sensor, computational | scripts/hooks/ |
+| block-dangerous-git, dispatch guard and permission denies | Refuse destructive git commands (block-dangerous-git, a Claude Code hook that runs before each Bash command in a session), a dispatch without a brief and tier, and each irreversible action a project's settings deny; exceptions in [SECURITY.md](SECURITY.md) | Guard, computational | scripts/hooks/, a project's .claude/settings.json |
+| Stop hook | On a slice branch, refuses ending the session while a gate is unmet (a second attempt passes with a warning) | Guard, computational | scripts/hooks/ |
 | mandate-check | A lint of 52 rules (required files, budgets, stale state, private data), each with fixtures it must fail or warn on ([counts](docs/architecture/overview.md#containers-c4-level-2)) | Sensor, computational | scripts/mandate-check.ts |
 | Gate ledger | gate-check runs each gate's command and stamps its EVIDENCE column; a hand-typed stamp in the right form is not detected | Sensor, computational | scripts/gate-check.ts |
 | Reviews and the pre-flight check | A reviewer that did not build the work, one review lane per dispatch; the challenger before an irreversible action | Sensor, inferential | agents/reviewer.md, agents/challenger.md |
@@ -64,7 +64,7 @@ The rank matters only when two tenets cannot both be met (FOUNDATIONS.md §7). S
 | 1 | Owner intent governs | Your confirmation on the brief's Goal line; decisions queued in docs/OWNER-QUEUE.md (both convention) |
 | 2 | Instructions and significant decisions are examined before they are acted on | The brief's restated goal and assumptions; the council skill (both convention) |
 | 3 | Quality before speed and cost | The definition of done (convention); the full verification command, run by CI (checked) |
-| 4 | No irreversible action on one agent's judgement | The git hook (checked); pre-flight check (convention). The list of irreversible actions in docs/workflow.md is not yet enforced |
+| 4 | No irreversible action on one agent's judgement | block-dangerous-git (checked); pre-flight check (convention). The list of irreversible actions in docs/workflow.md is not yet enforced |
 | 5 | Evidence over assertion | gate-check and the Stop hook (checked); reviewers that did not build, seeded defects, merge after CI on the exact head (convention) |
 | 6 | State lives in the repository | STATE.md's verified line, lint rules ST1, ST2 and O1 (checked) |
 | 7 | Context is a budget | Read-first files within 600 lines, rule B5; a tier on every dispatch, the dispatch guard (checked) |
@@ -123,7 +123,7 @@ The warning is the missing LICENSE. The `new-project` skill runs the same script
 
 - Some requirements have no mechanism yet; [docs/roadmap.md](docs/roadmap.md) lists them.
 - The lint does not parse Mermaid or compare design tokens.
-- The git hook reads the command as typed: flags built at run time and scripts run by path pass ([SECURITY.md](SECURITY.md)).
+- block-dangerous-git reads the command as typed: flags built at run time and scripts run by path pass ([SECURITY.md](SECURITY.md)).
 - Windows is not tested.
 
 ## Read next

@@ -5,7 +5,7 @@
 
 Report a vulnerability privately through GitHub's private vulnerability reporting on this repository: the [Security tab](https://github.com/faeezmnoor/mandate/security), then "Report a vulnerability". Do not open a public issue for it. Include the version from VERSION, the hook or script involved, and a command or input that reproduces the problem. You will get an acknowledgement in the report's thread; no timescale for a fix is promised. Until a release is tagged, reports are taken against the main branch; afterwards, against the latest release.
 
-Examples of what to report: a command that block-dangerous-git should refuse and lets through in a form it claims to cover, a dispatch the dispatch guard should refuse and passes, a way for gate-check to stamp a gate whose command did not meet its expected result, or a secret-shaped value, e-mail address or declared owner name that the hygiene rules should report and do not.
+Examples of what to report: a command that block-dangerous-git, a Claude Code hook that runs before each Bash command in a session, should refuse and lets through in a form it claims to cover, a dispatch the dispatch guard should refuse and passes, a way for gate-check to stamp a gate whose command did not meet its expected result, or a secret-shaped value, e-mail address or declared owner name that the hygiene rules should report and do not.
 
 ## What the hooks protect against
 
@@ -19,7 +19,7 @@ mandate-check adds a second line of defence in CI. Its hygiene rules fail a comm
 
 ## What they do not protect against
 
-- **Commands the git hook cannot read.** Arguments built at run time (`F=--force; git push $F`), command substitutions inside an argument, scripts run by path, text piped into a shell, deletes fed through `git update-ref --stdin`, and code run by an interpreter (`python3 -c`, `node -e` and the like) pass it. A wrapper it does not list is not unwrapped. The full list is in scripts/hooks/README.md.
+- **Commands block-dangerous-git cannot read.** Arguments built at run time (`F=--force; git push $F`), command substitutions inside an argument, scripts run by path, text piped into a shell, deletes fed through `git update-ref --stdin`, and code run by an interpreter (`python3 -c`, `node -e` and the like) pass it. A wrapper it does not list is not unwrapped. The full list is in scripts/hooks/README.md.
 - **A read-only dispatch that is not read-only.** The guard trusts the `Role:` line: a general-purpose agent dispatched with `Role: search` passes without a brief and can still write files.
 - **Anything outside a Claude Code session with the plugin enabled.** Your own terminal, other agent tools and CI are not guarded by the hooks.
 - **Reading files and reaching the network.** The hooks do not sandbox the agent. "Never read .env" in a repository's AGENTS.md is an instruction to the agent, not a control; use Claude Code's permission settings for that.

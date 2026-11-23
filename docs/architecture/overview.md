@@ -112,7 +112,7 @@ Every session starts by reading the read-first chain, which mandate-check limits
 - Secrets: no script reads or needs one. The hygiene rules fail a committed file that holds a home path or a secret-shaped value of a listed format, and a phone number in one of two forms: one national mobile format (01 followed by eight or nine digits, with an optional hyphen or space after the first three digits and before the last four) and the international E.164 form (+ followed by ten to fifteen digits, without spaces). International numbers written with spaces, and every other national format, are not detected. In a public repository they also fail an e-mail address and a name declared under owner-names in docs/workflow.md (no name is checked when that list is empty). A deny-listed term fails only when the check runs with `--deny-list <file>`, which the CI template does not pass.
 
 ### Guides, guards and sensors
-Each control in Mandate acts at one of three moments. A guide steers the agent before it acts. A guard refuses an action as the agent attempts it. A sensor observes the agent's work after it has acted. "Guide" and "sensor" are the terms of the source credited in CREDITS.md; "guard" is Mandate's word for a control that blocks at the moment of action. A control is computational when a script returns the verdict and inferential when a model does.
+Each control in Mandate acts at one of three moments. A guide steers the agent before it acts. A guard refuses a single action at the moment the agent attempts it: a command, a dispatch, a tool call, or ending the session. Every guard is computational. A sensor inspects what the agent has produced before the work moves on (to review, merge, release or close) and reports a verdict. "Guide" and "sensor" are the terms of the source credited in CREDITS.md; "guard" is Mandate's word for the third class. A control is computational when a script returns the verdict and inferential when a model does.
 
 ```mermaid
 flowchart LR
@@ -124,13 +124,13 @@ flowchart LR
     G5[scaffold and templates, computational]
   end
   subgraph GD["Guards, computational: refuse the action as it is attempted"]
-    D1[git hook]
+    D1[block-dangerous-git]
     D2[dispatch guard]
     D3[permission denies in settings]
+    D4[Stop hook]
   end
   A([Agent at work])
   subgraph SC["Computational sensors: a script decides"]
-    S1[Stop hook]
     S2[mandate-check]
     S3[gates, stamped by gate-check]
   end
@@ -140,11 +140,11 @@ flowchart LR
     S6[QA at Verify; the harness audits]
   end
   G --> A
-  A -->|each command or dispatch| GD
+  A -->|each command, dispatch, tool call or stop| GD
   A --> SC
   A --> SI
 ```
-The guides are AGENTS.md with CLAUDE.md, the brief, the role files and the skill files; each is read before the agent acts, and a model interprets them, so they are inferential. The scaffold and its templates are a computational guide: a script writes the files a new repository starts from. The guards are the git hook and the dispatch guard, which run before each Bash command and each dispatch, and the permission denies in a project's .claude/settings.json; each is computational: a script or Claude Code's permission check refuses the action. The sensors observe what the agent did. The Stop hook, mandate-check and the gates are computational: a script returns the verdict. The reviews, the challenger's pre-flight check, QA's runtime checks and the harness audits are inferential: a model returns the verdict.
+The guides are AGENTS.md with CLAUDE.md, the brief, the role files and the skill files; each is read before the agent acts, and a model interprets them, so they are inferential. The scaffold and its templates are a computational guide: a script writes the files a new repository starts from. The guards are block-dangerous-git, a Claude Code hook that runs before each Bash command in a session; the dispatch guard, a Claude Code hook that runs before each subagent dispatch; the Stop hook, a Claude Code hook that runs when the session tries to end; and the permission denies in a project's .claude/settings.json; each is computational: a script or Claude Code's permission check refuses the action. The sensors inspect what the agent has produced before the work moves on. mandate-check and the gates are computational: a script returns the verdict. The reviews, the challenger's pre-flight check, QA's runtime checks and the harness audits are inferential: a model returns the verdict. The pre-flight check inspects the state the work has reached before an irreversible step.
 
 ## Environments and deploy path
 | Environment | URL | Promoted by | Runbook |

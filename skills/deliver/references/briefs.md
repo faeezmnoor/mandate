@@ -3,7 +3,7 @@ Role: builder for <slice>. Tier: <A|B|C> because <reason>. Model: <model>.
 Worktree: <path>. Branch: <name>. Base: <commit>.
 Read first (only these): docs/slices/<id>/brief.md; <file>:<lines> …
 Do: <three to six lines>. Do not: <out of scope>. Stop and report if <condition>.
-Rules: gates first; failing test first; one commit per green; seed a defect per new guard; reuse ladder; pre-review checklist.
+Rules: gates first; failing test first; one commit per green; seed a defect per new check; reuse ladder; pre-review checklist.
 Final gates: full verification exits 0 at the final commit. Never: deploy, push, merge, read secrets, paid services.
 Report in the fixed format, under 300 words.
 

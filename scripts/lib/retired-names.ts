@@ -6,6 +6,7 @@
 // A phrase is written as its words, joined at run time, and a one-word name from two fragments, so that this file
 // holds none of the names it lists. Retired synonyms that are ordinary words cannot be listed: "agent" (a role),
 // "task" (a slice), "user" (the owner), "concern" (a review lane) and a bare "cell" (a stamp).
+// Only file contents are read; a retired name in a file name is not checked.
 
 const S = "stan" + "dard", Ti = "ti" + "er", Ca = "ca" + "st", Pl = "pla" + "nt", La = "la" + "ne";
 /** A phrase's words as a pattern: one space between words (the text is normalised first), an optional plural. */
@@ -41,6 +42,9 @@ export const RETIRED: Row[] = [
   row("3", words("one", "home", "(now single source of truth)"), `\\bone[ -]homes?\\b`, words("one", "home")),
   row("3", words("main", "session", "or", "main", "agent", "session", "(now orchestrator)"), `\\b${words("main", "(agent )?" + "session")}s?\\b`, words("the", "main", "session")),
   row("3", `bare ${La} (now review ${La})`, `(?<!review[ -])\\b${La}s?\\b`, words("one", La, "each")),
+  row("3", words("full-verification", "gate", "(now full verification command)"), `\\bfull[ -]verification gates?\\b`, words("the", "full-verification", "gate")),
+  row("3", words("lead", "agent", "(now orchestrator; Claude Code says main conversation)"), `\\b${ph("lead", "agent")}\\b`, words("the", "lead", "agent")),
+  row("3", words("the", "git", "hook", "(now block-dangerous-git)"), `\\b(the|plugin['’]s) ${ph("git", "hook")}\\b`, words("the", "git", "hook")),
   row("3", words("Names", "used", "in", "this", "document", "(now the glossary)"), `\\b${words("names", "used", "in", "this", "document")}\\b`, words("Names", "used", "in", "this", "document")),
   row("1", `the, this, our or a written ${S}, as a name for Mandate`,
     `\\b(the|this|our|a written) ${S}(['’]?s)?\\b(?! (profile|and full|files|set|repositories|error|output|input|library|tool)\\b)`, `the ${S}'s rules`),

@@ -1,7 +1,7 @@
 # Pre-review checklist (the classes that caused most fix rounds)
 - A check that cannot fail: the assertion holds whether or not the code is right.
 - A check stamped at an earlier commit than the one it certifies.
-- A guard that covers one path and misses a second path to the same result.
+- A check that covers one path and misses a second path to the same result.
 - Behaviour that depends on the real clock, core count or runtime version.
 - A message that states something untrue on a rare path (failure, offline).
 - A switch-off test that never exercises the switched-on branch.

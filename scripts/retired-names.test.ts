@@ -31,6 +31,7 @@ describe("the checker, on samples", () => {
       words("write", "the", "task") + "\n" + words("brief", "first"), words("this", S, "says"), words("our", S, "says"),
       words("a", "written", S), `| ${Sc} check | 0 FAIL |`, words("the", "main", "agent", "session"), words("the", "evidence", "cells"),
       words("units", "of", "work"), words("the", "verification", "commands"),
+      words("a", "full", "verification", "gate"), words("Claude", "Code's", "lead", "agents"), words("the", "plugin's", "git", "hook"),
     ];
     for (const p of probes) expect(hits(p).length).toBeGreaterThan(0);
   });
@@ -41,7 +42,8 @@ describe("the checker, on samples", () => {
     for (const s of ["HARNESS.md §3", "mandate-check", ".mandate/", "<!-- mandate: 0.1.0 · profile: full -->", "Harness: mandate 0.1.0 · Profile: standard",
       "MANDATE_GEN_DATE", "rule ST7 warns", "tenet T7", "the roster", "a slice", "the brief", "a gate", "a seeded defect", "the pre-flight check",
       "the single source of truth", "the orchestrator", "one review lane each", "the review\nlanes", "a list: ...STANDARD", "the Standard profile", "standard error",
-      "Tier: B", "model tier A", "the full verification command", "Full verification commands", "the full\nverification command", "broadcast"])
+      "Tier: B", "model tier A", "the full verification command", "Full verification commands", "the full\nverification command", "broadcast", "the main conversation", "block-dangerous-git",
+      "a git-guardrails hook", "the full verification command gates the merge"])
       expect(fires(s)).toEqual([]);
   });
   test("an exempt plain-English phrase does not shield a lookalike that only shares its first letters", () => {
