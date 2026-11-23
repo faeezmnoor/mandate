@@ -41,6 +41,8 @@ The rules rest on four assumptions. Where one does not hold, parts of Mandate wi
 | Roster | The roles the orchestrator dispatches for a type of work (fix, feature, epic, design, incident, content, harness), listed in skills/deliver/references/roster.md. |
 | Plugin | The shared part of the harness: agents/, skills/, hooks/ and scripts/ of Mandate's repository, installed as a Claude Code plugin. |
 | Slice | One change small enough to plan, build, review and merge in a single pull request, with one brief and one branch, kept in docs/slices/<id>-<slug>/ while it is open. A task here is a step inside a slice (tasks.md); comparable tools call the unit a change or a feature. |
+| Slice branch | A branch named `slice/<id>`, on which a slice is built; `<id>` is the slice's folder name under docs/slices/. The Stop hook checks only slice branches, close branches and a detached HEAD (SECURITY.md). |
+| Close branch | A branch named `close/<id>`, on which a slice's records are closed after its merge. |
 | Wave | One builder building a slice's layers in order (data model, store or API, screen, component), with a failing test first at each layer (skills/build-wave). |
 | Routine change | A slice that a revert undoes, adds no dependency, and changes nothing a user sees. |
 | Brief | The file brief.md that scopes a slice for a subagent. It holds the restated goal and names the exact files and line ranges needed; every dispatch carries it. |
