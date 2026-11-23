@@ -96,7 +96,7 @@ The rank matters only when two tenets cannot both be met (FOUNDATIONS.md §7). S
 | 1 | Owner intent governs | Your confirmation on the brief's Goal line; decisions queued in docs/OWNER-QUEUE.md (both convention) |
 | 2 | Instructions and significant decisions are examined before they are acted on | The brief's restated goal and assumptions; the council skill (both convention) |
 | 3 | Quality before speed and cost | The definition of done (convention); the full verification command, run by CI (checked) |
-| 4 | No irreversible action on one agent's judgement | block-dangerous-git (checked); pre-flight check (convention). The list of irreversible actions in docs/workflow.md is not yet enforced |
+| 4 | No irreversible action on one agent's judgement | block-dangerous-git, and the permission denies that refuse each irreversible action listed in docs/workflow.md (checked); pre-flight check (convention). No check yet proves that every listed action has a deny |
 | 5 | Evidence over assertion | gate-check and the Stop hook (checked); reviewers that did not build, seeded defects, merge after CI on the exact head (convention) |
 | 6 | State lives in the repository | STATE.md's verified line, lint rules ST1, ST2 and O1 (checked) |
 | 7 | Context is a budget | Read-first files within 600 lines, rule B5; a tier on every dispatch, the dispatch guard (checked) |
