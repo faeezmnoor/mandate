@@ -431,7 +431,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 | H1 | an absolute home path | every tracked Markdown file and every tracked file under .github/ and .claude/ | FAIL | T4.5, T10.1 |
 | H2 | a dead relative link | docs/ and the root files | FAIL; WARN under docs/records/ and docs/_archive/ | T6.2 |
 | H3 | a records or archive file without a header | docs/records/ and docs/_archive/ | FAIL | T7.2 |
-| H4 | an e-mail address in a public repository | as H1 | FAIL; WARN in a pinned record of a private repository | T4.5, T10.1 |
+| H4 | an e-mail address in any repository, except one at example.com, one declared under public-emails in docs/workflow.md, or one written after `://` | as H1 | FAIL; WARN in a pinned record of a private repository | T4.5, T10.1 |
 | H5 | a secret-shaped value | as H1 | FAIL | T4.5 |
 | H6 | an owner name in a public repository or a shared plugin file | as H1 | FAIL; WARN where visibility is not declared public | T4.5, T10.1 |
 | H7 | an archive file missing from the archive index | docs/records/ and docs/_archive/ | FAIL | T7.2 |

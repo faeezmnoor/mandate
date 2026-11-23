@@ -51,7 +51,7 @@ This file holds the detail of every rule beside the code and fixtures it describ
 | H1 | no absolute home path | T4.5, T10.1 |
 | H2 | no dead relative link | T6.2 |
 | H3 | records and archive files carry a valid header | T7.2 |
-| H4 | no e-mail address in a public repository | T4.5, T10.1 |
+| H4 | no e-mail address, in any repository (WARN in a pinned record of a private repository) | T4.5, T10.1 |
 | H5 | no secret-shaped value | T4.5 |
 | H6 | no owner name in a public repository or a shared plugin file | T4.5, T10.1 |
 | H7 | archive files indexed once, and every index row exists | T7.2 |
