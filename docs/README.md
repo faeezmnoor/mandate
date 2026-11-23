@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living · verified: 2026-11-22 · budget: 100 lines -->
+<!-- layer: knowledge · status: living · verified: 2026-11-23 · budget: 100 lines -->
 # Documents — mandate
 
 Harness: mandate 0.1.0 · Profile: standard · UI: no · DB: no · Visibility: public · Lint: `bun run scripts/mandate-check.ts .`
@@ -13,7 +13,8 @@ Harness audit (HARNESS.md §11, lint ST7): audit: last 2026-11-22 · next 2027-0
 | Current state, next, blocked | STATE.md |
 | Owner's open items | docs/OWNER-QUEUE.md |
 | Direction and order of work | docs/roadmap.md |
-| What Mandate is for, for whom, glossary | docs/product/brief.md |
+| What Mandate is for, and for whom | docs/product/brief.md |
+| Terms (the one glossary) | FOUNDATIONS.md §2 |
 | How to install and adopt it | README.md; docs/quick-start.md |
 | A worked slice (its own root, declared under `examples:` in docs/workflow.md) | docs/example/ |
 | The requirements every rule implements | FOUNDATIONS.md |
