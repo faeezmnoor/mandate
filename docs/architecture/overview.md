@@ -65,7 +65,7 @@ sequenceDiagram
   K-->>C: STATE.md rewritten
   C->>O: report and any owner item
 ```
-The owner speaks only to the orchestrator, the Claude Code session that plans and dispatches (Claude Code calls it the lead agent). The orchestrator restates each request and waits for the owner's confirmation, then dispatches each subagent in a fresh context with the brief and a model tier. The dispatch guard refuses a dispatch that lacks either, with one exception: a read-only dispatch whose first line is `Brief: none (read-only)` needs only the tier, provided it is for a read-only role (search, reviewer, challenger or QA) and names no builder, designer or debugger. The planner returns the slice's planning files, the builder its commits and a report, each reviewer its findings for one review lane and a verdict, the challenger its go-ahead or refusal before anything irreversible, and the bookkeeper the rewritten STATE.md. Four roles are not drawn: the designer acts at design for screens, QA at Verify at the full profile, the debugger on a failure, and search on lookups. No subagent addresses the owner; anything only the owner can decide goes to docs/OWNER-QUEUE.md as a decision record.
+The owner speaks only to the orchestrator, the Claude Code session that plans and dispatches (Claude Code's documentation calls it the main conversation). The orchestrator restates each request and waits for the owner's confirmation, then dispatches each subagent in a fresh context with the brief and a model tier. The dispatch guard refuses a dispatch that lacks either, with one exception: a read-only dispatch whose first line is `Brief: none (read-only)` needs only the tier, provided it is for a read-only role (search, reviewer, challenger or QA) and names no builder, designer or debugger. The planner returns the slice's planning files, the builder its commits and a report, each reviewer its findings for one review lane and a verdict, the challenger its go-ahead or refusal before anything irreversible, and the bookkeeper the rewritten STATE.md. Four roles are not drawn: the designer acts at design for screens, QA at Verify at the full profile, the debugger on a failure, and search on lookups. No subagent addresses the owner; anything only the owner can decide goes to docs/OWNER-QUEUE.md as a decision record.
 
 ### The life of a slice
 ```mermaid
@@ -73,7 +73,7 @@ stateDiagram-v2
   [*] --> Intake
   Intake --> Plan: owner confirms the goal
   Plan --> Build: questions ruled, gates.md committed
-  Build --> Review: full-verification gate exits 0
+  Build --> Review: full verification command exits 0
   Plan --> Plan: council and owner gate when large
   Review --> Build: BLOCK, fix round (two at most)
   Review --> Verify: APPROVE (full profile)
@@ -82,7 +82,7 @@ stateDiagram-v2
   Ship --> Close: merged after CI passed on the exact head
   Close --> [*]: STATE.md verified
 ```
-A slice moves from intake to plan when the owner confirms the restated goal, to build when every open question is ruled and the gate ledger is committed, to review when the full-verification gate exits 0, and on an APPROVE verdict to verify (the full profile, where QA checks the running behaviour) or straight to ship; a BLOCK returns it to build for a combined fix round (at most two). A large or hard-to-reverse plan goes to a council and then to the owner before build. The orchestrator merges only after CI has passed on the exact head commit of the pull request; the slice then closes, and ends when STATE.md names the merge commit. Each gate's evidence has one named writer:
+A slice moves from intake to plan when the owner confirms the restated goal, to build when every open question is ruled and the gate ledger is committed, to review when the full verification command exits 0, and on an APPROVE verdict to verify (the full profile, where QA checks the running behaviour) or straight to ship; a BLOCK returns it to build for a combined fix round (at most two). A large or hard-to-reverse plan goes to a council and then to the owner before build. The orchestrator merges only after CI has passed on the exact head commit of the pull request; the slice then closes, and ends when STATE.md names the merge commit. Each gate's evidence has one named writer:
 
 | Gate | Evidence | Written by |
 | --- | --- | --- |
@@ -111,20 +111,26 @@ Every session starts by reading the read-first chain, which mandate-check limits
 - Configuration: a repository declares its profile, flags, version and visibility on one line of docs/README.md, and its project facts in docs/workflow.md.
 - Secrets: no script reads or needs one. The hygiene rules fail a committed file that holds a home path or a secret-shaped value of a listed format, and a phone number in one of two forms: one national mobile format (01 followed by eight or nine digits, with an optional hyphen or space after the first three digits and before the last four) and the international E.164 form (+ followed by ten to fifteen digits, without spaces). International numbers written with spaces, and every other national format, are not detected. In a public repository they also fail an e-mail address and a name declared under owner-names in docs/workflow.md (no name is checked when that list is empty). A deny-listed term fails only when the check runs with `--deny-list <file>`, which the CI template does not pass.
 
-### Guides and sensors
-Each part of Mandate either steers the agent before it acts (a guide) or observes its work after it acts (a sensor). A sensor is computational when a script returns the verdict and inferential when a model does.
+### Guides, guards and sensors
+Each control in Mandate acts at one of three moments. A guide steers the agent before it acts. A guard refuses an action as the agent attempts it. A sensor observes the agent's work after it has acted. "Guide" and "sensor" are the terms of the source credited in CREDITS.md; "guard" is Mandate's word for a control that blocks at the moment of action. A control is computational when a script returns the verdict and inferential when a model does.
 
 ```mermaid
 flowchart LR
-  subgraph G["Guides: read before the agent acts"]
+  subgraph G["Guides: steer before the agent acts"]
     G1[AGENTS.md and CLAUDE.md]
     G2[brief.md]
     G3[role files, agents/]
     G4[skill files, skills/]
+    G5[scaffold and templates, computational]
+  end
+  subgraph GD["Guards, computational: refuse the action as it is attempted"]
+    D1[git hook]
+    D2[dispatch guard]
+    D3[permission denies in settings]
   end
   A([Agent at work])
   subgraph SC["Computational sensors: a script decides"]
-    S1[hooks]
+    S1[Stop hook]
     S2[mandate-check]
     S3[gates, stamped by gate-check]
   end
@@ -134,10 +140,11 @@ flowchart LR
     S6[QA at Verify; the harness audits]
   end
   G --> A
+  A -->|each command or dispatch| GD
   A --> SC
   A --> SI
 ```
-The guides are AGENTS.md with CLAUDE.md, the brief, the role files and the skill files; each is read before the agent acts. The sensors observe what it did. The hooks, mandate-check and the gates are computational: a script returns the verdict. The reviews, the challenger's pre-flight check, QA's runtime checks and the harness audits are inferential: a model returns the verdict.
+The guides are AGENTS.md with CLAUDE.md, the brief, the role files and the skill files; each is read before the agent acts, and a model interprets them, so they are inferential. The scaffold and its templates are a computational guide: a script writes the files a new repository starts from. The guards are the git hook and the dispatch guard, which run before each Bash command and each dispatch, and the permission denies in a project's .claude/settings.json; each is computational: a script or Claude Code's permission check refuses the action. The sensors observe what the agent did. The Stop hook, mandate-check and the gates are computational: a script returns the verdict. The reviews, the challenger's pre-flight check, QA's runtime checks and the harness audits are inferential: a model returns the verdict.
 
 ## Environments and deploy path
 | Environment | URL | Promoted by | Runbook |

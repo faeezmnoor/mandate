@@ -31,7 +31,7 @@
 ## 7. How work is done here
 - Profile: full. Workflow declaration: docs/workflow.md (Standard and up).
 - Merge only through a pull request whose CI passed on that exact commit.
-- Done means: the full-verification gate exits 0 at the final commit, and STATE.md is updated.
+- Done means: the full verification command exits 0 at the final commit, and STATE.md is updated.
 
 ## 8. Repo map
 <Top-level folders, one line each; name the busiest files.>

@@ -1,6 +1,6 @@
 # STATE — mandate
 <!-- layer: state · status: living · budget: 80 lines -->
-verified: 2026-11-23 at bba9e05 by the full-verification gate on this tree   <!-- written last; COMMIT is the merge-base with the default branch (HARNESS.md §6), never the branch head -->
+verified: 2026-11-23 at bba9e05 by the full verification command on this tree   <!-- written last; COMMIT is the merge-base with the default branch (HARNESS.md §6), never the branch head -->
 
 ## Now
 - 0.1.0: the rules (FOUNDATIONS.md and HARNESS.md), the Claude Code plugin (nine roles, fourteen skills, three hooks), the lint with its fixtures and bundle, gate-check, the generators, the scaffold, the templates and the public documents (README.md, docs/quick-start.md, the worked example, the architecture overview, CREDITS.md, CONTRIBUTING.md, SECURITY.md). The full verification passes on this tree.

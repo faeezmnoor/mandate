@@ -7,7 +7,7 @@ Mandate is built from open formats and from ideas published by others. This file
 - **Idea only**: Mandate applies the idea in its own words and code.
 - **Adapted**: Mandate follows the source's structure or procedure, written in its own words.
 
-Eleven sources in the second table were compared with the Mandate files that cover the same ground, on 2026-11-22: unlazy, Neal Meyer's skills, EvanFlow, Matt Pocock's skills, impeccable, taste-skill, Emil Kowalski's skills, humanizer, humanizer-stack, Superpowers and Spec Kit (see "How the comparison was made" below). The other sources are articles and posts, a paper, a documentation page and a website, apart from two repositories that were not compared: llm-council and HumanLayer's. No shared text or code was found beyond a few generic lines named below, so no licence notice is reproduced. Licences were read at the source on 2026-11-22. This is a record of attribution, not legal advice.
+Eleven sources in the second table were compared with the Mandate files that cover the same ground, on 2026-11-22: unlazy, Neal Meyer's skills, EvanFlow, Matt Pocock's skills, impeccable, taste-skill, Emil Kowalski's skills, humanizer, humanizer-stack, Superpowers and Spec Kit (see "How the comparison was made" below). The other sources are articles and posts, a paper, a documentation page and a website, apart from two repositories that were not compared: llm-council and HumanLayer's. No shared text or code was found beyond a few generic lines named below, so no licence notice is reproduced. Licences were read at the source on 2026-11-22, and on 2026-11-23 for the two harness-engineering articles. This is a record of attribution, not legal advice.
 
 ## Formats and standards used
 

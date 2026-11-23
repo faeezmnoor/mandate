@@ -42,7 +42,7 @@ Who approves which id is the approval rule in HARNESS.md §11 "Harness audit"; t
 In a build slice, one small commit per finding group. Each applied id gets one ledger line in the slice's notes.md (id → change, `file:line` before → after, or "pointer to <home>"). When a rule lives in several files, keep the home the ruling names and replace the others with a pointer sentence; no rule may end with zero homes. A ruling that cannot be built without loosening a goal stops on that item and is recorded.
 
 ## 7. Verify the files
-- The full-verification gate exits 0; the lint ends at 0 FAIL.
+- The full verification command exits 0; the lint ends at 0 FAIL.
 - For each applied id: the old text is gone (grep), the home holds the rule, every pointer names an existing file.
 - The protected list is intact (the goals G1 to G7 in FOUNDATIONS.md §5 unchanged, every owner ruling unchanged, every lesson id still present).
 

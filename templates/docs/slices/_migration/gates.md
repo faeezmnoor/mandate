@@ -4,7 +4,7 @@
 | Gate | CHECK | EXPECT | EVIDENCE |
 | --- | --- | --- | --- |
 | G1 | `bun .mandate/mandate-check.mjs .` | exit 0 | |
-| G2 | `<the AGENTS.md §2 full-verification gate>` | exit 0 | |
+| G2 | `<the AGENTS.md §2 full verification command>` | exit 0 | |
 <!-- For test runners that print after the summary, read the result anywhere: sh -c "<cmd> 2>&1 | grep -q '^OK'" (never tail -1). -->
 | G3 | `sh -c "test -e AGENTS.md && test -e STATE.md && test -z \"$(git ls-files '*.md' '.github/**' '.claude/**' \| xargs grep -lI -e /Us[e]rs/ -e /ho[m]e/)\""` | exit 0 | |
 | G4 | `sh -c "test -e AGENTS.md && test -z \"$(git ls-files '*.md' '.github/**' '.claude/**' \| xargs grep -lIi <owner-name-pattern-with-a-bracketed-letter>)\""` | exit 0 | |

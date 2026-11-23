@@ -34,7 +34,7 @@ This document is the harness reference: its sections 1 to 12 state the operating
 | docs/README.md | knowledge | S | 100 | the map; living, frozen and records files; Mandate version and profile | T6.2, T8.4 |
 | docs/OWNER-QUEUE.md | state | S | 80 | the one owner page; an optional issue tracker mirrors it | T1.4, T6.2 |
 | docs/roadmap.md | state | S | 30 | now, next, later | T6.2 |
-| docs/workflow.md | knowledge | S | 120 | profile, enabled roles, specialists, viewports, full-verification gate, project-specific stages and gates, the irreversible actions, the references file's path; declarations such as `pinned-records:` and `generated:` (section 11) | T4.1, T8.2 |
+| docs/workflow.md | knowledge | S | 120 | profile, enabled roles, specialists, viewports, full verification command, project-specific stages and gates, the irreversible actions, the references file's path; declarations such as `pinned-records:` and `generated:` (section 11) | T4.1, T8.2 |
 | docs/inbox.md | state | S | — | hook-captured feedback, drained at CLOSE | T9.1 |
 | docs/lessons.md | knowledge | S | — | lessons register | T9.1 |
 | docs/product/brief.md | knowledge | S | 200 | who, job, promise, non-goals, success measure | T1.5, T6.2 |
@@ -100,12 +100,12 @@ This document is the harness reference: its sections 1 to 12 state the operating
 |---|---|---|---|---|
 | 0 | Header comment | 3 | Mandate version, profile, verified date | T8.4 |
 | 1 | What this is | 5 | product, for whom, what is live | T6.1 |
-| 2 | Stack and commands | 15 | runtime, package manager, install, dev, test, typecheck and build commands, the one full-verification gate | T5.4, T6.1 |
+| 2 | Stack and commands | 15 | runtime, package manager, install, dev, test, typecheck and build commands, the one full verification command | T5.4, T6.1 |
 | 3 | Read first, in this order | 8 | STATE.md, docs/README.md (Standard and Full), the current brief; nothing else unless cited | T7.2 |
 | 4 | Boundaries | 15 | never-do list; generated files not to edit; stay inside the brief | T4.1 |
 | 5 | Where facts live | 10 | one line per fact type pointing at its home | T6.2 |
 | 6 | Working rules | 25 | one-line rules that cost something, each linking to its lesson | T9.1 |
-| 7 | How work is done here | 10 | profile; pointer to docs/workflow.md; a pull request with green CI on that commit; done means the full-verification gate exits 0 and STATE.md is updated | T5.5 |
+| 7 | How work is done here | 10 | profile; pointer to docs/workflow.md; a pull request with green CI on that commit; done means the full verification command exits 0 and STATE.md is updated | T5.5 |
 | 8 | Repo map | 15 | top-level folders, one line each | T6.1 |
 
 **Required sections.** AGENTS.md sections 2, 3, 4 and 7 are required at every profile, and a Minimal repository may leave AGENTS.md sections 6 and 8 empty. (T8.1)
@@ -225,7 +225,7 @@ This document is the harness reference: its sections 1 to 12 state the operating
 
 **Decision numbering.** Decision numbers are sequential and never reused, and a withdrawn draft stays as rejected. A superseding decision never edits the text of the one it replaces. Rule K2 of mandate-check flags a decision that has been proposed for more than 30 days, and the decision index in docs/README.md is generated. (T1.5, T6.3)
 
-**Runbooks.** A runbook, docs/runbooks/<operation>.md (section 2), covers one operation. Its sections are: when to use it and when not to; the preconditions, each with its check command and expected output; numbered steps, each one command block followed by the exact expected output; the full-verification gate and its output; the rollback, or the word **irreversible** with what to do instead; and the last run (date, who, outcome), which mandate-check flags after 180 days. (T4.3, T6.3)
+**Runbooks.** A runbook, docs/runbooks/<operation>.md (section 2), covers one operation. Its sections are: when to use it and when not to; the preconditions, each with its check command and expected output; numbered steps, each one command block followed by the exact expected output; the full verification command and its output; the rollback, or the word **irreversible** with what to do instead; and the last run (date, who, outcome), which mandate-check flags after 180 days. (T4.3, T6.3)
 
 **Runbook limits.** A script replaces a runbook that it performs end to end. A runbook holds no secret value, only the place where a secret lives. (T4.5, T6.2)
 
@@ -265,7 +265,7 @@ This document is the harness reference: its sections 1 to 12 state the operating
 
 ### Roles
 
-**Shared roles.** Nine roles are defined once in the plugin, and the table below lists them. Each dispatch of a role starts a fresh context for one job and returns the role's fixed report. No role leads the others: the orchestrator is the Claude Code session that plans and dispatches (Claude Code calls it the lead agent), running the deliver skill. (T8.2, T7.4)
+**Shared roles.** Nine roles are defined once in the plugin, and the table below lists them. Each dispatch of a role starts a fresh context for one job and returns the role's fixed report. No role leads the others: the orchestrator is the Claude Code session that plans and dispatches (Claude Code's documentation calls it the main conversation), running the deliver skill. (T8.2, T7.4)
 
 | Role | Default tier | Does | Never | Requirement |
 |---|---|---|---|---|
@@ -517,9 +517,9 @@ This document is the harness reference: its sections 1 to 12 state the operating
 **The procedure.** The orchestrator runs the following thirteen steps in order. Each step ends with the gate it names, and the next step starts only when that gate passes. A Minimal repository runs steps 2, 3, 4, 9, 10, 12 and 13. (T6.4, T5.4)
 
 1. **Freeze.** The orchestrator confirms that no other slice is open in the repository. A repository with bot commits to its default branch cannot be frozen, so for it step 9 rebases onto the default branch immediately before the pull request and carries any upstream addition to a moved or replaced document into its new home. Gate: the only open slice folder is the migration's. (T6.4)
-2. **Inventory.** The planner writes the disposition table and checks it against the tree; a tracked symbolic link counts as present whatever its target, and a dangling one adds a WARN. The builder then runs the repository's full-verification gates and dependency audit locally, and a failing default branch or an open advisory is fixed in its own slice before the migration continues. Gate: rule M1 passes and the full-verification gate exits 0. (T6.4, T5.1)
+2. **Inventory.** The planner writes the disposition table and checks it against the tree; a tracked symbolic link counts as present whatever its target, and a dangling one adds a WARN. The builder then runs the repository's full verification commands and dependency audit locally, and a failing default branch or an open advisory is fixed in its own slice before the migration continues. Gate: rule M1 passes and the full verification command exits 0. (T6.4, T5.1)
 3. **Rehome rules.** The builder turns every rule that lives only in a handover, CLAUDE.md or a risk register into an AGENTS.md section 6 line with a lesson, before anything is archived. Gate: each rule the disposition table marks for rehoming is found in AGENTS.md section 6 or docs/lessons.md. (T6.4, T9.1)
-4. **Canonical files.** The builder adds the canonical files from templates/, including the .gitkeep files that keep docs/slices/ and docs/records/ in git, and adds the copied `.mandate/` bundle to the project's own lint and format ignore lists so that the full-verification gate does not read it. The builder writes STATE.md from the live code, CI and the issue tracker if there is one, never from a handover. Gate: rule S1 passes. (T8.1, T6.1)
+4. **Canonical files.** The builder adds the canonical files from templates/, including the .gitkeep files that keep docs/slices/ and docs/records/ in git, and adds the copied `.mandate/` bundle to the project's own lint and format ignore lists so that the full verification command does not read it. The builder writes STATE.md from the live code, CI and the issue tracker if there is one, never from a handover. Gate: rule S1 passes. (T8.1, T6.1)
 5. **Moves.** The builder moves plans to slices or records, decisions to MADR records, engineering notes to the architecture overview or runbooks, and design rules to DESIGN.md, whose tokens follow the two phases of section 9. Domain folders stay where they are, with headers, and older archives move under docs/_archive/<yyyy-mm>/. Links in README.md, in docs and in code comments are updated by path only, so that nothing points at a moved file. A move keeps the content word for word apart from the header, redactions and path fixes, and any correction to a moved document is its own slice. Gate: rule H2 reports no dead link and rule M1 passes. (T6.4, T6.2)
 6. **Generators.** The builder runs the generators the repository's flags call for. Gate: each generator's `--check` mode passes. (T6.2)
 7. **Agents and skills.** The builder enables the plugin, deletes duplicates of shared roles and skills, keeps specialists and overrides within the limits of section 10, completes docs/workflow.md, and checks that no agent or skill file points at a missing path. Gate: rules A1 to A3 report nothing. (T8.2)
@@ -534,7 +534,7 @@ This document is the harness reference: its sections 1 to 12 state the operating
 
 **Migration gate ledger.** Every migration's gate ledger includes the following gates, whose commands are in templates/docs/slices/_migration/gates.md. (T5.4)
 - mandate-check exits 0. (T8.1)
-- The full-verification gate of AGENTS.md section 2 exits 0. (T5.4)
+- The full verification command of AGENTS.md section 2 exits 0. (T5.4)
 - The committed files hold no personal name, no home path and no secret value, and each grep gate first asserts with `test -e` that every file it scans exists, because `! grep` passes on a missing file. (T4.5, T5.3)
 - The project's build command exits 0 where it can run locally; otherwise CI's build job is the gate. (T5.4)
 

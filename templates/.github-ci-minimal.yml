@@ -1,6 +1,6 @@
 # CI template for every profile, copied by the scaffold to .github/workflows/ci.yml. Required checks on main: build, mandate-check.
 # build and lint-report are placeholders: replace their steps with your stack's install, build and lint. Until then build
-# runs the full-verification gate declared in AGENTS.md section 2, or passes with a notice while none is declared.
+# runs the full verification command declared in AGENTS.md section 2, or passes with a notice while none is declared.
 name: ci
 on:
   pull_request:
@@ -12,13 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # the full-verification gate may run mandate-check, which reads history
+          fetch-depth: 0  # the full verification command may run mandate-check, which reads history
       - uses: oven-sh/setup-bun@v2
       - name: Full verification (AGENTS.md section 2)
         run: |
           cmd=$(sed -n 's/^- Full verification[^`]*`\([^`]*\)`.*/\1/p' AGENTS.md | head -1)
           case "$cmd" in
-            ""|"<"*) echo "::notice title=build::no full-verification gate is declared in AGENTS.md section 2 yet; replace this job with your build"; exit 0 ;;
+            ""|"<"*) echo "::notice title=build::no full verification command is declared in AGENTS.md section 2 yet; replace this job with your build"; exit 0 ;;
           esac
           echo "running: $cmd"
           bash -c "$cmd"

@@ -11,7 +11,7 @@ Profile: standard. The generic contract (stages, roles, review, gates, model tie
 - specialists: [release-qa, builder]
 
 ## Project facts shared agents read
-- Full-verification gate: `<cmd>`  · Runtime checks: <Playwright | Maestro | …>  · Viewports: <360×800, 1440×900>
+- Full verification command: `<cmd>`  · Runtime checks: <Playwright | Maestro | …>  · Viewports: <360×800, 1440×900>
 - Navigation paths (changes require flows.md): `src/app/**`
 - User-facing string paths (literals must resolve to words.md): `src/**/*.tsx`
 - References file for shared skills: docs/workflow-references.md

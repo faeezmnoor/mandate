@@ -8,6 +8,6 @@ Implements: T5.3 (FOUNDATIONS.md).
 
 Each fix: its own task id in tasks.md, its own failing test (or rendered evidence for a visual fix), its own commit with the task id in the message, independently revertable. Never bundle two fixes in one commit.
 
-Order fixes by risk, lowest first. After each: the affected tests. At the end: the full-verification gate exits 0.
+Order fixes by risk, lowest first. After each: the affected tests. At the end: the full verification command exits 0.
 
 A fix that grows beyond one task becomes its own slice; stop and report.

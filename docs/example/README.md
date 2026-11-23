@@ -26,7 +26,7 @@ You:          yes, those four units
 
 ## The files, in the order the work touched them
 
-**Scaffold and entry files.** [README.md](unitconv/README.md), [AGENTS.md](unitconv/AGENTS.md) and [docs/workflow.md](unitconv/docs/workflow.md) were filled from the templates: AGENTS.md section 2 names the one full-verification gate, `bun test && bun .mandate/mandate-check.mjs .`; docs/workflow.md declares that the repository has no irreversible actions and no owner names. [Decision 0001](unitconv/docs/decisions/0001-stack.md) records the stack, with Node.js and an npm test framework as the option not taken.
+**Scaffold and entry files.** [README.md](unitconv/README.md), [AGENTS.md](unitconv/AGENTS.md) and [docs/workflow.md](unitconv/docs/workflow.md) were filled from the templates: AGENTS.md section 2 names the one full verification command, `bun test && bun .mandate/mandate-check.mjs .`; docs/workflow.md declares that the repository has no irreversible actions and no owner names. [Decision 0001](unitconv/docs/decisions/0001-stack.md) records the stack, with Node.js and an npm test framework as the option not taken.
 
 **Intake.** The top section of the [brief](unitconv/docs/records/slices/001-add-length-units/brief.md) is the orchestrator's: tier B with its reason, the goal restated, two assumptions (one verified against the definition of the international yard), scope, a stop condition and four checkable conditions for done.
 
@@ -42,7 +42,7 @@ You:          yes, those four units
 
 **Gates stamped.** gate-check ran all six gates at the slice's last commit before the stamps were committed, 9b4652a ("001 gates: G6 reads the round-2 review record"), and wrote each stamp in the EVIDENCE column as the commit, the time and the exit code; G3 expects exit 1 with the approved error message.
 
-**Ship and close.** The repository has no remote, so the pull request and its CI run were replaced by a local squash merge after the full-verification gate passed (docs/quick-start.md, Ship, without a remote). The close then ran on its own branch: the slice folder moved to docs/records/slices/, [STATE.md](unitconv/STATE.md) gained the merged change under Now and a verified line naming the merge commit, and the [roadmap](unitconv/docs/roadmap.md), [change log](unitconv/CHANGELOG.md) and [measurements](unitconv/docs/records/measurements.csv) were updated. Token counts were not recorded, and the files say so.
+**Ship and close.** The repository has no remote, so the pull request and its CI run were replaced by a local squash merge after the full verification command passed (docs/quick-start.md, Ship, without a remote). The close then ran on its own branch: the slice folder moved to docs/records/slices/, [STATE.md](unitconv/STATE.md) gained the merged change under Now and a verified line naming the merge commit, and the [roadmap](unitconv/docs/roadmap.md), [change log](unitconv/CHANGELOG.md) and [measurements](unitconv/docs/records/measurements.csv) were updated. Token counts were not recorded, and the files say so.
 
 ## What to compare with your own first slice
 

@@ -22,7 +22,7 @@ function numbered(text: string) {
   return out;
 }
 
-/** Entry file group, HARNESS.md §5 and §11: E1 headings, E2 non-empty sections, E3 Claude-only terms, E4 CLAUDE.md, E5 nested files, E6 one full-verification gate. */
+/** Entry file group, HARNESS.md §5 and §11: E1 headings, E2 non-empty sections, E3 Claude-only terms, E4 CLAUDE.md, E5 nested files, E6 one full verification command. */
 export function entry(p: Project) {
   if (p.exists("AGENTS.md")) {
     const text = p.read("AGENTS.md"), secs = numbered(text);

@@ -8,7 +8,7 @@ Implements: T1.1, T1.3, T2.1, T3.2, T4.2, T5.2, T5.5 (FOUNDATIONS.md).
 
 Precedence on disagreement: the precedence sentence in HARNESS.md §10.
 
-Read docs/workflow.md first: profile, enabled roles, specialists, viewports, full-verification gate, project gates, references path. Then STATE.md. Never read a whole plan to brief an agent.
+Read docs/workflow.md first: profile, enabled roles, specialists, viewports, full verification command, project gates, references path. Then STATE.md. Never read a whole plan to brief an agent.
 
 ## Stages
 1. **INTAKE.** Work type (fix | feature | epic | design | incident | content | harness), and the model tier the work needs (tier A work, HARNESS.md §10): you assign it here, by the risk classes of T7.3, with a reason; the planner may propose raising it and never lowers it. Bookkeeper creates the slice folder, and the slice's issue if docs/workflow.md names an issue tracker. Restate the goal and write it, with the assumptions, the scope (in and out) and the definition of done, as the opening section of brief.md, under its Tier line, before you dispatch the planner. Minimal profile (no slice folder): do this yourself, and put the same four items and the tier at the top of the pull request description. The owner confirms the goal and definition of done before PLAN, and you record the reply on the Goal line (Minimal: in the pull request description), except for a routine change (a revert undoes it, no new dependency, nothing a user sees). A new feature, an epic or anything hard to reverse gets a structured interview: one question at a time, each with a recommended answer.

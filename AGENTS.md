@@ -36,7 +36,7 @@ FOUNDATIONS.md and HARNESS.md are the text of record; templates/ holds every can
 ## 7. How work is done here
 - Profile: standard. Workflow declaration: docs/workflow.md.
 - Merge only through a pull request whose CI passed on that exact commit; squash merge.
-- Done means: the full-verification gate exits 0 at the final commit, and STATE.md is updated.
+- Done means: the full verification command exits 0 at the final commit, and STATE.md is updated.
 
 ## 8. Repo map
 - FOUNDATIONS.md, HARNESS.md, VERSION, CHANGELOG.md, LICENSE, CREDITS.md, CONTRIBUTING.md, SECURITY.md · templates/ (canonical files) · agents/ skills/ hooks/ .claude-plugin/ (the plugin) · scripts/ (lint, guard scripts, gate-check, generators, scaffold; scripts/lib/ helpers; scripts/fixtures/ failing and passing fixtures) · dist/ (the vendorable lint bundle) · docs/ (state, decisions, models table; docs/example/unitconv, a worked example that is its own root under `examples:` in docs/workflow.md) · .github/workflows/ci.yml

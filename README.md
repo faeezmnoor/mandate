@@ -25,17 +25,18 @@ Spec Kit gives a repository a spec, a plan and tasks; Kiro writes requirements, 
 
 ## What you get
 
-A guide steers the agent before it acts; a sensor observes its work after it acts, and is computational when a script decides or inferential when a model decides ([docs/architecture/overview.md](docs/architecture/overview.md#guides-and-sensors)).
+A guide steers the agent before it acts; a guard refuses an action as the agent attempts it; a sensor observes its work after it has acted. Each is computational when a script decides or inferential when a model decides. "Guide" and "sensor" are the terms of the source credited in CREDITS.md; "guard" is Mandate's word for a control that blocks at the moment of action ([docs/architecture/overview.md](docs/architecture/overview.md#guides-guards-and-sensors)).
 
-| Part | What it is | Guide or sensor | Where |
+| Part | What it is | Guide, guard or sensor | Where |
 | --- | --- | --- | --- |
-| The rules | Ten ranked tenets split into numbered requirements; operating rules that cite them | Guide | FOUNDATIONS.md, HARNESS.md |
-| Roles and skills | Nine subagent roles; fourteen skills, such as deliver, review and council | Guide | agents/, skills/ |
-| Hooks | Refuse destructive git commands, a dispatch without a brief and tier, and, on a slice branch, ending the session while a gate is unmet (a second attempt passes with a warning); exceptions in [SECURITY.md](SECURITY.md) | Sensor, computational | scripts/hooks/ |
+| The rules | Ten ranked tenets split into numbered requirements; operating rules that cite them | Guide, inferential | FOUNDATIONS.md, HARNESS.md |
+| Roles and skills | Nine subagent roles; fourteen skills, such as deliver, review and council | Guide, inferential | agents/, skills/ |
+| Git hook, dispatch guard and permission denies | Refuse destructive git commands, a dispatch without a brief and tier, and each irreversible action a project's settings deny; exceptions in [SECURITY.md](SECURITY.md) | Guard, computational | scripts/hooks/, a project's .claude/settings.json |
+| Stop hook | On a slice branch, refuses ending the session while a gate is unmet (a second attempt passes with a warning) | Sensor, computational | scripts/hooks/ |
 | mandate-check | A lint of 52 rules (required files, budgets, stale state, private data), each with fixtures it must fail or warn on ([counts](docs/architecture/overview.md#containers-c4-level-2)) | Sensor, computational | scripts/mandate-check.ts |
 | Gate ledger | gate-check runs each gate's command and stamps its EVIDENCE column; a hand-typed stamp in the right form is not detected | Sensor, computational | scripts/gate-check.ts |
 | Reviews and the pre-flight check | A reviewer that did not build the work, one review lane per dispatch; the challenger before an irreversible action | Sensor, inferential | agents/reviewer.md, agents/challenger.md |
-| Scaffold and templates | Creates a profile's files, the guides a new repository starts from; copies the lint into `.mandate/`; adds a CI workflow | Guide | scripts/scaffold.ts, templates/ |
+| Scaffold and templates | Creates a profile's files, the guides a new repository starts from; copies the lint into `.mandate/`; adds a CI workflow | Guide, computational | scripts/scaffold.ts, templates/ |
 
 ## How work flows
 
@@ -44,7 +45,7 @@ flowchart LR
   O([Owner]) -->|request| I[Intake: orchestrator restates goal and done]
   I -->|owner confirms| P[Plan: planner writes brief, spec, plan, gates.md]
   P -->|council and owner gate when large or hard to reverse| B[Build: builder, tests first]
-  B -->|full-verification gate exits 0| R[Review: one reviewer per review lane]
+  B -->|full verification command exits 0| R[Review: one reviewer per review lane]
   R -->|BLOCK: fix round, two at most| B
   R -->|APPROVE| V[Verify: QA checks behaviour, full profile only]
   V --> S[Ship: merge after CI passes on the exact head]
@@ -52,7 +53,7 @@ flowchart LR
   S -.->|before any irreversible action| X[Pre-flight check returns PROCEED]
 ```
 
-The orchestrator is your own Claude Code session (Claude Code calls it the lead agent); each other role is a subagent in a fresh context. You confirm each restated goal, answer the decisions queued in docs/OWNER-QUEUE.md and approve releases.
+The orchestrator is your own Claude Code session (Claude Code's documentation calls it the main conversation); each other role is a subagent in a fresh context. You confirm each restated goal, answer the decisions queued in docs/OWNER-QUEUE.md and approve releases.
 
 ## The ten tenets
 
@@ -62,7 +63,7 @@ The rank matters only when two tenets cannot both be met (FOUNDATIONS.md §7). S
 | --- | --- | --- |
 | 1 | Owner intent governs | Your confirmation on the brief's Goal line; decisions queued in docs/OWNER-QUEUE.md (both convention) |
 | 2 | Instructions and significant decisions are examined before they are acted on | The brief's restated goal and assumptions; the council skill (both convention) |
-| 3 | Quality before speed and cost | The definition of done (convention); the full-verification gate, run by CI (checked) |
+| 3 | Quality before speed and cost | The definition of done (convention); the full verification command, run by CI (checked) |
 | 4 | No irreversible action on one agent's judgement | The git hook (checked); pre-flight check (convention). The list of irreversible actions in docs/workflow.md is not yet enforced |
 | 5 | Evidence over assertion | gate-check and the Stop hook (checked); reviewers that did not build, seeded defects, merge after CI on the exact head (convention) |
 | 6 | State lives in the repository | STATE.md's verified line, lint rules ST1, ST2 and O1 (checked) |

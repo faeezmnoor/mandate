@@ -29,7 +29,7 @@ This file holds the detail of every rule beside the code and fixtures it describ
 | E3 | no Claude-only term in AGENTS.md | T8.3 |
 | E4 | CLAUDE.md starts with @AGENTS.md | T6.2, T8.3 |
 | E5 | nested AGENTS.md only in a package folder, within 40 lines | T6.2, T7.1 |
-| E6 | AGENTS.md §2 holds one full-verification gate | T5.4 |
+| E6 | AGENTS.md §2 holds one full verification command | T5.4 |
 | ST1 | the STATE.md verified line parses | T6.1, T5.1 |
 | ST2 | the verified commit exists and is within 20 commits of the default branch, which the rule looks for in this order: origin/main, backup/main, the target of a remote HEAD; HEAD when none exists | T6.1, T5.1 |
 | ST3 | the verified date is within 14 days of HEAD | T6.1, T9.3 |

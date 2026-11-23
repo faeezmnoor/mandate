@@ -24,25 +24,26 @@ It rests on four assumptions. Where one does not hold, parts of Mandate will not
 | --- | --- |
 | Harness | Everything around a coding agent that steers it or checks its work: the instructions, subagents, skills, hooks and checks, and the written rules they enforce. Mandate is a harness for Claude Code; it is not an agent runtime. |
 | Harness engineering | The practice of building a harness and changing it whenever an agent fails, so that the failure cannot recur (T9). |
-| Guide | A part of the harness that steers the agent before it acts: AGENTS.md, a brief, a role file or a skill file. |
-| Sensor | A part of the harness that observes the agent's work after it acts: a hook, mandate-check, a gate or a review. A computational sensor is decided by a script; an inferential sensor is decided by a model. |
+| Guide | A control that steers the agent before it acts: AGENTS.md, a brief, a role file or a skill file, which a model interprets (inferential), or the scaffold and its templates, which a script writes (computational). "Guide" and "sensor" are the terms of the source credited in CREDITS.md. |
+| Guard | Mandate's word for a control that refuses an action as the agent attempts it: the git hook, the dispatch guard, or a permission deny in a project's .claude/settings.json. Guards are computational. |
+| Sensor | A control that observes the agent's work after it has acted: the Stop hook, mandate-check, a gate or a review. A computational sensor is decided by a script (the Stop hook, mandate-check, gates); an inferential sensor is decided by a model (reviews, the pre-flight check). |
 | Owner | The person accountable for a product. Decides direction and money, and approves work at the owner gates. An adopter of Mandate is the owner of their own repositories. |
 | Adopter | A person who installs Mandate and brings their repositories onto it. |
 | Maintainer | The person who maintains Mandate. |
 | Direction | Scope, priorities, target users, pricing, and anything published in the owner's name. |
 | Request | What the owner asks for, before the orchestrator restates it in a brief. |
-| Orchestrator | The Claude Code session that plans and dispatches; Claude Code calls it the lead agent. Decides everything not reserved to the owner, and merges once the gates have passed. |
+| Orchestrator | The Claude Code session that plans and dispatches; Claude Code's documentation calls it the main conversation. Decides everything not reserved to the owner, and merges once the gates have passed. |
 | Subagent | A role run in its own context: an agent started fresh for one job (plan, build, review, pre-flight check, bookkeeping), named by its role (planner, builder, reviewer, challenger, qa, designer, debugger, bookkeeper, search) and returning a report in a fixed format. |
 | Roster | The roles the orchestrator dispatches for a type of work (fix, feature, epic, design, incident, content, harness), listed in skills/deliver/references/roster.md. |
 | Plugin | The shared part of the harness: agents/, skills/, hooks/ and scripts/ of Mandate's repository, installed as a Claude Code plugin. |
-| Slice | One change small enough to plan, build, review and merge in a single pull request, with one brief and one branch, kept in docs/slices/<id>-<slug>/ while it is open. Other tools call this a task or a change. |
-| Wave | A group of slices built in parallel, each by its own builder on its own branch. |
+| Slice | One change small enough to plan, build, review and merge in a single pull request, with one brief and one branch, kept in docs/slices/<id>-<slug>/ while it is open. A task here is a step inside a slice (tasks.md); comparable tools call the unit a change or a feature. |
+| Wave | One builder building a slice's layers in order (data model, store or API, screen, component), with a failing test first at each layer (skills/build-wave). |
 | Routine change | A slice that a revert undoes, adds no dependency, and changes nothing a user sees. |
 | Brief | The file brief.md that scopes a slice for a subagent. It holds the restated goal and names the exact files and line ranges needed; every dispatch carries it. |
 | Structured interview | Questions put one at a time, each with a recommended answer, until the goal, assumptions, scope and definition of done are written down. |
 | Decision brief | One decision put to the owner: context, options, the trade-offs of each, a recommendation, and what happens if no answer comes. |
 | Owner item | Anything only the owner can do or decide. All open owner items for a repository are listed in one file. |
-| Gate | A check with a command and an expected result that must pass before work moves to the next stage. Its verdict comes from a script or from an agent that did not produce the work, and is stored as a record a script can read. |
+| Gate | A check that must pass before work moves on. A slice's gates each have a command and an expected result and live in its gate ledger; a stage gate or an owner gate is passed by a recorded verdict or ruling. A verdict comes from a script or from an agent that did not produce the work, and is stored as a record a script can read. |
 | Gate ledger | The table of a slice's gates, gates.md: for each gate its CHECK command, its EXPECT result and its EVIDENCE column. It is written before any code. |
 | Stamp | What the gate-check script writes when a gate is met: the commit, the time and the exit code. Only the script writes a stamp. |
 | EVIDENCE column | The column of the gate ledger that holds each gate's stamp; it is empty until the gate is met. |
@@ -88,7 +89,7 @@ Most tenets attach to a stage of this flow. A repository's profile decides how m
 | --- | --- | --- | --- |
 | Intake | Orchestrator, with the owner | The restated goal and definition of done | Owner confirms, except for a routine change (T1.1, T2.1) |
 | Plan | Planner subagent | Spec, plan, brief | For large or hard-to-reverse work: council, then owner gate (T2.3) |
-| Build | Builder subagent, one per branch | Code and tests | The repository's full-verification gate passes |
+| Build | Builder subagent, one per branch | Code and tests | The repository's full verification command passes |
 | Review | Reviewer subagents, one review lane each | Findings and a verdict | Independent verdict; the reviewer's seeded defects are caught (T5) |
 | Verify | QA subagent | Behaviour checked against the definition of done | Rendered or runtime evidence |
 | Ship | Orchestrator | The merge; the release | CI green on the exact commit; pre-flight check before anything irreversible (T4); owner gate for a release |
