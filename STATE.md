@@ -1,9 +1,9 @@
 # STATE — mandate
 <!-- layer: state · status: living · budget: 80 lines -->
-verified: 2026-11-22 at 5040baa by the full-verification gate on this tree   <!-- written last; COMMIT is the merge-base with the default branch (HARNESS.md §6), never the branch head -->
+verified: 2026-11-23 at bba9e05 by the full-verification gate on this tree   <!-- written last; COMMIT is the merge-base with the default branch (HARNESS.md §6), never the branch head -->
 
 ## Now
-- 0.1.0: the standard's text (FOUNDATIONS.md and HARNESS.md), the Claude Code plugin (nine roles, fourteen skills, three hooks), the lint with its fixtures and bundle, gate-check, the generators, the scaffold, the templates and the public documents (README.md, docs/quick-start.md, the worked example, the architecture overview, CREDITS.md, CONTRIBUTING.md, SECURITY.md). The full verification passes on this tree.
+- 0.1.0: the rules (FOUNDATIONS.md and HARNESS.md), the Claude Code plugin (nine roles, fourteen skills, three hooks), the lint with its fixtures and bundle, gate-check, the generators, the scaffold, the templates and the public documents (README.md, docs/quick-start.md, the worked example, the architecture overview, CREDITS.md, CONTRIBUTING.md, SECURITY.md). The full verification passes on this tree.
 - Known gaps: the requirements without a full mechanism are listed in docs/roadmap.md, "Known gaps".
 
 ## Next
@@ -13,7 +13,8 @@ verified: 2026-11-22 at 5040baa by the full-verification gate on this tree   <!-
 - nothing
 
 ## Direction in force
-- FOUNDATIONS.md is section 1 of the standard and changes only by decision (decision 0002; FOUNDATIONS.md §9); version 0.5.1 names HARNESS.md in its section references (decision 0006).
+- FOUNDATIONS.md changes only by decision (decision 0002; FOUNDATIONS.md §9); version 0.6.0 names HARNESS.md in its section references (decisions 0006, 0007).
+- Mandate is described as a harness for Claude Code, and every document uses the field's terms (owner direction 2026-11-23; decision 0007, proposed).
 
 ## Owner items
 - see docs/OWNER-QUEUE.md

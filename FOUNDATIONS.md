@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living (changes only by decision) · verified: 2026-11-22 -->
+<!-- layer: knowledge · status: living (changes only by decision) · verified: 2026-11-23 -->
 # Foundations
 
 Mandate is a harness for Claude Code: the instructions, subagents, skills, hooks and checks that surround the agent, and the written rules they enforce. It is for one person who directs coding agents across several repositories and does not review their code line by line.
