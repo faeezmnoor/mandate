@@ -41,7 +41,7 @@ Component inventory
   Hooks (2)  PreToolUse, Stop  (harness-only — no model context cost)
 ...
 Projected token cost
-  Always-on:   ~2,067 tok   added to every session
+  Always-on:   ~2,123 tok   added to every session
 ```
 
 The two hook events carry three hooks: two on PreToolUse (destructive git commands; dispatches without a brief) and one on Stop (unmet gates).
