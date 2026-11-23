@@ -7,7 +7,7 @@ verified: 2026-11-23 at ecff3b3 by the full verification command on this tree   
 - Known gaps: the requirements without a full mechanism are listed in docs/roadmap.md, "Known gaps".
 
 ## Next
-1. The roadmap's Later items, in the order docs/roadmap.md gives (waits on: nothing)
+1. The roadmap's Later items, in the order docs/roadmap.md gives (waits on: nothing; two of them, rule ids for HARNESS.md and the install rule, wait on a decision record)
 
 ## Blocked
 - nothing
