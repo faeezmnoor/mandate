@@ -23,7 +23,7 @@ The slice's issue, if docs/workflow.md names an issue tracker; roadmap "Now" row
 9. Move docs/slices/<id>/ unchanged to docs/records/slices/.
 10. Verified line, written last, by the one definition in HARNESS.md §6 (`git merge-base origin/<default> HEAD`, never the branch head).
 11. Lint on this commit, before pushing: `bun .mandate/mandate-check.mjs .` in a project (`bun run scripts/mandate-check.ts .` in the Mandate repository); 0 FAIL.
-12. Push `close/<id>`, open its pull request, merge only when CI is green on that exact head.
+12. Push `close/<id>-<slug>`, open its pull request, merge only when CI is green on that exact head.
 13. Remove the slice's worktree with `git worktree remove <path>` (never `--force`); a worktree holding uncommitted work is listed in STATE.md Blocked instead.
 14. The issue tracker docs/workflow.md names, if any: slice issue state; owner-queue rows as issues assigned to the owner; a PR link comment; on conflict the repo wins and the tracker is fixed.
 
