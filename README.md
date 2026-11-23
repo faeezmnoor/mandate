@@ -57,7 +57,7 @@ Coding agents build ahead of what was agreed, report work as finished that only 
 
 ### Guides, guards and sensors
 
-A guide steers the agent before it acts. A guard refuses a single action at the moment the agent attempts it: a tool call, such as a Bash command or a subagent dispatch, or, on a slice or close branch, the agent finishing its response; every guard is computational. A sensor inspects what the agent has produced before the work moves on (to review, merge, release or close) and reports a verdict. A guide or a sensor is computational when a script decides and inferential when a model decides. The glossary, [FOUNDATIONS.md](FOUNDATIONS.md) §2, defines the three classes and credits the source of the first two; [docs/architecture/overview.md](docs/architecture/overview.md#guides-guards-and-sensors) draws them.
+A guide steers the agent before it acts. A guard refuses a single action at the moment the agent attempts it: a tool call, such as a Bash command or a subagent dispatch, or, on a slice or close branch, the agent finishing its response; every guard is computational. A sensor inspects what the agent has produced before the work moves on (to review, merge, release or close) and reports a verdict. A guide or a sensor is computational when a script decides and inferential when a model decides. The glossary, [FOUNDATIONS.md](FOUNDATIONS.md) §2, defines the three classes and credits the source of two of them, guide and sensor; [docs/architecture/overview.md](docs/architecture/overview.md#guides-guards-and-sensors) draws them.
 
 | Part | What it is | Guide, guard or sensor | Where |
 | --- | --- | --- | --- |
