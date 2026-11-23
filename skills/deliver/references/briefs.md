@@ -1,5 +1,5 @@
 # Builder brief
-Role: builder for `<slice>`. Tier: <A|B|C> because `<reason>`. Model: `<model>`.
+Role: builder for `<id>-<slug>`. Tier: <A|B|C> because `<reason>`. Model: `<model>`.
 Worktree: `<path>`. Branch: `<name>`. Base: `<commit>`.
 Read first (only these): `docs/slices/<id>-<slug>/brief.md`; `<file>:<lines>` …
 Do: `<three to six lines>`. Do not: `<out of scope>`. Stop and report if `<condition>`.
@@ -8,7 +8,7 @@ Final gates: full verification exits 0 at the final commit. Never: deploy, push,
 Report in the fixed format, under 300 words.
 
 # Reviewer brief
-Role: reviewer (`<review-lane>`) for `<slice>`. You did not build this. Model: `<not weaker than builder>`.
+Role: reviewer (`<review-lane>`) for `<id>-<slug>`. You did not build this. Model: `<not weaker than builder>`.
 Worktree: `<path>`. Range: `<base>..<head>`.
 Read first (only these): `docs/slices/<id>-<slug>/brief.md`; the diff and the files it touches; notes.md "Builder decisions".
 Check, in priority order: `<three to six points>`. Seed at least six defects; restore each. Return a delete list.

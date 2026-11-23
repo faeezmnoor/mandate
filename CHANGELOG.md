@@ -11,6 +11,7 @@ Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachang
 - mandate-check, a lint of 52 rules, each with a fixture it must fail or warn on, bundled as one file that each adopting repository copies (decision 0001).
 - gate-check, the generators, the scaffold and the templates an adopting repository starts from.
 - scripts/retired-names.test.ts, which fails when a tracked file uses a name that decision 0007 retired.
+- scripts/placeholders.test.ts, which fails when a tracked Markdown file holds a placeholder such as `<id>` outside a code span, where a Markdown renderer would read it as an HTML tag and drop it.
 - The public documents: README.md, docs/quick-start.md, the worked example in docs/example/unitconv, docs/architecture/overview.md, CREDITS.md, CONTRIBUTING.md and SECURITY.md; the MIT licence (decision 0003).
 
 ### Changed

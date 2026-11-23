@@ -196,7 +196,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **App flows.** docs/product/flows.md (section 2) holds Mermaid diagrams only: a `flowchart` for navigation, one per core job; a `sequenceDiagram` for each flow that crosses a service boundary, such as authentication, payment or upload; a `stateDiagram-v2` for each object lifecycle; and optionally a `journey`. Each diagram has a title, a one-sentence reading and an id (F-NN) that slice specs cite. The file changes in the same pull request as the navigation it describes, and a slice that changes navigation without changing flows.md fails review. (T3.3, T6.2)
 
-**Slices.** A slice lives in `docs/slices/<id>-<slug>/` (section 2). Its `<id>` is the issue tracker's id when docs/workflow.md names a tracker, and otherwise a three-digit sequence number. A slice has five files plus the gate ledger, and nothing else is read to build it. (T7.2, T2.1, T3.1)
+**Slices.** A slice lives in `docs/slices/<id>-<slug>/` (section 2). Its `<id>` is the issue tracker's id when docs/workflow.md names a tracker, and otherwise a three-digit sequence number; its `<slug>` is a short hyphenated name, such as add-length-units. A slice has five files plus the gate ledger, and nothing else is read to build it. (T7.2, T2.1, T3.1)
 
 **Planning order.** The planner completes brief.md after the section the orchestrator wrote at intake (section 10), adding the open questions first, each with a recommended answer; it then writes spec.md, plan.md, tasks.md and gates.md. The orchestrator rules each open question before a builder starts, and sends a question about direction or money to the owner as a decision brief. A builder may add gates before it writes code and never removes or weakens one. (T2.2, T1.2, T5.3)
 
@@ -275,7 +275,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Two repositories of one product.** Two repositories of one product keep identical tokens by copy, each copy marked with its source commit, until a shared-token mechanism is decided by a decision record. A check that compares the copies is not yet built. (T6.2)
 
-**Where design evidence goes.** Mock-ups and screenshots go to `docs/records/design/<id>/`. Review findings go to docs/records/reviews/, with the verdict line in the slice's notes.md. Owner design rulings go to decision records, with the rule copied into DESIGN.md's Do's and don'ts, and design lessons go to docs/lessons.md. Viewports are declared once, in DESIGN.md's Layout section. (T3.3, T5.1, T6.3)
+**Where design evidence goes.** Mock-ups and screenshots go to `docs/records/design/<id>/`, the slice's id alone. Review findings go to docs/records/reviews/, with the verdict line in the slice's notes.md. Owner design rulings go to decision records, with the rule copied into DESIGN.md's Do's and don'ts, and design lessons go to docs/lessons.md. Viewports are declared once, in DESIGN.md's Layout section. (T3.3, T5.1, T6.3)
 
 ## 10. Agents and skills
 
