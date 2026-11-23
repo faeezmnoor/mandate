@@ -492,7 +492,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Branch protection.** Branch protection requires the mandate-check job and the project's verification job to pass on the exact head commit. (T5.5)
 
-**The Stop hook.** The Stop hook refuses to let the agent finish its response on a slice branch while a gate is unmet, on a close branch without a committed STATE.md change, and on a detached HEAD holding commits that are not on the default branch; SECURITY.md gives the rest, including the repeat stop it lets pass with a warning so that a gate that cannot be stamped cannot trap the session, and its refusal of every stop when jq is missing. A stamp typed by hand in the gate-check form and naming a commit in HEAD's history gets past the hook, which does not re-run the gates. Its script, scripts/hooks/state-and-gates-guard.sh, is the authority on the forms it accepts. (T5.4, T6.1)
+**The Stop hook.** The Stop hook refuses to let the agent finish its response on a slice branch while a gate is unmet, on a close branch without a committed STATE.md change, and on a detached HEAD holding commits that are not on the default branch; SECURITY.md gives the rest, including the repeat stop it lets pass with a warning so that a gate that cannot be stamped cannot trap the session, and its refusal of every stop without jq or git. A stamp typed by hand in the gate-check form and naming a commit in HEAD's history gets past the hook, which does not re-run the gates. Its script, scripts/hooks/state-and-gates-guard.sh, is the authority on the forms it accepts. (T5.4, T6.1)
 
 **Mandate's own CI.** Mandate's CI runs every check against its fixtures, which must fail, and runs mandate-check on the templates, which must pass. (T5.3)
 

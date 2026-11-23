@@ -170,7 +170,7 @@ gate-check: G6 met
 gate-check: 6/6 met at 6fa2621
 ```
 
-Each stamp in the EVIDENCE column now holds the commit, the time and the exit code, as in the example's ledger. The Stop hook reads these stamps: it refuses to let the agent finish its response on a slice branch while a gate is unmet, on a close branch without a committed STATE.md change, and on a detached HEAD holding commits that are not on the default branch; [SECURITY.md](../SECURITY.md) gives the rest.
+Each stamp in the EVIDENCE column now holds the commit, the time and the exit code, as in the example's ledger. The Stop hook reads these stamps and refuses to let the agent finish its response on this slice branch while a gate is unmet; [SECURITY.md](../SECURITY.md) gives its full account.
 
 **Ship.** Type `ship it`. Before a deploy, migration, paid run or publication, the challenger must return PROCEED.
 
