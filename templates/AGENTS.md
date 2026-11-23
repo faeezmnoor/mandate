@@ -8,7 +8,7 @@
 ## 2. Stack and commands
 - Runtime and package manager: <e.g. Bun 1.x, TypeScript ESM>
 - Install: `<cmd>` · Dev: `<cmd>` · Test: `<cmd>` · Typecheck: `<cmd>` · Build: `<cmd>`
-- Full verification (the gate for "done"): `<one command that exits 0 when everything passes>`
+- Full verification: `<one command that exits 0 when everything passes>`
 
 ## 3. Read first, in this order (nothing else unless a brief cites it)
 1. STATE.md — what is done, next, blocked

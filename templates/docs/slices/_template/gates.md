@@ -6,4 +6,4 @@ Written before code. Only a script marks EVIDENCE by re-running CHECK. Prefer "z
 | --- | --- | --- | --- |
 | G1 | `<cmd>` | exit 0, 0 failed | |
 
-Columns: CHECK is one shell command; EXPECT is the decisive result; EVIDENCE is written only by gate-check (`<commit> <time> exit=<code>`). gate-check and the Stop hook find the columns by these exact header names.
+Columns: CHECK is one shell command; EXPECT is the decisive result; EVIDENCE is written only by gate-check (`<commit> <time> exit=<code>`). The gate-check script and the Stop hook find the columns by these exact header names.
