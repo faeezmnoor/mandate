@@ -100,7 +100,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 ## 5. The entry file
 
-**Scope.** This section governs AGENTS.md, CLAUDE.md and the rule files, which an agent loads when it starts. (T7.1, T8.3)
+**Scope.** This section governs AGENTS.md, CLAUDE.md and the rule files that an agent loads. (T7.1, T8.3)
 
 **AGENTS.md.** AGENTS.md is the only file every agent reads on every start. It has eight numbered sections and a header line (AGENTS.md section 0), in a fixed order, within its budget in section 2. It holds concrete commands and paths, never aspirations. Every rule in it is one line, and its reasoning is linked in docs/lessons.md or a decision record and never copied. Nothing in AGENTS.md depends on a Claude-only feature such as slash commands, hooks or model names. (T6.1, T6.2, T7.1, T8.3)
 
