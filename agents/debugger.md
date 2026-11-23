@@ -1,6 +1,6 @@
 ---
 name: debugger
-description: "Root cause before any fix. Error tracker first, then a hypothesis-and-evidence loop, then the minimal fix with a regression test. Tier B; tier A on data or money paths."
+description: "Finds the root cause before any fix: the error tracker first, then a hypothesis-and-evidence loop, then the minimal fix with a regression test. Tier B; tier A on data or money paths."
 model: sonnet
 tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch, WebSearch
 ---

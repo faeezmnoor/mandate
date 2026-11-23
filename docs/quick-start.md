@@ -196,7 +196,7 @@ Squash commit -- not updating HEAD
 
 Without CI nothing checks the merge on a clean machine: the `build` and `mandate-check` jobs do not run, and no branch protection holds the default branch.
 
-**Close.** The bookkeeper moves the slice folder to docs/records/slices/, rewrites STATE.md, the roadmap and the change log, appends the measurements, writes the verified line last, and lands all of it through its own pull request (or a local merge, as above). Afterwards mandate-check reports 0 FAIL. The `cold-start` skill tests the result: a fresh agent given only AGENTS.md, STATE.md, docs/README.md and the brief must say what is live, what is next and what waits on you. The example shows the [closed STATE.md](example/unitconv/STATE.md).
+**Close.** The bookkeeper moves the slice folder to docs/records/slices/, rewrites STATE.md, the roadmap and CHANGELOG.md, appends the measurements, writes the verified line last, and lands all of it through its own pull request (or a local merge, as above). Afterwards mandate-check reports 0 FAIL. The `cold-start` skill tests the result: a fresh agent given only AGENTS.md, STATE.md, docs/README.md and the brief must say what is live, what is next and what waits on you. The example shows the [closed STATE.md](example/unitconv/STATE.md).
 
 ## 5. Adopting an existing repository
 

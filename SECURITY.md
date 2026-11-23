@@ -1,9 +1,13 @@
 <!-- layer: knowledge · status: living · verified: 2026-11-23 -->
 # Security
 
+## Supported versions
+
+Until a release is tagged, reports are taken against the main branch; afterwards, against the latest release.
+
 ## Reporting a vulnerability
 
-Report a vulnerability privately through GitHub's private vulnerability reporting on this repository: the [Security tab](https://github.com/faeezmnoor/mandate/security), then "Report a vulnerability". Do not open a public issue for it. Include the version from VERSION, the hook or script involved, and a command or input that reproduces the problem. You will get an acknowledgement in the report's thread; no timescale for a fix is promised. Until a release is tagged, reports are taken against the main branch; afterwards, against the latest release.
+Report a vulnerability privately through GitHub's private vulnerability reporting on this repository: the [Security tab](https://github.com/faeezmnoor/mandate/security), then "Report a vulnerability". Do not open a public issue for it. Include the version from VERSION, the hook or script involved, and a command or input that reproduces the problem. You will get an acknowledgement in the report's thread; no timescale for a fix is promised.
 
 Examples of what to report: a command that block-dangerous-git, a Claude Code hook that runs before each Bash command in a session, should refuse and lets through in a form it claims to cover, a dispatch the dispatch guard should refuse and passes, a way for gate-check to stamp a gate whose command did not meet its expected result, or a secret-shaped value, e-mail address or declared owner name that the hygiene rules should report and do not.
 

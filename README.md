@@ -4,7 +4,7 @@ Mandate is a harness for Claude Code: the instructions, subagents, skills, hooks
 
 Claude Code is itself an agent harness: it supplies the system prompt, the tools and the loop around the model. Mandate is an outer harness, Birgitta Böckeler's term for the harness that a coding agent's users build around it for their own use case and system ([CREDITS.md](CREDITS.md)). The documents call the person who directs the work the owner: you, if you adopt Mandate.
 
-If you do not read the diffs, something else has to check the work. In Mandate each slice carries a gate ledger, commands with expected results that a script runs and stamps; reviewers who did not build the work seed defects to show the tests catch them; and STATE.md, verified against a named commit, lets a fresh session resume.
+If you do not read the diffs, something else has to check the work. In Mandate each slice carries a gate ledger, commands with expected results that a script runs and stamps; reviewers who did not build the work seed defects to show the tests catch them; and STATE.md, verified against a named commit, lets a fresh session resume. [FOUNDATIONS.md](FOUNDATIONS.md) §2 defines these terms.
 
 ## What you accept
 

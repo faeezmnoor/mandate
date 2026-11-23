@@ -1,6 +1,6 @@
 ---
 name: bookkeeper
-description: "The records run at INTAKE and CLOSE: STATE.md, docs/OWNER-QUEUE.md, docs/roadmap.md, CHANGELOG.md, the optional issue tracker, the inbox drain, the generators and the lint. Tier C. Judges nothing."
+description: "Keeps the records at INTAKE and CLOSE: STATE.md, docs/OWNER-QUEUE.md, docs/roadmap.md, CHANGELOG.md, the optional issue tracker, the inbox drain, the generators and the lint. Tier C. Judges nothing."
 model: haiku
 tools: Read, Write, Edit, Grep, Glob, Bash
 ---

@@ -134,7 +134,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 ## 6. State and handover
 
-**Scope.** This section governs the files that carry state between sessions: STATE.md, the owner queue, the roadmap, the inbox and the change log. (T6.1, T6.2)
+**Scope.** This section governs the files that carry state between sessions: STATE.md, the owner queue, the roadmap, the inbox and CHANGELOG.md. (T6.1, T6.2)
 
 **STATE.md.** STATE.md (section 2) says what is done, what is next and what is blocked. (T6.1, T7.1)
 

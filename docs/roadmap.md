@@ -14,6 +14,7 @@ Direction: a first public release, 0.1.0, that an outside developer can install,
 - The other parts HARNESS.md marks "not yet built": docs-gc, gen-fleet and FLEET.md, the mandate-check and docs-gc skills, generators in project CI, a sync command for a plugin copy
 - Rule ids for HARNESS.md: a stable id for each rule paragraph, so that a rule can be cited as precisely as a requirement of FOUNDATIONS.md (waits on: a decision record)
 - Installing the plugin: HARNESS.md §10 names a local plugin marketplace while the README and the quick start install from GitHub; a decision record reconciles the rule and the install steps
+- scripts/traceability.test.ts: its preamble check still admits a self-description line in HARNESS.md that the preamble no longer holds; remove the dead admission
 
 ## Known gaps (requirements known to lack a full mechanism, and what each means for an adopter; kept by hand, so a gap not listed here is not proof that one is covered)
 - T3.1 — the plan template asks what was looked up, but no check refuses a build whose plan leaves it empty: your reviewers must notice.
