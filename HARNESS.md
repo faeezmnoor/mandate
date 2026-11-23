@@ -371,7 +371,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 ### Delivery
 
-**Installing the plugin.** Each adopter installs the plugin once, at user scope, from Mandate's repository added as a plugin marketplace, either from GitHub or from a local clone. The plugin consists of `.claude-plugin/plugin.json`, `agents/`, `skills/`, `hooks/hooks.json` and `scripts/`. (T8.2)
+**Installing the plugin.** Each adopter installs the plugin once, at user scope, from Mandate's repository added as a local plugin marketplace. The plugin consists of `.claude-plugin/plugin.json`, `agents/`, `skills/`, `hooks/hooks.json` and `scripts/`. (T8.2)
 
 **Shared hooks.** The plugin ships three shared hooks; each needs jq, refuses without it or past its time limit, and names the rule in every refusal. The first, block-dangerous-git, a Claude Code hook that runs before each Bash command in a session, refuses destructive commands such as `git reset --hard` and `rm -rf`. Its script, scripts/hooks/block-dangerous-git.sh, is the authority on the forms it refuses. The dispatch guard runs before each agent dispatch and refuses one without a tier marker such as `Tier: B`, or without the path of an existing brief unless it is a read-only dispatch. A dispatch passes with a tier marker on a line of its own and, as a separate word, the path of an existing docs/slices/<id>/brief.md relative to the session's folder and within it, unless it opens with the read-only line. Its script, scripts/hooks/dispatch-guard.sh, is the authority on the forms it accepts. The Stop hook (state-and-gates-guard) is described in section 11. (T4.1, T5.4, T7.2)
 
