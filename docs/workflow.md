@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living (by decision) · verified: 2026-11-22 · budget: 120 lines -->
+<!-- layer: knowledge · status: living (by decision) · verified: 2026-11-23 · budget: 120 lines -->
 # Workflow — mandate
 
 Profile: standard. The generic contract (stages, roles, review, gates, model tiers) is Mandate itself (HARNESS.md); this file declares only what is specific here.

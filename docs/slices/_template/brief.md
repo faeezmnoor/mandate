@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living (while open) · verified: 2026-11-22 · budget: 200 lines -->
+<!-- layer: knowledge · status: living (while open) · verified: 2026-11-23 · budget: 200 lines -->
 # <id> · <slug> — brief
 Source: spec.md, plan.md; decisions <ids>; AGENTS.md §4, §6.
 

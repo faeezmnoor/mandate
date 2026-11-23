@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living · verified: 2026-11-22 -->
+<!-- layer: knowledge · status: living · verified: 2026-11-23 -->
 # Models per tier — mandate
 
 The one place the current model for each tier is written (HARNESS.md §10 "Model tiers"). Tiers are defined by role and capability; this table names what fills each tier today. Agent files carry only the alias in their `model:` field.

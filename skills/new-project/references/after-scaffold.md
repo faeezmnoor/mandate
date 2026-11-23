@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living · verified: 2026-10-07 -->
+<!-- layer: knowledge · status: living · verified: 2026-11-23 -->
 # After the scaffold
 
 ## What the script wrote

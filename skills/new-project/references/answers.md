@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living · verified: 2026-10-07 -->
+<!-- layer: knowledge · status: living · verified: 2026-11-23 -->
 # The five answers
 
 | Answer | Values | Effect |
@@ -7,7 +7,7 @@
 | name | free text | fills every `<project>` placeholder |
 | UI | yes, no | Standard adds DESIGN.md; Full adds docs/product/flows.md and docs/design/ (Minimal adds nothing, HARNESS.md §2) |
 | DB | yes, no | Standard and Full add docs/architecture/schema.md (generated; a header-only placeholder until the first migration) |
-| visibility | public, private | recorded on the docs/README.md declaration line; a public repository needs a LICENSE and runs the owner-name, e-mail and phone checks as FAIL |
+| visibility | public, private | recorded on the docs/README.md declaration line; a public repository needs a LICENSE, and its owner-name and e-mail checks FAIL (the phone check FAILs in every repository) |
 
 ## Recommending a profile
 - Minimal: a single-purpose tool or a one-page site; one agent, PR with green CI.
