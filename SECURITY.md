@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living · verified: 2026-11-22 -->
+<!-- layer: knowledge · status: living · verified: 2026-11-23 -->
 # Security
 
 ## Reporting a vulnerability
