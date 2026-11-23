@@ -1,9 +1,7 @@
-<!-- layer: knowledge · status: living · verified: 2026-11-22 -->
+<!-- layer: knowledge · status: living · verified: 2026-11-23 -->
 # Quick start
 
-Mandate is a harness for Claude Code: the instructions, subagents, skills, hooks and checks that surround the agent, and the written rules they enforce. It is for one person who directs coding agents across several repositories and does not review their code line by line.
-
-This page takes you from an empty folder to a first slice merged and closed in a new repository; [docs/example/](example/README.md) keeps the same slice in full, so you can compare each file you produce with a finished one.
+This page takes you from an empty folder to a first slice merged and closed in a new repository; [README.md](../README.md) says what Mandate is. [docs/example/](example/README.md) keeps the same slice in full, so you can compare each file you produce with a finished one.
 
 ## 1. Install
 
@@ -153,7 +151,7 @@ Build this: unitconv <value> <from> <to> converts a length between m, km, mi and
 
 The orchestrator assigns a model tier (the class of model the work needs, with its reason), restates the goal, assumptions, scope and definition of done at the top of `docs/slices/001-add-length-units/brief.md`, and asks you to confirm. Reply with a confirmation or a correction; your reply is recorded on the Goal line. Compare [the example's brief](example/unitconv/docs/records/slices/001-add-length-units/brief.md).
 
-**Plan.** The planner adds open questions to the brief, each with a recommended answer, then writes spec.md, plan.md, tasks.md and gates.md from the slice template. The orchestrator rules each question; a question about direction or money comes to you as a decision record linked from docs/OWNER-QUEUE.md. Read the [gate ledger](example/unitconv/docs/records/slices/001-add-length-units/gates.md) before any code exists: each gate is a command and a decisive expected result, with an empty EVIDENCE column.
+**Plan.** The planner adds open questions to the brief, each with a recommended answer, then writes spec.md, plan.md, tasks.md and gates.md from the slice template. The orchestrator rules each question; a question about direction or money comes to you as a decision brief, a proposed decision record linked from docs/OWNER-QUEUE.md. Read the [gate ledger](example/unitconv/docs/records/slices/001-add-length-units/gates.md) before any code exists: each gate is a command and a decisive expected result, with an empty EVIDENCE column.
 
 **Build.** A builder works on its own branch, writes a failing test, then the code, one commit per green step. You should see commits such as `001 convert: exact factors, round trips, unknown unit refused (tests first)` and, at the end, the full verification command from AGENTS.md passing.
 
