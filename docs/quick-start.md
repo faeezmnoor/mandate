@@ -44,7 +44,7 @@ Projected token cost
   Always-on:   ~2,067 tok   added to every session
 ```
 
-The two hook events carry three hooks: two on PreToolUse (destructive git commands; dispatches without a brief) and one on Stop (gates without a stamp).
+The two hook events carry three hooks: two on PreToolUse (destructive git commands; dispatches without a brief) and one on Stop (unmet gates).
 
 ## 2. Scaffold a repository
 
@@ -170,7 +170,7 @@ gate-check: G6 met
 gate-check: 6/6 met at 6fa2621
 ```
 
-Each stamp in the EVIDENCE column now holds the commit, the time and the exit code, as in the example's ledger. The Stop hook reads these stamps: on a slice/* branch it refuses to let the agent finish its response while gates.md is missing or a gate is unstamped or stamped at a commit outside HEAD's history. [SECURITY.md](../SECURITY.md) gives its full account.
+Each stamp in the EVIDENCE column now holds the commit, the time and the exit code, as in the example's ledger. The Stop hook reads these stamps: it refuses to let the agent finish its response on a slice branch while a gate is unmet, on a close branch without a committed STATE.md change, and on a detached HEAD holding commits that are not on the default branch; [SECURITY.md](../SECURITY.md) gives the rest.
 
 **Ship.** Type `ship it`. Before a deploy, migration, paid run or publication, the challenger must return PROCEED.
 
