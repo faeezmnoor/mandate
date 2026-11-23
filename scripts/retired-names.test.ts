@@ -37,6 +37,10 @@ describe("the checker, on samples", () => {
       words("runs", "when", "the", "session", "tries", "to", "end"), words("refuses", "ending", "the", "session"),
       words("the", "first", "attempt", "to", "end", "the", "session"), words("The", "Full", "Verification", "Gates", "pass"),
       words("the", "full", "verification", "gates."),
+      // fix round 1: every noun form main's row caught
+      words("The", "full", "verification", "gates", "must", "pass", "before", "merge."), words("All", "full", "verification", "gates", "have", "passed."),
+      words("the", "full", "verification", "gates", "should", "pass"), words("one", "of", "the", "full", "verification", "gates", "for", "CI"),
+      words("the", "full", "verification", "gates", "that", "CI", "runs"),
     ];
     for (const p of probes) expect(hits(p).length).toBeGreaterThan(0);
   });
@@ -48,7 +52,7 @@ describe("the checker, on samples", () => {
       "MANDATE_GEN_DATE", "rule ST7 warns", "tenet T7", "the roster", "a slice", "the brief", "a gate", "a seeded defect", "the pre-flight check",
       "the single source of truth", "the orchestrator", "one review lane each", "the review\nlanes", "a list: ...STANDARD", "the Standard profile", "standard error",
       "Tier: B", "model tier A", "the full verification command", "Full verification commands", "the full\nverification command", "broadcast", "the main conversation", "block-dangerous-git",
-      "a git-guardrails hook", "the full verification command gates the merge", "the full verification gates every merge",
+      "a git-guardrails hook", "the full verification command gates the merge", "the full verification gates every merge", "the full verification gates each merge",
       "a git hook such as pre-commit", "the agent finishes its response", "the session ends when you close it"])
       expect(fires(s)).toEqual([]);
   });

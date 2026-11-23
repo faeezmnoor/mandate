@@ -42,10 +42,10 @@ export const RETIRED: Row[] = [
   row("3", words("one", "home", "(now single source of truth)"), `\\bone[ -]homes?\\b`, words("one", "home")),
   row("3", words("main", "session", "or", "main", "agent", "session", "(now orchestrator)"), `\\b${words("main", "(agent )?" + "session")}s?\\b`, words("the", "main", "session")),
   row("3", `bare ${La} (now review ${La})`, `(?<!review[ -])\\b${La}s?\\b`, words("one", La, "each")),
-  // The plural with a space is the noun only before punctuation, the end of the text or a verb of its own; "the full
-  // verification gates every merge" is a verb phrase and passes.
+  // Every form is caught except the verb reading of the spaced plural before "every" or "each": "the full
+  // verification gates every merge" passes.
   row("3", words("full-verification", "gate", "(now full verification command)"),
-    `\\bfull-verification gates?\\b|\\bfull verification gate\\b(?!s)|\\bfull verification gates\\b(?=[.,;:)]|$| (are|were|pass|passed|fail|failed|exit|run|ran|of|in|and|or)\\b)`,
+    `\\bfull-verification gates?\\b|\\bfull verification gate\\b(?!s)|\\bfull verification gates\\b(?! (every|each)\\b)`,
     words("the", "full-verification", "gate")),
   row("3", words("lead", "agent", "(now orchestrator; Claude Code says main conversation)"), `\\blead[ -]agents?\\b`, words("the", "lead", "agent")),
   row("3", words("the", "git", "hook", "(now block-dangerous-git)"), `\\b(the|our|this|[\\w-]+['’]s) ${ph("git", "hook")}\\b`, words("the", "git", "hook")),
