@@ -4,11 +4,12 @@
 import { describe, expect, test } from "bun:test";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { frozen, prose, scan, tagHits } from "./lib/placeholders";
 
 const root = join(import.meta.dir, "..");
-const tokens = (s: string) => tagHits(s).map((h) => h.token);
+const tokens = (s: string, file = "") => tagHits(s, file).map((h) => h.token);
+const put = (d: string, rel: string, text: string) => { mkdirSync(join(d, dirname(rel)), { recursive: true }); writeFileSync(join(d, rel), text); };
 
 describe("the checker, on samples", () => {
   test("a bare placeholder is a hit, with its line", () => {
@@ -48,8 +49,24 @@ describe("the checker, on samples", () => {
   test("a heading: bare is a hit unless it is a title left by ruling; a code span is not", () => {
     expect(tokens("## Moves to docs/<path>")).toEqual(["<path>"]);
     expect(tokens("## Moves to `docs/<path>`")).toEqual([]);
-    expect(tokens("# <id> · <slug> — brief")).toEqual([]);
-    expect(tokens("# <id> · <slug> — briefs")).toEqual(["<id>", "<slug>"]);
+    expect(tokens("# <id> · <slug> — brief", "docs/slices/_template/brief.md")).toEqual([]);
+    expect(tokens("# <id> · <slug> — briefs", "docs/slices/_template/brief.md")).toEqual(["<id>", "<slug>"]);
+  });
+  test("a left title is exempt in the file it belongs to", () => {
+    expect(tokens("# Roadmap — <project>", "templates/docs/roadmap.md")).toEqual([]);
+    expect(tokens("# <id> · <slug> — brief", "docs/example/unitconv/docs/slices/_template/brief.md")).toEqual([]);
+    expect(tokens("x\n## <Component>", "docs/design/components.md")).toEqual([]);
+  });
+  test("a left title in any other file is a hit, by path and line together", () => {
+    expect(tokens("# Roadmap — <project>", "HARNESS.md")).toEqual(["<project>"]);
+    expect(tokens("# Roadmap — <project>", "CONTRIBUTING.md")).toEqual(["<project>"]);
+    expect(tokens("# <id> · <slug> — brief", "docs/slices/_template/spec.md")).toEqual(["<id>", "<slug>"]);
+    expect(tokens("# <id> · <slug> — brief")).toEqual(["<id>", "<slug>"]);
+  });
+  test("a broken link, whose destination holds a space, leaves its placeholder bare", () => {
+    expect(tokens("[x](docs/<id> y)")).toEqual(["<id>"]);
+    expect(tokens("[x](docs/<id>\ny)")).toEqual(["<id>"]);
+    expect(tokens('[x](docs/<id> "a title") and [y](docs/<slug> (t))')).toEqual([]);
   });
   test("frontmatter is not rendered as Markdown", () => {
     expect(tokens("---\nname: x\ndescription: Use for <thing>.\n---\n# T\n")).toEqual([]);
@@ -58,12 +75,38 @@ describe("the checker, on samples", () => {
   test("a frozen record: an accepted decision, or a closed slice's folder", () => {
     expect(frozen(".", "docs/decisions/0001-x.md", "---\nstatus: accepted\n---\n<id>")).toBe(true);
     expect(frozen(".", "docs/decisions/0007-x.md", "---\nstatus: proposed\n---\n<id>")).toBe(false);
+    const d = mkdtempSync(join(tmpdir(), "ph-")), ex = "docs/example/u/";
+    put(d, "docs/workflow.md", "- examples: [docs/example/u]\n");
+    for (const s of ["docs/slices/001-x/", "docs/records/slices/001-x/", ex + "docs/records/slices/001-x/"]) {
+      put(d, s + "brief.md", "<!-- h -->\n# 001 · x — brief\nStatus: CLOSED. Merged.\n");
+      put(d, s + "spec.md", "<name>\n");
+    }
+    put(d, "open.md", "<name>\n");
+    const files = ["docs/slices/001-x/spec.md", "docs/records/slices/001-x/spec.md", ex + "docs/records/slices/001-x/spec.md", "open.md"];
+    expect(scan(d, files)).toEqual({ hits: ["open.md:1: <name>"], exempt: files.slice(0, 3).map((f) => `${f} (1)`) });
+    expect(frozen(d, ex + "docs/decisions/0001-x.md", "---\nstatus: accepted\n---\n<id>")).toBe(true);
+  });
+  test("status accepted exempts only a decision record directly under docs/decisions/", () => {
     const d = mkdtempSync(join(tmpdir(), "ph-"));
-    mkdirSync(join(d, "s"));
-    writeFileSync(join(d, "s/brief.md"), "# 001 · x — brief\nStatus: CLOSED. Merged.\n");
-    writeFileSync(join(d, "s/spec.md"), "<name>\n");
-    writeFileSync(join(d, "open.md"), "<name>\n");
-    expect(scan(d, ["s/spec.md", "open.md"])).toEqual({ hits: ["open.md:1: <name>"], exempt: ["s/spec.md (1)"] });
+    expect(frozen(d, "docs/guide.md", "---\nstatus: accepted\n---\ndocs/slices/<id>-<slug>/")).toBe(false);
+    expect(frozen(d, "docs/decisions/old/0001-x.md", "---\nstatus: accepted\n---\n<id>")).toBe(false);
+    expect(frozen(d, "docs/decisions/0001-x.md", "---\nstatus: superseded\n---\n<id>")).toBe(false);
+  });
+  test("a status that only starts with accepted is not accepted", () => {
+    const d = mkdtempSync(join(tmpdir(), "ph-"));
+    expect(frozen(d, "docs/decisions/0001-x.md", "---\nstatus: accepted-draft\n---\n<id>")).toBe(false);
+    expect(frozen(d, "docs/decisions/0001-x.md", "---\nstatus: accepted, then edited\n---\n<id>")).toBe(false);
+  });
+  test("a closed slice: a slice folder whose brief says Status: CLOSED on the line under its title", () => {
+    const d = mkdtempSync(join(tmpdir(), "ph-"));
+    put(d, "docs/product/brief.md", "# Product brief\nStatus: CLOSED briefs are moved.\n<id>\n");
+    put(d, "docs/product/flows.md", "<id>\n");
+    put(d, "docs/slices/002-y/brief.md", "# 002 · y — brief\nStatus: PLANNING.\n\nQuoted:\nStatus: CLOSED. Merged.\n");
+    put(d, "docs/slices/002-y/spec.md", "<id>\n");
+    put(d, "docs/slices/003-z/brief.md", "# 003 · z — brief\nStatus: CLOSED-pending.\n");
+    put(d, "docs/slices/003-z/spec.md", "<id>\n");
+    for (const f of ["docs/product/brief.md", "docs/product/flows.md", "docs/slices/002-y/spec.md", "docs/slices/003-z/spec.md"])
+      expect([f, frozen(d, f, "<id>\n")]).toEqual([f, false]);
   });
 });
 
