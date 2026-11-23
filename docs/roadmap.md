@@ -24,6 +24,7 @@ Direction: a first public release, 0.1.0, that an outside developer can install,
 - T7.2 — no script moves closed work and stale documents to the archive (docs-gc): the bookkeeper moves them by hand, or they accumulate.
 - T9.3 — only the harness audit is checked for being overdue: the monthly cold-start test, archive move and measurement read depend on your calendar.
 - T9.4 — no regression set of recorded runs: a change to the harness cannot yet be compared against earlier runs.
+- Table cells — scripts/placeholders.test.ts finds a placeholder a renderer drops, but nothing counts the cells of a table row: a `|` inside a code span in a table cell still splits the cell, so escape it as `\|` and check the rendered table.
 
 ## Not planned
 - Verification under Codex; an update pull-request bot; whole-app implementation plans; design tokens shared across repositories (deferred to a decision).
