@@ -9,7 +9,7 @@ Implements: T9.2, T1.3, T1.5 (FOUNDATIONS.md).
 The instructions audit, one of the three harness audits (HARNESS.md §11 "Harness audit"). Harness drift is the gap between what the current model needs and what the setup still assumes it needs. It shows as a rule the model ignores, a process that no longer makes sense, inconsistent output, or output that follows the rules and is worse for it. This audit finds where instructions collide or are vague. Sister audits: audit-skills (S-ids), audit-memory (M-ids); run all three after a model upgrade.
 
 ## 0. Before anything
-- Open a slice (docs/slices/<id>-harness-audit/ with brief.md and gates.md), or dispatch read-only with the first prompt line `Brief: none (read-only)`, a `Tier:` line and a read-only role (a `Role: reviewer` line, or a read-only agent type; scripts/hooks/README.md). Tier A for the audit and the rulings.
+- Open a slice (`docs/slices/<id>-harness-audit/` with brief.md and gates.md), or dispatch read-only with the first prompt line `Brief: none (read-only)`, a `Tier:` line and a read-only role (a `Role: reviewer` line, or a read-only agent type; scripts/hooks/README.md). Tier A for the audit and the rulings.
 - Load references/finding-form.md (the five-part form, ids, goal-alignment line, protected list) and references/output-shape.md (the output's sections).
 - **Read-only until approval.** No file outside the audit's own output is edited in this pass.
 
@@ -39,7 +39,7 @@ One five-part block per finding, with its id and goal-alignment line (references
 Who approves which id is the approval rule in HARNESS.md §11 "Harness audit"; the slice's rulings file records each ruling. Needs-the-owner items go to the owner one at a time, most urgent first, each as one decision page.
 
 ## 6. Apply only approved ids
-In a build slice, one small commit per finding group. Each applied id gets one ledger line in the slice's notes.md (id → change, `file:line` before → after, or "pointer to <home>"). When a rule lives in several files, keep the home the ruling names and replace the others with a pointer sentence; no rule may end with zero homes. A ruling that cannot be built without loosening a goal stops on that item and is recorded.
+In a build slice, one small commit per finding group. Each applied id gets one ledger line in the slice's notes.md (id → change, `file:line` before → after, or "pointer to `<home>`"). When a rule lives in several files, keep the home the ruling names and replace the others with a pointer sentence; no rule may end with zero homes. A ruling that cannot be built without loosening a goal stops on that item and is recorded.
 
 ## 7. Verify the files
 - The full verification command exits 0; the lint ends at 0 FAIL.

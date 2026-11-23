@@ -12,7 +12,7 @@ A command-line length converter (metres, kilometres, miles, feet) kept as Mandat
 ## 3. Read first, in this order (nothing else unless a brief cites it)
 1. STATE.md — what is done, next, blocked
 2. docs/README.md — where every fact lives
-3. The current slice's docs/slices/<id>-<slug>/brief.md
+3. The current slice's `docs/slices/<id>-<slug>/brief.md`
 
 ## 4. Boundaries
 - Never: push to main directly · read .env* or other secrets · force-push, reset --hard, rm -rf, `git add -A`

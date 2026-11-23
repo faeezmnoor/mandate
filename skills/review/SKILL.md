@@ -10,7 +10,7 @@ Review lanes run in parallel, one reviewer each, fresh context. Scope: the diff,
 
 Scoring: severity (P0 data loss, security, money, privacy; P1 wrong behaviour on a main path; P2 wrong on a rare path; P3 quality) × confidence (0–100). Drop below 75 except P0 at 50 or more.
 
-Every reviewer: seeds at least six defects one at a time, restores each from a saved copy, reports caught and survived; returns a delete list; applies the pre-review checklist (references/checklist.md); writes docs/records/reviews/<id>-<slug>-<review-lane>.md with exactly one `VERDICT: APPROVE|BLOCK` line.
+Every reviewer: seeds at least six defects one at a time, restores each from a saved copy, reports caught and survived; returns a delete list; applies the pre-review checklist (references/checklist.md); writes `docs/records/reviews/<id>-<slug>-<review-lane>.md` with exactly one `VERDICT: APPROVE|BLOCK` line.
 
 Confirmation: for every P0 or P1 finding, a second fresh reviewer confirms or refutes it before the fix round.
 

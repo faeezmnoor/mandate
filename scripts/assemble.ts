@@ -9,7 +9,7 @@ export const repoVersion = () => readFileSync(join(repo, "VERSION"), "utf8").tri
 type Opts = { profile: "minimal" | "standard" | "full"; ui?: "yes" | "no"; db?: "yes" | "no"; version?: string };
 
 function fill(text: string, o: Required<Opts>) {
-  return text.replace(/<version>/g, o.version).replace(/<commit>/g, "abc1234").replace(/<one link>/g, "[page](https://example.com/decision)").replace(/YYYY-MM-DD/g, today())
+  return text.replace(/`<version>`|<version>/g, o.version).replace(/`<commit>`|<commit>/g, "abc1234").replace(/<one link>/g, "[page](https://example.com/decision)").replace(/YYYY-MM-DD/g, today())
     .replace(/<?minimal\|standard\|full>?/g, o.profile)
     .replace(/\b(ui|UI):\s*<?yes\|no>?/g, `$1: ${o.ui}`).replace(/\b(db|DB):\s*<?yes\|no>?/g, `$1: ${o.db}`);
 }

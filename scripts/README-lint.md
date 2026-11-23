@@ -1,6 +1,6 @@
 # mandate-check: the rule detail
 
-This file holds the detail of every rule beside the code and fixtures it describes, so HARNESS.md §11 keeps one line per group. When a rule changes, this file, the code under scripts/lib/ and the fixture under scripts/fixtures/<rule-id>/ change in the same pull request; HARNESS.md §11 changes only when a group's intent changes. Rule ids map to HARNESS.md sections in scripts/lib/common.ts (RULES), and to the requirements of FOUNDATIONS.md in the table below. The State rules ST1 to ST7 are rule ids of this check, not tenets.
+This file holds the detail of every rule beside the code and fixtures it describes, so HARNESS.md §11 keeps one line per group. When a rule changes, this file, the code under scripts/lib/ and the fixture under `scripts/fixtures/<rule-id>/` change in the same pull request; HARNESS.md §11 changes only when a group's intent changes. Rule ids map to HARNESS.md sections in scripts/lib/common.ts (RULES), and to the requirements of FOUNDATIONS.md in the table below. The State rules ST1 to ST7 are rule ids of this check, not tenets.
 
 ## Rule ids and the requirements they enforce
 

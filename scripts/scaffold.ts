@@ -43,7 +43,7 @@ function fill(text: string): string {
   let t = text
     .replaceAll("<project name>", name!).replaceAll("<Project name>", name!).replaceAll("<project>", name!).replaceAll("<Project>", name!)
     .replaceAll("<minimal|standard|full>", profile!)
-    .replaceAll("mandate: <version>", `mandate: ${version}`).replaceAll("mandate <version>", `mandate ${version}`)
+    .replaceAll("mandate: <version>", `mandate: ${version}`).replaceAll("mandate `<version>`", `mandate ${version}`).replaceAll("mandate <version>", `mandate ${version}`)
     .replaceAll("profile: minimal|standard|full", `profile: ${profile}`)
     .replaceAll("ui: yes|no", `ui: ${ui}`).replaceAll("db: yes|no", `db: ${db}`)
     .replaceAll("UI: <yes|no>", `UI: ${ui}`).replaceAll("DB: <yes|no>", `DB: ${db}`)

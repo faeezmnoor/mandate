@@ -15,7 +15,7 @@
 <Migrations, new tables or fields; or "none". Regenerate docs/architecture/schema.md in this slice if any.>
 
 ## Risks and pre-mortem
-- <what could fail> → <mitigation>
+- `<what could fail>` → `<mitigation>`
 
 ## Review lanes needed
 - <correctness | security and privacy | performance and a11y | design | words>

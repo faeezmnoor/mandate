@@ -5,4 +5,4 @@ One section per STATE.md line moved. The original text is copied word for word; 
 
 ## <STATE.md section> — moved YYYY-MM-DD
 - Original: <the full original line, unchanged>
-- Lead left in STATE.md: <the shortened line now in STATE.md>
+- Lead left in STATE.md: `<the shortened line now in STATE.md>`

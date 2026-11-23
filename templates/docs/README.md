@@ -1,11 +1,11 @@
 <!-- layer: knowledge · status: living · verified: YYYY-MM-DD · budget: 100 lines -->
 # Documents — <project>
 
-Harness: mandate <version> · Profile: <minimal|standard|full> · UI: <yes|no> · DB: <yes|no> · Visibility: <public|private> · Lint: `bun .mandate/mandate-check.mjs .`
+Harness: mandate `<version>` · Profile: <minimal|standard|full> · UI: <yes|no> · DB: <yes|no> · Visibility: <public|private> · Lint: `bun .mandate/mandate-check.mjs .`
 Harness audit (HARNESS.md §11, mandate-check rule ST7): audit: last YYYY-MM-DD · next YYYY-MM-DD
 
 ## Read first
-1. AGENTS.md (and CLAUDE.md) · 2. STATE.md · 3. this file · 4. the current slice's docs/slices/<id>-<slug>/brief.md
+1. AGENTS.md (and CLAUDE.md) · 2. STATE.md · 3. this file · 4. the current slice's `docs/slices/<id>-<slug>/brief.md`
 
 ## Where each fact lives
 | Fact | File |
@@ -24,7 +24,7 @@ Harness audit (HARNESS.md §11, mandate-check rule ST7): audit: last YYYY-MM-DD 
 | Records, not reading | docs/records/, docs/_archive/ |
 
 ## Frozen and pinned
-- <path> — frozen (decision 00NN) / pinned (why)
+- `<path>` — frozen (decision 00NN) / pinned (why)
 
 ## Decisions (generated)
 <!-- gen-decision-index -->

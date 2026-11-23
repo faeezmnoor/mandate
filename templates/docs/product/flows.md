@@ -11,7 +11,7 @@ flowchart LR
   Home --> |tap item| Detail
   Detail --> |play| Player
 ```
-<One sentence: what this shows.>
+`<One sentence: what this shows.>`
 
 ### F-02 · <Boundary flow, e.g. sign-in>
 ```mermaid
@@ -23,7 +23,7 @@ sequenceDiagram
   App->>Auth: start session
   Auth-->>App: token
 ```
-<One sentence.>
+`<One sentence.>`
 
 ### F-03 · <Object lifecycle>
 ```mermaid
@@ -32,4 +32,4 @@ stateDiagram-v2
   Draft --> Published
   Published --> Archived
 ```
-<One sentence.>
+`<One sentence.>`

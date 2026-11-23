@@ -5,13 +5,13 @@
 <The one or two users, in their words; who it is not for.>
 
 ## The job and the promise
-<The job they hire it for. The promise in one sentence. The moment of value.>
+`<The job they hire it for. The promise in one sentence. The moment of value.>`
 
 ## How it earns its keep
 <Pricing shape, or why it is free. The number that says it works.>
 
 ## Non-goals
-- <what it will not do> — <why>
+- `<what it will not do>` — `<why>`
 
 ## Constraints
 - <legal, platform, budget, owner-time constraints every slice inherits>
@@ -21,7 +21,7 @@
 | --- | --- | --- |
 
 ## Bets in force
-- <bet> (decision 00NN)
+- `<bet>` (decision 00NN)
 
 ## Glossary
-- <term>: <one line>. Banned: <term> (<why>).
+- `<term>`: `<one line>`. Banned: `<term>` (`<why>`).

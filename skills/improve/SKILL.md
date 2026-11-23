@@ -10,7 +10,7 @@ When it runs: at every epic CLOSE, and whenever lint ST7 warns (the audit line i
 
 Inputs: docs/records/measurements.csv; docs/records/reviews/ (finding classes and frequency); gates.md of closed slices (which gates fired); the lint's last reports; docs/inbox.md history; owner feedback captured.
 
-Output: one short report in docs/records/improve/<date>.md (under 300 words): what fired, what recurred, cost against the baseline, three proposals at most. Proposals that change a shared role, skill, template or rule are recorded in the adopter's fork of Mandate or offered upstream as an issue; project-only proposals go to the project's owner queue or roadmap "Later".
+Output: one short report in `docs/records/improve/<date>.md` (under 300 words): what fired, what recurred, cost against the baseline, three proposals at most. Proposals that change a shared role, skill, template or rule are recorded in the adopter's fork of Mandate or offered upstream as an issue; project-only proposals go to the project's owner queue or roadmap "Later".
 
 Fleet (run from the Mandate repository): `bun scripts/fleet-check.ts <file listing one repository path per line>` prints each repository's declared version, vendored bundle version, mandate-check result under its own bundle and under the current one, and STATE.md age. A repository two minors behind, or green under its own bundle and red under the current one, is a proposal: copy the current bundle into it.
 

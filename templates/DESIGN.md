@@ -26,7 +26,7 @@ components:
 # <Project> design
 
 ## Overview
-<Direction in two sentences. The one memorable thing. What it must never look like.>
+`<Direction in two sentences. The one memorable thing. What it must never look like.>`
 
 ## Colors
 <Why these. Contrast pairs that pass WCAG AA. No pure black or pure white surfaces (decision 00NN).>
@@ -43,7 +43,7 @@ components:
 <Names and the tokens each uses. Details: docs/design/components.md.>
 
 ## Do's and Don'ts
-- Don't: <rejected pattern> (decision 00NN)
+- Don't: `<rejected pattern>` (decision 00NN)
 
 ## Iconography, imagery, motion, accessibility
 <Icon set and weight; imagery rules; motion explains, never decorates; 44-pt targets; visible focus; reduced motion respected; labels on every control.>

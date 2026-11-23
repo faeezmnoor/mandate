@@ -3,5 +3,5 @@
 
 | Id | Task | Paths | Serves | Parallel | Done |
 | --- | --- | --- | --- | --- | --- |
-| T001 | <one line> | `src/...` | AC-1 | — | [ ] |
-| T002 | <one line> | `src/...` | AC-1 | with T003 | [ ] |
+| T001 | `<one line>` | `src/...` | AC-1 | — | [ ] |
+| T002 | `<one line>` | `src/...` | AC-1 | with T003 | [ ] |

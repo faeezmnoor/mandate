@@ -13,11 +13,11 @@
 ## 3. Read first, in this order (nothing else unless a brief cites it)
 1. STATE.md — what is done, next, blocked
 2. docs/README.md — where every fact lives (Standard profile and up; Minimal: skip)
-3. The current slice's docs/slices/<id>-<slug>/brief.md
+3. The current slice's `docs/slices/<id>-<slug>/brief.md`
 
 ## 4. Boundaries
 - Never: <deploy · push to main · read .env* or other secrets · call paid services · force-push, reset --hard, rm -rf>
-- Generated, do not edit by hand: <paths>
+- Generated, do not edit by hand: `<paths>`
 - Stay inside the task named in the brief. Report a needed scope change; do not make it.
 
 ## 5. Where facts live

@@ -5,4 +5,4 @@ Open items only, most urgent first. A ruling leaves this page the same day as a 
 
 | Id | Item | Why only you | Blocked until you act | Do exactly | Decision page | Since |
 | --- | --- | --- | --- | --- | --- | --- |
-| OQ-01 | <title> | <reason> | <what waits> | <reply "x" / click y> | [00NN](decisions/00NN-<slug>.md) | YYYY-MM-DD |
+| OQ-01 | `<title>` | `<reason>` | `<what waits>` | <reply "x" / click y> | [00NN](decisions/00NN-<slug>.md) | YYYY-MM-DD |

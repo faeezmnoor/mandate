@@ -26,4 +26,4 @@ Model tiers: advisors on tier B (tier A for a tier A artefact); the devil's advo
 3. **Chair, last.** It reads the artefact, every advisor's answer and the devil's advocate's case. For each point where they disagree it writes a mediating assessment: what each side claims, which evidence decides it, and which side that evidence favours, or what check would decide it if the evidence is not there yet. It does not count votes or average positions. It ends with the verdict and the changes the artefact needs, each tied to the assessment that requires it.
 
 ## Filing
-The verdict to docs/records/reviews/<id>-<slug>-council.md; one line `COUNCIL: APPROVE|REVISE|BLOCK` appended to the slice's notes.md or the epic note; objections that changed the artefact are listed in the artefact's revision note, never pasted whole into spec.md or plan.md.
+The verdict to `docs/records/reviews/<id>-<slug>-council.md`; one line `COUNCIL: APPROVE|REVISE|BLOCK` appended to the slice's notes.md or the epic note; objections that changed the artefact are listed in the artefact's revision note, never pasted whole into spec.md or plan.md.

@@ -15,4 +15,4 @@ The single source of truth for the shape of an audit's written output; audit-ins
 7. **Not covered.** What this audit did not check, so a later one starts there.
 
 ## After approval
-The slice's rulings file lists the approved ids under "apply", the owner's ids under "needs the owner" (one at a time, in order) and the rejected ids. The builder's notes.md keeps one ledger line per applied id: finding → what changed, `file:line` before → after, or "pointer to <home>"; no rule may end with zero homes.
+The slice's rulings file lists the approved ids under "apply", the owner's ids under "needs the owner" (one at a time, in order) and the rejected ids. The builder's notes.md keeps one ledger line per applied id: finding → what changed, `file:line` before → after, or "pointer to `<home>`"; no rule may end with zero homes.

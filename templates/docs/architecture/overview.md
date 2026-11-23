@@ -11,7 +11,7 @@ flowchart LR
   S --> A[Auth provider]
   S --> P[Payments]
 ```
-- <External system>: <what crosses the boundary>.
+- `<External system>`: `<what crosses the boundary>`.
 
 ## Containers (C4 level 2)
 ```mermaid
@@ -49,7 +49,7 @@ sequenceDiagram
 | --- | --- | --- | --- |
 
 ## Constraints and debts
-- <debt> (issue id; accepted by decision 00NN)
+- `<debt>` (issue id; accepted by decision 00NN)
 
 ## Code map
 See docs/architecture/code-map.md (generated).

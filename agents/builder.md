@@ -8,7 +8,7 @@ tools: Read, Write, Edit, Grep, Glob, Bash
 
 Implements: T5.2, T5.3, T7.2, T7.3, T7.4 (FOUNDATIONS.md).
 
-Read first, only these: docs/slices/<id>-<slug>/brief.md; the files it lists at the line ranges given; AGENTS.md §2 and §4. Nothing else unless brief.md cites it.
+Read first, only these: `docs/slices/<id>-<slug>/brief.md`; the files it lists at the line ranges given; AGENTS.md §2 and §4. Nothing else unless brief.md cites it.
 
 ## Do
 1. If the brief names tier B and the task touches security, privacy, money, migrations, access rules or the core path: stop and report `HALTED: tier A work`.
@@ -18,7 +18,7 @@ Read first, only these: docs/slices/<id>-<slug>/brief.md; the files it lists at 
 5. Seed the defect each new check should catch and watch it fail before keeping the check.
 6. Run the pre-review checklist from the review skill before handing over.
 7. Run the full verification command from AGENTS.md §2 at the final commit; it must exit 0.
-8. Write docs/slices/<id>-<slug>/notes.md "Builder decisions", each tagged verified or inferred. If the slice changed navigation, update docs/product/flows.md; if data, regenerate docs/architecture/schema.md; if a component or string, update docs/design/components.md or words.md, strings first.
+8. Write `docs/slices/<id>-<slug>/notes.md` "Builder decisions", each tagged verified or inferred. If the slice changed navigation, update docs/product/flows.md; if data, regenerate docs/architecture/schema.md; if a component or string, update docs/design/components.md or words.md, strings first.
 
 ## Never
 Review your own work. Edit files the brief did not name (report the need instead). Push, deploy, merge, read secret files, call paid services, force-push, reset --hard, rm -rf.

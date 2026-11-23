@@ -2,10 +2,10 @@
 # <id> · <slug> — notes
 
 ## Builder decisions
-- <decision> (verified: <how> | inferred)
+- `<decision>` (verified: `<how>` | inferred)
 
 ## Review verdicts
-- <review-lane>: <VERDICT LINE> (<reviewer>, <date>)
+- `<review-lane>`: `<VERDICT LINE>` (`<reviewer>`, `<date>`)
 
 ## Not checked
-- <item>
+- `<item>`

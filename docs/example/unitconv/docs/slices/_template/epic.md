@@ -2,15 +2,15 @@
 # <epic-id> · <slug> — epic
 
 ## Goal
-<One paragraph.>
+`<One paragraph.>`
 
 ## Exit bar
-- <what must be true when the last slice closes>
+- `<what must be true when the last slice closes>`
 
 ## Slices
 | Id | One line | Status |
 | --- | --- | --- |
-| <epic-id>.1-<slug> | <...> | open |
+| `<epic-id>.1-<slug>` | <...> | open |
 
 ## Decisions depended on
-- 00NN — <title>
+- 00NN — `<title>`

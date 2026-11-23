@@ -2,7 +2,7 @@
 # UX writing — <project>
 
 ## Voice and tone
-<Three adjectives with an example each.>
+`<Three adjectives with an example each.>`
 
 ## Standing rules
 - <rule the project applies to every string, for example: no two adjacent surfaces repeat a phrase>
@@ -19,4 +19,4 @@
 <Capitalisation; numbers; dates; currency; rules for each language the product ships in, if more than one.>
 
 ## Banned
-- <word>: <why>
+- `<word>`: `<why>`

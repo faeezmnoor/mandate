@@ -46,7 +46,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 | docs/architecture/code-map.md | knowledge, generated | F | — | modules, exports, busiest files | T6.2 |
 | docs/decisions/NNNN-slug.md | knowledge | S (M optional) | 80 each | MADR with status; owner rulings marked "ruled by owner" | T1.5, T6.3 |
 | docs/design/*.md | knowledge | F when UI is yes | — | UX writing, string register, components, brand | T3.4 |
-| docs/slices/<id>-<slug>/ | knowledge while open | S | section 7 | brief.md (the brief), spec.md, plan.md, tasks.md, notes.md, gates.md | T7.2 |
+| `docs/slices/<id>-<slug>/` | knowledge while open | S | section 7 | brief.md (the brief), spec.md, plan.md, tasks.md, notes.md, gates.md | T7.2 |
 | docs/runbooks/*.md | knowledge | S as needed | — | deploy, release, incident, recovery | T4.3 |
 | docs/research/, content/, legal/, gtm/ | knowledge, domain | optional | — | each file has a header; classified in docs/README.md | T8.1 |
 | docs/records/ | records | S | — | gate-log.md, evidence/, reviews/, closed slices | T7.2 |
@@ -92,7 +92,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 7. docs/architecture/overview.md and docs/decisions/0001-stack.md.
 8. DESIGN.md, where section 2 requires it.
 9. docs/architecture/schema.md, after the first migration.
-10. docs/slices/001-<slug>/.
+10. `docs/slices/001-<slug>/`.
 
 **The scaffold.** The plugin skill `new-project` runs this order. It asks for five answers (profile, name, UI, DB and visibility) and calls `scripts/scaffold.ts`, which copies the profile's files from templates/, fills the placeholders, copies the mandate-check bundle into `.mandate/`, adds the CI job, opens slice 001 at its planning stage and runs mandate-check. (T8.5)
 
@@ -154,7 +154,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Verified line.** The commit in the verified line is `git merge-base origin/<default> HEAD`, taken at the time of verification, because that commit survives a squash merge; it is never the branch head. Before the records pull request is pushed, `git merge-base --is-ancestor <commit> origin/<default>` must succeed. (T6.1, T5.1)
 
-**Overflow.** When the budgets push detail out of STATE.md, the bookkeeper moves that detail word for word to docs/records/state-detail-<yyyy-mm>.md, created from templates/docs/records/state-detail.md on first need. The line left behind in STATE.md keeps every current fact and every restriction. (T6.1, T7.1)
+**Overflow.** When the budgets push detail out of STATE.md, the bookkeeper moves that detail word for word to `docs/records/state-detail-<yyyy-mm>.md`, created from templates/docs/records/state-detail.md on first need. The line left behind in STATE.md keeps every current fact and every restriction. (T6.1, T7.1)
 
 **What STATE.md never holds.** STATE.md never holds history, rules, the file map, plans or lessons, because each of these has its own home in section 2. (T6.2)
 
@@ -196,7 +196,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **App flows.** docs/product/flows.md (section 2) holds Mermaid diagrams only: a `flowchart` for navigation, one per core job; a `sequenceDiagram` for each flow that crosses a service boundary, such as authentication, payment or upload; a `stateDiagram-v2` for each object lifecycle; and optionally a `journey`. Each diagram has a title, a one-sentence reading and an id (F-NN) that slice specs cite. The file changes in the same pull request as the navigation it describes, and a slice that changes navigation without changing flows.md fails review. (T3.3, T6.2)
 
-**Slices.** A slice lives in docs/slices/<id>-<slug>/ (section 2). Its <id> is the issue tracker's id when docs/workflow.md names a tracker, and otherwise a three-digit sequence number. A slice has five files plus the gate ledger, and nothing else is read to build it. (T7.2, T2.1, T3.1)
+**Slices.** A slice lives in `docs/slices/<id>-<slug>/` (section 2). Its `<id>` is the issue tracker's id when docs/workflow.md names a tracker, and otherwise a three-digit sequence number. A slice has five files plus the gate ledger, and nothing else is read to build it. (T7.2, T2.1, T3.1)
 
 **Planning order.** The planner completes brief.md after the section the orchestrator wrote at intake (section 10), adding the open questions first, each with a recommended answer; it then writes spec.md, plan.md, tasks.md and gates.md. The orchestrator rules each open question before a builder starts, and sends a question about direction or money to the owner as a decision brief. A builder may add gates before it writes code and never removes or weakens one. (T2.2, T1.2, T5.3)
 
@@ -211,7 +211,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Lifecycle.** At CLOSE, after STATE.md and the roadmap are updated, the bookkeeper moves the slice folder unchanged to docs/records/slices/. Reviews, council passes and evidence go to notes.md or docs/records/, never into spec.md or plan.md. (T7.2, T6.2)
 
-**Epics.** A project has no plan.md of its own, and the roadmap (section 6) is the only place where order is written. An epic is one note, docs/slices/<epic-id>-<slug>/epic.md, of at most 150 lines: the goal, the exit bar, the child slices by id with one line each, and the decisions it depends on. Its children are ordinary slice folders named <epic-id>.<n>-<slug>, and the note moves to the records with its last child. (T6.2, T7.2)
+**Epics.** A project has no plan.md of its own, and the roadmap (section 6) is the only place where order is written. An epic is one note, `docs/slices/<epic-id>-<slug>/epic.md`, of at most 150 lines: the goal, the exit bar, the child slices by id with one line each, and the decisions it depends on. Its children are ordinary slice folders named `<epic-id>.<n>-<slug>`, and the note moves to the records with its last child. (T6.2, T7.2)
 
 **Visualisation.** Diagrams are Mermaid only, with no image files. The product brief has none, and the roadmap has none except a `gantt` for a dated commitment. A slice spec draws a flowchart only when navigation changes, and a slice plan cites a sequence or ER fragment from docs/architecture/ instead of redrawing it. A diagram has at most 25 nodes, 8 participants or 12 states. (T8.3, T6.2)
 
@@ -239,7 +239,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Decision numbering.** Decision numbers are sequential and never reused, and a withdrawn draft stays as rejected. A superseding decision never edits the text of the one it replaces. Rule K2 of mandate-check flags a decision that has been proposed for more than 30 days, and the decision index in docs/README.md is generated. (T1.5, T6.3)
 
-**Runbooks.** A runbook, docs/runbooks/<operation>.md (section 2), covers one operation. Its sections are: when to use it and when not to; the preconditions, each with its check command and expected output; numbered steps, each one command block followed by the exact expected output; the full verification command and its output; the rollback, or the word **irreversible** with what to do instead; and the last run (date, who, outcome), which mandate-check flags after 180 days. (T4.3, T6.3)
+**Runbooks.** A runbook, `docs/runbooks/<operation>.md` (section 2), covers one operation. Its sections are: when to use it and when not to; the preconditions, each with its check command and expected output; numbered steps, each one command block followed by the exact expected output; the full verification command and its output; the rollback, or the word **irreversible** with what to do instead; and the last run (date, who, outcome), which mandate-check flags after 180 days. (T4.3, T6.3)
 
 **Runbook limits.** A script replaces a runbook that it performs end to end. A runbook holds no secret value, only the place where a secret lives. (T4.5, T6.2)
 
@@ -275,7 +275,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Two repositories of one product.** Two repositories of one product keep identical tokens by copy, each copy marked with its source commit, until a shared-token mechanism is decided by a decision record. A check that compares the copies is not yet built. (T6.2)
 
-**Where design evidence goes.** Mock-ups and screenshots go to docs/records/design/<id>/. Review findings go to docs/records/reviews/, with the verdict line in the slice's notes.md. Owner design rulings go to decision records, with the rule copied into DESIGN.md's Do's and don'ts, and design lessons go to docs/lessons.md. Viewports are declared once, in DESIGN.md's Layout section. (T3.3, T5.1, T6.3)
+**Where design evidence goes.** Mock-ups and screenshots go to `docs/records/design/<id>/`. Review findings go to docs/records/reviews/, with the verdict line in the slice's notes.md. Owner design rulings go to decision records, with the rule copied into DESIGN.md's Do's and don'ts, and design lessons go to docs/lessons.md. Viewports are declared once, in DESIGN.md's Layout section. (T3.3, T5.1, T6.3)
 
 ## 10. Agents and skills
 
@@ -373,7 +373,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Installing the plugin.** Each adopter installs the plugin once, at user scope, from Mandate's repository added as a local plugin marketplace. The plugin consists of `.claude-plugin/plugin.json`, `agents/`, `skills/`, `hooks/hooks.json` and `scripts/`. (T8.2)
 
-**Shared hooks.** The plugin ships three shared hooks; each needs jq, refuses without it or past its time limit, and names the rule in every refusal. The first, block-dangerous-git, a Claude Code hook that runs before each Bash command in a session, refuses destructive commands such as `git reset --hard` and `rm -rf`. Its script, scripts/hooks/block-dangerous-git.sh, is the authority on the forms it refuses. The dispatch guard runs before each agent dispatch and refuses one without a tier marker such as `Tier: B`, or without the path of an existing brief unless it is a read-only dispatch. A dispatch passes with a tier marker on a line of its own and, as a separate word, the path of an existing docs/slices/<id>-<slug>/brief.md relative to the session's folder and within it, unless it opens with the read-only line. Its script, scripts/hooks/dispatch-guard.sh, is the authority on the forms it accepts. The Stop hook (state-and-gates-guard) is described in section 11. (T4.1, T5.4, T7.2)
+**Shared hooks.** The plugin ships three shared hooks; each needs jq, refuses without it or past its time limit, and names the rule in every refusal. The first, block-dangerous-git, a Claude Code hook that runs before each Bash command in a session, refuses destructive commands such as `git reset --hard` and `rm -rf`. Its script, scripts/hooks/block-dangerous-git.sh, is the authority on the forms it refuses. The dispatch guard runs before each agent dispatch and refuses one without a tier marker such as `Tier: B`, or without the path of an existing brief unless it is a read-only dispatch. A dispatch passes with a tier marker on a line of its own and, as a separate word, the path of an existing `docs/slices/<id>-<slug>/brief.md` relative to the session's folder and within it, unless it opens with the read-only line. Its script, scripts/hooks/dispatch-guard.sh, is the authority on the forms it accepts. The Stop hook (state-and-gates-guard) is described in section 11. (T4.1, T5.4, T7.2)
 
 **Read-only dispatches.** A dispatch whose first line is exactly `Brief: none (read-only)` needs a tier marker and no brief. The dispatch guard refuses it, even with a brief, when the prompt or the subagent type names builder, designer or debugger as a whole word. Otherwise it lets it through for a read-only role, named by a subagent type such as mandate:reviewer or by a prompt line `Role: reviewer`, `Role: challenger`, `Role: qa` or `Role: search`, and it trusts that line as written. Its script, scripts/hooks/dispatch-guard.sh, is the authority on the forms it accepts. (T7.2, T5.2)
 
@@ -452,7 +452,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 ### Archiving
 
-**Archiving a file.** A file is archived by moving it to docs/_archive/<yyyy-mm>/<original path> and never by deleting it, except a retired generated file. docs/_archive/index.md lists each archived file's original path, the date and the reason. (T7.2, T6.3)
+**Archiving a file.** A file is archived by moving it to `docs/_archive/<yyyy-mm>/<original path>` and never by deleting it, except a retired generated file. docs/_archive/index.md lists each archived file's original path, the date and the reason. (T7.2, T6.3)
 
 **Records are not read by default.** The RECORDS layer is opened only through a path and line range that a brief cites. (T7.2)
 
@@ -460,7 +460,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **What the archive move never touches.** The archive move never touches a frozen file, anything an open brief cites, anything a script reads, LICENSE or README.md. (T7.2)
 
-**Older archives.** Archives from before adoption move under docs/_archive/<yyyy-mm>/, and a tag's contents or files deleted earlier are restored there when they are still needed. (T6.4, T6.3)
+**Older archives.** Archives from before adoption move under `docs/_archive/<yyyy-mm>/`, and a tag's contents or files deleted earlier are restored there when they are still needed. (T6.4, T6.3)
 
 ### Lessons and the inbox
 
@@ -522,7 +522,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Order of repositories.** Repositories adopt Mandate one at a time, never in parallel: Minimal repositories first, then Standard, then Full. Among the Standard repositories, the one with the least ongoing work migrates first, and a repository with pending deploys waits until they are done. (T6.4)
 
-**The migration slice.** Each migration is a slice in the repository being migrated, docs/slices/<id>-adopt-mandate/, with a brief, a gate ledger and a reviewer who did not make the moves. (T6.4, T5.2)
+**The migration slice.** Each migration is a slice in the repository being migrated, `docs/slices/<id>-adopt-mandate/`, with a brief, a gate ledger and a reviewer who did not make the moves. (T6.4, T5.2)
 
 **Planning a migration.** At the Standard and Full profiles the planner (tier A) first completes the brief with its open questions, then writes the spec, the disposition table and the tasks. The disposition table lists every tracked file with its fate: keep, move, merge or retire. The orchestrator rules the open questions before any builder starts. (T6.4, T2.2)
 
@@ -542,7 +542,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 2. **Inventory.** The planner writes the disposition table and checks it against the tree; a tracked symbolic link counts as present whatever its target, and a dangling one adds a WARN. The builder then runs the repository's full verification command and dependency audit locally, and a failing default branch or an open advisory is fixed in its own slice before the migration continues. Gate: rule M1 passes and the full verification command exits 0. (T6.4, T5.1)
 3. **Rehome rules.** The builder turns every rule that lives only in a handover, CLAUDE.md or a risk register into an AGENTS.md section 6 line with a lesson, before anything is archived. Gate: each rule the disposition table marks for rehoming is found in AGENTS.md section 6 or docs/lessons.md. (T6.4, T9.1)
 4. **Canonical files.** The builder adds the canonical files from templates/, including the .gitkeep files that keep docs/slices/ and docs/records/ in git, and adds the copied `.mandate/` bundle to the project's own lint and format ignore lists so that the full verification command does not read it. The builder writes STATE.md from the live code, CI and the issue tracker if there is one, never from a handover. Gate: rule S1 passes. (T8.1, T6.1)
-5. **Moves.** The builder moves plans to slices or records, decisions to MADR records, engineering notes to the architecture overview or runbooks, and design rules to DESIGN.md, whose tokens follow the two phases of section 9. Domain folders stay where they are, with headers, and older archives move under docs/_archive/<yyyy-mm>/. Links in README.md, in docs and in code comments are updated by path only, so that nothing points at a moved file. A move keeps the content word for word apart from the header, redactions and path fixes, and any correction to a moved document is its own slice. Gate: rule H2 reports no dead link and rule M1 passes. (T6.4, T6.2)
+5. **Moves.** The builder moves plans to slices or records, decisions to MADR records, engineering notes to the architecture overview or runbooks, and design rules to DESIGN.md, whose tokens follow the two phases of section 9. Domain folders stay where they are, with headers, and older archives move under `docs/_archive/<yyyy-mm>/`. Links in README.md, in docs and in code comments are updated by path only, so that nothing points at a moved file. A move keeps the content word for word apart from the header, redactions and path fixes, and any correction to a moved document is its own slice. Gate: rule H2 reports no dead link and rule M1 passes. (T6.4, T6.2)
 6. **Generators.** The builder runs the generators the repository's flags call for. Gate: each generator's `--check` mode passes. (T6.2)
 7. **Agents and skills.** The builder enables the plugin, deletes duplicates of shared roles and skills, keeps specialists and overrides within the limits of section 10, completes docs/workflow.md, and checks that no agent or skill file points at a missing path. Gate: rules A1 to A3 report nothing. (T8.2)
 8. **Hooks and settings.** The builder reduces the project's settings to permissions and project hooks, each failing closed. Gate: settings.json denies each irreversible action that docs/workflow.md lists. (T4.1)

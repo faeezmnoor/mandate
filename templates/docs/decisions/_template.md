@@ -13,12 +13,12 @@ superseded-by: <optional NNNN>
 <Three to six sentences with the evidence that made this a decision. A decision brief to the owner is this record with status: proposed, linked from the owner queue.>
 
 ## Considered options
-- A. <one line>
-- B. <one line>
+- A. `<one line>`
+- B. `<one line>`
 
 ## Decision outcome
 <The option taken and why, one paragraph. The measurable consequence if any.>
 
 ## Consequences
-- Good: <one line>
-- Bad: <one line>
+- Good: `<one line>`
+- Bad: `<one line>`

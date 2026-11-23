@@ -32,7 +32,7 @@ One five-part block per finding with its M-id and goal-alignment line. Group as 
 - Apply only ids ruled under the approval rule in HARNESS.md §11 "Harness audit" and listed in the slice's rulings file.
 - Before any entry is reduced to a pointer, merged or retired, copy it whole to the archive folder the ruling names (one subfolder per memory folder); an entry another session is writing keeps its last dated section verbatim under the pointer.
 - Update each index line so it still names every kept entry; an index never links a missing file.
-- One ledger line per applied id in the slice's notes.md (entry → change, or "pointer to <home>").
+- One ledger line per applied id in the slice's notes.md (entry → change, or "pointer to `<home>`").
 
 ## 6. Verify, then the fresh-session check
 - Every index link resolves; every pointer names an existing repository file; every binding rule's clauses are still present somewhere (grep each clause).
