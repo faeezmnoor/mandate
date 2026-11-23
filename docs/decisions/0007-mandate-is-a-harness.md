@@ -18,7 +18,7 @@ Mandate's category word was "standard", and the same word named the reference do
 
 ## Decision outcome
 Chosen option: A, because it gives Mandate the category noun a reader of the field already knows, and one name for each thing. The qualifier "for Claude Code" stays, because a bare "harness" also names an agent runtime, which Mandate is not. README.md opens with the full description, and both plugin manifests carry the same text. The renames:
-- The reference document is HARNESS.md, "The harness reference", with sections 1 to 12; every citation was rewritten by script and checked against the old section titles.
+- The reference document is HARNESS.md, "The harness reference", with sections 1 to 12.
 - The lint is mandate-check (scripts/mandate-check.ts, dist/mandate-check.mjs and the CI step); its vendored folder is `.mandate/`.
 - The AGENTS.md header key is `mandate:`, and the docs/README.md declaration reads `Harness: mandate X · Profile: Y`.
 - A repository's file set is its profile (`profile:`, `--profile`; minimal, standard or full). "Tier" means only the model tier A, B or C.

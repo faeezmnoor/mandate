@@ -7,7 +7,7 @@ Mandate is built from open formats and from ideas published by others. This file
 - **Idea only**: Mandate applies the idea in its own words and code.
 - **Adapted**: Mandate follows the source's structure or procedure, written in its own words.
 
-The eleven repositories compared with Mandate's files (last section) share no text or code with them beyond a few generic lines named in the tables, so no licence notice is reproduced. This is a record of attribution, not legal advice.
+The repositories compared with Mandate's files share no text or code with them beyond a few generic lines named in the tables, so no licence notice is reproduced. This is a record of attribution, not legal advice.
 
 ## Formats and standards used
 

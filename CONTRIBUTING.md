@@ -1,7 +1,7 @@
 <!-- layer: knowledge · status: living · verified: 2026-11-23 -->
 # Contributing
 
-Mandate's written rules come first and its code second, so most changes are changes of rule, and a change of rule is decided before it is written. Every pull request is reviewed against this page before it is merged, and the last section lists the proposals that will be declined and why, so that you can judge before you spend time on one.
+Mandate's written rules come first and its code second, so most changes are changes of rule, and a change of rule is decided before it is written. Every pull request is reviewed against this page before it is merged.
 
 ## Before you start
 

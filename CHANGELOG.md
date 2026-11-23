@@ -1,7 +1,7 @@
 <!-- layer: records · status: record · verified: 2026-11-23 -->
 # Changelog
 
-Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the reasons are in the decision records named. HARNESS.md §6 asks a repository for "one entry per merged slice, generated from the pull request"; Mandate's own work is planned and recorded outside this repository (decision 0005), so this file is written by hand for each release.
+Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the reasons are in the decision records named. HARNESS.md §6 asks a repository for "one entry per merged slice, generated from the pull request"; Mandate's own work is planned and recorded outside this repository (decision 0005), so this file is written by hand for each release. The version heading names VERSION, as CI requires, and says Unreleased until the release is tagged.
 
 ## 0.1.0 - Unreleased
 
@@ -15,4 +15,4 @@ Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachang
 
 ### Changed
 - Mandate is described as a harness for Claude Code, and its names follow the field's vocabulary: HARNESS.md, mandate-check, `.mandate/`, the profile, the State rules ST1 to ST7 and the roster (decision 0007, proposed).
-- A repository that adopted an earlier build renames its vendored folder, its AGENTS.md header key and its docs/README.md declaration line; the lint keeps no alias for the old names (decision 0007).
+- A repository that adopted an earlier build renames what decision 0007 lists under its consequences.

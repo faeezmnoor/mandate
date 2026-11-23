@@ -63,7 +63,7 @@ The rules rest on four assumptions. Where one does not hold, parts of Mandate wi
 | Decision record | A numbered record of one decision: context, options, outcome, consequences. A proposed record may be edited until it is accepted or rejected; an accepted record is never edited, and a later record supersedes it. A decision brief is a proposed decision record that asks the owner for a ruling. These are architecture decision records (ADRs) in MADR format. |
 | Lesson | A recorded failure with its cost, the rule it produced, and the artefact that now holds the rule. |
 | Archive | Closed work, reviews and evidence (docs/records/) and superseded files (docs/_archive/): the RECORDS layer. Kept, indexed, and not loaded by default. |
-| mandate-check | The lint: the command that checks a repository's required files, budgets and headers against the rules. Its rules have ids such as S1, H9 or ST7; the State rules ST1 to ST7 are not tenets. It runs in CI (HARNESS.md §11). |
+| mandate-check | The lint: the command that checks a repository's required files, budgets and headers against the rules. Its rules have ids such as S1, H9 or ST7. It runs in CI (HARNESS.md §11). |
 | Profile | Minimal, Standard or Full: which files and stages a repository carries (HARNESS.md §3). |
 | Model tier | Tier A (strongest), B (mid) or C (small): which class of language model a role runs on (HARNESS.md §10). "Tier" means only this; "tier A work" is work that needs a tier A model. |
 
@@ -268,7 +268,7 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 | --- | --- | --- |
 | Sharpening an instruction (T2) against the owner's time (T1) | T1 | If a structured interview would cost the owner more time than the work risks, the agent records its assumptions in the brief and proceeds; the owner corrects them at the plan gate. |
 | A stronger review (T3) against the owner's time (T1) | T1 | A new check is added as a gate that an agent's verdict passes, not as an owner gate, unless it concerns direction or money. |
-| Launching sooner against a spend or privacy limit (T4) | T4 | Speed is not a tenet and overrides none. |
+| Launching sooner against a spend or privacy limit (T4) | T4 | Speed is not one of the tenets, so it cannot outrank T4. |
 | A cheaper model or a thinner brief (T7) against output quality (T3) | T3 | T3.5 applies: the change is reverted if escaped defects rise. |
 | Independent review and seeded defects (T5) against token cost (T7) | T5 | The owner does not read diffs, so an unverified result reaches the owner as fact. |
 | A brief quoting a rule (T7) against a single source of truth per fact (T6) | T6 | A brief cites by path and line range, and copies a rule only with its source. |
@@ -282,4 +282,4 @@ Every section of HARNESS.md, and every rule, role, skill and check, cites the re
 
 ## 9. Change control
 
-Only the maintainer changes this document. A change is proposed as a decision record that names the tenets affected, and is released as a new version of Mandate with an entry in the change log. An adopter MAY fork it; a repository that departs from it records the departure in a decision record.
+Only the maintainer changes this document. A change is proposed as a decision record that names the tenets affected, and is released as a new version of Mandate with an entry in CHANGELOG.md. An adopter MAY fork it; a repository that departs from it records the departure in a decision record.
