@@ -41,8 +41,8 @@ The rules rest on four assumptions. Where one does not hold, parts of Mandate wi
 | Roster | The roles the orchestrator dispatches for a type of work (fix, feature, epic, design, incident, content, harness), listed in skills/deliver/references/roster.md. |
 | Plugin | The shared part of the harness: agents/, skills/, hooks/ and scripts/ of Mandate's repository, installed as a Claude Code plugin. |
 | Slice | One change small enough to plan, build, review and merge in a single pull request, with one brief and one branch, kept in docs/slices/<id>-<slug>/ while it is open. A task here is a step inside a slice (tasks.md); comparable tools call the unit a change or a feature. |
-| Slice branch | A branch named `slice/<id>`, on which a slice is built; `<id>` is the slice's folder name under docs/slices/. The Stop hook checks only slice branches, close branches and a detached HEAD (SECURITY.md). |
-| Close branch | A branch named `close/<id>`, on which a slice's records are closed after its merge. |
+| Slice branch | A branch named `slice/<id>-<slug>`, after the slice's folder docs/slices/<id>-<slug>/, on which the slice is built. The Stop hook checks only slice branches, close branches and a detached HEAD (SECURITY.md). |
+| Close branch | A branch named `close/<id>-<slug>`, on which a slice's records are closed after its merge. |
 | Wave | One builder building a slice's layers in order (data model, store or API, screen, component), with a failing test first at each layer (skills/build-wave). |
 | Routine change | A slice that a revert undoes, adds no dependency, and changes nothing a user sees. |
 | Brief | The file brief.md that scopes a slice for a subagent. It holds the restated goal and names the exact files and line ranges needed; every dispatch carries it. |
@@ -51,7 +51,7 @@ The rules rest on four assumptions. Where one does not hold, parts of Mandate wi
 | Owner item | Anything only the owner can do or decide. All open owner items for a repository are listed in one file. |
 | Gate | A check that must pass before work moves on. A slice's gates each have a command and an expected result and live in its gate ledger; the gate before each stage of section 4, and an owner gate, is passed by a recorded verdict or ruling. A verdict comes from a script or from an agent that did not produce the work, and is stored as a record a script can read. |
 | Gate ledger | The table of a slice's gates, gates.md: for each gate its CHECK command, its EXPECT result and its EVIDENCE column. It is written before any code. |
-| Stamp | What the gate-check script writes for a gate whose command gave the expected result: the commit, the time and the exit code. Only the script writes a stamp. A gate is met when the gate-check script has stamped it, with the expected result, at HEAD or at a commit in HEAD's history; otherwise it is unmet. |
+| Stamp | What the gate-check script writes for a gate whose command gave the expected result: the commit, the time and the exit code. Only the script writes a stamp. A gate is met when its EVIDENCE entry is a stamp in the gate-check form at HEAD or at a commit in HEAD's history; otherwise it is unmet. For a `--target` stamp, HEAD is that of the repository the ledger's `Target:` line names. |
 | EVIDENCE column | The column of the gate ledger that holds one stamp per gate; a gate's entry is empty until gate-check stamps it. |
 | Owner gate | A point where work stops for the owner's approval: the plan of a large piece of work, a design, a release. |
 | Pre-flight check | A go or no-go check before an irreversible action, run by the challenger role in a separate subagent. |
