@@ -1,14 +1,14 @@
 ---
 status: proposed
 date: 2026-11-23
-decision-makers: the maintainer
+decision-makers: the owner
 consulted: a survey of the vocabulary of harness engineering (2026-11-23)
 ---
 <!-- layer: knowledge · status: living (proposed until accepted) · verified: 2026-11-23 · budget: 80 lines -->
 # Mandate is described as a harness for Claude Code, and its names follow the field's vocabulary
 
 ## Context and problem statement
-Mandate's category word was "standard", and the same word named the reference document, the lint, the vendored folder, the AGENTS.md header key and the docs/README.md declaration. The field calls the instructions, tools, hooks and checks around a coding agent a harness: OpenAI named the practice harness engineering, and Birgitta Böckeler's article on martinfowler.com divides a harness into guides and sensors and calls the part a user builds an outer harness. Mandate's own terms also broke T10.2: "tier" meant both a repository's file set and a model class, the lint's State rule ids repeated the tenet ids T1 to T7, several things had two or three names, and the reference document kept a second glossary. The owner directed on 2026-11-23 that Mandate be called a harness and that every document use the industry's terms. FOUNDATIONS.md changes only by a decision of the maintainer (its section 9).
+Mandate's category word was "standard", and the same word named the reference document, the lint, the vendored folder, the AGENTS.md header key and the docs/README.md declaration. The field calls the instructions, tools, hooks and checks around a coding agent a harness: OpenAI named the practice harness engineering, and Birgitta Böckeler's article on martinfowler.com divides a harness into guides and sensors and calls the part a user builds an outer harness. Mandate's own terms also broke T10.2: "tier" meant both a repository's file set and a model class, the lint's State rule ids repeated the tenet ids T1 to T7, several things had two or three names, and the reference document kept a second glossary. The owner directed on 2026-11-23 that Mandate be called a harness and that every document use the industry's terms. FOUNDATIONS.md changes only by a decision of Mandate's owner, who maintains it (its section 9).
 
 ## Considered options
 - A. Call Mandate "a harness for Claude Code", rename every name code depends on, and keep one glossary in FOUNDATIONS.md §2.

@@ -60,7 +60,7 @@ The rules rest on four assumptions. Where one does not hold, parts of Mandate wi
 | Single source of truth | The one file where a fact is written. Other files cite it by path and do not copy it. |
 | Cold start | Starting a session with no memory of the last one. The cold-start test checks that the read-first files are enough to resume (G1). |
 | Fleet | The repositories one owner runs on Mandate. |
-| Decision record | A numbered record of one decision: context, options, outcome, consequences. A proposed record, which is what a decision brief is, may be edited until it is accepted or rejected; an accepted record is never edited, and a later record supersedes it. These are architecture decision records (ADRs) in MADR format. |
+| Decision record | A numbered record of one decision: context, options, outcome, consequences. A proposed record may be edited until it is accepted or rejected; an accepted record is never edited, and a later record supersedes it. A decision brief is a proposed decision record that asks the owner for a ruling. These are architecture decision records (ADRs) in MADR format. |
 | Lesson | A recorded failure with its cost, the rule it produced, and the artefact that now holds the rule. |
 | Archive | Closed work, reviews and evidence (docs/records/) and superseded files (docs/_archive/): the RECORDS layer. Kept, indexed, and not loaded by default. |
 | mandate-check | The lint: the command that checks a repository's required files, budgets and headers against the rules. Its rules have ids such as S1, H9 or ST7; the State rules ST1 to ST7 are not tenets. It runs in CI (HARNESS.md §11). |
