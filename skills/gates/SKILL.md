@@ -12,4 +12,3 @@ Implements: T5.3, T5.4 (FOUNDATIONS.md).
 4. Every new check is proven by seeding the defect it guards against and watching it fail; record the seeded-defect run as a gate.
 5. A gate stamped at an earlier commit than the one it certifies is unmet.
 6. Checks never depend on the real clock, core count or runtime version; pin both sides to one source.
-7. The Stop hook refuses to end a slice whose gates.md has unmet gates.
