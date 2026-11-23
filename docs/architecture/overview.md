@@ -1,8 +1,8 @@
-<!-- layer: knowledge · status: living (changes with boundaries, same PR) · verified: 2026-11-22 · budget: 300 lines -->
+<!-- layer: knowledge · status: living (changes with boundaries, same PR) · verified: 2026-11-23 · budget: 300 lines -->
 # Architecture — mandate
 
 ## What it is
-Mandate is a harness for Claude Code: the instructions, subagents, skills, hooks and checks that surround the agent, and the written rules they enforce. It is for one person who directs coding agents across several repositories and does not review their code line by line. The rules are FOUNDATIONS.md and HARNESS.md; the Claude Code plugin carries them into every repository that adopts Mandate: shared roles, skills, hooks, a lint called mandate-check, a gate runner, a scaffold and templates. Who it is for: docs/product/brief.md. This page shows how the pieces relate; each diagram is followed by the same content in words.
+This page shows how the parts of Mandate relate; [README.md](../../README.md) says what Mandate is. The rules are FOUNDATIONS.md and HARNESS.md; the Claude Code plugin carries them into every repository that adopts Mandate: shared roles, skills, hooks, a lint called mandate-check, a gate runner, a scaffold and templates. Who it is for: docs/product/brief.md. Each diagram is followed by the same content in words.
 
 ## System context (C4 level 1)
 How the plugin, the copied check and a repository's CI relate.
@@ -65,7 +65,7 @@ sequenceDiagram
   K-->>C: STATE.md rewritten
   C->>O: report and any owner item
 ```
-The owner speaks only to the orchestrator, the Claude Code session that plans and dispatches (Claude Code's documentation calls it the main conversation). The orchestrator restates each request and waits for the owner's confirmation, then dispatches each subagent in a fresh context with the brief and a model tier. The dispatch guard refuses a dispatch that lacks either, with one exception: a read-only dispatch whose first line is `Brief: none (read-only)` needs only the tier, provided it is for a read-only role (search, reviewer, challenger or QA) and names no builder, designer or debugger. The planner returns the slice's planning files, the builder its commits and a report, each reviewer its findings for one review lane and a verdict, the challenger its go-ahead or refusal before anything irreversible, and the bookkeeper the rewritten STATE.md. Four roles are not drawn: the designer acts at design for screens, QA at Verify at the full profile, the debugger on a failure, and search on lookups. No subagent addresses the owner; anything only the owner can decide goes to docs/OWNER-QUEUE.md as a decision record.
+The owner speaks only to the orchestrator, the Claude Code session that plans and dispatches (Claude Code's documentation calls it the main conversation). The orchestrator restates each request and waits for the owner's confirmation, then dispatches each subagent in a fresh context with the brief and a model tier. The dispatch guard refuses a dispatch that lacks either, with one exception: a read-only dispatch whose first line is `Brief: none (read-only)` needs only the tier, provided it is for a read-only role (search, reviewer, challenger or QA) and names no builder, designer or debugger. The planner returns the slice's planning files, the builder its commits and a report, each reviewer its findings for one review lane and a verdict, the challenger its go-ahead or refusal before anything irreversible, and the bookkeeper the rewritten STATE.md. Four roles are not drawn: the designer acts at design for screens, QA at Verify at the full profile, the debugger on a failure, and search on lookups. No subagent addresses the owner; anything only the owner can decide goes to docs/OWNER-QUEUE.md as a decision brief, a proposed decision record.
 
 ### The life of a slice
 ```mermaid
@@ -112,11 +112,12 @@ Every session starts by reading the read-first chain, which mandate-check limits
 - Secrets: no script reads or needs one. The hygiene rules fail a committed file that holds a home path or a secret-shaped value of a listed format, and a phone number in one of two forms: one national mobile format (01 followed by eight or nine digits, with an optional hyphen or space after the first three digits and before the last four) and the international E.164 form (+ followed by ten to fifteen digits, without spaces). International numbers written with spaces, and every other national format, are not detected. In a public repository they also fail an e-mail address and a name declared under owner-names in docs/workflow.md (no name is checked when that list is empty). A deny-listed term fails only when the check runs with `--deny-list <file>`, which the CI template does not pass.
 
 ### Guides, guards and sensors
-Each control in Mandate acts at one of three moments. A guide steers the agent before it acts. A guard refuses a single action at the moment the agent attempts it: a tool call, such as a Bash command or a subagent dispatch, or, on a slice or close branch, the agent finishing its response. Every guard is computational. A sensor inspects what the agent has produced before the work moves on (to review, merge, release or close) and reports a verdict. "Guide" and "sensor" are the terms of the source credited in CREDITS.md; "guard" is Mandate's word for the third class. A control is computational when a script returns the verdict and inferential when a model does.
+Mandate sorts its controls into three classes by what each acts on. A guide steers the agent before it acts. A guard refuses a single action at the moment the agent attempts it: a tool call, such as a Bash command or a subagent dispatch, or, on a slice or close branch, the agent finishing its response. Every guard is computational. A sensor inspects what the agent has produced before the work moves on (to review, merge, release or close) and reports a verdict. A control is computational when a script carries it out, by writing files or returning a verdict, and inferential when a model interprets it or returns the verdict. The glossary, FOUNDATIONS.md §2, defines the three classes and credits the source of the first two.
 
 ```mermaid
 flowchart LR
   subgraph G["Guides: steer before the agent acts"]
+    G0[FOUNDATIONS.md and HARNESS.md]
     G1[AGENTS.md and CLAUDE.md]
     G2[brief.md]
     G3[role files, agents/]
@@ -140,11 +141,11 @@ flowchart LR
     S6[QA at Verify; the harness audits]
   end
   G --> A
-  A -->|each command, dispatch, tool call or stop| GD
+  A -->|each tool call, or a finished response| GD
   A --> SC
   A --> SI
 ```
-The guides are AGENTS.md with CLAUDE.md, the brief, the role files and the skill files; each is read before the agent acts, and a model interprets them, so they are inferential. The scaffold and its templates are a computational guide: a script writes the files a new repository starts from. The guards are block-dangerous-git, a Claude Code hook that runs before each Bash command in a session; the dispatch guard, a Claude Code hook that runs before each subagent dispatch; the Stop hook, a Claude Code hook that runs each time the agent finishes responding; and the permission denies in a project's .claude/settings.json; each is computational: a script or Claude Code's permission check refuses the action. The sensors inspect what the agent has produced before the work moves on. mandate-check and the gates are computational: a script returns the verdict. The reviews, the challenger's pre-flight check, QA's runtime checks and the harness audits are inferential: a model returns the verdict. The pre-flight check inspects the state the work has reached before an irreversible step.
+The guides are the rule documents FOUNDATIONS.md and HARNESS.md, AGENTS.md with CLAUDE.md, the brief, the role files and the skill files; each is read before the agent acts, and a model interprets them, so they are inferential. The scaffold and its templates are a computational guide: a script writes the files a new repository starts from. The guards are block-dangerous-git, a Claude Code hook that runs before each Bash command in a session; the dispatch guard, a Claude Code hook that runs before each subagent dispatch; the Stop hook, a Claude Code hook that runs each time the agent finishes responding; and the permission denies in a project's .claude/settings.json. Each acts on a tool call or on the agent's finished response, and each is computational: a script or Claude Code's permission check refuses the action. The sensors inspect what the agent has produced before the work moves on. mandate-check and the gates are computational: a script returns the verdict. The reviews, the challenger's pre-flight check, QA's runtime checks and the harness audits are inferential: a model returns the verdict. The pre-flight check inspects the state the work has reached before an irreversible step.
 
 ## Environments and deploy path
 | Environment | URL | Promoted by | Runbook |
