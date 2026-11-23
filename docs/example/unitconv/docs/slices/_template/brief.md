@@ -1,9 +1,9 @@
 <!-- layer: knowledge · status: living (while open) · verified: 2026-11-22 · budget: 200 lines -->
-# <id> · <slug> — task brief
+# <id> · <slug> — brief
 Source: spec.md, plan.md; decisions <ids>; AGENTS.md §4, §6.
 
 ## Intake (written by the orchestrator before the planner is dispatched; the planner leaves it unchanged)
-Tier: <A|B|C> because <reason>, assigned by the orchestrator by the risk classes of T7.3. The dispatch prompt repeats this line.
+Tier: <A|B|C> because <reason>, assigned by the orchestrator by the risk classes of T7.3. The dispatch repeats this line.
 Goal, restated: <two or three sentences> · Confirmed by the owner: <date and reply, or "routine change">
 Assumptions: <each tagged verified or inferred>
 In scope: <...>    Out of scope: <...>    Stop if: <condition>

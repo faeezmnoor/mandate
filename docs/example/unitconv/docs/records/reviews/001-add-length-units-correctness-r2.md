@@ -1,5 +1,5 @@
 <!-- layer: records · status: record · verified: 2026-11-22 -->
-# 001 · add-length-units — review, correctness lane, round 2
+# 001 · add-length-units — review, correctness review lane, round 2
 
 Subject: the first fix round, commit 189552d (src/cli.test.ts only). Read: the round-1 record, the fix commit, src/cli.ts.
 

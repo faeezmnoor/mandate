@@ -1,16 +1,16 @@
 # Finding form (all three harness audits)
 
-The one home of the finding form; audit-instructions, audit-skills and audit-memory all use it.
+The single source of truth for the finding form; audit-instructions, audit-skills and audit-memory all use it.
 
 ## Id
-Lane letter and two digits, numbered in the order written, never reused within a report: `A01…` instructions, `S01…` skills and agents, `M01…` memory.
+Part letter and two digits, numbered in the order written, never reused within a report: `A01…` instructions, `S01…` skills and agents, `M01…` memory.
 
 ## The five parts (one block per finding)
 1. **Source and scope.** The file and line range (`path:start–end`), and who it reaches: every session, one repository, one role, one folder.
 2. **Finding.** One or two sentences: what the text says or does, and what is true instead.
 3. **Evidence and provenance.** What was read or run, quoted where short, each item tagged *observed* (read on disk, run, seen in this session) or *inferred* (reasoned from what was read). A finding with only inferred evidence takes the decision Test, not Retire.
 4. **Decision.** One of Keep · Rewrite (or Clarify) · Move · Test · Retire, then Confidence (high, medium, low) · Risk of the change (low, medium, high) · Priority (P0 wrong now and read every session; P1 wrong now; P2 costs tokens or attention; P3 tidy).
-5. **Proposed change or test.** The exact replacement text, the move (from → to, and which file becomes the one home), or the test to run and what each outcome means. A Retire names where the protected behaviour still lives, or why none is needed.
+5. **Proposed change or test.** The exact replacement text, the move (from → to, and which file becomes the single source of truth), or the test to run and what each outcome means. A Retire names where the protected behaviour still lives, or why none is needed.
 
 ## Goal-alignment line (every finding)
 `Serves: <requirement ids from FOUNDATIONS.md §6, and goals G1–G7 of its §5 where one applies> · weakens: none` — or the finding is recorded as **REJECTED** with the goal whose pass test it would loosen. Changes that tighten a goal's test (a new budget, a FAIL where a WARN was) go to the owner.

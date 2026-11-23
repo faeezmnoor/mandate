@@ -6,15 +6,15 @@ description: "Audits, read-only, the agent's saved memory for repositories on Ma
 
 Implements: T9.2, T6.3 (FOUNDATIONS.md).
 
-Lane M of the harness audit (HARNESS.md §11 "Harness audit"). Memory goes stale: true when saved, wrong now; saved twice in different words; contradicted by a later ruling; or held more strongly by a repository file that a fresh session reads anyway. Sister lanes: audit-instructions (A-ids), audit-skills (S-ids).
+Part M of the harness audit (HARNESS.md §11 "Harness audit"). Memory goes stale: true when saved, wrong now; saved twice in different words; contradicted by a later ruling; or held more strongly by a repository file that a fresh session reads anyway. Sister audits: audit-instructions (A-ids), audit-skills (S-ids).
 
 ## 0. Before anything
 - Open a slice in the repository that runs the audit, or dispatch read-only with the first prompt line `Brief: none (read-only)`, a `Tier:` line and a read-only role (a `Role: reviewer` line, or a read-only agent type; scripts/hooks/README.md). Tier A: memory carries rules the owner marked as binding.
-- Load the finding form and the output shape from the audit-instructions skill: its references/finding-form.md and references/output-shape.md (the one home of both).
+- Load the finding form and the output shape from the audit-instructions skill: its references/finding-form.md and references/output-shape.md (the single source of truth for both).
 - **Read-only until approval.** The memory folders are the owner's; other sessions may be writing to them while you read.
 
 ## 1. Scope (read only)
-Every file in each memory folder of the user's Claude projects directory that a session under the projects can load: each folder's index file (always loaded at start in that folder) and every entry it links. Measure each index: lines, words, characters; it is part of the always-loaded cost.
+Every file in each memory folder of the owner's Claude projects directory that a session under the projects can load: each folder's index file (always loaded at start in that folder) and every entry it links. Measure each index: lines, words, characters; it is part of the always-loaded cost.
 
 ## 2. Ask each memory the three questions
 - Is it still true? Check it against the live source (the repository's STATE.md, its decision records, `git log`, the service it describes), never against another memory.
@@ -36,4 +36,4 @@ One five-part block per finding with its M-id and goal-alignment line. Group as 
 
 ## 6. Verify, then the fresh-session check
 - Every index link resolves; every pointer names an existing repository file; every binding rule's clauses are still present somewhere (grep each clause).
-- Run the cold-start skill in a fresh session started in the affected folder; no improvement is claimed until it passes. Set the `audit:` line in the standard's docs/README.md (lint ST7; HARNESS.md §11 "Harness audit").
+- Run the cold-start skill in a fresh session started in the affected folder; no improvement is claimed until it passes. Set the `audit:` line in Mandate's docs/README.md (lint ST7; HARNESS.md §11 "Harness audit").

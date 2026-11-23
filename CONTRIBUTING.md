@@ -1,7 +1,7 @@
 <!-- layer: knowledge · status: living · verified: 2026-11-22 -->
 # Contributing
 
-Mandate is a standard first and code second, so most changes are changes of rule, and a change of rule is decided before it is written. Policy: every pull request is reviewed against the rules on this page before it is merged. Not every proposal will be accepted, and the reasons a proposal is likely to be declined are listed below so that you can judge before you spend time on it.
+Mandate's written rules come first and its code second, so most changes are changes of rule, and a change of rule is decided before it is written. Policy: every pull request is reviewed against the rules on this page before it is merged. Not every proposal will be accepted, and the reasons a proposal is likely to be declined are listed below so that you can judge before you spend time on it.
 
 ## Before you start
 
@@ -35,7 +35,7 @@ The tests run every fixture (a failing fixture must fail on its own rule and, ap
 - **Private detail.** The names of private people or projects, home paths, e-mail addresses, credentials, or anything from the repository you work in. Publication cannot be undone (T4.5).
 - **An edit to an accepted decision record.** Supersede it with a new one.
 - **A claim of effect without data.** Mandate states no measured benefit, and a contribution that adds one needs its method and its numbers in the repository.
-- **Support for another agent runtime presented as tested.** The standard assumes Claude Code (FOUNDATIONS.md §1); notes on other runtimes are welcome when they say what was and was not tried.
+- **Support for another agent runtime presented as tested.** Mandate assumes Claude Code (FOUNDATIONS.md §1); notes on other runtimes are welcome when they say what was and was not tried.
 - **Agent instructions in README.md.** They belong in AGENTS.md, skills or agent files (HARNESS.md §2).
 
 ## Licence

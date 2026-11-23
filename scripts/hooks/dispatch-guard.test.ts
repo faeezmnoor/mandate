@@ -93,7 +93,7 @@ describe("dispatch-guard", () => {
     expect(ro(`${RO}\r\nTier: C\nAnswer three questions.`, "mandate:search").code).toBe(0);
   });
   test("read-only: allows a Role: line naming reviewer, challenger, qa or search", () => {
-    for (const r of ["Role: reviewer (goal alignment lane).", "Role: challenger", "role: QA", "Role: search. What is live?"])
+    for (const r of ["Role: reviewer (goal alignment review lane).", "Role: challenger", "role: QA", "Role: search. What is live?"])
       expect(ro(`${RO}\nTier: A\n${r}`).code).toBe(0);
   });
   test("read-only: a lookalike word is not a role (whole-word predicate)", () =>

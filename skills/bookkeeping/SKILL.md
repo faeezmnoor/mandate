@@ -6,7 +6,7 @@ description: "Runs the records work at INTAKE and CLOSE on Mandate: STATE.md, do
 
 Implements: T6.1, T6.2, T6.3 (FOUNDATIONS.md).
 
-This file is the one home of the CLOSE order; every other file points here. The rule behind each step is in HARNESS.md §6, §7 and §11.
+This file is the single source of truth for the CLOSE order; every other file points here. The rule behind each step is in HARNESS.md §6, §7 and §11.
 
 ## At INTAKE
 The slice's issue, if docs/workflow.md names an issue tracker; roadmap "Now" row; slice folder from templates.

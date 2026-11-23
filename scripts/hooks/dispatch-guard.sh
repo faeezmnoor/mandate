@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PreToolUse Agent|Task: a dispatch prompt must cite an existing docs/slices/<..>/brief.md (absolute, or
+# PreToolUse Agent|Task: a dispatch must cite an existing docs/slices/<..>/brief.md (absolute, or
 # relative to the payload cwd or to a worktree of a repository directly under cwd) as a whole path whose
 # realpath (symlinks and ".." resolved) is under cwd, a worktree of cwd's repository or one of those
 # worktrees, and carry "Tier: A|B|C" at a line start or after a space, "." or ";". Other tools pass through.

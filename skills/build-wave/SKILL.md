@@ -10,6 +10,6 @@ Order: data model (migration + schema regeneration) → store, service or API ro
 
 Before starting: gates.md written (gates skill); brief.md read; strings locked in docs/design/words.md for any new UI text.
 
-After each layer: run the layer's tests only (quiet reporter, log to file, read the tail). At the end: the full verification command from AGENTS.md §2 exits 0.
+After each layer: run the layer's tests only (quiet reporter, log to file, read the tail). At the end: the full-verification gate from AGENTS.md §2 exits 0.
 
 Stop conditions: tier A work met on a tier B brief (`HALTED`); a task needs a file the brief did not name; a seeded defect survives.

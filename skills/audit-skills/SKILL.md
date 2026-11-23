@@ -6,11 +6,11 @@ description: "Audits, read-only, the skills and agents a session can be offered 
 
 Implements: T9.2, T8.2 (FOUNDATIONS.md).
 
-Lane S of the harness audit (HARNESS.md §11 "Harness audit"). Skills compete when two descriptions claim the same request, when a description is broader than its job, when an unused skill still costs tokens in every session, or when a skill points at something that no longer exists. Sister lanes: audit-instructions (A-ids), audit-memory (M-ids).
+Part S of the harness audit (HARNESS.md §11 "Harness audit"). Skills compete when two descriptions claim the same request, when a description is broader than its job, when an unused skill still costs tokens in every session, or when a skill points at something that no longer exists. Sister audits: audit-instructions (A-ids), audit-memory (M-ids).
 
 ## 0. Before anything
 - Open a slice, or dispatch read-only with the first prompt line `Brief: none (read-only)`, a `Tier:` line and a read-only role (a `Role: reviewer` line, or a read-only agent type; scripts/hooks/README.md). Tier A for the audit and the rulings.
-- Load the finding form and the output shape from the audit-instructions skill: its references/finding-form.md and references/output-shape.md (the one home of both).
+- Load the finding form and the output shape from the audit-instructions skill: its references/finding-form.md and references/output-shape.md (the single source of truth for both).
 - **Read-only until approval.** Never edit a skill owned by another plugin or by the owner in this pass; propose.
 
 ## 1. Inventory (read only)
@@ -21,7 +21,7 @@ One row per source, with skill and agent counts and the summed characters of nam
 Note which skills the session listing shows by name only: that is a description budget already spent.
 
 ## 2. Trigger map
-For the owner's common requests (review this PR, review this slice, ship it, deploy, fix this bug, plan this feature, design this screen, run QA, update the docs, what's the status, start a new project, council this, close the slice, write a handover, audit my setup, and any the slice adds), list every claimant whose description or trigger list carries the phrase or a close synonym, the skill the standard says should own it (HARNESS.md §10 cast, the deliver stages), and the conflict.
+For the owner's common requests (review this PR, review this slice, ship it, deploy, fix this bug, plan this feature, design this screen, run QA, update the docs, what's the status, start a new project, council this, close the slice, write a handover, audit my setup, and any the slice adds), list every claimant whose description or trigger list carries the phrase or a close synonym, the skill Mandate says should own it (HARNESS.md §10 roster, the deliver stages), and the conflict.
 
 ## 3. Check each skill and agent
 - Description: says what the skill does and when to use it, with its trigger phrases; at most one "Not for" clause, naming a situation and never another tool; under 600 characters; strict YAML (quoted when it holds `: `).
@@ -39,4 +39,4 @@ One five-part block per finding with its S-id and goal-alignment line. Owner-ins
 - Verify: the frontmatter test (scripts/frontmatter.test.ts) and the lint pass; the session listing in a fresh session shows a description for every Mandate skill; a fresh session asked each mapped request loads the skill the map says should own it (record pass or fail per row).
 
 ## 6. Fresh-session check before any claim
-Run the cold-start skill in a fresh session; no improvement is claimed until it passes. Set the `audit:` line in the standard's docs/README.md (lint ST7; HARNESS.md §11 "Harness audit").
+Run the cold-start skill in a fresh session; no improvement is claimed until it passes. Set the `audit:` line in Mandate's docs/README.md (lint ST7; HARNESS.md §11 "Harness audit").

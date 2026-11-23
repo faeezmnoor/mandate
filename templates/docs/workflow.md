@@ -11,7 +11,7 @@ Profile: <minimal|standard|full>. The generic contract (stages, roles, review, g
 - local-overrides: [<name>]  <!-- local agents or skills over 40 lines that override a shared one on purpose -->
 
 ## Project facts shared agents read
-- Verification command: `<cmd>`  · Runtime checks: <Playwright | Maestro | …>  · Viewports: <360×800, 1440×900>
+- Full-verification gate: `<cmd>`  · Runtime checks: <Playwright | Maestro | …>  · Viewports: <360×800, 1440×900>
 - Navigation paths (changes require flows.md): `src/app/**`
 - User-facing string paths (literals must resolve to words.md): `src/**/*.tsx`
 - References file for shared skills: docs/workflow-references.md
@@ -20,7 +20,7 @@ Profile: <minimal|standard|full>. The generic contract (stages, roles, review, g
 - <G-name>: <what it checks, who runs it, evidence>
 
 ## Irreversible actions
-Each is blocked by default in .claude/settings.json (permissions) or a hook, and runs only after the pre-flight reviewer returns PROCEED.
+Each is blocked by default in .claude/settings.json (permissions) or a hook, and runs only after the challenger returns PROCEED.
 - <production deploy | data migration | a run billed to a paid account | publishing outside the repository>: <the command or tool, and what blocks it>
 
 ## Hygiene

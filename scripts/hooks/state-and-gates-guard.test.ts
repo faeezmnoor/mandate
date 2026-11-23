@@ -41,7 +41,7 @@ describe("state-and-gates-guard", () => {
     expect(r.err).toBe("");
     expect(r.code).toBe(0);
   });
-  test("refuses and lists an empty EVIDENCE cell", () => {
+  test("refuses and lists an empty EVIDENCE column", () => {
     const r = stop(repo("slice/s1", ledger("")));
     expect(r.code).toBe(2);
     expect(r.err).toContain("G1");

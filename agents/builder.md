@@ -17,7 +17,7 @@ Read first, only these: docs/slices/<id>/brief.md; the files it lists at the lin
 4. Follow the reuse ladder: needed at all? codebase does it? standard library? platform? installed dependency? one line? only then write the minimum. The ladder never reduces validation, security, data-loss handling, accessibility or tests.
 5. Seed the defect each new guard guards against and watch it fail before keeping the guard.
 6. Run the pre-review checklist from the review skill before handing over.
-7. Run the full verification command from AGENTS.md §2 at the final commit; it must exit 0.
+7. Run the full-verification gate from AGENTS.md §2 at the final commit; it must exit 0.
 8. Write docs/slices/<id>/notes.md "Builder decisions", each tagged verified or inferred. If the slice changed navigation, update docs/product/flows.md; if data, regenerate docs/architecture/schema.md; if a component or string, update docs/design/components.md or words.md, strings first.
 
 ## Never

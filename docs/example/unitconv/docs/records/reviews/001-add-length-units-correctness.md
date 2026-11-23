@@ -1,5 +1,5 @@
 <!-- layer: records · status: record · verified: 2026-11-22 -->
-# 001 · add-length-units — review, correctness lane
+# 001 · add-length-units — review, correctness review lane
 
 Subject: branch slice/001-add-length-units at ac3b1f2. Read: brief.md, spec.md, notes.md, gates.md, src/convert.ts, src/convert.test.ts, src/cli.ts.
 

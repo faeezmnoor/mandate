@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: "Starts a new repository on Mandate before its first commit: five answers (tier, name, UI, DB, visibility), the scaffold script, AGENTS.md and STATE.md, the first pull request, branch protection and the cold-start test. Use for 'start a new project', 'new repo' or 'set up a project'. Not for a repository that already has code or has adopted the standard; that is a migration slice (HARNESS.md §12)."
+description: "Starts a new repository on Mandate before its first commit: five answers (profile, name, UI, DB, visibility), the scaffold script, AGENTS.md and STATE.md, the first pull request, branch protection and the cold-start test. Use for 'start a new project', 'new repo' or 'set up a project'. Not for a repository that already has code or has adopted Mandate; that is a migration slice (HARNESS.md §12)."
 ---
 # new-project
 
@@ -14,11 +14,11 @@ The kickoff of HARNESS.md §4 as one run. The script does the copying and the li
 
 ## Steps
 0. **Look first.** Run `git status`, `ls -a` and `git log --oneline | head`. Empty folder or only a README or licence: continue. AGENTS.md or `.mandate/` present: the repository is adopted; read AGENTS.md and stop. Code and history but no standard: say "not adopted, this is a migration" and point at HARNESS.md §12 (a slice docs/slices/<id>-adopt-mandate/ with a planner at Standard and Full); stop. Do not scaffold over it.
-1. **Five answers.** Ask for what the owner has not said, one question at a time, with a recommendation: tier, project name, UI (yes or no), DB (yes or no), visibility (public or private). Recommend the tier by size: **Minimal** for a single-purpose tool or site; **Standard** for a product with a backend; **Full** for an app with design and release gates. Also ask for a one-line stack and a one-line "what this is, for whom". Rules for a public repository: references/answers.md.
+1. **Five answers.** Ask for what the owner has not said, one question at a time, with a recommendation: profile, project name, UI (yes or no), DB (yes or no), visibility (public or private). Recommend the tier by size: **Minimal** for a single-purpose tool or site; **Standard** for a product with a backend; **Full** for an app with design and release gates. Also ask for a one-line stack and a one-line "what this is, for whom". Rules for a public repository: references/answers.md.
 2. **Scaffold.** From the plugin root (the folder holding this skill's `scripts/`):
    `bun scripts/scaffold.ts <target> --profile <t> --name <name> --ui <yes|no> --db <yes|no> --visibility <public|private> --stack "<one line>"`
    Add `--slice <slug>` to name slice 001 (default `first-slice`). It never overwrites: every existing file prints `kept`. Read the lint summary it prints; a FAIL on an empty folder is a template defect: stop and report it (references/after-scaffold.md).
-3. **Fill the entry file.** AGENTS.md §1 (what this is, up to five lines) and §2 (runtime, install, dev, test, typecheck, build, and the one full-verification command) from the owner's answers; §4 boundaries; §8 repo map. README.md's first paragraph. Docs/workflow.md's verification command and owner-names (Standard and up; none in a public repository's committed text). Facts only; no invented commands: a command that does not exist yet is written as "none yet" with the slice that adds it.
+3. **Fill the entry file.** AGENTS.md §1 (what this is, up to five lines) and §2 (runtime, install, dev, test, typecheck, build, and the one full-verification gate) from the owner's answers; §4 boundaries; §8 repo map. README.md's first paragraph. Docs/workflow.md's full-verification gate and owner-names (Standard and up; none in a public repository's committed text). Facts only; no invented commands: a command that does not exist yet is written as "none yet" with the slice that adds it.
 4. **Git.** `git init -b main` if there is no repository. Add LICENSE if the owner has chosen one (public repositories need one; ask, never pick). Commit the scaffold on a branch `adopt-mandate` (not on main) with a plain message.
 5. **STATE.md.** Write Now and Next from the answers. The verified line is written last: after the first commit, `verified: <date> at <sha> by <evidence>` where sha is `git merge-base origin/<default> HEAD` once a remote exists, else the first commit's sha (the definition: HARNESS.md §6). Commit that as its own commit; re-run the lint.
 6. **Remote and pull request.** If a remote exists: push the branch, open the pull request, wait for CI on that exact head. No remote: say so; do not create one without the owner's word.
@@ -27,9 +27,9 @@ The kickoff of HARNESS.md §4 as one run. The script does the copying and the li
 
 ## Rules
 - One question per message; the owner's answer decides; each question carries a recommended answer.
-- The CI template's build job runs the full verification command from AGENTS.md section 2 (and passes with a notice while none is declared); lint-report is a placeholder. Replace both with the project's real build and lint before the first pull request, and protect only jobs that exist.
+- The CI template's build job runs the full-verification gate from AGENTS.md section 2 (and passes with a notice while none is declared); lint-report is a placeholder. Replace both with the project's real build and lint before the first pull request, and protect only jobs that exist.
 - No owner name, home path, e-mail address or phone number in a committed file. Templates use placeholders; fill them from the project, not the person.
-- Never edit the files of the user's Claude Code configuration folder; the pointer lines the owner pastes live in templates/user-claude-md-snippet.md.
+- Never edit the files of the owner's Claude Code configuration folder; the pointer lines the owner pastes live in templates/user-claude-md-snippet.md.
 - A tier changes only by a decision record, so choose it deliberately.
 
 ## Report

@@ -8,11 +8,11 @@ Final gates: full verification exits 0 at the final commit. Never: deploy, push,
 Report in the fixed format, under 300 words.
 
 # Reviewer brief
-Role: reviewer (<lane>) for <slice>. You did not build this. Model: <not weaker than builder>.
+Role: reviewer (<review-lane>) for <slice>. You did not build this. Model: <not weaker than builder>.
 Worktree: <path>. Range: <base>..<head>.
 Read first (only these): docs/slices/<id>/brief.md; the diff and the files it touches; notes.md "Builder decisions".
 Check, in priority order: <three to six points>. Seed at least six defects; restore each. Return a delete list.
-Write docs/records/reviews/<id>-<lane>.md with exactly one line `VERDICT: APPROVE|BLOCK`. Never: deploy, push, merge, fix.
+Write docs/records/reviews/<id>-<review-lane>.md with exactly one line `VERDICT: APPROVE|BLOCK`. Never: deploy, push, merge, fix.
 Report in the fixed format, under 300 words.
 
 # Builder report format (each other role's form is in its agent file)

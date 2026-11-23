@@ -63,7 +63,7 @@ export class Project {
   }
 }
 
-/** Archived and record files are inert history: exempt from the Entry and One-home groups; hygiene (H), S3 and H3 still read them (HARNESS.md §11). */
+/** Archived and record files are inert history: exempt from the Entry and Single-source-of-truth groups; hygiene (H), S3 and H3 still read them (HARNESS.md §11). */
 export const inert = (rel: string) => /^docs\/(_archive|records)\//.test(rel);
 
 /** wc -l semantics: a trailing newline does not add a line. */

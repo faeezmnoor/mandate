@@ -161,7 +161,7 @@ test("exit 4 when the ledger itself is untracked or not yet committed", () => {
   }
 });
 
-test("exit 4 when another slice's gates.md is dirty (planted defect 5)", () => {
+test("exit 4 when another slice's gates.md is dirty (seeded defect 5)", () => {
   const { d, ledger } = fixture(["| G1 | `true` | exit 0 | |"]);
   mkdirSync(join(d, "docs/slices/other"), { recursive: true });
   writeFileSync(join(d, "docs/slices/other/gates.md"), "x");
@@ -170,7 +170,7 @@ test("exit 4 when another slice's gates.md is dirty (planted defect 5)", () => {
   expect(text(ledger)).not.toMatch(STAMPED);
 });
 
-test("a stamped gate that now fails, or fails to run, has its stale EVIDENCE cleared (planted defect 6)", () => {
+test("a stamped gate that now fails, or fails to run, has its stale EVIDENCE cleared (seeded defect 6)", () => {
   const old = "abc1234 2026-01-01T00:00:00.000Z exit=0";
   for (const [check, want] of [["false", 1], ["no_such_command_xyz", 3]] as const) {
     const { d, ledger } = fixture([`| G1 | \`${check}\` | exit 0 | ${old} |`]);

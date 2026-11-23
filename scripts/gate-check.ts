@@ -138,7 +138,7 @@ function main(): number {
   const blank = ledger.rows.filter((r) => /output contains "\s*"/.test(r.expect));
   if (blank.length) throw new CannotRun(`malformed EXPECT in ${blank.map((r) => r.id).join(", ")}: 'output contains' needs a non-empty text`);
 
-  // 1. A non-empty EVIDENCE cell without a commit stamp is a hand edit. Refuse before running anything.
+  // 1. A non-empty EVIDENCE column without a commit stamp is a hand edit. Refuse before running anything.
   const handEdits = ledger.rows.filter((r) => r.evidence !== "" && !STAMP.test(r.evidence));
   if (handEdits.length) {
     for (const r of handEdits) console.error(`gate-check: ${r.id} EVIDENCE has no commit stamp (hand edit): "${r.evidence}"`);

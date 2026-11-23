@@ -10,7 +10,7 @@
     {
       "name": "mandate",
       "source": "./",
-      "description": "Shared roles, skills, hooks and checks for every repository that adopts Mandate.",
+      "description": "Mandate is a harness for Claude Code: the instructions, subagents, skills, hooks and checks that surround the agent, and the written rules they enforce. It is for one person who directs coding agents across several repositories and does not review their code line by line.",
       "version": "0.1.0",
       "homepage": "https://github.com/faeezmnoor/mandate",
       "repository": "https://github.com/faeezmnoor/mandate"

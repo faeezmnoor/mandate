@@ -51,10 +51,10 @@ export function requirementIds(foundations: string): Set<string> {
 }
 
 /** Rule paragraphs of sections 1 to 12 that break the rule, as "line: reason". */
-export function paragraphProblems(standard: string): string[] {
+export function paragraphProblems(harness: string): string[] {
   const out: string[] = [];
   let on = false, introCited = false;
-  standard.split("\n").forEach((raw, i) => {
+  harness.split("\n").forEach((raw, i) => {
     const l = raw.trimEnd();
     if (/^## 1\./.test(l)) on = true;
     if (!on || !l.trim()) return;
@@ -70,10 +70,10 @@ export function paragraphProblems(standard: string): string[] {
 }
 
 /** Rows of the rule tables in sections 1 to 12 whose last cell is not a list of requirement ids, as "line: reason". */
-export function tableProblems(standard: string): string[] {
+export function tableProblems(harness: string): string[] {
   const out: string[] = [];
   let on = false, header = true;
-  standard.split("\n").forEach((raw, i) => {
+  harness.split("\n").forEach((raw, i) => {
     const l = raw.trim();
     if (/^## 1\./.test(l)) on = true;
     if (!on) return;
@@ -88,8 +88,8 @@ export function tableProblems(standard: string): string[] {
 }
 
 /** Lines of the preamble that are neither the title, the self-description nor the reading line. */
-export function preambleProblems(standard: string): string[] {
-  const lines = standard.split("\n");
+export function preambleProblems(harness: string): string[] {
+  const lines = harness.split("\n");
   const end = lines.findIndex((l) => /^## 1\./.test(l));
   const out: string[] = [];
   let reading = 0, self = 0;
@@ -105,18 +105,18 @@ export function preambleProblems(standard: string): string[] {
 }
 
 /** The second-level headings from section 1 on, when they differ from SECTIONS. */
-export function headingProblems(standard: string): string[] {
-  const lines = standard.split("\n");
+export function headingProblems(harness: string): string[] {
+  const lines = harness.split("\n");
   const start = lines.findIndex((l) => /^## 1\./.test(l));
   const got = start < 0 ? [] : lines.slice(start).filter((l) => /^## /.test(l)).map((l) => l.trimEnd());
   return JSON.stringify(got) === JSON.stringify(SECTIONS) ? [] : [`headings are ${got.join(" / ")}`];
 }
 
 /** Lines of sections 1 to 12 holding MUST, SHOULD or MAY whose paragraph, item, row or heading carries no citation. */
-export function normativeProblems(standard: string): string[] {
+export function normativeProblems(harness: string): string[] {
   const out: string[] = [];
   let on = false, introCited = false;
-  standard.split("\n").forEach((raw, i) => {
+  harness.split("\n").forEach((raw, i) => {
     const l = raw.trim();
     if (/^## 1\./.test(l)) on = true;
     if (!on || !l) return;
@@ -132,8 +132,8 @@ export function normativeProblems(standard: string): string[] {
 }
 
 /** Budgets the §2 table gives as a number, by the name a sentence uses for the file. */
-export function tableBudgets(standard: string): Map<string, number> {
-  const lines = standard.split("\n");
+export function tableBudgets(harness: string): Map<string, number> {
+  const lines = harness.split("\n");
   const start = lines.findIndex((l) => /^## 2\./.test(l)), end = lines.findIndex((l) => /^## 3\./.test(l));
   const out = new Map<string, number>();
   for (const l of lines.slice(start, end)) {
@@ -148,11 +148,11 @@ export function tableBudgets(standard: string): Map<string, number> {
 }
 
 /** Sentences outside the §2 table that name a file the table budgets and then a line count. */
-export function budgetProblems(standard: string): string[] {
-  const budgets = tableBudgets(standard);
+export function budgetProblems(harness: string): string[] {
+  const budgets = tableBudgets(harness);
   const out: string[] = [];
   let in3 = false;
-  standard.split("\n").forEach((l, i) => {
+  harness.split("\n").forEach((l, i) => {
     if (/^## /.test(l)) in3 = /^## 2\./.test(l);
     if (in3 && l.startsWith("|")) return;
     for (const sentence of l.split(/(?<=\.)\s+(?=[A-Z*])/)) {
@@ -184,11 +184,11 @@ export function ruleIdProblems(readme: string, ids: string[]): string[] {
 
 export function citedIds(text: string): string[] { return [...text.matchAll(ID)].map((m) => m[0]); }
 
-describe("the checkers fail on planted defects", () => {
+describe("the checkers fail on seeded defects", () => {
   const std = "# X\n## 1. A\n\n**Rule.** Text. (T1.1)\n\n| a | b |\n- item (T2.1, T3.1)\n";
   test("a well-formed sample passes", () => expect(paragraphProblems(std)).toEqual([]));
   test("a bold paragraph without a citation", () =>
-    expect(paragraphProblems(std + "\n**Planted.** No citation.\n")).toEqual(["9: no citation at the end"]));
+    expect(paragraphProblems(std + "\n**Seeded.** No citation.\n")).toEqual(["9: no citation at the end"]));
   test("a plain paragraph with a citation but no bold lead", () =>
     expect(paragraphProblems(std + "\nPlain prose. (T1.1)\n")).toEqual(["9: no bold lead"]));
   test("a citation in the middle of the line does not count", () =>
@@ -256,7 +256,7 @@ describe("the checkers fail on planted defects", () => {
     expect([...requirementIds("- **T1.1** a\n- **T1.2** b (T9.9)\n**T3.3** c\n")]).toEqual(["T1.1", "T1.2"]));
 });
 
-describe("the standard's text, roles, skills and checks cite requirements that exist", () => {
+describe("Mandate's rules, roles, skills and checks cite requirements that exist", () => {
   const known = requirementIds(read("FOUNDATIONS.md"));
   const agents = readdirSync(join(root, "agents")).filter((f) => f.endsWith(".md")).map((f) => `agents/${f}`);
   const skills = readdirSync(join(root, "skills")).map((d) => `skills/${d}/SKILL.md`);

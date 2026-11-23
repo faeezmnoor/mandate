@@ -1,7 +1,9 @@
 <!-- layer: knowledge · status: living · verified: 2026-11-22 -->
 # Quick start
 
-This page takes you from an empty folder to a first unit of work merged and closed in a new repository; [docs/example/](example/README.md) keeps the same unit of work in full, so you can compare each file you produce with a finished one.
+Mandate is a harness for Claude Code: the instructions, subagents, skills, hooks and checks that surround the agent, and the written rules they enforce. It is for one person who directs coding agents across several repositories and does not review their code line by line.
+
+This page takes you from an empty folder to a first slice merged and closed in a new repository; [docs/example/](example/README.md) keeps the same slice in full, so you can compare each file you produce with a finished one.
 
 ## 1. Install
 
@@ -44,11 +46,11 @@ Projected token cost
   Always-on:   ~2,067 tok   added to every session
 ```
 
-The two hook events carry three hooks: two on PreToolUse (destructive git commands; dispatches without a task brief) and one on Stop (unmet gates).
+The two hook events carry three hooks: two on PreToolUse (destructive git commands; dispatches without a brief) and one on Stop (unmet gates).
 
 ## 2. Scaffold a repository
 
-The installed plugin holds the scaffold, but the commands below run it from a clone of this repository, in a folder named `mandate`; later paths such as `../mandate/scripts/` assume that name. The five answers are the tier, the name, whether it has a user interface, whether it has a database, and whether it is public; `--slice` names the first unit of work.
+The installed plugin holds the scaffold, but the commands below run it from a clone of this repository, in a folder named `mandate`; later paths such as `../mandate/scripts/` assume that name. The five answers are the profile, the name, whether it has a user interface, whether it has a database, and whether it is public; `--slice` names the first slice.
 
 ```sh
 git clone https://github.com/faeezmnoor/mandate
@@ -110,38 +112,38 @@ bun .mandate/mandate-check.mjs .
 
 Add a LICENSE of your choice to clear the warning.
 
-If you will ship through pull requests, connect GitHub now, before the first unit of work: `gh repo create unitconv --public --source . --push` creates the repository from this folder and pushes main. Then, in the repository's branch settings, protect main and require the `build` and `mandate-check` checks to pass. Once the repository has a remote, the verified commit is `git merge-base origin/main HEAD` (HARNESS.md §6).
+If you will ship through pull requests, connect GitHub now, before the first slice: `gh repo create unitconv --public --source . --push` creates the repository from this folder and pushes main. Then, in the repository's branch settings, protect main and require the `build` and `mandate-check` checks to pass. Once the repository has a remote, the verified commit is `git merge-base origin/main HEAD` (HARNESS.md §6).
 
 ## 3. What the scaffold created
 
 | File | What it is for |
 | --- | --- |
 | README.md | The public description: what it is, for whom, how to run it. Never agent instructions. |
-| AGENTS.md | What every agent reads first: stack, commands, the one full-verification command, boundaries, where facts live. |
+| AGENTS.md | What every agent reads first: stack, commands, the one full-verification gate, boundaries, where facts live. |
 | CLAUDE.md | `@AGENTS.md` plus lines only Claude Code understands. |
 | STATE.md | Done, next and blocked, with the commit it was verified against. Rewritten at every close. |
-| CHANGELOG.md | One entry per merged unit of work. |
-| docs/README.md | The map of where each fact lives; the declared tier, flags and standard version. |
+| CHANGELOG.md | One entry per merged slice. |
+| docs/README.md | The map of where each fact lives; the declared profile, flags and Mandate version. |
 | docs/OWNER-QUEUE.md | The only page that asks the owner for anything. |
 | docs/roadmap.md | Now, next and later, one line each. |
-| docs/workflow.md | This repository's verification command, roles, irreversible actions and hygiene declarations. |
+| docs/workflow.md | This repository's full-verification gate, roles, irreversible actions and hygiene declarations. |
 | docs/inbox.md | Feedback captured during work; empty after every close. |
 | docs/lessons.md | Failures with their cost and the rule each produced. |
 | docs/product/brief.md | Who it is for, the job, non-goals, success measures. |
 | docs/architecture/overview.md | System context, containers and key flows in Mermaid. |
 | docs/decisions/ | Decision records in MADR format; 0001 is the stack. |
-| docs/slices/ | Open units of work, one folder each; `_template/` holds the files a slice starts from. |
+| docs/slices/ | Open slices, one folder each; `_template/` holds the files a slice starts from. |
 | docs/records/ | Closed slices, reviews and measurements; not read by default. |
 | docs/_archive/ | Superseded files, moved and indexed, never deleted. |
 | .claude/rules/README.md | How to add rule files scoped to paths. |
 | .mandate/ | The copied mandate-check and its version. Do not edit. |
-| .github/workflows/ci.yml | A CI template with three jobs. `mandate-check` runs the copied lint. `build` is a placeholder that runs the full verification command from AGENTS.md section 2, and passes with a notice while none is declared. `lint-report` is a placeholder for your linter. Replace both placeholders with your stack's steps. |
+| .github/workflows/ci.yml | A CI template with three jobs. `mandate-check` runs the copied lint. `build` is a placeholder that runs the full-verification gate from AGENTS.md section 2, and passes with a notice while none is declared. `lint-report` is a placeholder for your linter. Replace both placeholders with your stack's steps. |
 
-Before the first unit of work, fill AGENTS.md sections 1, 2, 4 and 8, README.md and docs/workflow.md. Compare the example's filled [AGENTS.md](example/unitconv/AGENTS.md) and [docs/workflow.md](example/unitconv/docs/workflow.md): its verification command is `bun test && bun .mandate/mandate-check.mjs .`, and it declares no irreversible actions. Write "none yet" for a command that does not exist yet; never invent one.
+Before the first slice, fill AGENTS.md sections 1, 2, 4 and 8, README.md and docs/workflow.md. Compare the example's filled [AGENTS.md](example/unitconv/AGENTS.md) and [docs/workflow.md](example/unitconv/docs/workflow.md): its full-verification gate is `bun test && bun .mandate/mandate-check.mjs .`, and it declares no irreversible actions. Write "none yet" for a command that does not exist yet; never invent one.
 
-## 4. The first unit of work
+## 4. The first slice
 
-Start Claude Code in the repository. Each stage below names what to type, who acts, and what you should find afterwards. The orchestrator is your main session running the `deliver` skill, which starts on a request such as "build this…" or "fix this…", or when you type `/mandate:deliver`; the subagents it dispatches each start in a fresh context.
+Start Claude Code in the repository. Each stage below names what to type, who acts, and what you should find afterwards. The orchestrator is your own Claude Code session (Claude Code calls it the lead agent) running the `deliver` skill, which starts on a request such as "build this…" or "fix this…", or when you type `/mandate:deliver`; the subagents it dispatches each start in a fresh context.
 
 **Intake.** Type a request:
 
@@ -151,13 +153,13 @@ Build this: unitconv <value> <from> <to> converts a length between m, km, mi and
 
 The orchestrator assigns a model tier (the class of model the work needs, with its reason), restates the goal, assumptions, scope and definition of done at the top of `docs/slices/001-add-length-units/brief.md`, and asks you to confirm. Reply with a confirmation or a correction; your reply is recorded on the Goal line. Compare [the example's brief](example/unitconv/docs/records/slices/001-add-length-units/brief.md).
 
-**Plan.** The planner adds open questions to the brief, each with a recommended answer, then writes spec.md, plan.md, tasks.md and gates.md from the slice template. The orchestrator rules each question; a question about direction or money comes to you as a decision record linked from docs/OWNER-QUEUE.md. Read the [gate ledger](example/unitconv/docs/records/slices/001-add-length-units/gates.md) before any code exists: each gate is a command and a decisive expected result, with an empty EVIDENCE cell.
+**Plan.** The planner adds open questions to the brief, each with a recommended answer, then writes spec.md, plan.md, tasks.md and gates.md from the slice template. The orchestrator rules each question; a question about direction or money comes to you as a decision record linked from docs/OWNER-QUEUE.md. Read the [gate ledger](example/unitconv/docs/records/slices/001-add-length-units/gates.md) before any code exists: each gate is a command and a decisive expected result, with an empty EVIDENCE column.
 
-**Build.** A builder works on its own branch, writes a failing test, then the code, one commit per green step. You should see commits such as `001 convert: exact factors, round trips, unknown unit refused (tests first)` and, at the end, the verification command from AGENTS.md passing.
+**Build.** A builder works on its own branch, writes a failing test, then the code, one commit per green step. You should see commits such as `001 convert: exact factors, round trips, unknown unit refused (tests first)` and, at the end, the full-verification gate from AGENTS.md passing.
 
-**Review.** Reviewers, one per concern, each plant at least six faults in a scratch copy and write `docs/records/reviews/001-add-length-units-<lane>.md` with one `VERDICT:` line. In the example the correctness reviewer blocked: a deleted not-a-number check survived every test. One fix round added the missing test and a second review approved ([round 1](example/unitconv/docs/records/reviews/001-add-length-units-correctness.md), [round 2](example/unitconv/docs/records/reviews/001-add-length-units-correctness-r2.md)).
+**Review.** Reviewers, one per review lane, each seed at least six defects in a scratch copy and write `docs/records/reviews/001-add-length-units-<review-lane>.md` with one `VERDICT:` line. In the example the correctness reviewer blocked: a deleted not-a-number check survived every test. One fix round added the missing test and a second review approved ([round 1](example/unitconv/docs/records/reviews/001-add-length-units-correctness.md), [round 2](example/unitconv/docs/records/reviews/001-add-length-units-correctness-r2.md)).
 
-**Gates.** The evidence cells are written only by gate-check. The orchestrator runs it at the end of the build; to run it yourself from the repository root, on the slice branch, with the Mandate clone beside it:
+**Gates.** The stamps in the EVIDENCE column are written only by gate-check. The orchestrator runs it at the end of the build; to run it yourself from the repository root, on the slice branch, with the Mandate clone beside it:
 
 ```sh
 bun ../mandate/scripts/gate-check.ts docs/slices/001-add-length-units/gates.md
@@ -172,10 +174,10 @@ gate-check: 6/6 met at 9b4652a
 
 Each cell now holds the commit, the time and the exit code, as in the example's ledger. On a slice/* branch the Stop hook refuses the first attempt to end the session while any cell is empty, unstamped or stamped at a commit that is not an ancestor of HEAD; a second attempt straight after is allowed with a warning, so that a gate that cannot be met does not trap the session. Its other main check is on a close/* branch, which must carry a committed STATE.md change.
 
-**Ship.** Type `ship it`. Before a deploy, migration, paid run or publication, the pre-flight reviewer must return PROCEED.
+**Ship.** Type `ship it`. Before a deploy, migration, paid run or publication, the challenger must return PROCEED.
 
 - *With a GitHub remote and `gh`:* the orchestrator opens the pull request and merges only when `gh pr checks` lists every required check (`build` and `mandate-check`) as passed on the exact head commit.
-- *Without a remote:* the orchestrator cannot see CI, so it does not merge. Run the verification command from AGENTS.md yourself, then merge locally as the example did (the output below is from a slice branch holding one commit; yours lists the slice's files):
+- *Without a remote:* the orchestrator cannot see CI, so it does not merge. Run the full-verification gate from AGENTS.md yourself, then merge locally as the example did (the output below is from a slice branch holding one commit; yours lists the slice's files):
 
 ```sh
 git switch main
@@ -196,7 +198,7 @@ Squash commit -- not updating HEAD
 
 Without CI nothing checks the merge on a clean machine: the `build` and `mandate-check` jobs do not run, and no branch protection holds the default branch.
 
-**Close.** The bookkeeper moves the slice folder to docs/records/slices/, rewrites STATE.md, the roadmap and the change log, appends the measurements, writes the verified line last, and lands all of it through its own pull request (or a local merge, as above). Afterwards mandate-check reports 0 FAIL. The `cold-start` skill tests the result: a fresh agent given only AGENTS.md, STATE.md, docs/README.md and the task brief must say what is live, what is next and what waits on you. The example shows the [closed STATE.md](example/unitconv/STATE.md).
+**Close.** The bookkeeper moves the slice folder to docs/records/slices/, rewrites STATE.md, the roadmap and the change log, appends the measurements, writes the verified line last, and lands all of it through its own pull request (or a local merge, as above). Afterwards mandate-check reports 0 FAIL. The `cold-start` skill tests the result: a fresh agent given only AGENTS.md, STATE.md, docs/README.md and the brief must say what is live, what is next and what waits on you. The example shows the [closed STATE.md](example/unitconv/STATE.md).
 
 ## 5. Adopting an existing repository
 

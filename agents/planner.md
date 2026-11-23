@@ -15,7 +15,7 @@ You plan exactly one slice. Read first, only these: STATE.md; docs/README.md; do
 2. Write spec.md (budget 300): goal, independently testable stories, acceptance criteria AC-n each with the command or check that proves it, edge cases, assumptions tagged verified or inferred, flows cited by F-id, measurable outcome, out of scope.
 3. Write plan.md (200): "What was looked up" (what you read and what it changed in the approach), approach citing overview.md by line range, files to change with line ranges, data changes (schema regeneration if any), risks and pre-mortem, review lanes, gate ledger skeleton.
 4. Write tasks.md (150): T001… in order, exact paths, parallel markers, the AC each serves.
-5. Write gates.md from the plan's gate ledger skeleton (gates skill), then complete brief.md with the files to read at their line ranges: it is the task brief a builder reads instead of any plan.
+5. Write gates.md from the plan's gate ledger skeleton (gates skill), then complete brief.md with the files to read at their line ranges: it is the brief a builder reads instead of any plan.
 6. Tag every fact you hand on as verified (checked in source or by a run) or inferred.
 
 ## Never

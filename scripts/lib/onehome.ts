@@ -14,14 +14,14 @@ export function prose(text: string) {
 // The roadmap is exempt from O1: HARNESS.md §6 gives it Now, Next and Later by id (a queue, not current state).
 const ROADMAP = "docs/roadmap.md";
 
-/** One-home group, HARNESS.md §6, §7 and §11: O1 one "## Now" (STATE.md), O2 no status prose in the roadmap, O3 no verdicts or council text in spec or plan. */
+/** Single-source-of-truth group, HARNESS.md §6, §7 and §11: O1 one "## Now" (STATE.md), O2 no status prose in the roadmap, O3 no verdicts or council text in spec or plan. */
 export function onehome(p: Project) {
   const md = [...readdirSync(p.root).filter((f) => f.endsWith(".md") && p.visible(f)), ...p.walk("docs").filter((f) => f.endsWith(".md"))];
   const examples = exampleDirs(p);
   for (const rel of md) {
     if (rel === "STATE.md" || rel === ROADMAP || inert(rel) || inExample(examples, rel)) continue;
     const hit = prose(p.read(rel)).find(({ t }) => /^##\s+Now\s*$/i.test(t));
-    if (hit) p.add(rel, hit.n, "O1", "FAIL", 'a second "## Now" heading; current state has one home, STATE.md');
+    if (hit) p.add(rel, hit.n, "O1", "FAIL", 'a second "## Now" heading; current state has a single source of truth, STATE.md');
   }
   if (p.exists("docs/roadmap.md")) {
     const text = p.read("docs/roadmap.md");

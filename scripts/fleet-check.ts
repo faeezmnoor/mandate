@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// fleet-check: one row per repository: declared standard version, vendored bundle version, lint result under the
+// fleet-check: one row per repository: declared Mandate version, vendored bundle version, lint result under the
 // repository's own bundle and under this plugin's current bundle, and STATE.md's verified age in days (HARNESS.md §11;
 // stands in for gen-fleet until FLEET.md is built), and the `models-verified:` date of docs/workflow-models.md,
 // warning past 90 days (a model upgrade is a harness-audit trigger, HARNESS.md §11). Read-only.

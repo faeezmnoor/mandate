@@ -568,7 +568,7 @@ function onehome(p) {
       continue;
     const hit = prose(p.read(rel)).find(({ t }) => /^##\s+Now\s*$/i.test(t));
     if (hit)
-      p.add(rel, hit.n, "O1", "FAIL", 'a second "## Now" heading; current state has one home, STATE.md');
+      p.add(rel, hit.n, "O1", "FAIL", 'a second "## Now" heading; current state has a single source of truth, STATE.md');
   }
   if (p.exists("docs/roadmap.md")) {
     const text = p.read("docs/roadmap.md");

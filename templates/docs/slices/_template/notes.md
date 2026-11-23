@@ -5,7 +5,7 @@
 - <decision> (verified: <how> | inferred)
 
 ## Review verdicts
-- <lane>: <VERDICT LINE> (<reviewer>, <date>)
+- <review-lane>: <VERDICT LINE> (<reviewer>, <date>)
 
 ## Not checked
 - <item>

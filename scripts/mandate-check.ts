@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// mandate-check: Structure, Budgets, Entry, State, One home, Technical, Agents and skills, and Hygiene groups (HARNESS.md §11; detail in scripts/README-lint.md). Usage: bun run scripts/mandate-check.ts [project-root] [--deny-list <file>]
+// mandate-check: Structure, Budgets, Entry, State, Single source of truth, Technical, Agents and skills, and Hygiene groups (HARNESS.md §11; detail in scripts/README-lint.md). Usage: bun run scripts/mandate-check.ts [project-root] [--deny-list <file>]
 import { resolve, join } from "node:path";
 import { existsSync, statSync, readFileSync } from "node:fs";
 import { EMBEDDED_VERSION } from "./lib/version";

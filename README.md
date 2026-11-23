@@ -1,17 +1,19 @@
 # Mandate
 
-Mandate is a written standard and a Claude Code plugin for one person who directs coding agents across several repositories and does not review their code line by line. The documents call that person the owner: you, if you adopt it.
+Mandate is a harness for Claude Code: the instructions, subagents, skills, hooks and checks that surround the agent, and the written rules they enforce. It is for one person who directs coding agents across several repositories and does not review their code line by line.
 
-If you do not read the diffs, something else has to check the work. In Mandate each unit of work carries a gate ledger, commands with expected results that a script runs and stamps; reviewers who did not build the work plant faults to show the tests catch them; and STATE.md, verified against a named commit, lets a fresh session resume.
+The documents call that person the owner: you, if you adopt it.
+
+If you do not read the diffs, something else has to check the work. In Mandate each slice carries a gate ledger, commands with expected results that a script runs and stamps; reviewers who did not build the work seed defects to show the tests catch them; and STATE.md, verified against a named commit, lets a fresh session resume.
 
 ## What you accept
 
 - One accountable owner per product: it will not fit several owners, or agents with no owner.
 - Claude Code is the only runtime tested (2.1.221).
 - Every repository needs Bun. Decision 0001 chose it over an npm package on Node.js so that CI runs one copied file.
-- The tier (minimal, standard or full) sets how many files and stages a repository carries. At the standard profile a one-line fix passes a planner, a builder, a reviewer and a bookkeeper; the minimal profile runs one session.
+- The profile (minimal, standard or full) sets how many files and stages a repository carries. At the standard profile a one-line fix passes a planner, a builder, a reviewer and a bookkeeper; the minimal profile runs one session.
 - `claude plugin details` reports `Always-on:   ~2,067 tok   added to every session`.
-- Apart from the worked example's one unit of work, this repository holds no measurement of rework, defects or token use; HARNESS.md §11 says what to record.
+- Apart from the worked example's one slice, this repository holds no measurement of rework, defects or token use; HARNESS.md §11 says what to record.
 
 ## The problem
 
@@ -23,14 +25,17 @@ Spec Kit gives a repository a spec, a plan and tasks; Kiro writes requirements, 
 
 ## What you get
 
-| Part | What it is | Where |
-| --- | --- | --- |
-| The standard | Ten ranked tenets split into numbered requirements; operating rules that cite them | FOUNDATIONS.md, HARNESS.md |
-| Roles and skills | Nine subagent roles; fourteen skills, such as deliver, review and council | agents/, skills/ |
-| Hooks | Refuse destructive git commands, a dispatch without a brief and tier, and, on a slice branch, ending the session while a gate is unmet (a second attempt passes with a warning); exceptions in [SECURITY.md](SECURITY.md) | scripts/hooks/ |
-| Standard check | A lint of 52 rules (required files, budgets, stale state, private data), each with fixtures it must fail or warn on ([counts](docs/architecture/overview.md#containers-c4-level-2)) | scripts/mandate-check.ts |
-| Gate ledger | gate-check runs each gate's command and stamps its evidence; a hand-typed stamp in the right form is not detected | scripts/gate-check.ts |
-| Scaffold and templates | Creates a tier's files, copies the lint into `.mandate/`, adds a CI workflow | scripts/scaffold.ts, templates/ |
+A guide steers the agent before it acts; a sensor observes its work after it acts, and is computational when a script decides or inferential when a model decides ([docs/architecture/overview.md](docs/architecture/overview.md#guides-and-sensors)).
+
+| Part | What it is | Guide or sensor | Where |
+| --- | --- | --- | --- |
+| The rules | Ten ranked tenets split into numbered requirements; operating rules that cite them | Guide | FOUNDATIONS.md, HARNESS.md |
+| Roles and skills | Nine subagent roles; fourteen skills, such as deliver, review and council | Guide | agents/, skills/ |
+| Hooks | Refuse destructive git commands, a dispatch without a brief and tier, and, on a slice branch, ending the session while a gate is unmet (a second attempt passes with a warning); exceptions in [SECURITY.md](SECURITY.md) | Sensor, computational | scripts/hooks/ |
+| mandate-check | A lint of 52 rules (required files, budgets, stale state, private data), each with fixtures it must fail or warn on ([counts](docs/architecture/overview.md#containers-c4-level-2)) | Sensor, computational | scripts/mandate-check.ts |
+| Gate ledger | gate-check runs each gate's command and stamps its EVIDENCE column; a hand-typed stamp in the right form is not detected | Sensor, computational | scripts/gate-check.ts |
+| Reviews and the pre-flight check | A reviewer that did not build the work, one review lane per dispatch; the challenger before an irreversible action | Sensor, inferential | agents/reviewer.md, agents/challenger.md |
+| Scaffold and templates | Creates a profile's files, the guides a new repository starts from; copies the lint into `.mandate/`; adds a CI workflow | Guide | scripts/scaffold.ts, templates/ |
 
 ## How work flows
 
@@ -39,15 +44,15 @@ flowchart LR
   O([Owner]) -->|request| I[Intake: orchestrator restates goal and done]
   I -->|owner confirms| P[Plan: planner writes brief, spec, plan, gates.md]
   P -->|council and owner gate when large or hard to reverse| B[Build: builder, tests first]
-  B -->|verification command exits 0| R[Review: one reviewer per concern]
+  B -->|full-verification gate exits 0| R[Review: one reviewer per review lane]
   R -->|BLOCK: fix round, two at most| B
   R -->|APPROVE| V[Verify: QA checks behaviour, full profile only]
   V --> S[Ship: merge after CI passes on the exact head]
   S -->|merged| C[Close: bookkeeper rewrites STATE.md]
-  S -.->|before any irreversible action| X[Pre-flight review returns PROCEED]
+  S -.->|before any irreversible action| X[Pre-flight check returns PROCEED]
 ```
 
-The orchestrator is your main session; each other role is a subagent in a fresh context. You confirm each restated goal, answer the decisions queued in docs/OWNER-QUEUE.md and approve releases.
+The orchestrator is your own Claude Code session (Claude Code calls it the lead agent); each other role is a subagent in a fresh context. You confirm each restated goal, answer the decisions queued in docs/OWNER-QUEUE.md and approve releases.
 
 ## The ten tenets
 
@@ -57,9 +62,9 @@ The rank matters only when two tenets cannot both be met (FOUNDATIONS.md §7). S
 | --- | --- | --- |
 | 1 | Owner intent governs | Your confirmation on the brief's Goal line; decisions queued in docs/OWNER-QUEUE.md (both convention) |
 | 2 | Instructions and significant decisions are examined before they are acted on | The brief's restated goal and assumptions; the council skill (both convention) |
-| 3 | Quality before speed and cost | The definition of done (convention); the verification command, run by CI (checked) |
-| 4 | No irreversible action on one agent's judgement | The git hook (checked); pre-flight review (convention). The list of irreversible actions in docs/workflow.md is not yet enforced |
-| 5 | Evidence over assertion | gate-check and the Stop hook (checked); reviewers that did not build, planted faults, merge after CI on the exact head (convention) |
+| 3 | Quality before speed and cost | The definition of done (convention); the full-verification gate, run by CI (checked) |
+| 4 | No irreversible action on one agent's judgement | The git hook (checked); pre-flight check (convention). The list of irreversible actions in docs/workflow.md is not yet enforced |
+| 5 | Evidence over assertion | gate-check and the Stop hook (checked); reviewers that did not build, seeded defects, merge after CI on the exact head (convention) |
 | 6 | State lives in the repository | STATE.md's verified line, lint rules ST1, ST2 and O1 (checked) |
 | 7 | Context is a budget | Read-first files within 600 lines, rule B5; a tier on every dispatch, the dispatch guard (checked) |
 | 8 | One layout and one set of roles | Lint rules S1 to S9, and A1 against local copies of shared roles (checked) |
@@ -122,8 +127,8 @@ The warning is the missing LICENSE. The `new-project` skill runs the same script
 
 ## Read next
 
-- [docs/quick-start.md](docs/quick-start.md): install to a first unit of work merged.
-- [docs/example/README.md](docs/example/README.md): one finished unit of work.
+- [docs/quick-start.md](docs/quick-start.md): install to a first slice merged.
+- [docs/example/README.md](docs/example/README.md): one finished slice.
 - [docs/architecture/overview.md](docs/architecture/overview.md): how the plugin, the copied lint and CI relate.
 - [FOUNDATIONS.md](FOUNDATIONS.md), [HARNESS.md](HARNESS.md): tenets and operating rules.
 

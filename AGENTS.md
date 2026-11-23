@@ -2,7 +2,8 @@
 <!-- mandate: 0.1.0 · profile: standard · ui: no · db: no · verified: 2026-11-22 -->
 
 ## 1. What this is
-Mandate: a written standard for directing coding agents across repositories, and the Claude Code plugin that delivers it. FOUNDATIONS.md and HARNESS.md are the text of record; templates/ holds every canonical file an adopting repository starts from; agents/, skills/, hooks/ and scripts/ are the plugin (shared roles, recipes, the lint `mandate-check`, gate-check, generators, scaffold). This is version 0.1.0 (VERSION; CHANGELOG.md lists what it holds).
+Mandate is a harness for Claude Code; README.md opens with its full description, which names Claude-only parts that this file may not (HARNESS.md §5).
+FOUNDATIONS.md and HARNESS.md are the text of record; templates/ holds every canonical file an adopting repository starts from; agents/, skills/, hooks/ and scripts/ are the plugin (shared roles, recipes, the lint `mandate-check`, gate-check, generators, scaffold). This is version 0.1.0 (VERSION; CHANGELOG.md lists what it holds).
 
 ## 2. Stack and commands
 - Runtime: Bun (TypeScript, no dependencies beyond Bun; guard scripts in bash with jq)
@@ -12,16 +13,16 @@ Mandate: a written standard for directing coding agents across repositories, and
 ## 3. Read first, in this order (nothing else unless a brief cites it)
 1. STATE.md — what is done, next, blocked
 2. docs/README.md — where every fact lives
-3. The brief of the current unit of work. Slice folders, reviews and measurements for work on Mandate are kept outside this repository, because they hold private detail (T4.5 over T6; decision 0005); an outside contributor works from an issue and the decision record it cites (CONTRIBUTING.md)
+3. The brief of the current slice. Slice folders, reviews and measurements for work on Mandate are kept outside this repository, because they hold private detail (T4.5 over T6; decision 0005); an outside contributor works from an issue and the decision record it cites (CONTRIBUTING.md)
 
 ## 4. Boundaries
 - Never: push to main directly (pull requests only, CI green on the exact head) · force-push, reset --hard, rm -rf, `git add -A` · edit an accepted decision record (supersede it) · put a private person's name (credited authors in CREDITS.md excepted), a home path or a private project's name in any file
-- Generated, do not edit by hand: dist/ (scripts/build-lint-bundle.ts); the decision index and roster blocks in docs/README.md; EVIDENCE cells in any gates.md
+- Generated, do not edit by hand: dist/ (scripts/build-lint-bundle.ts); the decision index and roster blocks in docs/README.md; EVIDENCE stamps in any gates.md
 - Stay inside the slice named in the brief. Report a needed scope change; do not make it.
 
 ## 5. Where facts live
 - Current state: STATE.md · Owner items: docs/OWNER-QUEUE.md · Direction: docs/roadmap.md
-- The standard: FOUNDATIONS.md, HARNESS.md · Lint rule detail: scripts/README-lint.md · Decisions: docs/decisions/ · Models per tier: docs/workflow-models.md
+- The rules: FOUNDATIONS.md, HARNESS.md · Lint rule detail: scripts/README-lint.md · Decisions: docs/decisions/ · Models per tier: docs/workflow-models.md
 - Contributing: CONTRIBUTING.md · Security reports: SECURITY.md · Credits and notices: CREDITS.md · Adopter guide: docs/quick-start.md
 - Records (not reading): docs/records/
 
@@ -35,7 +36,7 @@ Mandate: a written standard for directing coding agents across repositories, and
 ## 7. How work is done here
 - Profile: standard. Workflow declaration: docs/workflow.md.
 - Merge only through a pull request whose CI passed on that exact commit; squash merge.
-- Done means: the full verification command exits 0 at the final commit, and STATE.md is updated.
+- Done means: the full-verification gate exits 0 at the final commit, and STATE.md is updated.
 
 ## 8. Repo map
 - FOUNDATIONS.md, HARNESS.md, VERSION, CHANGELOG.md, LICENSE, CREDITS.md, CONTRIBUTING.md, SECURITY.md · templates/ (canonical files) · agents/ skills/ hooks/ .claude-plugin/ (the plugin) · scripts/ (lint, guard scripts, gate-check, generators, scaffold; scripts/lib/ helpers; scripts/fixtures/ failing and passing fixtures) · dist/ (the vendorable lint bundle) · docs/ (state, decisions, models table; docs/example/unitconv, a worked example that is its own root under `examples:` in docs/workflow.md) · .github/workflows/ci.yml

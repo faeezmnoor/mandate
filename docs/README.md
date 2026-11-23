@@ -15,9 +15,9 @@ Harness audit (HARNESS.md §11, lint ST7): audit: last 2026-11-22 · next 2027-0
 | Direction and order of work | docs/roadmap.md |
 | What Mandate is for, for whom, glossary | docs/product/brief.md |
 | How to install and adopt it | README.md; docs/quick-start.md |
-| A worked unit of work (its own root, declared under `examples:` in docs/workflow.md) | docs/example/ |
+| A worked slice (its own root, declared under `examples:` in docs/workflow.md) | docs/example/ |
 | The requirements every rule implements | FOUNDATIONS.md |
-| The standard itself | HARNESS.md (version in VERSION) |
+| The harness reference | HARNESS.md (version in VERSION) |
 | Lint rule detail and fixtures | scripts/README-lint.md; scripts/fixtures/ |
 | How it is built | docs/architecture/overview.md |
 | Decisions | docs/decisions/ |

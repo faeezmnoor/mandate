@@ -1,14 +1,14 @@
-# Output shape of a harness audit (all three lanes)
+# Output shape of a harness audit (all three audits)
 
-The one home of the shape of an audit's written output; audit-instructions, audit-skills and audit-memory all use it.
+The single source of truth for the shape of an audit's written output; audit-instructions, audit-skills and audit-memory all use it.
 
-- File: `docs/slices/<id>/audit-<lane>.md` (lane = instructions, skills or memory), at most 400 lines, opening with the docs header `<!-- layer: knowledge · status: living (while open) · verified: YYYY-MM-DD · budget: 400 lines -->`.
+- File: `docs/slices/<id>/audit-<part>.md` (part = instructions, skills or memory), at most 400 lines, opening with the docs header `<!-- layer: knowledge · status: living (while open) · verified: YYYY-MM-DD · budget: 400 lines -->`.
 - No owner name, home path, e-mail address or phone number: write `~/` and "the owner".
 
 ## Sections, in order
 1. **Scope read.** What was read (files, folders, commands), and what was not read and why.
 2. **Summary table.** `| Id | Finding (one line) | Decision | Conf. | Risk | Prio | Goals |`, one row per finding, then a counts line: apply now N · needs the owner N · rejected N.
-3. **Always-loaded cost.** What loads in every session or every start in this lane, with lines, words, characters and the longest line; the number a later audit compares against.
+3. **Always-loaded cost.** What loads in every session or every start in this audit, with lines, words, characters and the longest line; the number a later audit compares against.
 4. **Apply now.** Findings that are mechanical and verifiable and need no judgement of the owner's taste or direction; the five-part block each (references/finding-form.md).
 5. **Needs the owner.** One block each, ending with one line: what the owner must decide, the options and a recommendation. Ordered most urgent first.
 6. **Rejected.** Each with the goal or the protected item it would weaken.

@@ -1,7 +1,7 @@
 {
   "name": "mandate",
   "version": "0.1.0",
-  "description": "Mandate: a written standard for directing coding agents, delivered as shared roles, skills, hooks and checks for every adopting repository.",
+  "description": "Mandate is a harness for Claude Code: the instructions, subagents, skills, hooks and checks that surround the agent, and the written rules they enforce. It is for one person who directs coding agents across several repositories and does not review their code line by line.",
   "author": {
     "name": "the Mandate contributors"
   },

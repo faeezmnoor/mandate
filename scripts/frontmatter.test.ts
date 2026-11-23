@@ -24,7 +24,7 @@ export function frontmatterProblems(text: string, name: string, kind: "agent" | 
   return out;
 }
 
-describe("the checker fails on planted defects", () => {
+describe("the checker fails on seeded defects", () => {
   const ok = 'description: "Does x. Use for x. Not for y."';
   test("an unquoted description with ': ' is not strict YAML", () =>
     expect(frontmatterProblems("---\nname: s\ndescription: The run: a, b. Not for y.\n---\n", "s", "skill")[0]).toMatch(/not strict YAML/));

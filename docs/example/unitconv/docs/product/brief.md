@@ -2,7 +2,7 @@
 # Product brief — unitconv
 
 ## Who it is for
-A reader of Mandate who wants to see one unit of work carried through the standard's stages in a repository small enough to read in full. Not for anyone who needs a unit converter.
+A reader of Mandate who wants to see one slice carried through Mandate's stages in a repository small enough to read in full. Not for anyone who needs a unit converter.
 
 ## The job and the promise
 The job: show what each file of a standard-profile repository holds after one real change. The promise: every file is the one the scaffold wrote, filled in, and every gate record was stamped by the gate-check script.
@@ -19,7 +19,7 @@ It is an example inside Mandate's repository and is not maintained as a tool. It
 ## Success measures
 | Measure | Now | Target |
 | --- | --- | --- |
-| Standard check on this folder | 0 FAIL | 0 FAIL |
+| mandate-check on this folder | 0 FAIL | 0 FAIL |
 
 ## Bets in force
 - none

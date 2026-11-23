@@ -66,7 +66,7 @@ describe("lib.sh", () => {
     expect(code).toBe(2);
     expect(await new Response(p.stderr).text()).toContain("timed out");
   }, 10000);
-  test("HOOK_TIMEOUT cannot raise the 8s inner timeout (planted defect 8)", async () => {
+  test("HOOK_TIMEOUT cannot raise the 8s inner timeout (seeded defect 8)", async () => {
     const start = Date.now();
     const p = Bun.spawn(["/bin/bash", join(dir, "block-dangerous-git.sh")], {
       stdin: "pipe", stderr: "pipe", env: { ...process.env, HOOK_TIMEOUT: "60" },

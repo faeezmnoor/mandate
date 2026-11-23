@@ -3,17 +3,17 @@
 
 | Answer | Values | Effect |
 | --- | --- | --- |
-| tier | minimal, standard, full | the file set (HARNESS.md §2, §3) |
+| profile | minimal, standard, full | the file set (HARNESS.md §2, §3) |
 | name | free text | fills every `<project>` placeholder |
 | UI | yes, no | Standard adds DESIGN.md; Full adds docs/product/flows.md and docs/design/ (Minimal adds nothing, HARNESS.md §2) |
 | DB | yes, no | Standard and Full add docs/architecture/schema.md (generated; a header-only placeholder until the first migration) |
 | visibility | public, private | recorded on the docs/README.md declaration line; a public repository needs a LICENSE and runs the owner-name, e-mail and phone checks as FAIL |
 
-## Recommending a tier
+## Recommending a profile
 - Minimal: a single-purpose tool or a one-page site; one agent, PR with green CI.
 - Standard: a product with a backend or more than one kind of work; orchestrator plus fresh subagents, slices, owner queue.
 - Full: an app with design and release gates (store builds, screens judged at viewports); adds design and experience gates and runbooks.
-- Start low only if the project is small for good reason: moving a tier up later needs a decision record.
+- Start low only if the project is small for good reason: moving to a higher profile later needs a decision record.
 
 ## Public repositories
 - Ask for the licence or "all rights reserved" before the first commit; write LICENSE only from the owner's choice.

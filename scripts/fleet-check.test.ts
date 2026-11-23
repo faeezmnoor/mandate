@@ -65,7 +65,7 @@ test("prints models-verified with its age; 90 days is quiet, 91 warns, a missing
   expect(first("# Models\nold-models-verified: 2026-11-11\n")).toMatch(/^WARN models-verified: no date/);
 });
 
-test("the standard's own models table carries a models-verified date", () => {
+test("Mandate's own models table carries a models-verified date", () => {
   const out = run([repo(false)]).stdout.toString().split("\n")[0];
   expect(out).toMatch(/^(WARN )?models-verified: \d{4}-\d\d-\d\d /);
 });
