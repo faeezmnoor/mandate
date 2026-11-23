@@ -57,7 +57,7 @@ Coding agents build ahead of what was agreed, report work as finished that only 
 
 ### Guides, guards and sensors
 
-A guide steers the agent before it acts. A guard refuses a single action at the moment the agent attempts it: a tool call, such as a Bash command or a subagent dispatch, or finishing its response; every guard is computational. A sensor inspects what the agent has produced before the work moves on (to review, merge, release or close) and reports a verdict. A computational control is carried out by a script; an inferential one is read and interpreted by a model. The glossary, [FOUNDATIONS.md](FOUNDATIONS.md) §2, defines the three classes and credits the source of two of them, guide and sensor; [docs/architecture/overview.md](docs/architecture/overview.md#guides-guards-and-sensors) draws them.
+A guide steers the agent before it acts. A guard refuses a single action at the moment the agent attempts it: a tool call, such as a Bash command or a subagent dispatch, or finishing its response; every guard is computational. A sensor inspects what the agent has produced before the work moves on (to review, merge, release or close) and reports a verdict. A computational control is deterministic, decided by code (a script, a hook, the lint, or Claude Code's own permission check); an inferential control depends on a model's judgement (a model reading a guide, or a reviewer). The glossary, [FOUNDATIONS.md](FOUNDATIONS.md) §2, defines the three classes and credits the source of two of them, guide and sensor; [docs/architecture/overview.md](docs/architecture/overview.md#guides-guards-and-sensors) draws them.
 
 | Part | What it is | Guide, guard or sensor | Where |
 | --- | --- | --- | --- |
@@ -68,7 +68,8 @@ A guide steers the agent before it acts. A guard refuses a single action at the 
 | mandate-check | A lint of 52 rules (required files, budgets, stale state, private data), each with fixtures it must fail or warn on ([counts](docs/architecture/overview.md#containers-c4-level-2)) | Sensor, computational | scripts/mandate-check.ts |
 | Gate ledger | gate-check runs each gate's command and, when the result is the expected one, writes the gate's stamp in the EVIDENCE column; a hand-typed stamp in the right form is not detected | Sensor, computational | scripts/gate-check.ts |
 | Reviews and the pre-flight check | A reviewer that did not build the work, one review lane per dispatch; the challenger before an irreversible action | Sensor, inferential | agents/reviewer.md, agents/challenger.md |
-| Scaffold and templates | Creates a profile's files, the guides a new repository starts from; copies the lint into `.mandate/`; adds a CI workflow | Guide, computational | scripts/scaffold.ts, templates/ |
+| Scaffold | Creates a profile's files from the templates; copies the lint into `.mandate/`; adds a CI workflow | Guide, computational | scripts/scaffold.ts |
+| Templates | The files a new repository starts from, such as AGENTS.md, STATE.md and a slice's brief, read by the agent | Guide, inferential | templates/ |
 
 ### How work flows
 
