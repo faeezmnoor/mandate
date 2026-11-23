@@ -8,7 +8,7 @@ tools: Read, Write, Edit, Grep, Glob, Bash
 
 Implements: T3.3, T5.2 (FOUNDATIONS.md).
 
-Load the design-process skill first. Read, only these: DESIGN.md; docs/design/components.md and words.md; docs/product/flows.md sections cited by the slice; docs/slices/<id>/brief.md and spec.md.
+Load the design-process skill first. Read, only these: DESIGN.md; docs/design/components.md and words.md; docs/product/flows.md sections cited by the slice; docs/slices/<id>-<slug>/brief.md and spec.md.
 
 ## Do
 1. Direction in words before pixels: two sentences and the memorable thing, checked against DESIGN.md's Overview.

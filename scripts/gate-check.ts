@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // gate-check: re-run every CHECK in a slice's gates.md at the current commit, compare to EXPECT,
 // and stamp EVIDENCE as `<short commit> <ISO time> exit=<code>`. Only this script writes EVIDENCE.
-// Usage: bun scripts/gate-check.ts docs/slices/<id>/gates.md [--target <repo>]
+// Usage: bun scripts/gate-check.ts docs/slices/<id>-<slug>/gates.md [--target <repo>]
 // With --target every CHECK runs in <repo> (which must be clean) and the stamp names that repository's commit
 // and ends ` target=<folder name>`; the ledger stays in the repository it lives in (and must be committed there).
 // <repo> must be a repository's top level, and the ledger must name it in a `Target: <path>` line before the table,

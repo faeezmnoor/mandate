@@ -2,7 +2,7 @@
 
 The single source of truth for the shape of an audit's written output; audit-instructions, audit-skills and audit-memory all use it.
 
-- File: `docs/slices/<id>/audit-<part>.md` (part = instructions, skills or memory), at most 400 lines, opening with the docs header `<!-- layer: knowledge · status: living (while open) · verified: YYYY-MM-DD · budget: 400 lines -->`.
+- File: `docs/slices/<id>-<slug>/audit-<part>.md` (part = instructions, skills or memory), at most 400 lines, opening with the docs header `<!-- layer: knowledge · status: living (while open) · verified: YYYY-MM-DD · budget: 400 lines -->`.
 - No owner name, home path, e-mail address or phone number: write `~/` and "the owner".
 
 ## Sections, in order

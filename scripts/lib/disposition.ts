@@ -42,7 +42,7 @@ export function checkDisposition(p: Project, planRel: string): boolean {
   return true;
 }
 
-/** Optional lint step: every docs/slices/<id>/plan.md that carries a Disposition table is checked (M1). */
+/** Optional lint step: every docs/slices/<id>-<slug>/plan.md that carries a Disposition table is checked (M1). */
 export function dispositionAll(p: Project) {
   for (const rel of p.walk("docs/slices").filter((f) => /\/plan\.md$/.test(f) && !/\/_/.test(f))) checkDisposition(p, rel);
 }

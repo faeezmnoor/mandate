@@ -10,7 +10,7 @@ Profile: standard. The generic contract (stages, roles, review, gates, model tie
 
 ## Project facts shared agents read
 - Full verification command: `bun test scripts/ && bun run scripts/mandate-check.ts .` · Runtime checks: none (no user interface) · Viewports: none
-- Gate-check: `bun scripts/gate-check.ts docs/slices/<id>/gates.md` (this repository's own copy)
+- Gate-check: `bun scripts/gate-check.ts docs/slices/<id>-<slug>/gates.md` (this repository's own copy)
 - The lint bundle: `bun run scripts/build-lint-bundle.ts` rebuilds dist/; CI fails when the committed bundle differs
 
 ## Project stages and gates

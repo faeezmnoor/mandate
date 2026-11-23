@@ -9,7 +9,7 @@ Implements: T9.2, T1.3, T1.5 (FOUNDATIONS.md).
 The instructions audit, one of the three harness audits (HARNESS.md §11 "Harness audit"). Harness drift is the gap between what the current model needs and what the setup still assumes it needs. It shows as a rule the model ignores, a process that no longer makes sense, inconsistent output, or output that follows the rules and is worse for it. This audit finds where instructions collide or are vague. Sister audits: audit-skills (S-ids), audit-memory (M-ids); run all three after a model upgrade.
 
 ## 0. Before anything
-- Open a slice (docs/slices/<n>-harness-audit/ with brief.md and gates.md), or dispatch read-only with the first prompt line `Brief: none (read-only)`, a `Tier:` line and a read-only role (a `Role: reviewer` line, or a read-only agent type; scripts/hooks/README.md). Tier A for the audit and the rulings.
+- Open a slice (docs/slices/<id>-harness-audit/ with brief.md and gates.md), or dispatch read-only with the first prompt line `Brief: none (read-only)`, a `Tier:` line and a read-only role (a `Role: reviewer` line, or a read-only agent type; scripts/hooks/README.md). Tier A for the audit and the rulings.
 - Load references/finding-form.md (the five-part form, ids, goal-alignment line, protected list) and references/output-shape.md (the output's sections).
 - **Read-only until approval.** No file outside the audit's own output is edited in this pass.
 

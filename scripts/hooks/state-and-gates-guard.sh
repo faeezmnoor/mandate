@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Stop: on a close/* branch, refuse unless STATE.md has a committed change since the merge-base with the default
 # branch (no gates.md is needed). On a slice/* branch, refuse unless it has a merge-base with the default branch (resolved from
-# origin/HEAD, falling back to main and origin/main), docs/slices/<id>/gates.md exists, has gate rows, and
+# origin/HEAD, falling back to main and origin/main), docs/slices/<id>-<slug>/gates.md exists, has gate rows, and
 # every row's EVIDENCE column (header matched in any case) holds a gate-check stamp whose commit exists and is an
 # ancestor of HEAD. A stamp ending ` target=<folder>` (gate-check --target) gets the same two checks in the
 # repository named by the ledger's `Target: <path>` line (relative to the repository root, before the table),

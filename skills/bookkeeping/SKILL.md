@@ -20,7 +20,7 @@ The slice's issue, if docs/workflow.md names an issue tracker; roadmap "Now" row
 6. docs/roadmap.md: move the slice out of Now; at most 30 lines.
 7. CHANGELOG.md: one entry from the pull request, newest first (or the generator).
 8. Generators, from the plugin root: `bun <plugin root>/scripts/gen-schema.ts <project>` and `gen-code-map.ts` when the project has them, `gen-decision-index.ts` and `gen-roster.ts` (write mode; `--check` verifies).
-9. Move docs/slices/<id>/ unchanged to docs/records/slices/.
+9. Move docs/slices/<id>-<slug>/ unchanged to docs/records/slices/.
 10. Verified line, written last, by the one definition in HARNESS.md §6 (`git merge-base origin/<default> HEAD`, never the branch head).
 11. Lint on this commit, before pushing: `bun .mandate/mandate-check.mjs .` in a project (`bun run scripts/mandate-check.ts .` in the Mandate repository); 0 FAIL.
 12. Push `close/<id>-<slug>`, open its pull request, merge only when CI is green on that exact head.

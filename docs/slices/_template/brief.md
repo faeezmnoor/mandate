@@ -24,7 +24,7 @@ Done when: <the definition of done, each item checkable>
 - <path>:<lines> — <why>
 
 ## Carry-overs from earlier slices
-- <item> (from docs/records/slices/<id>/notes.md)
+- <item> (from docs/records/slices/<id>-<slug>/notes.md)
 
 ## Decisions already made (do not reopen)
 - <decision> (00NN)

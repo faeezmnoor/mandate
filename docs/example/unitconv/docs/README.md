@@ -5,7 +5,7 @@ Harness: mandate 0.1.0 · Profile: standard · UI: no · DB: no · Visibility: p
 Harness audit (HARNESS.md §11, mandate-check rule ST7): audit: last 2026-11-22 · next 2027-05-22
 
 ## Read first
-1. AGENTS.md (and CLAUDE.md) · 2. STATE.md · 3. this file · 4. the current slice's docs/slices/<id>/brief.md
+1. AGENTS.md (and CLAUDE.md) · 2. STATE.md · 3. this file · 4. the current slice's docs/slices/<id>-<slug>/brief.md
 
 ## Where each fact lives
 | Fact | File |

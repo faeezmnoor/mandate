@@ -5,7 +5,7 @@ Harness: mandate <version> · Profile: <minimal|standard|full> · UI: <yes|no> �
 Harness audit (HARNESS.md §11, mandate-check rule ST7): audit: last YYYY-MM-DD · next YYYY-MM-DD
 
 ## Read first
-1. AGENTS.md (and CLAUDE.md) · 2. STATE.md · 3. this file · 4. the current slice's docs/slices/<id>/brief.md
+1. AGENTS.md (and CLAUDE.md) · 2. STATE.md · 3. this file · 4. the current slice's docs/slices/<id>-<slug>/brief.md
 
 ## Where each fact lives
 | Fact | File |
