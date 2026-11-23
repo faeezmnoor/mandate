@@ -3,7 +3,7 @@
 verified: 2026-11-23 at ecff3b3 by `bun test scripts/ && bun run scripts/mandate-check.ts .` on this tree (exit 0)   <!-- written last; COMMIT is the merge-base with the default branch (HARNESS.md §6), never the branch head -->
 
 ## Now
-- 0.1.0: the rules (FOUNDATIONS.md and HARNESS.md), the Claude Code plugin (nine roles, fourteen skills, three hooks), the lint with its fixtures and bundle, gate-check, the generators, the scaffold, the templates and the public documents (README.md, docs/quick-start.md, the worked example, the architecture overview, CREDITS.md, CONTRIBUTING.md, SECURITY.md). The full verification passes on this tree: 977 tests, 0 failed; lint 0 FAIL, 0 WARN.
+- 0.1.0: the rules (FOUNDATIONS.md and HARNESS.md), the Claude Code plugin (nine roles, fourteen skills, three hooks), the lint with its fixtures and bundle, gate-check, the generators, the scaffold, the templates and the public documents (README.md, docs/quick-start.md, the worked example, the architecture overview, CREDITS.md, CONTRIBUTING.md, SECURITY.md). The full verification passes on this tree: 988 tests, 0 failed; lint 0 FAIL, 0 WARN.
 - Known gaps: the requirements without a full mechanism are listed in docs/roadmap.md, "Known gaps".
 
 ## Next
