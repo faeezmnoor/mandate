@@ -16,9 +16,9 @@ Lane letter and two digits, numbered in the order written, never reused within a
 `Serves: <requirement ids from FOUNDATIONS.md §6, and goals G1–G7 of its §5 where one applies> · weakens: none` — or the finding is recorded as **REJECTED** with the goal whose pass test it would loosen. Changes that tighten a goal's test (a new budget, a FAIL where a WARN was) go to the owner.
 
 ## Protected: never retired, and never rewritten in substance, by an audit
-The list is STANDARD.md §12 "Harness audit"; this copy adds the detail an auditor needs. A wording correction to an owner-ruled text is a needs-the-owner finding.
+The list is HARNESS.md §11 "Harness audit"; this copy adds the detail an auditor needs. A wording correction to an owner-ruled text is a needs-the-owner finding.
 - The goals G1 to G7 and their tests (FOUNDATIONS.md §5).
-- Owner rulings: any decision record whose `decision-makers` names the owner as ruling (`the owner (ruled by owner)`) and the STANDARD.md text it rules. An orchestrator's rulings in a slice are not owner rulings.
+- Owner rulings: any decision record whose `decision-makers` names the owner as ruling (`the owner (ruled by owner)`) and the HARNESS.md text it rules. An orchestrator's rulings in a slice are not owner rulings.
 - Rules the owner marked as binding, wherever they are kept (taste, communication, scope, public-name rules).
 - The safety hooks and their refusals (scripts/hooks/).
 - Lessons whose failure can still occur; a lesson is retired only when an artefact makes the failure impossible, and the finding names that artefact.

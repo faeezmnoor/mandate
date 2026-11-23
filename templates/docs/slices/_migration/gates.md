@@ -1,6 +1,6 @@
 <!-- layer: records · status: living (while open) · verified: YYYY-MM-DD -->
 # <id> · adopt-mandate — gate ledger
-<!-- The rules below are the standard's migration lessons, stated in full (STANDARD.md §13); lesson ids are per repository, so none is cited. Hygiene gates scan every tracked Markdown file. Contact values found in code are reported to the owner, not edited. Gate commands run under `bash -c`, never `sh -c`. A frozen-content gate counts only removals not listed in notes.md as redactions or headers. Add `.mandate/**` to the project's linter ignore lists before running the verification gate. -->
+<!-- The rules below are the standard's migration lessons, stated in full (HARNESS.md §12); lesson ids are per repository, so none is cited. Hygiene gates scan every tracked Markdown file. Contact values found in code are reported to the owner, not edited. Gate commands run under `bash -c`, never `sh -c`. A frozen-content gate counts only removals not listed in notes.md as redactions or headers. Add `.mandate/**` to the project's linter ignore lists before running the verification gate. -->
 | Gate | CHECK | EXPECT | EVIDENCE |
 | --- | --- | --- | --- |
 | G1 | `bun .mandate/mandate-check.mjs .` | exit 0 | |

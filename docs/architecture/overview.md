@@ -2,7 +2,7 @@
 # Architecture — mandate
 
 ## What it is
-Mandate is a written standard (FOUNDATIONS.md and STANDARD.md) and the Claude Code plugin that carries it into every repository that adopts it: shared roles, skills, hooks, a lint called mandate-check, a gate runner, a scaffold and templates. Who it is for: docs/product/brief.md. This page shows how the pieces relate; each diagram is followed by the same content in words.
+Mandate is a written standard (FOUNDATIONS.md and HARNESS.md) and the Claude Code plugin that carries it into every repository that adopts it: shared roles, skills, hooks, a lint called mandate-check, a gate runner, a scaffold and templates. Who it is for: docs/product/brief.md. This page shows how the pieces relate; each diagram is followed by the same content in words.
 
 ## System context (C4 level 1)
 How the plugin, the copied check and a repository's CI relate.
@@ -95,7 +95,7 @@ A unit of work moves from intake to plan when the owner confirms the restated go
 | Close | the verified line in STATE.md; 0 FAIL | the bookkeeper; mandate-check |
 
 ## Data
-Mandate stores no data; its documents fall into three layers, and the layer decides when an agent reads a file (STANDARD.md §2).
+Mandate stores no data; its documents fall into three layers, and the layer decides when an agent reads a file (HARNESS.md §1).
 
 ```mermaid
 flowchart LR

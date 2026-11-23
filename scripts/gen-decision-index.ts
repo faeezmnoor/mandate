@@ -1,4 +1,4 @@
-// gen-decision-index <project-root> [--check]: docs/decisions/*.md frontmatter and H1 -> the table under <!-- gen-decision-index --> in docs/README.md (STANDARD.md §12).
+// gen-decision-index <project-root> [--check]: docs/decisions/*.md frontmatter and H1 -> the table under <!-- gen-decision-index --> in docs/README.md (HARNESS.md §11).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { emitBlock, parseArgs } from "./lib/gen-common";

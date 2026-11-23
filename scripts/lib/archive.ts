@@ -2,7 +2,7 @@ import { Project } from "./common";
 
 const clean = (c: string) => c.trim().replace(/^`|`$/g, "").replace(/^\.\//, "");
 
-/** H7, STANDARD.md §12: one docs/_archive/index.md row per archived file, and no row without a file. A row's "Archived to" cell is its second column. */
+/** H7, HARNESS.md §11: one docs/_archive/index.md row per archived file, and no row without a file. A row's "Archived to" cell is its second column. */
 export function archiveIndex(p: Project) {
   const idx = "docs/_archive/index.md";
   const files = p.walk("docs/_archive").filter((f) => f !== idx);

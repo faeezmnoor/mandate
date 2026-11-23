@@ -25,5 +25,5 @@ mandate-check adds a second line of defence in CI. Its hygiene rules fail a comm
 - **Reading files and reaching the network.** The hooks do not sandbox the agent. "Never read .env" in a repository's AGENTS.md is an instruction to the agent, not a control; use Claude Code's permission settings for that.
 - **Untrusted content.** An agent that holds private data, reads untrusted content and can send data out can be steered into leaking it (Simon Willison's "lethal trifecta", credited in CREDITS.md). Mandate does nothing to separate these three.
 - **Irreversible actions you have not listed.** Each repository lists its irreversible actions in docs/workflow.md and must deny each one in `.claude/settings.json`; no check yet proves that every listed action is blocked (docs/roadmap.md, T4.1).
-- **Secrets in git history.** mandate-check reads the committed files, not their history. A secret found in history is to be rotated; the history is not rewritten (STANDARD.md §13).
+- **Secrets in git history.** mandate-check reads the committed files, not their history. A secret found in history is to be rotated; the history is not rewritten (HARNESS.md §12).
 - **Every secret format.** The secret-shaped values the hygiene rules recognise are listed in scripts/README-lint.md; a format not listed there is not reported.

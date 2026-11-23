@@ -2,10 +2,10 @@ import { Project, parseHeader } from "./common";
 import { declaredGenerated } from "./declared";
 
 const GENERATED = ["docs/architecture/schema.md", "docs/architecture/code-map.md"];
-// Schema sources (STANDARD.md §9, §12); a bare **/schema.ts or **/schema.sql in application code is not one.
+// Schema sources (HARNESS.md §8, §11); a bare **/schema.ts or **/schema.sql in application code is not one.
 const SOURCES = ["drizzle/**", "supabase/migrations/**", "prisma/schema.prisma", "migrations/**"];
 
-/** K4, STANDARD.md §9 and §12: a generated document carries `generated: <source> @ <commit>`; WARN when migrations or schema files changed after that commit.
+/** K4, HARNESS.md §8 and §11: a generated document carries `generated: <source> @ <commit>`; WARN when migrations or schema files changed after that commit.
  *  Documents docs/workflow.md declares under `generated:` carry the same header; with `(source: <path>)` beside one, a source committed after the header commit FAILS. */
 export function generated(p: Project) {
   const run = (...a: string[]) => { const r = Bun.spawnSync(["git", "-C", p.root, ...a]); return r.exitCode === 0 ? r.stdout.toString().trim() : ""; };

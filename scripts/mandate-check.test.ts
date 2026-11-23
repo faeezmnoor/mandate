@@ -1,4 +1,4 @@
-// Runs mandate-check (source) against every committed fixture (STANDARD.md §12: every check ships with a fixture it must FAIL on), plus rule-level cases.
+// Runs mandate-check (source) against every committed fixture (HARNESS.md §11: every check ships with a fixture it must FAIL on), plus rule-level cases.
 import { test, expect } from "bun:test";
 import { mkdtempSync, mkdirSync, writeFileSync, utimesSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";

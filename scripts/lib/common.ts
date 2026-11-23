@@ -4,16 +4,16 @@ import { join } from "node:path";
 export type Level = "FAIL" | "WARN";
 export type Finding = { file: string; line: number; rule: string; level: Level; msg: string };
 
-// Rule id -> STANDARD.md section it enforces. Every id needs scripts/fixtures/<id>/ (STANDARD.md §12).
+// Rule id -> HARNESS.md section it enforces. Every id needs scripts/fixtures/<id>/ (HARNESS.md §11).
 export const RULES: Record<string, string> = {
-  S1: "§3, §4", S2: "§3", S3: "§3, §12", S4: "§3, §12", S5: "§12", S6: "§4", S7: "§4", S8: "§4", S9: "§11, §12",
-  B1: "§3, §8", B2: "§6", B3: "§7", B4: "§6", B5: "§3, §6", B6: "§8, §9", B7: "§6", H1: "§12", H2: "§12", H3: "§12",
-  E1: "§6", E2: "§6", E3: "§6", E4: "§6", E5: "§6", E6: "§6, §12",
-  ST1: "§7, §12", ST2: "§7, §12", ST3: "§7, §12", ST4: "§7, §12", ST5: "§7, §12", ST6: "§7, §12", ST7: "§12",
-  O1: "§7, §12", O2: "§7, §12", O3: "§8, §12",
-  K1: "§9, §12", K2: "§9, §12", K3: "§9, §12", K4: "§9, §12", K5: "§9, §12",
-  H4: "§12", H5: "§12", H6: "§12", H7: "§12", H8: "§12", H9: "§12", M1: "§13",
-  B8: "§1, §3", B9: "§1, §3", A1: "§11, §12", A2: "§11, §12", A3: "§11, §12",
+  S1: "§2, §3", S2: "§2", S3: "§2, §11", S4: "§2, §11", S5: "§11", S6: "§3", S7: "§3", S8: "§3", S9: "§10, §11",
+  B1: "§2, §7", B2: "§5", B3: "§6", B4: "§5", B5: "§2, §5", B6: "§7, §8", B7: "§5", H1: "§11", H2: "§11", H3: "§11",
+  E1: "§5", E2: "§5", E3: "§5", E4: "§5", E5: "§5", E6: "§5, §11",
+  ST1: "§6, §11", ST2: "§6, §11", ST3: "§6, §11", ST4: "§6, §11", ST5: "§6, §11", ST6: "§6, §11", ST7: "§11",
+  O1: "§6, §11", O2: "§6, §11", O3: "§7, §11",
+  K1: "§8, §11", K2: "§8, §11", K3: "§8, §11", K4: "§8, §11", K5: "§8, §11",
+  H4: "§11", H5: "§11", H6: "§11", H7: "§11", H8: "§11", H9: "§11", M1: "§12",
+  B8: "§2", B9: "§2", A1: "§10, §11", A2: "§10, §11", A3: "§10, §11",
 };
 export const LAYERS = ["state", "knowledge", "records"];
 export const STATUSES = ["living", "frozen", "record", "archived"];
@@ -63,7 +63,7 @@ export class Project {
   }
 }
 
-/** Archived and record files are inert history: exempt from the Entry and One-home groups; hygiene (H), S3 and H3 still read them (STANDARD.md §12). */
+/** Archived and record files are inert history: exempt from the Entry and One-home groups; hygiene (H), S3 and H3 still read them (HARNESS.md §11). */
 export const inert = (rel: string) => /^docs\/(_archive|records)\//.test(rel);
 
 /** wc -l semantics: a trailing newline does not add a line. */
@@ -95,7 +95,7 @@ export type Declaration = {
   docsUi?: string; docsDb?: string; agentsUi?: string; agentsDb?: string;
 };
 
-/** Profile, version and UI/DB flags: docs/README.md declaration line first, AGENTS.md header comment as fallback (STANDARD.md §3, §4). */
+/** Profile, version and UI/DB flags: docs/README.md declaration line first, AGENTS.md header comment as fallback (HARNESS.md §2, §3). */
 export function readDeclaration(p: Project): Declaration {
   const docsText = p.read("docs/README.md");
   const kv = parseDeclLine(docsText);

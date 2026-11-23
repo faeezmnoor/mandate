@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// mandate-check: Structure, Budgets, Entry, State, One home, Technical, Agents and skills, and Hygiene groups (STANDARD.md §12; detail in scripts/README-lint.md). Usage: bun run scripts/mandate-check.ts [project-root] [--deny-list <file>]
+// mandate-check: Structure, Budgets, Entry, State, One home, Technical, Agents and skills, and Hygiene groups (HARNESS.md §11; detail in scripts/README-lint.md). Usage: bun run scripts/mandate-check.ts [project-root] [--deny-list <file>]
 import { resolve, join } from "node:path";
 import { existsSync, statSync, readFileSync } from "node:fs";
 import { EMBEDDED_VERSION } from "./lib/version";
@@ -45,7 +45,7 @@ if (denyTerms) denyList(p, denyTerms);
 const rows = p.findings.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
 console.log("| file | line | rule | spec | level | message |");
 console.log("| --- | --- | --- | --- | --- | --- |");
-for (const f of rows) console.log(`| ${f.file} | ${f.line} | ${f.rule} | STANDARD.md ${RULES[f.rule]} | ${f.level} | ${f.msg} |`);
+for (const f of rows) console.log(`| ${f.file} | ${f.line} | ${f.rule} | HARNESS.md ${RULES[f.rule]} | ${f.level} | ${f.msg} |`);
 const fails = rows.filter((f) => f.level === "FAIL").length;
 console.log(`\n${fails} FAIL, ${rows.length - fails} WARN`);
 process.exit(fails ? 1 : 0);

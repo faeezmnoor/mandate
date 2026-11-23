@@ -70,7 +70,7 @@ created  .github/workflows/ci.yml
 32 created, 0 kept. LICENSE: not written; the owner chooses (a public repository needs one).
 | file | line | rule | spec | level | message |
 | --- | --- | --- | --- | --- | --- |
-| LICENSE | 1 | S1 | STANDARD.md §3, §4 | WARN | LICENSE missing (required if the repo is public; visibility is not machine-readable) |
+| LICENSE | 1 | S1 | HARNESS.md §2, §3 | WARN | LICENSE missing (required if the repo is public; visibility is not machine-readable) |
 
 0 FAIL, 1 WARN
 ```
@@ -87,7 +87,7 @@ bun .mandate/mandate-check.mjs .
 
 ```text
 ...
-| STATE.md | 3 | ST2 | STANDARD.md §7, §12 | FAIL | commit 0000000 is not in this repository |
+| STATE.md | 3 | ST2 | HARNESS.md §6, §11 | FAIL | commit 0000000 is not in this repository |
 
 1 FAIL, 1 WARN
 ```
@@ -103,14 +103,14 @@ bun .mandate/mandate-check.mjs .
 
 ```text
 ...
-| LICENSE | 1 | S1 | STANDARD.md §3, §4 | WARN | LICENSE missing (required if the repo is public; visibility is not machine-readable) |
+| LICENSE | 1 | S1 | HARNESS.md §2, §3 | WARN | LICENSE missing (required if the repo is public; visibility is not machine-readable) |
 
 0 FAIL, 1 WARN
 ```
 
 Add a LICENSE of your choice to clear the warning.
 
-If you will ship through pull requests, connect GitHub now, before the first unit of work: `gh repo create unitconv --public --source . --push` creates the repository from this folder and pushes main. Then, in the repository's branch settings, protect main and require the `build` and `mandate-check` checks to pass. Once the repository has a remote, the verified commit is `git merge-base origin/main HEAD` (STANDARD.md §7).
+If you will ship through pull requests, connect GitHub now, before the first unit of work: `gh repo create unitconv --public --source . --push` creates the repository from this folder and pushes main. Then, in the repository's branch settings, protect main and require the `build` and `mandate-check` checks to pass. Once the repository has a remote, the verified commit is `git merge-base origin/main HEAD` (HARNESS.md §6).
 
 ## 3. What the scaffold created
 
@@ -200,7 +200,7 @@ Without CI nothing checks the merge on a clean machine: the `build` and `mandate
 
 ## 5. Adopting an existing repository
 
-An existing repository is migrated, never scaffolded over. STANDARD.md §13 gives thirteen steps, each ending at a gate:
+An existing repository is migrated, never scaffolded over. HARNESS.md §12 gives thirteen steps, each ending at a gate:
 
 1. Freeze (step 1): open one migration slice, `docs/slices/<id>-adopt-mandate/`, with the gates in `templates/docs/slices/_migration/gates.md`; no other slice is open.
 2. Inventory (step 2): the planner lists every tracked file with its fate (keep, move, merge or retire), and rule M1 checks the list against the tree.

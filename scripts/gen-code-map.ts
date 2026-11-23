@@ -1,4 +1,4 @@
-// gen-code-map <project-root> [--check]: repository files + git -> docs/architecture/code-map.md (STANDARD.md §9, §12).
+// gen-code-map <project-root> [--check]: repository files + git -> docs/architecture/code-map.md (HARNESS.md §8, §11).
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { emit, header, normalise, parseArgs, shortCommit, today } from "./lib/gen-common";

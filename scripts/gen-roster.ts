@@ -1,4 +1,4 @@
-// gen-roster <project-root> [--check]: shared plugin agents plus .claude/agents -> the table under <!-- gen-roster --> in docs/README.md (STANDARD.md §12).
+// gen-roster <project-root> [--check]: shared plugin agents plus .claude/agents -> the table under <!-- gen-roster --> in docs/README.md (HARNESS.md §11).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join } from "node:path";

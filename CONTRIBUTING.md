@@ -9,9 +9,9 @@ A typo or a broken link can go straight to a pull request. For anything else, [o
 
 ## How a change is proposed
 
-**A change of rule.** Write a decision record in docs/decisions/ from `docs/decisions/_template.md` (MADR format) with `status: proposed`: the context and the evidence, the options with the trade-offs of each, the outcome you recommend, and its consequences, including what an adopter has to change. Name the tenets and requirements it affects. An accepted record is never edited; a later change supersedes it with a new record. The change itself then lands in STANDARD.md, with the requirement ids at the end of each rule it adds or alters, and in the agents, skills and templates that carry the rule.
+**A change of rule.** Write a decision record in docs/decisions/ from `docs/decisions/_template.md` (MADR format) with `status: proposed`: the context and the evidence, the options with the trade-offs of each, the outcome you recommend, and its consequences, including what an adopter has to change. Name the tenets and requirements it affects. An accepted record is never edited; a later change supersedes it with a new record. The change itself then lands in HARNESS.md, with the requirement ids at the end of each rule it adds or alters, and in the agents, skills and templates that carry the rule.
 
-**A new check.** Every rule of mandate-check ships with a committed fixture under `scripts/fixtures/<rule-id>/` on which it must fail (a rule that only warns has fixtures on which it must warn), and a check without one is not merged (STANDARD.md §12). A rule with an exemption also gets a `pass-` fixture that shows the exemption holding and a lookalike that does not get through. Add the rule id to `RULES` in scripts/lib/common.ts, its detail and requirement to scripts/README-lint.md, and rebuild the bundle with `bun run scripts/build-lint-bundle.ts`; CI fails when the committed dist/ differs from a fresh build. Each script and test file stays at most 300 lines, with helpers in scripts/lib/; scripts/size.test.ts checks it.
+**A new check.** Every rule of mandate-check ships with a committed fixture under `scripts/fixtures/<rule-id>/` on which it must fail (a rule that only warns has fixtures on which it must warn), and a check without one is not merged (HARNESS.md §11). A rule with an exemption also gets a `pass-` fixture that shows the exemption holding and a lookalike that does not get through. Add the rule id to `RULES` in scripts/lib/common.ts, its detail and requirement to scripts/README-lint.md, and rebuild the bundle with `bun run scripts/build-lint-bundle.ts`; CI fails when the committed dist/ differs from a fresh build. Each script and test file stays at most 300 lines, with helpers in scripts/lib/; scripts/size.test.ts checks it.
 
 **A change to a role or skill.** Keep the `Implements:` line naming the requirements the file carries; scripts/traceability.test.ts checks it. A skill's description stays under 600 characters with at most one "Not for" clause, and its body under 150 lines, with the rest in references/.
 
@@ -36,7 +36,7 @@ The tests run every fixture (a failing fixture must fail on its own rule and, ap
 - **An edit to an accepted decision record.** Supersede it with a new one.
 - **A claim of effect without data.** Mandate states no measured benefit, and a contribution that adds one needs its method and its numbers in the repository.
 - **Support for another agent runtime presented as tested.** The standard assumes Claude Code (FOUNDATIONS.md §1); notes on other runtimes are welcome when they say what was and was not tried.
-- **Agent instructions in README.md.** They belong in AGENTS.md, skills or agent files (STANDARD.md §3).
+- **Agent instructions in README.md.** They belong in AGENTS.md, skills or agent files (HARNESS.md §2).
 
 ## Licence
 

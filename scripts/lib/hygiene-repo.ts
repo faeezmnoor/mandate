@@ -5,7 +5,7 @@ import { archiveIndex } from "./archive";
 import { pinnedRecords } from "./declared";
 
 const EMAIL = /[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})/g;
-// Secret shapes (STANDARD.md §12): a bare prefix in prose is not a secret, so the prefixed forms need their value characters.
+// Secret shapes (HARNESS.md §11): a bare prefix in prose is not a secret, so the prefixed forms need their value characters.
 const SECRETS: [RegExp, string, ((m: RegExpMatchArray) => boolean)?][] = [
   [/(?<![\w])\d{8,10}:[A-Za-z0-9_-]{35}(?![\w-])/, "Telegram bot token"],
   [/\bsk_live_[A-Za-z0-9]{10,}/, "Stripe live key"], [/\bwhsec_[A-Za-z0-9]{10,}/, "Stripe webhook secret"],
@@ -45,7 +45,7 @@ export function visibility(p: Project): "public" | "private" | undefined {
 const SHARED_DIR = /^(skills|agents|templates)\//;
 const startRe = (names: string[]) => new RegExp(`(?<![\\w])(?:${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "i");
 
-/** Hygiene over every tracked file, STANDARD.md §12: H4 e-mail addresses, H5 secret-shaped values, H6 owner names, H7 archive index rows, H8 phone numbers. */
+/** Hygiene over every tracked file, HARNESS.md §11: H4 e-mail addresses, H5 secret-shaped values, H6 owner names, H7 archive index rows, H8 phone numbers. */
 export function hygieneRepo(p: Project) {
   const names = ownerNames(p);
   const nameRe = names.length ? wordRe(names) : null;

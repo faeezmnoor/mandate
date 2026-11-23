@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// Bundles mandate-check into one dependency-free file for vendoring (STANDARD.md §11, §12). Usage: bun run scripts/build-lint-bundle.ts [outdir]
+// Bundles mandate-check into one dependency-free file for vendoring (HARNESS.md §10, §11). Usage: bun run scripts/build-lint-bundle.ts [outdir]
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { isBuiltin } from "node:module";

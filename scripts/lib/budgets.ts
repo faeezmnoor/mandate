@@ -2,7 +2,7 @@ import { statSync } from "node:fs";
 import { Project } from "./common";
 import { git } from "./git";
 
-// Whole-file budgets: STANDARD.md §3 table and §7–§9 (slice files, epic).
+// Whole-file budgets: HARNESS.md §2 table and §7–§9 (slice files, epic).
 const FILE_BUDGETS: [RegExp, number][] = [
   [/^AGENTS\.md$/, 150], [/^CLAUDE\.md$/, 20], [/^STATE\.md$/, 80], [/^DESIGN\.md$/, 200],
   [/^docs\/README\.md$/, 100], [/^docs\/OWNER-QUEUE\.md$/, 80], [/^docs\/roadmap\.md$/, 30], [/^docs\/workflow\.md$/, 120],
@@ -71,13 +71,13 @@ export function budgets(p: Project, chainClock: () => Date = () => new Date()) {
   checkSections(p, "docs/product/brief.md", "B6", BRIEF_SECTIONS, byPrefix(BRIEF_SECTIONS));
   checkSections(p, "docs/architecture/overview.md", "B6", OVERVIEW_SECTIONS, byPrefix(OVERVIEW_SECTIONS));
 
-  // Unscoped rules (no `paths:` in a leading frontmatter block) load at launch: at most 50 lines together (§6).
+  // Unscoped rules (no `paths:` in a leading frontmatter block) load at launch: at most 50 lines together (§5).
   const unscoped = p.walk(".claude/rules").filter((f) => f.endsWith(".md") && !f.endsWith("README.md"))
     .filter((f) => !/^paths:/m.test(p.read(f).match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1] ?? ""));
   const ruleLines = unscoped.reduce((n, f) => n + p.lines(f), 0);
   if (ruleLines > 50) p.add(".claude/rules", 1, "B4", "FAIL", `unscoped rules total ${ruleLines} lines, budget 50`);
 
-  // Read-first chain (§3): AGENTS.md, CLAUDE.md, STATE.md, docs/README.md, current slice brief, plus launch-loaded rules; 600 inclusive.
+  // Read-first chain (§2): AGENTS.md, CLAUDE.md, STATE.md, docs/README.md, current slice brief, plus launch-loaded rules; 600 inclusive.
   const slice = currentSlice(p);
   const chainFiles = ["AGENTS.md", "CLAUDE.md", "STATE.md", "docs/README.md", ...(slice ? [slice] : []), ...unscoped];
   const chain = chainFiles.filter((f) => !unscoped.includes(f)).reduce((n, f) => n + p.lines(f), ruleLines);

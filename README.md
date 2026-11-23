@@ -11,7 +11,7 @@ If you do not read the diffs, something else has to check the work. In Mandate e
 - Every repository needs Bun. Decision 0001 chose it over an npm package on Node.js so that CI runs one copied file.
 - The tier (minimal, standard or full) sets how many files and stages a repository carries. At the standard profile a one-line fix passes a planner, a builder, a reviewer and a bookkeeper; the minimal profile runs one session.
 - `claude plugin details` reports `Always-on:   ~2,067 tok   added to every session`.
-- Apart from the worked example's one unit of work, this repository holds no measurement of rework, defects or token use; STANDARD.md §12 says what to record.
+- Apart from the worked example's one unit of work, this repository holds no measurement of rework, defects or token use; HARNESS.md §11 says what to record.
 
 ## The problem
 
@@ -25,7 +25,7 @@ Spec Kit gives a repository a spec, a plan and tasks; Kiro writes requirements, 
 
 | Part | What it is | Where |
 | --- | --- | --- |
-| The standard | Ten ranked tenets split into numbered requirements; operating rules that cite them | FOUNDATIONS.md, STANDARD.md |
+| The standard | Ten ranked tenets split into numbered requirements; operating rules that cite them | FOUNDATIONS.md, HARNESS.md |
 | Roles and skills | Nine subagent roles; fourteen skills, such as deliver, review and council | agents/, skills/ |
 | Hooks | Refuse destructive git commands, a dispatch without a brief and tier, and, on a slice branch, ending the session while a gate is unmet (a second attempt passes with a warning); exceptions in [SECURITY.md](SECURITY.md) | scripts/hooks/ |
 | Standard check | A lint of 52 rules (required files, budgets, stale state, private data), each with fixtures it must fail or warn on ([counts](docs/architecture/overview.md#containers-c4-level-2)) | scripts/mandate-check.ts |
@@ -125,7 +125,7 @@ The warning is the missing LICENSE. The `new-project` skill runs the same script
 - [docs/quick-start.md](docs/quick-start.md): install to a first unit of work merged.
 - [docs/example/README.md](docs/example/README.md): one finished unit of work.
 - [docs/architecture/overview.md](docs/architecture/overview.md): how the plugin, the copied lint and CI relate.
-- [FOUNDATIONS.md](FOUNDATIONS.md), [STANDARD.md](STANDARD.md): tenets and operating rules.
+- [FOUNDATIONS.md](FOUNDATIONS.md), [HARNESS.md](HARNESS.md): tenets and operating rules.
 
 ## Credits, contributing and licence
 

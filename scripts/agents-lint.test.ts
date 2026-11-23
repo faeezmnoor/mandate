@@ -115,8 +115,8 @@ test("B8 and B9 without git history are dated by the clock: WARN on 2026-12-13, 
   }
 });
 
-test("B8 and B9 in STANDARD.md name the switch date the code uses, never the old warn-only wording", () => {
-  const bullet = readFileSync(join(import.meta.dir, "..", "STANDARD.md"), "utf8").split("\n").find((l) => l.startsWith("- Budgets (B1–B9)")) ?? "";
+test("B8 and B9 in HARNESS.md name the switch date the code uses, never the old warn-only wording", () => {
+  const bullet = readFileSync(join(import.meta.dir, "..", "HARNESS.md"), "utf8").split("\n").find((l) => l.startsWith("- Budgets (B1–B9)")) ?? "";
   expect(bullet).toContain(`WARN before ${READ_FIRST_FAIL_FROM} and FAIL from it`);
   expect(bullet).not.toMatch(/B8 and B9 warn\b/);
 });
@@ -124,7 +124,7 @@ test("B8 and B9 in STANDARD.md name the switch date the code uses, never the old
 // The Stop hook no longer asks a slice branch for STATE.md: it is written at the CLOSE, after the merge.
 test("no STATE.md wording about a slice branch (changed or unchanged) returns to the old order", () => {
   const root = join(import.meta.dir, "..");
-  for (const f of ["STANDARD.md", "scripts/hooks/README.md", "skills/gates/SKILL.md", "skills/deliver/SKILL.md"]) {
+  for (const f of ["HARNESS.md", "scripts/hooks/README.md", "skills/gates/SKILL.md", "skills/deliver/SKILL.md"]) {
     const text = readFileSync(join(root, f), "utf8");
     expect(text, f).not.toMatch(/STATE\.md (changed|unchanged)/);
   }

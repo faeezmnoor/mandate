@@ -1,4 +1,4 @@
-// gen-changelog <project-root> [--check] [--from-json file]: merged PRs from `gh pr list` -> entries under "## Unreleased" in CHANGELOG.md (STANDARD.md §12).
+// gen-changelog <project-root> [--check] [--from-json file]: merged PRs from `gh pr list` -> entries under "## Unreleased" in CHANGELOG.md (HARNESS.md §11).
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { emit, parseArgs } from "./lib/gen-common";

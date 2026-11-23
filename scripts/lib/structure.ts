@@ -23,7 +23,7 @@ function required(profile: string, ui?: string, db?: string): string[] {
 /** Layer a path must carry, or null when the folder does not fix it. */
 function layerFor(rel: string): string | null {
   if (/^docs\/(OWNER-QUEUE|roadmap|inbox)\.md$/.test(rel)) return "state";
-  if (/^docs\/slices\/.*\/gates\.md$/.test(rel)) return "records"; // slice files are knowledge while open (§8); the gate ledger is a record
+  if (/^docs\/slices\/.*\/gates\.md$/.test(rel)) return "records"; // slice files are knowledge while open (§7); the gate ledger is a record
   if (rel === "STATE.md") return "state";
   if (rel === "CHANGELOG.md") return "records";
   return "knowledge";
@@ -49,7 +49,7 @@ export function structure(p: Project) {
     if (v !== "yes" && v !== "no") p.add(dec.source, 1, "S1", "WARN", `${k}: yes|no not declared`);
   if (!p.exists("LICENSE")) p.add("LICENSE", 1, "S1", "WARN", "LICENSE missing (required if the repo is public; visibility is not machine-readable)");
 
-  for (const r of RETIRED) if (p.seen(r)) p.add(r, 1, "S2", "FAIL", "retired path (STANDARD.md §3 'Not in the map')");
+  for (const r of RETIRED) if (p.seen(r)) p.add(r, 1, "S2", "FAIL", "retired path (HARNESS.md §2 'Not in the map')");
 
   const ver = dec.version?.match(/^(\d+)\.(\d+)\.\d+$/);
   // Bundled: the embedded version is the plugin version unless a VERSION file is pointed at; from source the repo VERSION file is read.

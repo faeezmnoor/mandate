@@ -13,58 +13,58 @@ var EMBEDDED_VERSION = "0.1.0";
 import { existsSync, lstatSync, readFileSync, readdirSync, statSync } from "fs";
 import { join } from "path";
 var RULES = {
-  S1: "\xA73, \xA74",
-  S2: "\xA73",
-  S3: "\xA73, \xA712",
-  S4: "\xA73, \xA712",
-  S5: "\xA712",
-  S6: "\xA74",
-  S7: "\xA74",
-  S8: "\xA74",
-  S9: "\xA711, \xA712",
-  B1: "\xA73, \xA78",
-  B2: "\xA76",
-  B3: "\xA77",
-  B4: "\xA76",
-  B5: "\xA73, \xA76",
-  B6: "\xA78, \xA79",
-  B7: "\xA76",
-  H1: "\xA712",
-  H2: "\xA712",
-  H3: "\xA712",
-  E1: "\xA76",
-  E2: "\xA76",
-  E3: "\xA76",
-  E4: "\xA76",
-  E5: "\xA76",
-  E6: "\xA76, \xA712",
-  ST1: "\xA77, \xA712",
-  ST2: "\xA77, \xA712",
-  ST3: "\xA77, \xA712",
-  ST4: "\xA77, \xA712",
-  ST5: "\xA77, \xA712",
-  ST6: "\xA77, \xA712",
-  ST7: "\xA712",
-  O1: "\xA77, \xA712",
-  O2: "\xA77, \xA712",
-  O3: "\xA78, \xA712",
-  K1: "\xA79, \xA712",
-  K2: "\xA79, \xA712",
-  K3: "\xA79, \xA712",
-  K4: "\xA79, \xA712",
-  K5: "\xA79, \xA712",
-  H4: "\xA712",
-  H5: "\xA712",
-  H6: "\xA712",
-  H7: "\xA712",
-  H8: "\xA712",
-  H9: "\xA712",
-  M1: "\xA713",
-  B8: "\xA71, \xA73",
-  B9: "\xA71, \xA73",
-  A1: "\xA711, \xA712",
-  A2: "\xA711, \xA712",
-  A3: "\xA711, \xA712"
+  S1: "\xA72, \xA73",
+  S2: "\xA72",
+  S3: "\xA72, \xA711",
+  S4: "\xA72, \xA711",
+  S5: "\xA711",
+  S6: "\xA73",
+  S7: "\xA73",
+  S8: "\xA73",
+  S9: "\xA710, \xA711",
+  B1: "\xA72, \xA77",
+  B2: "\xA75",
+  B3: "\xA76",
+  B4: "\xA75",
+  B5: "\xA72, \xA75",
+  B6: "\xA77, \xA78",
+  B7: "\xA75",
+  H1: "\xA711",
+  H2: "\xA711",
+  H3: "\xA711",
+  E1: "\xA75",
+  E2: "\xA75",
+  E3: "\xA75",
+  E4: "\xA75",
+  E5: "\xA75",
+  E6: "\xA75, \xA711",
+  ST1: "\xA76, \xA711",
+  ST2: "\xA76, \xA711",
+  ST3: "\xA76, \xA711",
+  ST4: "\xA76, \xA711",
+  ST5: "\xA76, \xA711",
+  ST6: "\xA76, \xA711",
+  ST7: "\xA711",
+  O1: "\xA76, \xA711",
+  O2: "\xA76, \xA711",
+  O3: "\xA77, \xA711",
+  K1: "\xA78, \xA711",
+  K2: "\xA78, \xA711",
+  K3: "\xA78, \xA711",
+  K4: "\xA78, \xA711",
+  K5: "\xA78, \xA711",
+  H4: "\xA711",
+  H5: "\xA711",
+  H6: "\xA711",
+  H7: "\xA711",
+  H8: "\xA711",
+  H9: "\xA711",
+  M1: "\xA712",
+  B8: "\xA72",
+  B9: "\xA72",
+  A1: "\xA710, \xA711",
+  A2: "\xA710, \xA711",
+  A3: "\xA710, \xA711"
 };
 var LAYERS = ["state", "knowledge", "records"];
 var STATUSES = ["living", "frozen", "record", "archived"];
@@ -327,7 +327,7 @@ function structure(p) {
     p.add("LICENSE", 1, "S1", "WARN", "LICENSE missing (required if the repo is public; visibility is not machine-readable)");
   for (const r of RETIRED)
     if (p.seen(r))
-      p.add(r, 1, "S2", "FAIL", "retired path (STANDARD.md \xA73 'Not in the map')");
+      p.add(r, 1, "S2", "FAIL", "retired path (HARNESS.md \xA72 'Not in the map')");
   const ver = dec.version?.match(/^(\d+)\.(\d+)\.\d+$/);
   const vfile = process.env.MANDATE_VERSION_FILE ?? (EMBEDDED_VERSION ? "" : join2(import.meta.dir, "../../VERSION"));
   const plugin = EMBEDDED_VERSION && !process.env.MANDATE_VERSION_FILE ? EMBEDDED_VERSION.match(/^(\d+)\.(\d+)\./) : existsSync2(vfile) ? readFileSync2(vfile, "utf8").trim().match(/^(\d+)\.(\d+)\./) : null;
@@ -1310,7 +1310,7 @@ var rows = p.findings.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.
 console.log("| file | line | rule | spec | level | message |");
 console.log("| --- | --- | --- | --- | --- | --- |");
 for (const f of rows)
-  console.log(`| ${f.file} | ${f.line} | ${f.rule} | STANDARD.md ${RULES[f.rule]} | ${f.level} | ${f.msg} |`);
+  console.log(`| ${f.file} | ${f.line} | ${f.rule} | HARNESS.md ${RULES[f.rule]} | ${f.level} | ${f.msg} |`);
 var fails = rows.filter((f) => f.level === "FAIL").length;
 console.log(`
 ${fails} FAIL, ${rows.length - fails} WARN`);

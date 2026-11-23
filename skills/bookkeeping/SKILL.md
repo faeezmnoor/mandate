@@ -6,7 +6,7 @@ description: "Runs the records work at INTAKE and CLOSE on Mandate: STATE.md, do
 
 Implements: T6.1, T6.2, T6.3 (FOUNDATIONS.md).
 
-This file is the one home of the CLOSE order; every other file points here. The rule behind each step is in STANDARD.md §7, §8 and §12.
+This file is the one home of the CLOSE order; every other file points here. The rule behind each step is in HARNESS.md §6, §7 and §11.
 
 ## At INTAKE
 The slice's issue, if docs/workflow.md names an issue tracker; roadmap "Now" row; slice folder from templates.
@@ -14,14 +14,14 @@ The slice's issue, if docs/workflow.md names an issue tracker; roadmap "Now" row
 ## At CLOSE (after the slice's pull request merges), in this order
 1. Branch: `git switch -c close/<id> origin/<default>` (CLOSE never pushes to the default branch directly).
 2. Drain docs/inbox.md first of all edits: each item to a slice, a lesson (docs/lessons.md with its rule), a decision, the owner queue or the archive; it is empty on the CLOSE commit (lint ST6 reads it).
-3. STATE.md: Now, Next, Blocked, Direction, Owner items or the pointer, Measurements. Measurements come from the figures the orchestrator reports at CLOSE (tokens per role, fix rounds, owner minutes); if none were given, write "not recorded". Keep the rows STANDARD.md §7 allows (seven slices; section budget 10 lines); fold older rows into one line that cites the slice notes.
+3. STATE.md: Now, Next, Blocked, Direction, Owner items or the pointer, Measurements. Measurements come from the figures the orchestrator reports at CLOSE (tokens per role, fix rounds, owner minutes); if none were given, write "not recorded". Keep the rows HARNESS.md §6 allows (seven slices; section budget 10 lines); fold older rows into one line that cites the slice notes.
 4. Append one row per role to docs/records/measurements.csv (columns from templates/docs/records/measurements.csv).
 5. docs/OWNER-QUEUE.md: add the items the slice raised; delete rows that were ruled, after confirming the decision record exists.
 6. docs/roadmap.md: move the slice out of Now; at most 30 lines.
 7. CHANGELOG.md: one entry from the pull request, newest first (or the generator).
 8. Generators, from the plugin root: `bun <plugin root>/scripts/gen-schema.ts <project>` and `gen-code-map.ts` when the project has them, `gen-decision-index.ts` and `gen-roster.ts` (write mode; `--check` verifies).
 9. Move docs/slices/<id>/ unchanged to docs/records/slices/.
-10. Verified line, written last, by the one definition in STANDARD.md §7 (`git merge-base origin/<default> HEAD`, never the branch head).
+10. Verified line, written last, by the one definition in HARNESS.md §6 (`git merge-base origin/<default> HEAD`, never the branch head).
 11. Lint on this commit, before pushing: `bun .mandate/mandate-check.mjs .` in a project (`bun run scripts/mandate-check.ts .` in the Mandate repository); 0 FAIL.
 12. Push `close/<id>`, open its pull request, merge only when CI is green on that exact head.
 13. Remove the slice's worktree with `git worktree remove <path>` (never `--force`); a worktree holding uncommitted work is listed in STATE.md Blocked instead.

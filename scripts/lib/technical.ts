@@ -32,7 +32,7 @@ export function publicPhones(p: Project): Set<string> {
 }
 export const wordRe = (names: string[]) => new RegExp(`(?<![\\w])(?:${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w])`, "i");
 
-/** Technical group, STANDARD.md §9 and §12: K1 decision frontmatter, K2 nothing proposed over 30 days, K3 decision index matches the folder,
+/** Technical group, HARNESS.md §8 and §11: K1 decision frontmatter, K2 nothing proposed over 30 days, K3 decision index matches the folder,
  *  K4 generated documents carry a header and are not stale, K5 runbooks carry the six sections. */
 export function technical(p: Project) {
   const dir = p.walk("docs/decisions").filter((f) => /\/\d+-[^/]*\.md$/.test(f));

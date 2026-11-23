@@ -1,4 +1,4 @@
-// Code-map building blocks (STANDARD.md §9, §12): file discovery, exports, workspace grouping, container lookup, 90-day activity, rendering.
+// Code-map building blocks (HARNESS.md §8, §11): file discovery, exports, workspace grouping, container lookup, 90-day activity, rendering.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { trackedFiles } from "./gen-common";

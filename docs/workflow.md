@@ -1,7 +1,7 @@
 <!-- layer: knowledge · status: living (by decision) · verified: 2026-11-22 · budget: 120 lines -->
 # Workflow — mandate
 
-Profile: standard. The generic contract (stages, roles, review, gates, model tiers) is Mandate itself (STANDARD.md); this file declares only what is specific here.
+Profile: standard. The generic contract (stages, roles, review, gates, model tiers) is Mandate itself (HARNESS.md); this file declares only what is specific here.
 
 ## Roster
 - Shared roles enabled: planner, builder, reviewer, challenger, qa, designer, debugger, bookkeeper, search

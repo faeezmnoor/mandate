@@ -4,9 +4,9 @@ import { git } from "./git";
 const VERIFIED = /^verified:\s*(\d{4}-\d\d-\d\d) at ([0-9a-f]{7,40}) by (\S.*?)\s*(?:<!--.*)?$/;
 const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 
-/** State group, STANDARD.md §7 and §12: ST1 verified line parses, ST2 commit exists and is within 20 commits, ST3 within 14 days of HEAD,
+/** State group, HARNESS.md §6 and §11: ST1 verified line parses, ST2 commit exists and is within 20 commits, ST3 within 14 days of HEAD,
  *  ST4 no owner items in STATE.md above Minimal, ST5 owner-queue rows linked and not struck through, ST6 inbox empty on a CLOSE commit,
- *  ST7 the harness-audit line (STANDARD.md §12 "Harness audit"). */
+ *  ST7 the harness-audit line (HARNESS.md §11 "Harness audit"). */
 export function state(p: Project) {
   const g = git(p);
   if (p.exists("STATE.md")) {

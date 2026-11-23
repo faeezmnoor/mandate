@@ -1,5 +1,5 @@
 // scaffold <target-dir> --profile minimal|standard|full --name <project> --ui yes|no --db yes|no --visibility public|private [--stack "<line>"] [--slice <slug>]
-// Copies the canonical files for the profile from templates/, fills the placeholders, vendors the lint into .mandate/, adds the CI job, opens slice 001 in PLANNING, runs the lint (STANDARD.md §3, §4, §5).
+// Copies the canonical files for the profile from templates/, fills the placeholders, vendors the lint into .mandate/, adds the CI job, opens slice 001 in PLANNING, runs the lint (HARNESS.md §2, §3, §4).
 // Never overwrites: a file that exists is printed as "kept". Exit 1 when the lint reports FAIL on a target that kept nothing (a template defect); exit 2 on bad arguments.
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -75,7 +75,7 @@ function tplDir(from: string, skip: (rel: string) => boolean = () => false) {
 
 mkdirSync(target, { recursive: true });
 
-// 1. Minimal set (STANDARD.md §4). LICENSE is the owner's choice: reported, never written.
+// 1. Minimal set (HARNESS.md §3). LICENSE is the owner's choice: reported, never written.
 tpl("README.md"); tpl("AGENTS.md"); tpl("CLAUDE.md");
 tpl("STATE.md", "STATE.md", (s) => s.replace(/^verified: .*$/m, `verified: ${date} at 0000000 by scaffold, nothing committed yet; the new-project skill rewrites this line after the first commit`));
 

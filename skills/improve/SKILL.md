@@ -25,6 +25,6 @@ Any one of these signals, read at each run, calls the three audit skills (audit-
 - lint WARN count rising two months running, or a read-first chain over its word budget (B9);
 - fleet-check shows version drift across the fleet;
 - lint ST7 warns: the `audit:` line's next date has passed.
-Record the signal and the date in the report; the audit line in docs/README.md keeps the dates (STANDARD.md §12 "Harness audit").
+Record the signal and the date in the report; the audit line in docs/README.md keeps the dates (HARNESS.md §11 "Harness audit").
 
 Never applies a change. Never lowers a budget or a gate to make a number look better.

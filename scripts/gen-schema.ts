@@ -1,4 +1,4 @@
-// gen-schema <project-root> [--check] [--adapter=drizzle|supabase|prisma]: real schema -> docs/architecture/schema.md (STANDARD.md §9, §12). Adapters: drizzle, supabase (SQL migrations incl. policies); both together merge (tables from Drizzle, policies from SQL).
+// gen-schema <project-root> [--check] [--adapter=drizzle|supabase|prisma]: real schema -> docs/architecture/schema.md (HARNESS.md §8, §11). Adapters: drizzle, supabase (SQL migrations incl. policies); both together merge (tables from Drizzle, policies from SQL).
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { emit, header, parseArgs, shortCommit, trackedFiles } from "./lib/gen-common";

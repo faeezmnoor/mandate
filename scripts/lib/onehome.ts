@@ -11,10 +11,10 @@ export function prose(text: string) {
   });
 }
 
-// The roadmap is exempt from O1: STANDARD.md §7 gives it Now, Next and Later by id (a queue, not current state).
+// The roadmap is exempt from O1: HARNESS.md §6 gives it Now, Next and Later by id (a queue, not current state).
 const ROADMAP = "docs/roadmap.md";
 
-/** One-home group, STANDARD.md §7, §8 and §12: O1 one "## Now" (STATE.md), O2 no status prose in the roadmap, O3 no verdicts or council text in spec or plan. */
+/** One-home group, HARNESS.md §6, §7 and §11: O1 one "## Now" (STATE.md), O2 no status prose in the roadmap, O3 no verdicts or council text in spec or plan. */
 export function onehome(p: Project) {
   const md = [...readdirSync(p.root).filter((f) => f.endsWith(".md") && p.visible(f)), ...p.walk("docs").filter((f) => f.endsWith(".md"))];
   const examples = exampleDirs(p);

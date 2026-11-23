@@ -1,4 +1,4 @@
-// Test support: builds a project folder from templates/ with the placeholders filled (STANDARD.md §12: templates must pass the lint).
+// Test support: builds a project folder from templates/ with the placeholders filled (HARNESS.md §11: templates must pass the lint).
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 

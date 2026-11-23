@@ -3,7 +3,7 @@ import { Project } from "./common";
 const clean = (c: string) => c.trim().replace(/^`+|`+$/g, "").replace(/^\.\//, "").replace(/#.*$/, "");
 const none = (c: string) => c === "" || /^(-|—|–|n\/a|none)$/i.test(c);
 
-/** The Disposition table of a plan (STANDARD.md §13 step 2): the first table after a heading containing "Disposition", else the first table with source, destination and action columns. */
+/** The Disposition table of a plan (HARNESS.md §12 step 2): the first table after a heading containing "Disposition", else the first table with source, destination and action columns. */
 export function dispositionRows(text: string) {
   const lines = text.split("\n");
   const cells = (l: string) => l.split("|").slice(1, -1).map((c) => c.trim());
@@ -21,7 +21,7 @@ export function dispositionRows(text: string) {
   return rows;
 }
 
-/** M1, STANDARD.md §13: every destination exists; a retire/archive row has its archive file and an index row; a moved source is gone; presence is lstat, so a tracked symlink counts whatever its target (a dangling one adds a WARN). Null when the plan has no Disposition table. */
+/** M1, HARNESS.md §12: every destination exists; a retire/archive row has its archive file and an index row; a moved source is gone; presence is lstat, so a tracked symlink counts whatever its target (a dangling one adds a WARN). Null when the plan has no Disposition table. */
 export function checkDisposition(p: Project, planRel: string): boolean {
   const rows = dispositionRows(p.read(planRel));
   if (!rows) return false;

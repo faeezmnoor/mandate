@@ -1,7 +1,7 @@
 import { Project, readDeclaration } from "./common";
 import { entries } from "./declared";
 
-// Agents and skills group A1–A3 (STANDARD.md §11; detail in scripts/README-lint.md).
+// Agents and skills group A1–A3 (HARNESS.md §10; detail in scripts/README-lint.md).
 // The shared roster and skills, by name. scripts/agents-lint.test.ts keeps these lists equal to agents/ and skills/.
 export const SHARED_ROLES = ["bookkeeper", "builder", "challenger", "debugger", "designer", "planner", "qa", "reviewer", "search"];
 export const SHARED_SKILLS = ["audit-instructions", "audit-memory", "audit-skills", "bookkeeping", "build-wave", "cold-start", "council",

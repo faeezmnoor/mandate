@@ -14,7 +14,7 @@ export const globRe = (g: string) => {
   return new RegExp("^" + body + "$");
 };
 
-/** Paths or globs docs/workflow.md declares under `pinned-records: [a, docs/x/**]`: files outside docs/records/ that may carry `layer: records` (STANDARD.md §3, §12). */
+/** Paths or globs docs/workflow.md declares under `pinned-records: [a, docs/x/**]`: files outside docs/records/ that may carry `layer: records` (HARNESS.md §2, §11). */
 export function pinnedRecords(p: Project): RegExp[] { return entries(p, "pinned-records").map(globRe); }
 
 /** Folders docs/workflow.md declares under `examples: [docs/example/toy]`: each holds a separate repository kept as an example, which the root's

@@ -2,7 +2,7 @@
 <!-- mandate: 0.1.0 · profile: standard · ui: no · db: no · verified: 2026-11-22 -->
 
 ## 1. What this is
-Mandate: a written standard for directing coding agents across repositories, and the Claude Code plugin that delivers it. FOUNDATIONS.md and STANDARD.md are the text of record; templates/ holds every canonical file an adopting repository starts from; agents/, skills/, hooks/ and scripts/ are the plugin (shared roles, recipes, the lint `mandate-check`, gate-check, generators, scaffold). This is version 0.1.0 (VERSION; CHANGELOG.md lists what it holds).
+Mandate: a written standard for directing coding agents across repositories, and the Claude Code plugin that delivers it. FOUNDATIONS.md and HARNESS.md are the text of record; templates/ holds every canonical file an adopting repository starts from; agents/, skills/, hooks/ and scripts/ are the plugin (shared roles, recipes, the lint `mandate-check`, gate-check, generators, scaffold). This is version 0.1.0 (VERSION; CHANGELOG.md lists what it holds).
 
 ## 2. Stack and commands
 - Runtime: Bun (TypeScript, no dependencies beyond Bun; guard scripts in bash with jq)
@@ -21,12 +21,12 @@ Mandate: a written standard for directing coding agents across repositories, and
 
 ## 5. Where facts live
 - Current state: STATE.md · Owner items: docs/OWNER-QUEUE.md · Direction: docs/roadmap.md
-- The standard: FOUNDATIONS.md, STANDARD.md · Lint rule detail: scripts/README-lint.md · Decisions: docs/decisions/ · Models per tier: docs/workflow-models.md
+- The standard: FOUNDATIONS.md, HARNESS.md · Lint rule detail: scripts/README-lint.md · Decisions: docs/decisions/ · Models per tier: docs/workflow-models.md
 - Contributing: CONTRIBUTING.md · Security reports: SECURITY.md · Credits and notices: CREDITS.md · Adopter guide: docs/quick-start.md
 - Records (not reading): docs/records/
 
 ## 6. Working rules
-- Every lint check ships with a committed fixture it must FAIL on (a warning-only rule: WARN on); a check without one is not merged (STANDARD.md §12).
+- Every lint check ships with a committed fixture it must FAIL on (a warning-only rule: WARN on); a check without one is not merged (HARNESS.md §11).
 - Every script and test file under scripts/ is at most 300 lines; helpers go in scripts/lib/ (scripts/size.test.ts enforces it).
 - A slice's gates.md is written before code; only scripts/gate-check.ts writes EVIDENCE (skills/gates).
 - Reviews are written by an agent that did not build the slice, with one VERDICT line (skills/review).
@@ -38,4 +38,4 @@ Mandate: a written standard for directing coding agents across repositories, and
 - Done means: the full verification command exits 0 at the final commit, and STATE.md is updated.
 
 ## 8. Repo map
-- FOUNDATIONS.md, STANDARD.md, VERSION, CHANGELOG.md, LICENSE, CREDITS.md, CONTRIBUTING.md, SECURITY.md · templates/ (canonical files) · agents/ skills/ hooks/ .claude-plugin/ (the plugin) · scripts/ (lint, guard scripts, gate-check, generators, scaffold; scripts/lib/ helpers; scripts/fixtures/ failing and passing fixtures) · dist/ (the vendorable lint bundle) · docs/ (state, decisions, models table; docs/example/unitconv, a worked example that is its own root under `examples:` in docs/workflow.md) · .github/workflows/ci.yml
+- FOUNDATIONS.md, HARNESS.md, VERSION, CHANGELOG.md, LICENSE, CREDITS.md, CONTRIBUTING.md, SECURITY.md · templates/ (canonical files) · agents/ skills/ hooks/ .claude-plugin/ (the plugin) · scripts/ (lint, guard scripts, gate-check, generators, scaffold; scripts/lib/ helpers; scripts/fixtures/ failing and passing fixtures) · dist/ (the vendorable lint bundle) · docs/ (state, decisions, models table; docs/example/unitconv, a worked example that is its own root under `examples:` in docs/workflow.md) · .github/workflows/ci.yml

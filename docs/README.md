@@ -2,7 +2,7 @@
 # Documents — mandate
 
 Harness: mandate 0.1.0 · Profile: standard · UI: no · DB: no · Visibility: public · Lint: `bun run scripts/mandate-check.ts .`
-Harness audit (STANDARD.md §12, lint ST7): audit: last 2026-11-22 · next 2027-05-22
+Harness audit (HARNESS.md §11, lint ST7): audit: last 2026-11-22 · next 2027-05-22
 
 ## Read first
 1. AGENTS.md (and CLAUDE.md) · 2. STATE.md · 3. this file · 4. the current slice's brief
@@ -17,7 +17,7 @@ Harness audit (STANDARD.md §12, lint ST7): audit: last 2026-11-22 · next 2027-
 | How to install and adopt it | README.md; docs/quick-start.md |
 | A worked unit of work (its own root, declared under `examples:` in docs/workflow.md) | docs/example/ |
 | The requirements every rule implements | FOUNDATIONS.md |
-| The standard itself | STANDARD.md (version in VERSION) |
+| The standard itself | HARNESS.md (version in VERSION) |
 | Lint rule detail and fixtures | scripts/README-lint.md; scripts/fixtures/ |
 | How it is built | docs/architecture/overview.md |
 | Decisions | docs/decisions/ |
@@ -38,7 +38,7 @@ Harness audit (STANDARD.md §12, lint ST7): audit: last 2026-11-22 · next 2027-
 <!-- gen-decision-index -->
 | No. | Title | Status | Date |
 | --- | --- | --- | --- |
-| 0006 | FOUNDATIONS.md cites the sections of STANDARD.md as "STANDARD.md §N" | accepted | 2026-11-22 |
+| 0006 | FOUNDATIONS.md cites the sections of HARNESS.md as "HARNESS.md §N" | accepted | 2026-11-22 |
 | 0005 | Records of work on Mandate are kept outside this repository | accepted | 2026-11-22 |
 | 0004 | The version line starts at 0.1.0 | accepted | 2026-11-22 |
 | 0003 | MIT licence; copyright the Mandate contributors | accepted | 2026-11-22 |

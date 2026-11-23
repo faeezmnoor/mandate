@@ -44,9 +44,9 @@ It rests on four assumptions. Where one does not hold, parts of the standard wil
 | Decision record | A numbered, immutable record of one decision: context, options, outcome, consequences (MADR format). |
 | Lesson | A recorded failure with its cost, the rule it produced, and the artefact that now holds the rule. |
 | Archive | Closed work, reviews and evidence. Kept, indexed, and not loaded by default. |
-| Standard check | The lint that verifies a repository's required files, budgets and headers against the standard. It runs in CI (STANDARD.md §12). |
-| Profile | Minimal, standard or full: which files and stages a repository carries (STANDARD.md §4). |
-| Model tier | Strongest, mid or small: which class of language model a role runs on (STANDARD.md §11). |
+| Standard check | The lint that verifies a repository's required files, budgets and headers against the standard. It runs in CI (HARNESS.md §11). |
+| Profile | Minimal, standard or full: which files and stages a repository carries (HARNESS.md §3). |
+| Model tier | Strongest, mid or small: which class of language model a role runs on (HARNESS.md §10). |
 
 ## 3. The problems this addresses
 
@@ -138,8 +138,8 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 
 - **T3.1** Before build, the plan MUST record what was looked up (existing code, prior decisions, external sources) and what it changed in the approach.
 - **T3.2** Before money is spent on a paid service or a large run, the method MUST be tried on a small sample and the result recorded.
-- **T3.3** In a repository with a user interface, design is a gated phase: direction, tokens, a rendered mock-up, an owner gate, then build. It MUST be reviewed on rendered screens by an agent that did not produce it (STANDARD.md §10).
-- **T3.4** User-facing language MUST be reviewed by an agent that did not write it, against the audience's vocabulary as recorded in the repository (STANDARD.md §10).
+- **T3.3** In a repository with a user interface, design is a gated phase: direction, tokens, a rendered mock-up, an owner gate, then build. It MUST be reviewed on rendered screens by an agent that did not produce it (HARNESS.md §9).
+- **T3.4** User-facing language MUST be reviewed by an agent that did not write it, against the audience's vocabulary as recorded in the repository (HARNESS.md §9).
 - **T3.5** A cheaper model, a shorter brief or a skipped stage MAY be adopted only if escaped defects do not rise.
 
 **Measured by.** Escaped defects (found after merge) per unit of work: no rise against the baseline recorded at adoption. Fix rounds per unit of work: one or fewer on average. Artefacts rejected at an owner gate: falling.
@@ -179,10 +179,10 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 
 **Why.** Agents keep no memory between sessions, and compaction drops detail within one. Anything not committed to the repository is lost to the next session. A fact kept in two files goes out of date in one of them as soon as the other is edited.
 
-- **T6.1** STATE.md MUST hold what is done, next and blocked, within a line budget. It is rewritten when each unit of work closes and names the commit it was verified against (STANDARD.md §7).
+- **T6.1** STATE.md MUST hold what is done, next and blocked, within a line budget. It is rewritten when each unit of work closes and names the commit it was verified against (HARNESS.md §6).
 - **T6.2** Every fact MUST have one home. Other files cite it by path; they do not copy it.
 - **T6.3** Owner rulings and lessons MUST be committed to the repository. Memory held outside it (tool memory, chat history) is not authoritative.
-- **T6.4** When a repository adopts the standard, every rule MUST have a new home before its old file is retired (STANDARD.md §13).
+- **T6.4** When a repository adopts the standard, every rule MUST have a new home before its old file is retired (HARNESS.md §12).
 
 **Measured by.** The cold-start test (G1): pass in every repository, run at adoption and monthly. Status or owner-item sections found in more than one file by mandate-check: zero.
 
@@ -192,9 +192,9 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 
 **Why.** Tokens cost money, and surplus context degrades output. The largest saving comes from not sending context in the first place: a task brief that cites files by line range, in place of an instruction to read the plan. Compression techniques come a distant second.
 
-- **T7.1** Files loaded in every session MUST stay within line and length budgets that mandate-check enforces (STANDARD.md §3).
+- **T7.1** Files loaded in every session MUST stay within line and length budgets that mandate-check enforces (HARNESS.md §2).
 - **T7.2** A subagent reads its task brief (at most 200 lines) and the files it cites by line range. Closed work moves to the archive.
-- **T7.3** The model tier is chosen by risk: the strongest for security, privacy, money, migrations and public claims; mid for routine building; small for bookkeeping and search (STANDARD.md §11). A repository MAY raise a model tier for a role and MUST NOT lower one.
+- **T7.3** The model tier is chosen by risk: the strongest for security, privacy, money, migrations and public claims; mid for routine building; small for bookkeeping and search (HARNESS.md §10). A repository MAY raise a model tier for a role and MUST NOT lower one.
 - **T7.4** Subagents isolate context: each returns a report of at most 300 words, not a transcript. Skills and long documents load on demand.
 - **T7.5** A change made to save tokens MUST be measured before and after, and is kept only if T3.5 holds.
 
@@ -206,8 +206,8 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 
 **Why.** Instructions, hooks and checks refer to file paths and role names. When these differ per repository, each instruction must be rewritten per repository and a check written for one cannot run in another.
 
-- **T8.1** File names and locations MUST follow the file map (STANDARD.md §3). The profile decides which files and stages exist (STANDARD.md §4).
-- **T8.2** The roles (planner, builder, reviewer, pre-flight reviewer, QA, designer, debugger, bookkeeper, search) are defined once and installed everywhere. A repository MAY keep a local role only where its instructions depend on that repository's domain (STANDARD.md §11).
+- **T8.1** File names and locations MUST follow the file map (HARNESS.md §2). The profile decides which files and stages exist (HARNESS.md §3).
+- **T8.2** The roles (planner, builder, reviewer, pre-flight reviewer, QA, designer, debugger, bookkeeper, search) are defined once and installed everywhere. A repository MAY keep a local role only where its instructions depend on that repository's domain (HARNESS.md §10).
 - **T8.3** Formats MUST be open ones: AGENTS.md, Agent Skills, MADR decision records, Mermaid diagrams.
 - **T8.4** The standard is versioned. Each repository MUST record the version it follows.
 - **T8.5** A new repository MUST start from the scaffold, the command that creates the required files for its tier.

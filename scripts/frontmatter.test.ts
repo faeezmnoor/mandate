@@ -1,5 +1,5 @@
 // S03: every plugin agent and skill frontmatter parses as strict YAML; a skill description holds at most one "Not for"
-// clause (a situation, never another tool) and stays under 600 characters (STANDARD.md §11). The checker is proven on failing samples first.
+// clause (a situation, never another tool) and stays under 600 characters (HARNESS.md §10). The checker is proven on failing samples first.
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";

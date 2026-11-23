@@ -1,4 +1,4 @@
-// The build refuses a bundle containing a name docs/workflow.md declares under `owner-names:`, or a non-builtin import (STANDARD.md §11). Each guard is exercised with a temporary source file.
+// The build refuses a bundle containing a name docs/workflow.md declares under `owner-names:`, or a non-builtin import (HARNESS.md §10). Each guard is exercised with a temporary source file.
 import { test, expect } from "bun:test";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";

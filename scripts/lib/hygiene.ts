@@ -6,10 +6,10 @@ import { repoFiles } from "./mdfiles";
 const HOME_PATH = /(?<![\w.\-\/])\/(?:Users|home)\/[^\/\s]+\//;
 const ROOT_FILES = ["AGENTS.md", "CLAUDE.md", "STATE.md", "DESIGN.md", "README.md", "CHANGELOG.md"];
 
-/** Hygiene group, STANDARD.md §12: H1 absolute home paths, H2 dead relative links, H3 headers on records and archive files; H4-H8 in hygiene-repo.ts. */
+/** Hygiene group, HARNESS.md §11: H1 absolute home paths, H2 dead relative links, H3 headers on records and archive files; H4-H8 in hygiene-repo.ts. */
 export function hygiene(p: Project) {
   const docs = p.walk("docs");
-  // H1 reads the same files as H4 to H8 (every tracked Markdown file, and .github/ and .claude/), as STANDARD.md §12 states.
+  // H1 reads the same files as H4 to H8 (every tracked Markdown file, and .github/ and .claude/), as HARNESS.md §11 states.
   for (const rel of repoFiles(p)) {
     const lines = p.read(rel).split("\n");
     for (let i = 0; i < lines.length; i++)

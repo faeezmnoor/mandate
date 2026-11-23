@@ -1,6 +1,6 @@
 # mandate-check: the rule detail
 
-This file holds the detail of every rule beside the code and fixtures it describes, so STANDARD.md §12 keeps one line per group. When a rule changes, this file, the code under scripts/lib/ and the fixture under scripts/fixtures/<rule-id>/ change in the same pull request; STANDARD.md §12 changes only when a group's intent changes. Rule ids map to STANDARD.md sections in scripts/lib/common.ts (RULES), and to the requirements of FOUNDATIONS.md in the table below. The State rules ST1 to T7 are rule ids of this check, not tenets.
+This file holds the detail of every rule beside the code and fixtures it describes, so HARNESS.md §11 keeps one line per group. When a rule changes, this file, the code under scripts/lib/ and the fixture under scripts/fixtures/<rule-id>/ change in the same pull request; HARNESS.md §11 changes only when a group's intent changes. Rule ids map to HARNESS.md sections in scripts/lib/common.ts (RULES), and to the requirements of FOUNDATIONS.md in the table below. The State rules ST1 to T7 are rule ids of this check, not tenets.
 
 ## Rule ids and the requirements they enforce
 
@@ -61,8 +61,8 @@ This file holds the detail of every rule beside the code and fixtures it describ
 
 ## Groups
 
-- Structure (every rule that walks the tree reads `git ls-files` when the project is a git repository, so an untracked or ignored file is invisible as in CI, and the disk walk when git is absent; required files by tier, with UI and DB adding files by tier as §3 states; no retired paths; headers; version within one minor of the plugin; S9: a vendored `.mandate/mandate-check.mjs` bundle must carry a `mandate-check-version` within one minor of the declared version)
-- Budgets (every budget in §3, §6–§10; unscoped rules ≤ 50; chain ≤ 600)
+- Structure (every rule that walks the tree reads `git ls-files` when the project is a git repository, so an untracked or ignored file is invisible as in CI, and the disk walk when git is absent; required files by tier, with UI and DB adding files by tier as §2 states; no retired paths; headers; version within one minor of the plugin; S9: a vendored `.mandate/mandate-check.mjs` bundle must carry a `mandate-check-version` within one minor of the declared version)
+- Budgets (every budget in §2, §5–§9; unscoped rules ≤ 50; chain ≤ 600)
 - Entry file (the header line and eight numbered headings in order; required sections non-empty; no Claude-only terms; CLAUDE.md starts `@AGENTS.md`; nested files ≤ 40 in package folders only)
 - State (verified line parses and is fresh; no owner items in STATE.md above Minimal; every OWNER-QUEUE row has a Markdown link to its decision brief, none struck through; inbox empty at CLOSE)
 - One home (no second "## Now" or owner section outside STATE.md and docs/roadmap.md, whose Now lists work items by id; no status prose in roadmap; no verdicts or council text in spec or plan)

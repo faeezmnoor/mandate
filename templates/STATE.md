@@ -1,6 +1,6 @@
 # STATE — <project>
 <!-- layer: state · status: living · budget: 80 lines -->
-verified: YYYY-MM-DD at <commit> by <evidence: CI run #, verification command, manual check>   <!-- written last; COMMIT is the merge-base with the default branch (STANDARD.md §7), never the branch head -->
+verified: YYYY-MM-DD at <commit> by <evidence: CI run #, verification command, manual check>   <!-- written last; COMMIT is the merge-base with the default branch (HARNESS.md §6), never the branch head -->
 
 ## Now
 <What is live · merged but not deployed · built but not merged. Each line with a commit or date. No adjectives.>

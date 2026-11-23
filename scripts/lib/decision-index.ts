@@ -1,4 +1,4 @@
-// The decision index as gen-decision-index builds it (STANDARD.md §9, §12); shared with the K3 check so both regenerate the same rows.
+// The decision index as gen-decision-index builds it (HARNESS.md §8, §11); shared with the K3 check so both regenerate the same rows.
 import { frontmatter } from "./gen-common";
 
 export type DecisionRow = { no: string; title: string; status: string; date: string };

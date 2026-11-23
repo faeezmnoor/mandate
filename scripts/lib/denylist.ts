@@ -10,7 +10,7 @@ export function readDenyList(file: string): DenyTerm[] {
   return readFileSync(file, "utf8").split(/\r?\n/).map((t, i) => ({ term: t.trim(), line: i + 1 })).filter((x) => x.term && !x.term.startsWith("#"));
 }
 
-/** H9 (STANDARD.md §12): a line of any tracked text file (scripts/fixtures/ included) containing a deny-list term, as a whole word, any case. The finding names the file, the line and the deny-list line, never the term. */
+/** H9 (HARNESS.md §11): a line of any tracked text file (scripts/fixtures/ included) containing a deny-list term, as a whole word, any case. The finding names the file, the line and the deny-list line, never the term. */
 export function denyList(p: Project, list: DenyTerm[]) {
   const terms = list.map((x) => ({ ...x, re: wordRe([x.term]) }));
   if (!terms.length) return;

@@ -3,9 +3,9 @@
 
 | Answer | Values | Effect |
 | --- | --- | --- |
-| tier | minimal, standard, full | the file set (STANDARD.md §3, §4) |
+| tier | minimal, standard, full | the file set (HARNESS.md §2, §3) |
 | name | free text | fills every `<project>` placeholder |
-| UI | yes, no | Standard adds DESIGN.md; Full adds docs/product/flows.md and docs/design/ (Minimal adds nothing, STANDARD.md §3) |
+| UI | yes, no | Standard adds DESIGN.md; Full adds docs/product/flows.md and docs/design/ (Minimal adds nothing, HARNESS.md §2) |
 | DB | yes, no | Standard and Full add docs/architecture/schema.md (generated; a header-only placeholder until the first migration) |
 | visibility | public, private | recorded on the docs/README.md declaration line; a public repository needs a LICENSE and runs the owner-name, e-mail and phone checks as FAIL |
 

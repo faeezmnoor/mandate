@@ -1,4 +1,4 @@
-// Shared helpers for the generators (STANDARD.md §12): headers, marker blocks, frontmatter, write-or-check.
+// Shared helpers for the generators (HARNESS.md §11): headers, marker blocks, frontmatter, write-or-check.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
