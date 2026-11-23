@@ -149,7 +149,7 @@ The guides are AGENTS.md with CLAUDE.md, the brief, the role files and the skill
 ## Environments and deploy path
 | Environment | URL | Promoted by | Runbook |
 | --- | --- | --- | --- |
-| An owner's Claude Code | none | `claude plugin install` from the marketplace | README.md, Install |
+| An owner's Claude Code | none | `claude plugin install` from the marketplace | README.md, Install and first use |
 | An adopting repository's CI | none | the copied `.mandate/` bundle | docs/quick-start.md |
 
 ## Constraints and debts
