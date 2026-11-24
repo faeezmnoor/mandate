@@ -10,7 +10,7 @@
     {
       "name": "mandate",
       "source": "./",
-      "description": "Mandate is a harness for Claude Code: the instructions, subagents, skills, hooks and checks that surround the agent, and the written rules they enforce. It is for one person who directs coding agents across several repositories and does not review their code line by line.",
+      "description": "Mandate is a plugin for Claude Code. It gives every project you build with AI coding agents the same structure, so that work is handed over, checked and decided on in the same way in every project.",
       "version": "0.1.0",
       "homepage": "https://github.com/faeezmnoor/mandate",
       "repository": "https://github.com/faeezmnoor/mandate"

@@ -35,7 +35,7 @@ The tests run every fixture (a failing fixture must fail on its own rule and, ap
 - **Private detail.** The names of private people or projects, home paths, e-mail addresses, credentials, or anything from the repository you work in. Publication cannot be undone (T4.5).
 - **An edit to an accepted decision record.** Supersede it with a new one.
 - **A claim of effect without data.** Mandate states no measured benefit, and a contribution that adds one needs its method and its numbers in the repository.
-- **Support for another agent runtime presented as tested.** Mandate assumes Claude Code (FOUNDATIONS.md §1); notes on other runtimes are welcome when they say what was and was not tried.
+- **Support for another coding tool presented as tested.** Mandate works best with Claude Code (FOUNDATIONS.md §1); a note on using it in another tool is welcome when it says what was run and what was not, and no document names a tool as able to pick a project up until the cold-start test has passed there and been recorded (goal G1).
 - **Agent instructions in README.md.** They belong in AGENTS.md, skills or agent files (HARNESS.md §2).
 
 ## Licence

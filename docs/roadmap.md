@@ -27,4 +27,4 @@ Direction: a first public release, 0.1.0, that an outside developer can install,
 - Table cells — scripts/placeholders.test.ts finds a placeholder a renderer drops, but nothing counts the cells of a table row: a `|` inside a code span in a table cell still splits the cell, so escape it as `\|` and check the rendered table.
 
 ## Not planned
-- Verification under Codex; an update pull-request bot; whole-app implementation plans; design tokens shared across repositories (deferred to a decision).
+- A recorded handover test in a second tool; an update pull-request bot; whole-app implementation plans; design tokens shared across repositories (deferred to a decision).

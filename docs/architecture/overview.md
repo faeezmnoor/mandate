@@ -2,7 +2,7 @@
 # Architecture — mandate
 
 ## What it is
-This page shows how the parts of Mandate relate; [README.md](../../README.md) says what Mandate is. The rules are FOUNDATIONS.md and HARNESS.md; the Claude Code plugin carries them into every repository that adopts Mandate: shared roles, skills, hooks, a lint called mandate-check, a gate runner, a scaffold and templates. docs/product/brief.md says who it is for.
+This page shows how the parts of Mandate relate; [README.md](../../README.md) says what Mandate is: a plugin for Claude Code that gives every project built with AI coding agents the same structure. The rules are FOUNDATIONS.md and HARNESS.md; the Claude Code plugin carries them into every repository that adopts Mandate: shared roles, skills, hooks, a lint called mandate-check, a gate runner, a scaffold and templates. docs/product/brief.md says who it is for.
 
 ## System context (C4 level 1)
 How the plugin, the copied check and a repository's CI relate.

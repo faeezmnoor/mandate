@@ -2,10 +2,10 @@
 # Product brief — mandate
 
 ## Who it is for
-A developer who directs coding agents in Claude Code across several repositories, has Bun and git installed, and wants each repository's state, rules and evidence of done kept in files an agent reads, not in chat. Not for teams that do not use coding agents, or for runtimes other than Claude Code (FOUNDATIONS.md §1).
+A developer who directs coding agents in Claude Code across several repositories, has Bun and git installed, and wants each repository's state, rules and evidence of done kept in files an agent reads, not in chat. Not for teams that do not use coding agents, or for teams with several owners (FOUNDATIONS.md §1).
 
 ## The job and the promise
-[README.md](../../README.md) opens with what Mandate is: a harness for Claude Code (decision 0007).
+[README.md](../../README.md) opens with what Mandate is: a plugin for Claude Code that gives every project built with AI coding agents the same structure (decision 0007).
 
 The job: start or adopt a repository so that any fresh agent session can pick up the work, build it to a stated standard and prove it is done. The promise: one set of rules, one plugin and one lint across every repository, with the requirement behind each rule written down.
 

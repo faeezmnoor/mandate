@@ -2,7 +2,7 @@
 <!-- mandate: 0.1.0 · profile: standard · ui: no · db: no · verified: 2026-11-23 -->
 
 ## 1. What this is
-Mandate is a harness for Claude Code; README.md opens with its full description.
+Mandate is a plugin for Claude Code that gives every project built with AI coding agents the same structure; README.md opens with its full description.
 FOUNDATIONS.md and HARNESS.md are the text of record; templates/ holds every canonical file an adopting repository starts from; agents/, skills/, hooks/ and scripts/ are the plugin (shared roles and skills, the lint `mandate-check`, gate-check, generators, scaffold). This is version 0.1.0 (VERSION; CHANGELOG.md lists what it holds).
 
 ## 2. Stack and commands

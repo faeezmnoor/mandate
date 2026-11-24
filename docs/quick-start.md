@@ -1,7 +1,7 @@
 <!-- layer: knowledge · status: living · verified: 2026-11-23 -->
 # Quick start
 
-This page takes you from an empty folder to a first slice merged and closed in a new repository; [README.md](../README.md) says what Mandate is. [docs/example/](example/README.md) keeps the same slice in full, so you can compare each file you produce with a finished one.
+This page takes you from an empty folder to a first piece of work (a slice) merged and closed in a new repository; [README.md](../README.md) says what Mandate is. [docs/example/](example/README.md) keeps the same slice in full, so you can compare each file you produce with a finished one.
 
 ## 1. Install
 
@@ -41,7 +41,7 @@ Component inventory
   Hooks (2)  PreToolUse, Stop  (harness-only — no model context cost)
 ...
 Projected token cost
-  Always-on:   ~2,123 tok   added to every session
+  Always-on:   ~2,103 tok   added to every session
 ```
 
 The two hook events carry three hooks: two on PreToolUse (destructive git commands; dispatches without a brief) and one on Stop (unmet gates).

@@ -1,6 +1,6 @@
 ---
 name: search
-description: "Read-only lookups across the repository and the web, returning condensed findings with paths and line ranges. Tier C. Never edits. Starts without the project instruction file (the user-level file still loads). Use instead of the built-in Explore agent in an adopted repository."
+description: "Read-only lookups across the repository and the web, returning condensed findings with paths and line ranges. Tier C. Never edits. Use instead of the built-in Explore agent in an adopted repository."
 model: haiku
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 ---
