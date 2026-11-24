@@ -44,6 +44,10 @@ components:
 
 ## Do's and Don'ts
 - Don't: `<rejected pattern>` (decision 00NN)
+- Don't: gradient-blob hero images (HARNESS.md §9)
+- Don't: rows of three icons with identical copy (HARNESS.md §9)
+- Don't: emoji used as icons (HARNESS.md §9)
+- Don't: copy shaped like a placeholder (HARNESS.md §9)
 
 ## Iconography, imagery, motion, accessibility
 <Icon set and weight; imagery rules; motion explains, never decorates; 44-pt targets; visible focus; reduced motion respected; labels on every control.>

@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living · verified: 2026-11-23 -->
+<!-- layer: knowledge · status: living · verified: 2026-11-24 -->
 # Quick start
 
 This page takes you from an empty folder to a first piece of work (a slice) merged and closed in a new repository; [README.md](../README.md) says what Mandate is. [docs/example/](example/README.md) keeps the same slice in full, so you can compare each file you produce with a finished one.
@@ -139,6 +139,8 @@ If you will ship through pull requests, connect GitHub now, before the first sli
 
 Before the first slice, fill AGENTS.md sections 1, 2, 4 and 8, README.md and docs/workflow.md. Compare the example's filled [AGENTS.md](example/unitconv/AGENTS.md) and [docs/workflow.md](example/unitconv/docs/workflow.md): its full verification command is `bun test && bun .mandate/mandate-check.mjs .`, and it declares no irreversible actions. Write "none yet" for a command that does not exist yet; never invent one.
 
+The scaffold creates every file in the table above in one run. Without the scaffold, create them in the order of HARNESS.md §4: README.md, AGENTS.md and CLAUDE.md, then STATE.md, where a minimal repository stops; then docs/README.md and docs/workflow.md, the product brief, the app flows where required, the architecture overview with decision 0001, DESIGN.md where required, the schema after the first migration, and the first slice.
+
 ## 4. The first slice
 
 Start Claude Code in the repository. Each stage below names what to type, who acts, and what you should find afterwards. The orchestrator is your own Claude Code session (Claude Code's documentation calls it the main conversation) running the `deliver` skill, which starts on a request such as "build this…" or "fix this…", or when you type `/mandate:deliver`; the subagents it dispatches each start in a fresh context.
@@ -198,9 +200,11 @@ Without CI nothing checks the merge on a clean machine: the `build` and `mandate
 
 **Close.** The bookkeeper moves the slice folder to docs/records/slices/, rewrites STATE.md, the roadmap and CHANGELOG.md, appends the measurements, writes the verified line last, and lands all of it through its own pull request (or a local merge, as above). Afterwards mandate-check reports 0 FAIL. The `cold-start` skill tests the result: a fresh agent given only AGENTS.md, STATE.md, docs/README.md and the brief must say what is live, what is next and what waits on you. The example shows the [closed STATE.md](example/unitconv/STATE.md).
 
+At the close the bookkeeper also runs the generators: gen-decision-index and gen-roster, which write the decision index and the role list in docs/README.md, and gen-schema and gen-code-map where the profile and flags call for them. Each generator has a `--check` mode that writes nothing and exits 1 when the committed output differs from a fresh run (gen-code-map compares only the part above its activity section); no CI job runs it yet, so run it yourself, for example `bun ../mandate/scripts/gen-decision-index.ts . --check`.
+
 ## 5. Adopting an existing repository
 
-An existing repository is migrated, never scaffolded over. HARNESS.md §12 gives thirteen steps, each ending at a gate:
+An existing repository is migrated, never scaffolded over. Adopt one repository at a time, never two in parallel: minimal repositories first, then standard, then full; among the standard repositories, the one with the least ongoing work first; and a repository with pending deploys waits until they are done. HARNESS.md §12 sets this order and gives thirteen steps, each ending at a gate:
 
 1. Freeze (step 1): open one migration slice, `docs/slices/<id>-adopt-mandate/`, with the gates in `templates/docs/slices/_migration/gates.md`; no other slice is open.
 2. Inventory (step 2): the planner lists every tracked file with its fate (keep, move, merge or retire), and rule M1 checks the list against the tree.

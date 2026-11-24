@@ -12,7 +12,7 @@
 ## Recommending a profile
 - Minimal: a single-purpose tool or a one-page site; one agent, PR with green CI.
 - Standard: a product with a backend or more than one kind of work; orchestrator plus fresh subagents, slices, owner queue.
-- Full: an app with design and release gates (store builds, screens judged at viewports); adds design and experience gates and runbooks.
+- Full: a mobile or web app with releases, design and data (store builds, screens judged at viewports); adds design and experience gates and runbooks. At every profile a release waits for the owner's approval (HARNESS.md §10).
 - Start low only if the project is small for good reason: moving to a higher profile later needs a decision record.
 
 ## Public repositories

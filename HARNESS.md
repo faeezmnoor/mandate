@@ -16,7 +16,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Single source of truth.** Each fact lives in one layer and one file, and other files cite it by path. (T6.2)
 
-**Verification dates.** STATE.md states when, and against which commit, it was last verified. Each KNOWLEDGE file carries its verified date, section 11 sets the limits after which mandate-check flags it, and a flagged file stays where it is until someone verifies, updates or archives it. (T6.1, T9.3)
+**Verification dates.** STATE.md states when, and against which commit, it was last verified. Each KNOWLEDGE file carries its verified date, section 11 sets the limits after which it counts as stale (instructed; no check applies them), and a stale file stays where it is until someone verifies, updates or archives it. (T6.1, T9.3)
 
 ## 2. Canonical file map
 
@@ -47,11 +47,13 @@ This document is the harness reference, the operating rules of Mandate ([README.
 | docs/decisions/NNNN-slug.md | knowledge | S (M optional) | 80 each | MADR with status; owner rulings marked "ruled by owner" | T1.5, T6.3 |
 | docs/design/*.md | knowledge | F when UI is yes | — | UX writing, string register, components, brand | T3.4 |
 | `docs/slices/<id>-<slug>/` | knowledge while open | S | section 7 | brief.md (the brief), spec.md, plan.md, tasks.md, notes.md, gates.md | T7.2 |
+| `docs/slices/<epic-id>-<slug>/epic.md` | knowledge while open | S | 150 | the epic note: the goal, the exit bar, the child slices by id and the decisions it depends on (section 7) | T6.2, T7.2 |
 | docs/runbooks/*.md | knowledge | S as needed | — | deploy, release, incident, recovery | T4.3 |
-| docs/research/, content/, legal/, gtm/ | knowledge, domain | optional | — | each file has a header; classified in docs/README.md | T8.1 |
+| docs/research/, content/, legal/, gtm/, strategy/ | knowledge, domain | optional | — | each file has a header; classified in docs/README.md; strategy/ holds the strategy documents behind the product brief | T8.1 |
 | docs/records/ | records | S | — | gate-log.md, evidence/, reviews/, closed slices | T7.2 |
 | docs/_archive/ | records | S | — | the superseded-files folder: moved, never deleted, never read | T7.2 |
 | .claude/ | knowledge | S | section 10 | rules/, agents/ (specialists and overrides), skills/, settings.json | T8.2 |
+| `.mandate/` | — | M | — | the mandate-check bundle and its VERSION, copied from the plugin's dist/ by the scaffold and never edited by hand (section 11) | T5.4, T8.4 |
 
 **Read-first chain.** The read-first chain is AGENTS.md, CLAUDE.md, STATE.md, docs/README.md, the current slice's brief and any unscoped `.claude/rules/*.md`. Together they hold at most 600 lines. (T7.1, T7.2)
 
@@ -126,7 +128,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Loading rule files.** A rule file with a `paths:` filter loads only when a matching file is read. Unscoped rule files load at launch, count toward the 600-line read-first chain, and total at most 50 lines. (T7.1)
 
-**What else stays out.** Procedures live in skills (`.claude/skills/<name>/SKILL.md`, Agent Skills format), which load on use. The list of roles a repository uses is a generated table in docs/README.md, state is in STATE.md and docs/OWNER-QUEUE.md, and the explanations of rules are in docs/lessons.md. (T6.2, T7.4)
+**What else stays out.** Procedures live in skills (`.claude/skills/<name>/SKILL.md`, Agent Skills format), which load on use. The list of roles a repository uses is the role list, a table that gen-roster generates in docs/README.md under the heading "Roster (generated)" (not the roster of section 10), state is in STATE.md and docs/OWNER-QUEUE.md, and the explanations of rules are in docs/lessons.md. (T6.2, T7.4)
 
 **Nested AGENTS.md.** A nested AGENTS.md exists only in a monorepo package with its own commands, and it holds only AGENTS.md sections 2 and 4. It has at most 40 lines, the closest file to the working folder wins, and it never repeats the root file. (T6.2, T7.1)
 
@@ -205,13 +207,13 @@ This document is the harness reference, the operating rules of Mandate ([README.
 | spec.md | 300 | goal; user stories, each independently testable; acceptance criteria AC-n with the check that proves each; edge cases; assumptions tagged verified or inferred; flows cited by id; measurable outcome; out of scope | T2.1 |
 | plan.md | 200 | what was looked up (existing code, prior decisions, external sources) and what it changed in the approach; technical approach; files to change with line ranges; data changes; risks and pre-mortem; review lanes; gate ledger skeleton | T3.1 |
 | tasks.md | 150 | tasks T001… in order, exact paths, parallel markers, a checkbox each, the AC each serves | T7.2 |
-| brief.md | 200 | the brief: the orchestrator's intake section (the tier with its reason, the restated goal, assumptions, in and out of scope, definition of done), the open questions with their rulings, stop conditions, rules copied in with their source, approved wording, files with line ranges, carry-overs, decisions already made | T2.1, T7.2 |
+| brief.md | 200 | the brief: the orchestrator's intake section (the tier with its reason, the restated goal, assumptions, in and out of scope, definition of done), the open questions table (each question's id, the question, its options, the recommended answer, what it blocks and the ruling), stop conditions, rules copied in with their source, approved wording, files with line ranges, carry-overs, decisions already made | T2.1, T7.2 |
 | notes.md | — | builder decisions tagged verified or inferred; review verdict lines; what was not checked | T1.3, T5.1 |
 | gates.md | — | the slice's gate ledger, written before code | T5.4 |
 
 **Lifecycle.** At CLOSE, after STATE.md and the roadmap are updated, the bookkeeper moves the slice folder unchanged to docs/records/slices/. Reviews, council passes and evidence go to notes.md or docs/records/, never into spec.md or plan.md. (T7.2, T6.2)
 
-**Epics.** A project has no plan.md of its own, and the roadmap (section 6) is the only place where order is written. An epic is one note, `docs/slices/<epic-id>-<slug>/epic.md`, of at most 150 lines: the goal, the exit bar, the child slices by id with one line each, and the decisions it depends on. Its children are ordinary slice folders named `<epic-id>.<n>-<slug>`, and the note moves to the records with its last child. (T6.2, T7.2)
+**Epics.** A project has no plan.md of its own, and the roadmap (section 6) is the only place where order is written. An epic is one note, `docs/slices/<epic-id>-<slug>/epic.md` (section 2): the goal, the exit bar, the child slices by id with one line each, and the decisions it depends on. Its children are ordinary slice folders named `<epic-id>.<n>-<slug>`, and the note moves to the records with its last child. (T6.2, T7.2)
 
 **Visualisation.** Diagrams are Mermaid only, with no image files. The product brief has none, and the roadmap has none except a `gantt` for a dated commitment. A slice spec draws a flowchart only when navigation changes, and a slice plan cites a sequence or ER fragment from docs/architecture/ instead of redrawing it. A diagram has at most 25 nodes, 8 participants or 12 states. (T8.3, T6.2)
 
@@ -221,11 +223,11 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Architecture overview.** The sections and budgets of docs/architecture/overview.md (section 2) are: what it is (10); the system context, C4 level 1, as a Mermaid `flowchart` with one sentence per external system (30); the containers, C4 level 2, as a `flowchart` with subgraphs plus a table of container, technology, code location and deploy target (50); two to five key runtime flows as `sequenceDiagram`s citing F-ids (60); the data, in words, linking schema.md (20); cross-cutting concerns: authentication and roles, configuration and secrets handling, errors and logging, observability, jobs and flags (50); environments and the deploy path (30); constraints and debts, each with its issue id and the decision that accepted it (30); and a link to the code map (5). (T6.2, T8.1)
 
-**Overview diagrams and upkeep.** The overview draws no C4 level 3; a slice plan draws one when it needs it. Its diagrams are plain flowcharts in C4 vocabulary rather than Mermaid's C4 syntax. The slice that changes a container or a boundary updates the overview, which is also read through quarterly, and mandate-check warns when it is 120 days old. (T6.2, T9.3)
+**Overview diagrams and upkeep.** The overview draws no C4 level 3; a slice plan draws one when it needs it. Its diagrams are plain flowcharts in C4 vocabulary rather than Mermaid's C4 syntax. The slice that changes a container or a boundary updates the overview, which is also read through quarterly. The 120-day limit of section 11 is instructed; no check applies it. (T6.2, T9.3)
 
-**Generated documents.** Generated documents live in docs/architecture/. Each header names the source and the commit, and mandate-check fails when a document is older than its source. (T6.2)
-- **schema.md** is generated from the real schema (Drizzle schema files, Supabase migrations or `pg_dump --schema-only`, Prisma, or data-file headers): a Mermaid `erDiagram` per group of at most 12 tables, one table per entity (columns, types, nullability, keys), and the row-level-security policies and roles. It is stale when a migration or schema file is newer. The Supabase adapter reads tables, columns, row-level security and policies (including `drop policy`) inside `do $$ ... $$` blocks and literal `execute '...'` strings, and lists an `execute format(...)` built from variables as "Dynamic policy, read the migration". (T6.2)
-- **code-map.md** is generated from the repository and git: per top-level folder, its modules, exports and lines, the ten busiest files in 90 days, and the container each folder belongs to. It is stale when it is 50 commits behind HEAD. (T6.2, T7.2)
+**Generated documents.** Generated documents live in docs/architecture/. Each header names the source and the commit (`generated: <source> @ <commit>`), and rule K4 of mandate-check fails a generated document whose header does not. (T6.2)
+- **schema.md** is generated from the real schema: a Mermaid `erDiagram` per group of at most 12 tables, one table per entity (columns, types, nullability, keys), and the row-level-security policies and roles. Its generator, gen-schema, reads Drizzle schema files (those drizzle.config names, else any db/schema.ts) and the SQL migrations under supabase/migrations/; it stops with exit code 2 when the only schema it finds is prisma/schema.prisma, whose adapter is not built. It is stale when a migration or schema file was committed after its header's commit, and rule K4 then warns. The Supabase adapter reads tables, columns, row-level security and policies (including `drop policy`) inside `do $$ ... $$` blocks and literal `execute '...'` strings, and lists an `execute format(...)` built from variables as "Dynamic policy, read the migration". (T6.2)
+- **code-map.md** is generated from the repository and git: per top-level folder, its modules, exports and lines, the ten busiest files in 90 days, and the container each folder belongs to. Rule K4 warns about it on the same condition as schema.md, a migration or schema file committed after its header's commit, and no check counts the commits since it was generated. (T6.2, T7.2)
 
 **Generators.** The generators live in the plugin (`scripts/gen-schema.ts`, with one adapter per stack, and `scripts/gen-code-map.ts`) and are not copied into projects. The bookkeeper runs them from the plugin root at CLOSE (`bun <plugin root>/scripts/gen-schema.ts <project>`), and a slice that changes data regenerates schema.md in its own pull request. (T6.2, T8.4)
 
@@ -239,7 +241,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Decision numbering.** Decision numbers are sequential and never reused, and a withdrawn draft stays as rejected. A superseding decision never edits the text of the one it replaces. Rule K2 of mandate-check flags a decision that has been proposed for more than 30 days, and the decision index in docs/README.md is generated. (T1.5, T6.3)
 
-**Runbooks.** A runbook, `docs/runbooks/<operation>.md` (section 2), covers one operation. Its sections are: when to use it and when not to; the preconditions, each with its check command and expected output; numbered steps, each one command block followed by the exact expected output; the full verification command and its output; the rollback, or the word **irreversible** with what to do instead; and the last run (date, who, outcome), which mandate-check flags after 180 days. (T4.3, T6.3)
+**Runbooks.** A runbook, `docs/runbooks/<operation>.md` (section 2), covers one operation. Its sections are: when to use it and when not to; the preconditions, each with its check command and expected output; numbered steps, each one command block followed by the exact expected output; the full verification command and its output; the rollback, or the word **irreversible** with what to do instead; and the last run (date, who, outcome). Rule K5 of mandate-check fails a runbook that lacks one of these six sections; the 180-day limit on the last run (section 11) is instructed; no check applies it. (T4.3, T6.3)
 
 **Runbook limits.** A script replaces a runbook that it performs end to end. A runbook holds no secret value, only the place where a secret lives. (T4.5, T6.2)
 
@@ -251,7 +253,9 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **DESIGN.md.** DESIGN.md (section 2) follows the Google DESIGN.md format. Its YAML frontmatter holds the tokens (`colors` with semantic roles, `typography` scales, `spacing`, `rounded`, `shadows`, `motion`, `components`). Its prose follows in the format's order: Overview (the direction, the single impression the product should leave, and what it must never look like), Colors (WCAG AA pairs), Typography, Layout (the grid and the viewports the design is judged at), Elevation and depth, Shapes, Components (names and tokens, with details in docs/design/components.md), Do's and don'ts (each with its decision id), and then iconography, imagery, motion and accessibility. (T3.3, T8.3)
 
-**Default quality bar.** The design-process skill applies a default taste bar of colour, typography, imagery and finish, such as no pure black or pure white surfaces and licensed typefaces loaded in place of the system default. A repository's DESIGN.md may replace a check of this bar by a decision recorded in its Do's and don'ts. (T3.3, T1.5)
+**Default quality bar.** The design-process skill applies a default taste bar of colour, typography, imagery and finish, such as no pure black or pure white surfaces and licensed typefaces loaded in place of the system default. A repository's DESIGN.md may replace a check of this bar, or depart from a habit below, only by a decision ruled by the owner and recorded in its Do's and don'ts. (T3.3, T1.5)
+
+**Machine-made habits.** A design shows none of the habits that mark a screen as made by a machine: gradient-blob hero images, rows of three icons with identical copy, emoji used as icons, and copy shaped like a placeholder. DESIGN.md's Do's and don'ts list them as don'ts, citing this section in place of a decision id, and the design-process skill checks each on the rendered screens. (T3.3)
 
 **Accessibility minimums.** Every screen meets the accessibility minimums: WCAG AA contrast, touch targets of at least 44 points, visible focus, a label on every control, respect for reduced motion, and text that resizes. They are mandatory, and no decision in a repository's DESIGN.md replaces them. (T3.3)
 
@@ -333,13 +337,15 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Work at the Standard profile.** The orchestrator stays on one model and effort for the whole session. It dispatches fresh single-purpose subagents in sequence: the planner, one builder, the reviewers in parallel with one review lane each, one combined fix round by a fresh builder (two rounds at most), and the bookkeeper. (T5.2, T7.4)
 
-**Work at the Full profile.** The orchestrator works as at the Standard profile. It also dispatches the designer for screens and the qa role at VERIFY, and it stops at SHIP until the owner approves each release. (T3.3, T5.1)
+**Work at the Full profile.** The orchestrator works as at the Standard profile. It also dispatches the designer for screens and the qa role at VERIFY. (T3.3, T5.1)
 
 **Council.** At every profile, the orchestrator convenes a council for each decision T2.3 lists: a plan spanning several slices, a technology or vendor choice, a decision that is hard to reverse, and anything the owner will be asked to rule on; it convenes none for any other decision. The council skill describes how the council runs. (T2.3)
 
 **Council independence.** Council members who read the same material count as one opinion, whatever their reasoning methods. Where independence matters, the orchestrator gives each advisor a different body of evidence, and the chair states in the verdict when the advisors' agreement rests on one shared body of material. (T2.5, T2.4)
 
 **Pre-flight check.** At every profile, the challenger returns PROCEED before each irreversible action. At the Minimal profile the single session dispatches the challenger as a separate subagent. (T4.2)
+
+**Release approval.** At every profile a release is an owner gate (FOUNDATIONS.md §4): the orchestrator stops at SHIP until the owner approves the release, and, as for every irreversible action, the challenger returns PROCEED before the release. (T4.2)
 
 **Independent verdict.** A builder never issues the verdict that accepts its own work, and a reviewer never runs on a weaker model tier than the builder whose work it reviews. (T5.2)
 
@@ -395,9 +401,9 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Declared generated files.** A file named under `generated:` in docs/workflow.md carries the `generated:` header too. When the declaration adds `(source: <path>)`, rule K4 fails if that source was committed after the header's commit. (T6.2)
 
-**Frozen files.** A change to a frozen file fails mandate-check unless the commit message names a decision id. (T1.5)
+**Frozen files.** A change to a frozen file is made only in a commit whose message names a decision id (instructed; no check applies it). (T1.5)
 
-**Staleness.** The lint, mandate-check, applies the limits in the table below. The default branch is the remote's default branch, or HEAD when the repository has no remote; scripts/README-lint.md, at rule ST2, gives the order in which the rule looks for it. (T9.3)
+**Staleness.** The table below sets when a file counts as stale. The lint, mandate-check, applies the STATE.md limits (rules ST2 and ST3); the other limits are instructed; no check applies them, so someone must watch them by hand (docs/roadmap.md, Known gaps). The default branch is the remote's default branch, or HEAD when the repository has no remote; scripts/README-lint.md, at rule ST2, gives the order in which the rule looks for it. (T9.3)
 
 | File | Limit | Result | Requirement |
 |---|---|---|---|
@@ -407,7 +413,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 | docs/architecture/overview.md | not read through for 120 days | WARN | T9.3 |
 | runbook | not run for 180 days | WARN | T9.3 |
 
-**Records and superseded files.** Files under docs/records/ and docs/_archive/ are checked for place and hygiene only: the Entry file group and the Single source of truth group skip them, while the Hygiene rules and rule S3 still read them. (T7.2)
+**Records and superseded files.** Files under docs/records/ and docs/_archive/ are checked for hygiene only: the Entry file group, the Single source of truth group and rules S3 and S4 skip them, while the Hygiene rules still read them and rule H3 checks their headers. (T7.2)
 
 ### mandate-check
 
@@ -442,10 +448,10 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 ### Generators
 
-**Generator output.** CI fails when a fresh run of a generator differs from the committed output, whose header names its source and commit. The generators are the following. (T6.2, T8.4)
-- gen-schema, with adapters for Drizzle, Supabase, Prisma and CSV files, and gen-code-map write the documents of section 8. (T6.2)
+**Generator output.** Each generator has a `--check` mode that writes nothing and exits 1 when the committed output is missing or differs from a fresh run; gen-code-map compares only the part above its activity section, so its list of the busiest files may differ. No CI job of an adopted repository runs it yet (see "The mandate-check job" below), and of the generated blocks the lint compares only the decision index with docs/decisions/, by number and status (rule K3). The generators are the following. (T6.2, T8.4)
+- gen-schema, with adapters for Drizzle and Supabase (none yet for Prisma), and gen-code-map write the documents of section 8. (T6.2)
 - gen-changelog writes CHANGELOG.md from the merged pull requests, which it reads with the GitHub CLI. (T6.2)
-- gen-decision-index and gen-roster write their tables in docs/README.md. (T6.2)
+- gen-decision-index writes the decision index and gen-roster the role list, both in docs/README.md. (T6.2)
 - gen-fleet is not yet built; it will write FLEET.md, a table of the fleet, every repository the owner keeps on Mandate (repository, profile, version, last mandate-check, last cold-start test, open owner items), in the checkout that runs it, regenerated daily. (T8.4)
 
 **Fleet check.** Until gen-fleet exists, `scripts/fleet-check.ts <list of repository paths>` prints, for each repository, the declared version, the version of the copied bundle, the mandate-check result under its own bundle and under the current one, and the age of STATE.md. The improve skill runs it. (T8.4, T9.3)
@@ -456,7 +462,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Records are not read by default.** The RECORDS layer is opened only through a path and line range that a brief cites. (T7.2)
 
-**Monthly archive move.** Once a month the bookkeeper moves to docs/_archive/ the closed slices older than 90 days, the attachments of superseded decisions, records folders over 50 MB after indexing, and any living KNOWLEDGE file that fails the 180-day check and that no open slice cites, after it has been listed in STATE.md's Blocked section for one cycle. The docs-gc script and skill that will perform this move are not yet built. (T7.2, T9.3)
+**Monthly archive move.** Once a month the bookkeeper moves to docs/_archive/ the closed slices older than 90 days, the attachments of superseded decisions, records folders over 50 MB after indexing, and any living KNOWLEDGE file that has gone 180 days without being verified and that no open slice cites, after it has been listed in STATE.md's Blocked section for one cycle. The docs-gc script and skill that will perform this move are not yet built. (T7.2, T9.3)
 
 **What the archive move never touches.** The archive move never touches a frozen file, anything an open brief cites, anything a script reads, LICENSE or README.md. (T7.2)
 

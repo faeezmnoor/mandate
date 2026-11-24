@@ -1,16 +1,18 @@
 ---
-status: proposed
-date: 2026-11-23
-decision-makers: the owner
+status: accepted
+date: 2026-11-24
+decision-makers: the owner (ruled by owner)
 consulted: a survey of the vocabulary of harness engineering (2026-11-23); the owner's approved opening (2026-11-24, decision 0008)
 ---
-<!-- layer: knowledge · status: living (proposed until accepted) · verified: 2026-11-24 · budget: 80 lines -->
+<!-- layer: knowledge · status: frozen once accepted · verified: 2026-11-24 · budget: 80 lines -->
 # Mandate's names follow the field's vocabulary, and it describes itself in the opening the owner approved
 
 ## Context and problem statement
 Mandate's category word was "standard", and the same word named the reference document, the lint, the vendored folder, the AGENTS.md header key and the docs/README.md declaration. The field calls the instructions, tools, hooks and checks around a coding agent a harness: OpenAI named the practice harness engineering, and Birgitta Böckeler's article on martinfowler.com divides a harness into guides and sensors and calls the part a user builds an outer harness. Mandate's own terms also broke T10.2: "tier" meant both a repository's file set and a model class, the lint's State rule ids repeated the tenet ids T1 to T7, several things had two or three names, and the reference document kept a second glossary. The owner directed on 2026-11-23 that Mandate be called a harness and that every document use the industry's terms. FOUNDATIONS.md changes only by a decision of Mandate's owner, who maintains it (its section 9).
 
 Amended on 2026-11-24. The one-sentence self-description this record first chose, "Mandate is a harness for Claude Code: …", described Mandate by its parts and in the field's terms, not by what it gives the person who uses it. That day the owner rejected a draft first sentence built from internal terms, such as slice, lint and gates, and approved an opening in plain words, which replaces the earlier self-description (decision 0008).
+
+Accepted on 2026-11-24, ruled by the owner. The names follow the owner's direction of 2026-11-23; the self-description follows the opening the owner approved on 2026-11-24 with six rulings and amended the same day, with which README.md opens.
 
 ## Considered options
 - A. Call Mandate "a harness for Claude Code", rename every name code depends on, and keep one glossary in FOUNDATIONS.md §2.
@@ -26,7 +28,7 @@ Chosen option: A for the names, and, since 2026-11-24, E for the self-descriptio
 - The AGENTS.md header key is `mandate:`, and the docs/README.md declaration reads `Harness: mandate X · Profile: Y`.
 - A repository's file set is its profile (`profile:`, `--profile`; minimal, standard or full). "Tier" means only the model tier A, B or C.
 - The lint's State rules are ST1 to ST7.
-- The roles dispatched per type of work are the roster (skills/deliver/references/roster.md; "Roster (generated)" in docs/README.md).
+- The roles dispatched per type of work are the roster (skills/deliver/references/roster.md). The table of a repository's roles that gen-roster writes into docs/README.md, under the heading "Roster (generated)", is the role list.
 - Environment variables start with `MANDATE_`, and a migration slice is named adopt-mandate.
 - FOUNDATIONS.md has one glossary in its §2 and reads MUST, SHOULD and MAY as BCP 14 does (versions 0.6.0 and 0.6.1); no tenet, requirement, goal or non-goal changed in meaning.
 
@@ -47,5 +49,5 @@ This decision serves T10.2.
 - Good: "tier" has one meaning, and a lint rule id can no longer be read as a tenet.
 - Bad: a repository that adopted an earlier build must rename its vendored folder, its header key and its declaration line when it moves to the version carrying this change; the lint keeps no alias for the old names.
 - Bad: a link into the reference document by section number or by file name breaks.
-- Decisions 0002 and 0006 stay as written. If this record is accepted, it supersedes them on two points: FOUNDATIONS.md is no longer called section 1 of a larger text, and its citations name HARNESS.md with the new numbers.
+- Decisions 0002 and 0006 stay as written. Accepted, this record supersedes them on two points: FOUNDATIONS.md is no longer called section 1 of a larger text, and its citations name HARNESS.md with the new numbers.
 - scripts/retired-names.test.ts fails if the contents of a tracked file outside the accepted decision records under docs/decisions/ hold a name on the retired list (scripts/lib/retired-names.ts); it reads file contents, not file names. Retired synonyms that are ordinary words ("agent", "task", "user", "concern", "cell") cannot be caught by a pattern and are not on the list.

@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living · verified: 2026-11-23 -->
+<!-- layer: knowledge · status: living · verified: 2026-11-24 -->
 # Contributing
 
 Mandate's written rules come first and its code second, so most changes are changes of rule, and a change of rule is decided before it is written. Every pull request is reviewed against this page before it is merged.
@@ -34,9 +34,14 @@ The tests run every fixture (a failing fixture must fail on its own rule and, ap
 - **A dependency beyond Bun.** Each adopting repository copies the lint as one file with no imports, so a dependency would become every adopter's dependency (decision 0001).
 - **Private detail.** The names of private people or projects, home paths, e-mail addresses, credentials, or anything from the repository you work in. Publication cannot be undone (T4.5).
 - **An edit to an accepted decision record.** Supersede it with a new one.
+- **An edit to a record for the lint's sake.** Files under docs/records/ and docs/_archive/ stay as they were written; this is why the lint reports a dead link in them as a warning, not a failure (rule H2).
 - **A claim of effect without data.** Mandate states no measured benefit, and a contribution that adds one needs its method and its numbers in the repository.
 - **Support for another coding tool presented as tested.** Mandate works best with Claude Code (FOUNDATIONS.md §1); a note on using it in another tool is welcome when it says what was run and what was not, and no document names a tool as able to pick a project up until the cold-start test has passed there and been recorded (goal G1).
 - **Agent instructions in README.md.** They belong in AGENTS.md, skills or agent files (HARNESS.md §2).
+
+## Lessons from your own projects
+
+A lesson learned in a project that uses Mandate, when it applies beyond that project, goes to your fork of Mandate or comes here as an issue that states the failure, what it cost and the rule you propose; HARNESS.md §11, "General lessons", and step 13 of HARNESS.md §12 say when. A lesson accepted here moves into the shared review checklist, skills/review/references/checklist.md, and a lesson that changes a rule comes with a decision record, as above.
 
 ## Licence
 

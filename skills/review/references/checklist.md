@@ -1,5 +1,7 @@
 # Pre-review checklist (the classes that caused most fix rounds)
 - A check that cannot fail: the assertion holds whether or not the code is right.
+- A check that shares the code's own assumptions: it reads the same input, constant or list as the code it checks, so it agrees with the code when both are wrong. Give it a source of its own.
+- A check that sees a different world locally and in CI: an untracked or ignored file, a dirty working tree, the local clock or a local tool version. Read tracked files only, as CI does, and pin what varies.
 - A check stamped at an earlier commit than the one it certifies.
 - A check that covers one path and misses a second path to the same result.
 - Behaviour that depends on the real clock, core count or runtime version.
@@ -10,6 +12,7 @@
 - A screenshot taken without a cleared-cache bundler restart.
 - A test that asserts a platform tool's exit code or message (ls, rm, grep differ between macOS and Linux CI).
 - A finding that something does not exist, with no record of how it was searched for (the command, the paths, the terms).
+- Before you finish, search the project's docs/lessons.md for a lesson whose failure the change repeats, and name it in the finding.
 Projects append their own classes in their references file.
 - Scratch copies for seeded defects: `git worktree add --detach <path> HEAD` or `git clone`; never `cp -R` of a worktree (its `.git` file points at the real repository).
 - Any allow-list or placeholder predicate: seed a lookalike that shares the prefix or substring (fakeish, testimony, notexample); a prefix match is a BLOCK.

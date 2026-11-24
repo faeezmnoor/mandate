@@ -10,9 +10,9 @@ In scope: <...>    Out of scope: <...>    Stop if: `<condition>`
 Done when: <the definition of done, each item checkable>
 
 ## Open questions (written first by the planner; ruled by the orchestrator before build)
-| Id | Question | Recommended answer | Ruling |
-| --- | --- | --- | --- |
-| Q1 | `<question>` | <answer, with its source> | <ruling, or "to the owner: decision 00NN"> |
+| Id | Question | Options | Recommended answer | Blocks | Ruling |
+| --- | --- | --- | --- | --- | --- |
+| Q1 | `<question>` | `<each option, with its trade-off>` | <answer, with its source> | `<what waits on the ruling>` | <ruling, or "to the owner: decision 00NN"> |
 
 ## Rules that apply (copied in, with source)
 - `<rule>` (AGENTS.md §6 / decision 00NN / lesson L-NN)

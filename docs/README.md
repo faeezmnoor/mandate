@@ -42,7 +42,7 @@ Harness audit (HARNESS.md §11, lint ST7): audit: last 2026-11-22 · next 2027-0
 | No. | Title | Status | Date |
 | --- | --- | --- | --- |
 | 0008 | Foundations 0.7.0: the structure leads the mechanisms, under a plain statement of purpose | accepted | 2026-11-24 |
-| 0007 | Mandate's names follow the field's vocabulary, and it describes itself in the opening the owner approved | proposed | 2026-11-23 |
+| 0007 | Mandate's names follow the field's vocabulary, and it describes itself in the opening the owner approved | accepted | 2026-11-24 |
 | 0006 | FOUNDATIONS.md cites the sections of STANDARD.md as "STANDARD.md §N" | accepted | 2026-11-22 |
 | 0005 | Records of work on Mandate are kept outside this repository | accepted | 2026-11-22 |
 | 0004 | The version line starts at 0.1.0 | accepted | 2026-11-22 |
