@@ -16,7 +16,7 @@ verified: YYYY-MM-DD at `<commit>` by <evidence: CI run #, full verification com
 - `<one line>` (decision 00NN)
 
 ## Owner items
-<Minimal profile: items only the owner can do, most urgent first. Standard and Full: "see docs/OWNER-QUEUE.md".>
+<Minimal profile: the items only the owner can do, most urgent first. Standard and Full, one line: "`<n>` open in docs/OWNER-QUEUE.md; most urgent: `<id> <title>`", or "none open in docs/OWNER-QUEUE.md".>
 
 ## Measurements
 <!-- filled by the orchestrator at CLOSE from the harness figures; builders leave this table alone -->

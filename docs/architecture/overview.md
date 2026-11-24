@@ -11,11 +11,11 @@ How the plugin, the copied check and a repository's CI relate.
 flowchart LR
   subgraph M[Mandate repository]
     PL[agents, skills, hooks, scripts]
-    D[dist/mandate-check.mjs]
+    D["dist/: mandate-check.mjs, gate-check.mjs, RULES.md, VERSION"]
     T[templates/]
   end
   subgraph R[Adopting repository]
-    V[.mandate/mandate-check.mjs]
+    V[".mandate/: the same four files"]
     F[AGENTS.md, STATE.md, docs/]
     CI[CI job mandate-check]
   end
@@ -26,7 +26,7 @@ flowchart LR
   CI -->|runs on every pull request| V
 ```
 
-The owner installs the plugin once, at user scope, from this repository as a marketplace; its hooks and roles then act in every session the owner starts. The scaffold copies the templates into a new repository and copies the bundled lint, dist/mandate-check.mjs, into the repository's `.mandate/` folder with its version. The repository's CI job, named `mandate-check`, runs that copy with full git history; it needs no secret and no access to this repository. The copy must stay within one minor version of the version the repository declares (rule S9), so an adopter re-copies it when Mandate moves by copying dist/mandate-check.mjs and dist/VERSION from a clone of this repository into its `.mandate/` folder (running the scaffold again keeps the existing copy).
+The owner installs the plugin once, at user scope, from this repository as a marketplace; its hooks and roles then act in every session the owner starts. The scaffold copies the templates into a new repository and copies the four files of dist/ into the repository's `.mandate/` folder, all of one version: the bundled lint, dist/mandate-check.mjs; the bundled gate runner, dist/gate-check.mjs; the rules page, dist/RULES.md, which states Mandate's rules in one page for an agent without the plugin; and VERSION. The repository's CI job, named `mandate-check`, runs that copy with full git history; it needs no secret and no access to this repository. The copy must stay within one minor version of the version the repository declares (rule S9), so an adopter re-copies it when Mandate moves by copying all four files of dist/ (mandate-check.mjs, gate-check.mjs, RULES.md and VERSION) together from a clone of this repository into its `.mandate/` folder, because rule S9 fails a rules page or gate script of another version than the bundle (running the scaffold again keeps the existing copies).
 
 ## Containers (C4 level 2)
 | Container | Technology | Code | Deployed by |
@@ -34,8 +34,8 @@ The owner installs the plugin once, at user scope, from this repository as a mar
 | Roles | Markdown agent files with frontmatter | agents/ | the plugin install |
 | Skills | Agent Skills folders (SKILL.md plus references/) | skills/ | the plugin install |
 | Hooks | bash with jq, wired in hooks/hooks.json | scripts/hooks/ | the plugin install |
-| mandate-check | TypeScript on Bun; 52 rules, each with at least one fixture. scripts/fixtures/ holds 194 fixture folders: 123 on which a rule must fail, 16 on which it must warn, 45 that must pass, and 10 inputs for the generators' and check-disposition's tests | scripts/mandate-check.ts, scripts/lib/, scripts/fixtures/ | bundled to dist/, copied by each repository |
-| Gate runner | TypeScript on Bun | scripts/gate-check.ts | run from a clone of this repository |
+| mandate-check | TypeScript on Bun; 52 rules, each with at least one fixture. scripts/fixtures/ holds 199 fixture folders: 127 on which a rule must fail, 17 on which it must warn, 45 that must pass, and 10 inputs for the generators' and check-disposition's tests | scripts/mandate-check.ts, scripts/lib/, scripts/fixtures/ | bundled to dist/, copied by each repository |
+| Gate runner | TypeScript on Bun | scripts/gate-check.ts | bundled to dist/gate-check.mjs and copied by each repository, or run from a clone of this repository |
 | Generators | TypeScript on Bun | scripts/gen-*.ts | run from a clone of this repository |
 | Scaffold and templates | TypeScript on Bun; Markdown and YAML | scripts/scaffold.ts, templates/ | run from a clone of this repository |
 

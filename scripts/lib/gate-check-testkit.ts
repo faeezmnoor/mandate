@@ -1,4 +1,4 @@
-// Shared by gate-check.test.ts and gate-check-target.test.ts: a committed one-ledger repository and the runner.
+// Shared by gate-check-suite.ts and gate-check-target.test.ts: a committed one-ledger repository and the runner.
 import { mkdtempSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -16,8 +16,10 @@ export function fixture(rows: string[], header = HEADER) {
   Bun.spawnSync(["/bin/bash", "-c", "git init -q -b main && git add docs && git commit -q -m x"], { cwd: d, env });
   return { d, ledger };
 }
-export const gc = (ledger: string, cwd: string, extra: Record<string, string> = {}) => {
-  const r = Bun.spawnSync(["bun", script, ledger], { cwd, env: { ...env, ...extra } });
+/** The runner for one gate-check entry point: the source by default, or a built bundle. */
+export const makeGc = (path = script) => (ledger: string, cwd: string, extra: Record<string, string> = {}) => {
+  const r = Bun.spawnSync(["bun", path, ledger], { cwd, env: { ...env, ...extra } });
   return { code: r.exitCode, out: r.stdout.toString() + r.stderr.toString() };
 };
+export const gc = makeGc();
 export const text = (ledger: string) => readFileSync(ledger, "utf8");

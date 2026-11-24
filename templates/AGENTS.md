@@ -10,7 +10,7 @@
 - Install: `<cmd>` · Dev: `<cmd>` · Test: `<cmd>` · Typecheck: `<cmd>` · Build: `<cmd>`
 - Full verification: `<one command that exits 0 when everything passes>`
 
-## 3. Read first, in this order (nothing else unless a brief cites it)
+## 3. Read first, in this order (nothing else unless a brief or section 7 cites it)
 1. STATE.md — what is done, next, blocked
 2. docs/README.md — where every fact lives (Standard profile and up; Minimal: skip)
 3. The current slice's `docs/slices/<id>-<slug>/brief.md`
@@ -30,6 +30,7 @@
 
 ## 7. How work is done here
 - Profile: <minimal|standard|full>. Workflow declaration: docs/workflow.md (Standard and up).
+- Mandate's rules in one page: `.mandate/RULES.md`, of the same version as the lint. Read it before your first piece of work unless Mandate's plugin is loaded in your tool.
 - Merge only through a pull request whose CI passed on that exact commit.
 - Done means: the full verification command exits 0 at the final commit, and STATE.md is updated.
 

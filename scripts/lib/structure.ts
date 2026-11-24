@@ -61,7 +61,8 @@ export function structure(p: Project) {
   else if (ver[1] !== plugin[1] || Math.abs(+ver[2] - +plugin[2]) > 1)
     p.add(dec.source, 1, "S5", "FAIL", `Mandate ${dec.version} is more than one minor from the plugin (${plugin[1]}.${plugin[2]})`);
 
-  // S9: a vendored bundle states its version in a leading `// mandate-check-version: x.y.z` comment (written by the bundle build).
+  // S9: a vendored bundle states its version in a leading `// mandate-check-version: x.y.z` comment (written by the bundle build);
+  // the rules page and the gate script vendored beside it carry the same version (vendoredBeside, below).
   if (p.exists(".mandate/mandate-check.mjs")) {
     const head = p.read(".mandate/mandate-check.mjs").split("\n").slice(0, 5).join("\n");
     const bv = head.match(/^\/\/ mandate-check-version:\s*(\d+)\.(\d+)\.\d+\s*$/m);
@@ -69,6 +70,7 @@ export function structure(p: Project) {
     else if (!ver) p.add(".mandate/mandate-check.mjs", 1, "S9", "FAIL", "cannot compare the vendored bundle: declared Mandate version missing or not x.y.z");
     else if (bv[1] !== ver[1] || Math.abs(+bv[2] - +ver[2]) > 1)
       p.add(".mandate/mandate-check.mjs", 1, "S9", "FAIL", `vendored bundle ${bv[0].match(/\d+\.\d+\.\d+/)![0]} is more than one minor from the declared Mandate version ${dec.version}; recopy dist/mandate-check.mjs`);
+    vendoredBeside(p, bv?.[0].match(/\d+\.\d+\.\d+/)![0]);
   }
 
   const hdrFiles = ["AGENTS.md", "STATE.md", "DESIGN.md", "CLAUDE.md", "CHANGELOG.md"].filter((f) => p.seen(f));
@@ -94,4 +96,19 @@ export function structure(p: Project) {
     const pinnedOk = layer === "records" && pinned.some((re) => re.test(rel)) && listedPinned(p, rel);
     if (want && layer && layer !== want && !pinnedOk) p.add(rel, h.line, "S4", "FAIL", `layer "${layer}" does not match its place (expected ${want})`);
   }
+}
+
+/** S9, beside a vendored bundle: the rules page and the gate script are present and carry the bundle's own version
+ *  (all four files of `.mandate/` are copied together from one dist/), and AGENTS.md points to the rules page (WARN). */
+function vendoredBeside(p: Project, bundle: string | undefined) {
+  const copies: [string, RegExp][] = [[".mandate/RULES.md", /^<!-- mandate-rules-version:\s*(\d+\.\d+\.\d+)\s*-->\s*$/m],
+    [".mandate/gate-check.mjs", /^\/\/ gate-check-version:\s*(\d+\.\d+\.\d+)\s*$/m]];
+  for (const [f, re] of copies) {
+    if (!p.exists(f)) { p.add(f, 1, "S9", "FAIL", `${f} missing beside the vendored bundle; copy the four files of dist/ into .mandate/ together`); continue; }
+    const v = p.read(f).split("\n").slice(0, 5).join("\n").match(re)?.[1];
+    if (!v) p.add(f, 1, "S9", "FAIL", `${f} has no version line in its first lines`);
+    else if (bundle && v !== bundle) p.add(f, 1, "S9", "FAIL", `${f} is ${v} but the vendored bundle is ${bundle}; copy the four files of dist/ into .mandate/ together`);
+  }
+  if (p.exists("AGENTS.md") && !p.read("AGENTS.md").includes(".mandate/RULES.md"))
+    p.add("AGENTS.md", 1, "S9", "WARN", "AGENTS.md does not point to .mandate/RULES.md, Mandate's rules in one page (section 7)");
 }

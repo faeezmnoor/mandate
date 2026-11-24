@@ -222,3 +222,22 @@ test("archive inert: the same AGENTS.md and roadmap fail E5 and O1 once moved ou
   expect(rules).toContain("O1");
   rmSync(d, { recursive: true, force: true });
 });
+
+// Rule S9 beside a vendored bundle: each fixture fails for its own reason and no other (each branch of vendoredBeside).
+test("S9 fixtures: each fails for its own reason only", () => {
+  const reasons: Record<string, string[]> = {
+    "S9-rules-missing": [".mandate/RULES.md missing beside the vendored bundle"],
+    "S9-rules-noversion": [".mandate/RULES.md has no version line"],
+    "S9-rules-version": [".mandate/RULES.md is 0.7.1 but the vendored bundle is 0.7.2"],
+    "S9-gate-missing": [".mandate/gate-check.mjs missing beside the vendored bundle"],
+    "S9-gate-noversion": [".mandate/gate-check.mjs has no version line"],
+    "S9-gate-version": [".mandate/gate-check.mjs is 0.7.1 but the vendored bundle is 0.7.2"],
+    // no banner on the bundle: only its own FAIL; the page and gate-check, of another version, are checked for presence only
+    "S9-bundle-nobanner": ["vendored bundle has no `// mandate-check-version: x.y.z` comment"],
+  };
+  for (const [name, want] of Object.entries(reasons)) {
+    const got = fails(run(withHistory(join(fixtures, name)), pinned)).filter((x) => x.rule === "S9").map((x) => x.msg);
+    expect(got.length, name).toBe(want.length);
+    want.forEach((w, i) => expect(got[i], name).toContain(w));
+  }
+});

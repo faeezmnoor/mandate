@@ -1,5 +1,5 @@
 import { afterAll, expect, test } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -13,7 +13,8 @@ const run = (dir: string, profile: string, ui = "yes", db = "yes", extra: string
   Bun.spawnSync(["bun", script, dir, "--profile", profile, "--name", "demo-app", "--ui", ui, "--db", db, "--visibility", "private", "--stack", "Bun, TypeScript", ...extra]);
 const summary = (r: { stdout: Buffer }) => r.stdout.toString().match(/(\d+) FAIL, (\d+) WARN/)!;
 
-const MINIMAL = ["README.md", "AGENTS.md", "CLAUDE.md", "STATE.md", ".mandate/mandate-check.mjs", ".mandate/VERSION", ".github/workflows/ci.yml"];
+const VENDORED = [".mandate/mandate-check.mjs", ".mandate/gate-check.mjs", ".mandate/RULES.md", ".mandate/VERSION"];
+const MINIMAL = ["README.md", "AGENTS.md", "CLAUDE.md", "STATE.md", ...VENDORED, ".github/workflows/ci.yml"];
 const STANDARD = ["CHANGELOG.md", "docs/README.md", "docs/OWNER-QUEUE.md", "docs/roadmap.md", "docs/workflow.md", "docs/inbox.md", "docs/lessons.md",
   "docs/product/brief.md", "docs/architecture/overview.md", "docs/decisions/0001-stack.md", "docs/slices/.gitkeep", "docs/records/.gitkeep", "docs/records/measurements.csv", "docs/records/improve/_template.md",
   ".claude/rules/README.md", "docs/slices/001-first-slice/brief.md"];
@@ -56,7 +57,7 @@ test("Standard with UI and DB: Standard set plus DESIGN.md and schema.md, every 
   expect(Math.round((Date.parse(next) - Date.parse(last)) / 86400000)).toBeGreaterThanOrEqual(181);
   const slice = readFileSync(join(d, "docs/slices/001-first-slice/brief.md"), "utf8");
   expect(slice).toContain("# 001 · first-slice");
-  expect(slice).toContain("Status: PLANNING");
+  expect(slice).toMatch(/^Status: INTAKE\b/m);
   expect(readFileSync(join(d, "docs/OWNER-QUEUE.md"), "utf8")).not.toContain("OQ-01");
 });
 
@@ -151,5 +152,77 @@ test("the CI template names its profile honestly, has no npm step, and its verif
     expect(Bun.spawnSync(["/bin/bash", "-e", "-c", step], { cwd: d }).exitCode).not.toBe(0);
     writeFileSync(join(d, "AGENTS.md"), agents.replace(/(Full verification[^`]*`)[^`]*`/, "$1echo declared-ran`"));
     expect(Bun.spawnSync(["/bin/bash", "-e", "-c", step], { cwd: d }).stdout.toString()).toContain("declared-ran");
+  }
+});
+
+// The scaffold vendors the four files of dist/ into .mandate/ at every profile, all of one version (HARNESS.md §2, `.mandate/`).
+const versions = (d: string) => [
+  readFileSync(join(d, ".mandate/mandate-check.mjs"), "utf8").match(/^\/\/ mandate-check-version: (\S+)$/m)?.[1],
+  readFileSync(join(d, ".mandate/gate-check.mjs"), "utf8").match(/^\/\/ gate-check-version: (\S+)$/m)?.[1],
+  readFileSync(join(d, ".mandate/RULES.md"), "utf8").match(/^<!-- mandate-rules-version: (\S+) -->$/m)?.[1],
+  readFileSync(join(d, ".mandate/VERSION"), "utf8").trim()];
+test("every profile vendors the four files of dist/ into .mandate/, all at VERSION", () => {
+  for (const profile of ["minimal", "standard", "full"]) {
+    const d = tmp();
+    expect(run(d, profile).exitCode).toBe(0);
+    expect(versions(d)).toEqual([version, version, version, version]);
+  }
+});
+test("a dist/ missing one of the four files exits 2 and writes nothing", () => {
+  for (const missing of ["gate-check.mjs", "RULES.md"]) {
+    const plugin = tmp();
+    for (const f of ["scripts", "templates", "VERSION"]) cpSync(join(import.meta.dir, "..", f), join(plugin, f), { recursive: true });
+    mkdirSync(join(plugin, "dist"));
+    for (const f of ["mandate-check.mjs", "gate-check.mjs", "RULES.md", "VERSION"].filter((f) => f !== missing))
+      cpSync(join(import.meta.dir, "../dist", f), join(plugin, "dist", f));
+    const d = join(tmp(), "never");
+    const r = Bun.spawnSync(["bun", join(plugin, "scripts/scaffold.ts"), d, "--profile", "standard", "--name", "x", "--ui", "no", "--db", "no", "--visibility", "private"]);
+    expect(r.exitCode).toBe(2);
+    expect(r.stderr.toString()).toContain(`dist/${missing}`);
+    expect(existsSync(d)).toBe(false);
+  }
+});
+const gitEnv = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" };
+test("vendored gate-check: in a scaffolded repository it stamps a met gate and exits 1 on an unmet one", () => {
+  const d = tmp();
+  run(d, "standard", "no", "no");
+  const ledger = (rows: string[]) => ["# gates", "| Gate | CHECK | EXPECT | EVIDENCE |", "| --- | --- | --- | --- |", ...rows, ""].join("\n");
+  mkdirSync(join(d, "docs/slices/002-y"), { recursive: true });
+  writeFileSync(join(d, "docs/slices/001-first-slice/gates.md"), ledger(["| G1 | `head -1 .mandate/RULES.md` | exit 0, output contains \"mandate-rules-version\" | |"]));
+  writeFileSync(join(d, "docs/slices/002-y/gates.md"), ledger(["| G1 | `test -f no-such-file` | exit 0 | |"]));
+  const sh = (cmd: string[]) => Bun.spawnSync(cmd, { cwd: d, env: gitEnv });
+  expect(sh(["/bin/bash", "-c", "git init -q -b main && git add -- *.md docs .claude .github .mandate && git commit -q -m scaffold"]).exitCode).toBe(0);
+  const met = sh(["bun", ".mandate/gate-check.mjs", "docs/slices/001-first-slice/gates.md"]);
+  expect(met.exitCode).toBe(0);
+  expect(readFileSync(join(d, "docs/slices/001-first-slice/gates.md"), "utf8")).toMatch(/\| [0-9a-f]{7,} \S+ exit=0 \|/);
+  sh(["/bin/bash", "-c", "git commit -q -am stamped"]);
+  const unmet = sh(["bun", ".mandate/gate-check.mjs", "docs/slices/002-y/gates.md"]);
+  expect(unmet.exitCode).toBe(1);
+  expect(readFileSync(join(d, "docs/slices/002-y/gates.md"), "utf8")).not.toMatch(/exit=\d/);
+});
+
+// The cold-start findings of 2026-11-24 (spec AC-9, AC-10) and the pointer to the rules page.
+const VISIBILITY = "Visibility is the declared setting the lint applies (rules H4 and H6), not a reading of the hosting site; making the repository public is the owner's decision.";
+const POINTER = "- Mandate's rules in one page: `.mandate/RULES.md`, of the same version as the lint. Read it before your first piece of work unless Mandate's plugin is loaded in your tool.";
+const STATUS_001 = "Status: INTAKE. Written by the scaffold: the first piece of work fills the Intake section and its Goal line, and no agent is dispatched on this brief until then.";
+const ownerItems = (d: string) => readFileSync(join(d, "STATE.md"), "utf8").split("## Owner items\n")[1].split("\n\n")[0].trim();
+test("cold-start lines: Owner items, the Visibility sentence, the map row, the rules-page pointers and one Status line", () => {
+  for (const profile of ["minimal", "standard", "full"]) {
+    const d = tmp();
+    expect(run(d, profile).exitCode).toBe(0);
+    expect(ownerItems(d)).toBe(profile === "minimal" ? "- none" : "- none open in docs/OWNER-QUEUE.md");
+    const agents = readFileSync(join(d, "AGENTS.md"), "utf8");
+    expect(agents).toContain("## 3. Read first, in this order (nothing else unless a brief or section 7 cites it)");
+    expect(agents.split("## 7. How work is done here\n")[1].split("\n")[1]).toBe(POINTER);
+    if (profile === "minimal") continue;
+    const readme = readFileSync(join(d, "docs/README.md"), "utf8").split("\n");
+    expect(readme[readme.findIndex((l) => l.startsWith("Harness: mandate ")) + 1]).toBe(VISIBILITY);
+    expect(readme.some((l) => /^\| .* \| `?\.mandate\/RULES\.md`?/.test(l))).toBe(true);
+    const workflow = readFileSync(join(d, "docs/workflow.md"), "utf8");
+    expect(workflow.split("\n")[3]).toContain("`.mandate/RULES.md`");
+    expect(workflow).toMatch(/PROCEED; where no hook runs, .*`\.mandate\/RULES\.md`/);
+    const brief = readFileSync(join(d, "docs/slices/001-first-slice/brief.md"), "utf8");
+    expect(brief.match(/^Status:/gm)?.length).toBe(1);
+    expect(brief.split("\n")[2]).toBe(STATUS_001); // the scaffold's own Status sentence, not the template's bare line
   }
 });

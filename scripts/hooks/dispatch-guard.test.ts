@@ -1,14 +1,16 @@
 // dispatch-guard.sh (PreToolUse Agent|Task): the prompt cites an existing docs/slices/<id>-<slug>/brief.md
 // whose realpath is under cwd or a worktree of its repository, and carries a "Tier: A|B|C" marker.
 import { describe, expect, test } from "bun:test";
-import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { run, sh, tmp } from "./testkit";
 
+// A stand-in filled brief: a title alone would be an empty brief, which the guard refuses.
+const BODY = "# brief\nGoal: test.\n";
 const cwd = tmp("dg-");
 for (const p of ["docs/slices/002-x", "xdocs/slices/x", "other/x", "docs/slices/x"]) {
   mkdirSync(join(cwd, p), { recursive: true });
-  writeFileSync(join(cwd, p, "brief.md"), "# brief\n");
+  writeFileSync(join(cwd, p, "brief.md"), BODY);
 }
 const agent = (prompt: unknown, tool = "Agent", dir = cwd) => ({ tool_name: tool, cwd: dir, tool_input: { prompt } });
 const guard = (payload: unknown) => run("dispatch-guard.sh", payload);
@@ -34,8 +36,8 @@ describe("dispatch-guard", () => {
   // Realpath must be under cwd or under a worktree of cwd's repository.
   const outside = tmp("dg-out-");
   mkdirSync(join(outside, "docs/slices/x"), { recursive: true });
-  writeFileSync(join(outside, "docs/slices/x/brief.md"), "# brief\n");
-  writeFileSync(join(outside, "brief.md"), "# brief\n");
+  writeFileSync(join(outside, "docs/slices/x/brief.md"), BODY);
+  writeFileSync(join(outside, "brief.md"), BODY);
   symlinkSync(join(outside, "docs/slices/x"), join(cwd, "docs/slices/link"));
   mkdirSync(join(cwd, "docs/slices/flinkdir"), { recursive: true });
   symlinkSync(join(outside, "brief.md"), join(cwd, "docs/slices/flinkdir/brief.md"));
@@ -56,7 +58,7 @@ describe("dispatch-guard", () => {
     mkdirSync(main);
     sh(main, "git init -q -b main && git commit -q --allow-empty -m x && git worktree add -q ../wt -b slice/x");
     mkdirSync(join(base, "wt/docs/slices/x"), { recursive: true });
-    writeFileSync(join(base, "wt/docs/slices/x/brief.md"), "# brief\n");
+    writeFileSync(join(base, "wt/docs/slices/x/brief.md"), BODY);
     expect(guard(agent(`Tier: A\nRead ${join(base, "wt/docs/slices/x/brief.md")}`, "Agent", main)).code).toBe(0);
     expect(guard(agent(`Tier: A\nRead ${join(outside, "docs/slices/x/brief.md")}`, "Agent", main)).code).toBe(2);
   });
@@ -136,7 +138,7 @@ describe("dispatch-guard", () => {
     const base = tmp("dg-parent-");
     sh(join(base, "."), "mkdir repo && cd repo && git init -q -b main && git commit -q --allow-empty -m x && git worktree add -q ../repo-wt -b slice/x");
     mkdirSync(join(base, "repo-wt/docs/slices/017-x"), { recursive: true });
-    writeFileSync(join(base, "repo-wt/docs/slices/017-x/brief.md"), "# brief\n");
+    writeFileSync(join(base, "repo-wt/docs/slices/017-x/brief.md"), BODY);
     expect(guard(agent("Tier: A\nRead docs/slices/017-x/brief.md", "Agent", base)).code).toBe(0);
     expect(guard(agent("Tier: A\nRead repo-wt/docs/slices/017-x/brief.md", "Agent", base)).code).toBe(0);
     const r = guard(agent("Tier: A\nRead docs/slices/nope/brief.md", "Agent", base));
@@ -154,4 +156,122 @@ describe("dispatch-guard", () => {
   test("refuses a non-string prompt", () => expect(guard(agent(["Tier: A"])).code).toBe(2));
   test("refuses a missing cwd", () => expect(guard({ tool_name: "Agent", tool_input: { prompt: ok } }).code).toBe(2));
   test("fails closed on garbage", () => expect(guard("xx").code).toBe(2));
+});
+
+// Unfilled briefs (spec "When a brief is still the template"): a folder starting "_", or the template's own title line
+// (first "# " line holding <id> or <slug>) or Intake Goal line (holding the Goal placeholder) still in place.
+const TEMPLATE = readFileSync(join(import.meta.dir, "../../templates/docs/slices/_template/brief.md"), "utf8");
+const GOAL = "<two or three sentences>";
+const scaffold001 = TEMPLATE.replaceAll("<id>", "001").replaceAll("<slug>", "first-slice");
+const filled = scaffold001.replace(GOAL, "Add a length converter. · Confirmed by the owner: 2026-11-24, yes");
+const brief = (root: string, rel: string, text: string) => {
+  mkdirSync(join(root, rel, ".."), { recursive: true });
+  writeFileSync(join(root, rel), text);
+};
+describe("dispatch-guard: unfilled brief", () => {
+  const d = tmp("dg-unf-");
+  brief(d, "docs/slices/_template/brief.md", filled); // filled, so only the "_" folder rule refuses them
+  brief(d, "docs/slices/_migration/brief.md", filled);
+  brief(d, "docs/slices/001-x/brief.md", TEMPLATE);
+  brief(d, "docs/slices/002-x/brief.md", scaffold001);
+  brief(d, "docs/slices/003-x/brief.md", filled);
+  brief(d, "docs/slices/004-x/brief.md", `${filled}\n## Quoted from the template\n# <id> · <slug> — brief\n## Intake\nGoal, restated: \`${GOAL}\`\n`);
+  brief(d, "docs/slices/005-x/brief.md", "# 039 · rules-page — brief\nStatus: BUILD. Tier: A.\n\n## Intake (orchestrator)\nThe goal is stated above.\n");
+  const g = (p: string) => guard(agent(`Role: planner\nTier: A\nRead ${p}`, "Agent", d));
+  for (const [name, p] of [["the _template folder", "docs/slices/_template/brief.md"], ["the _migration folder", "docs/slices/_migration/brief.md"],
+    ["a copy of the real template", "docs/slices/001-x/brief.md"], ["the scaffold's 001 form (title filled, Goal not)", "docs/slices/002-x/brief.md"]])
+    test(`unfilled brief: refuses ${name}, naming the template`, () => {
+      const r = g(p);
+      expect(r.code).toBe(2);
+      expect(r.err).toContain("BLOCKED [dispatch-guard]");
+      expect(r.err).toContain("template");
+      expect(r.err).toContain(p);
+    });
+  // Empty: nothing beyond the header (a comment line, the title, the Status line). Title: the template's exact line.
+  brief(d, "docs/slices/006-x/brief.md", "");
+  brief(d, "docs/slices/007-x/brief.md", "<!-- layer: knowledge · status: living -->\n# 007 · x — brief\nStatus: INTAKE\n\n");
+  brief(d, "docs/slices/008-x/brief.md", filled.replace("# 001 · first-slice — brief", "# <id> · <slug> — brief"));
+  brief(d, "docs/slices/009-x/brief.md", filled.replace("# 001 · first-slice — brief", "# 009 · fix the <slug> parser — brief"));
+  brief(d, "docs/slices/010-x/brief.md", filled.replace(/^Goal, restated: .*$/m, `Goal, restated: replace \`${GOAL}\` in the template with a real goal.`));
+  for (const [name, p] of [["an empty file", "docs/slices/006-x/brief.md"], ["a brief with only its header", "docs/slices/007-x/brief.md"],
+    ["the template's exact title with a filled Goal", "docs/slices/008-x/brief.md"]])
+    test(`unfilled brief: refuses ${name}`, () => {
+      const r = g(p);
+      expect(r.code).toBe(2);
+      expect(r.err).toContain(p);
+    });
+  test("unfilled brief: a title that only mentions a placeholder passes", () => expect(g("docs/slices/009-x/brief.md").code).toBe(0));
+  test("unfilled brief: a Goal line that only mentions the placeholder passes", () => expect(g("docs/slices/010-x/brief.md").code).toBe(0));
+  test("unfilled brief: a filled brief passes", () => expect(g("docs/slices/003-x/brief.md").code).toBe(0));
+  test("unfilled brief: a filled brief quoting both template lines in a later section passes", () => expect(g("docs/slices/004-x/brief.md").code).toBe(0));
+  test("unfilled brief: a brief with no Goal line (the records form) passes", () => expect(g("docs/slices/005-x/brief.md").code).toBe(0));
+  test("unfilled brief: the template cited beside a filled brief passes", () =>
+    expect(g("docs/slices/_template/brief.md and docs/slices/003-x/brief.md").code).toBe(0));
+  test("unfilled brief: the read-only form is unchanged", () =>
+    expect(guard({ tool_name: "Agent", cwd: d, tool_input: { prompt: "Brief: none (read-only)\nTier: C\nRole: search" } }).code).toBe(0));
+});
+
+// The intake order on the real layout (spec AC-8): the orchestrator's session on main, the brief in a slice worktree.
+function layout(prefix: string) {
+  const base = tmp(prefix), main = join(base, "main");
+  mkdirSync(main);
+  sh(main, "git init -q -b main && git commit -q --allow-empty -m x");
+  return { base, main };
+}
+const from = (cwd: string, prompt: string) => guard(agent(prompt, "Agent", cwd));
+describe("dispatch-guard: real layout", () => {
+  const { base, main } = layout("dg-real-");
+  sh(main, "git worktree add -q ../wt-002 -b slice/002-x");
+  const rel = "docs/slices/002-x/brief.md";
+  test("real layout: before the brief exists, the bookkeeper dispatch is refused as not found", () => {
+    const r = from(main, `Role: bookkeeper\nTier: C\nRead ${rel}`);
+    expect(r.code).toBe(2);
+    expect(r.err).toContain("brief not found");
+  });
+  test("real layout: the brief committed only in the slice worktree passes for the bookkeeper and the planner", () => {
+    brief(join(base, "wt-002"), rel, filled);
+    sh(join(base, "wt-002"), "git add docs && git commit -q -m brief");
+    expect(from(main, `Role: bookkeeper\nTier: C\nRead ${rel}`).code).toBe(0);
+    expect(from(main, `Role: planner\nTier: A\nRead ${rel}`).code).toBe(0);
+  });
+  const outside = tmp("dg-real-out-");
+  brief(outside, "docs/slices/x/brief.md", filled);
+  brief(join(base, "stray"), "docs/slices/x/brief.md", filled);
+  mkdirSync(join(base, "wt-002/docs/slices"), { recursive: true });
+  symlinkSync(join(outside, "docs/slices/x"), join(base, "wt-002/docs/slices/link"));
+  for (const [name, p] of [["an absolute path outside every root", join(outside, "docs/slices/x/brief.md")],
+    ["a '..' path that leaves the worktrees", "docs/slices/../../../stray/docs/slices/x/brief.md"],
+    ["a symlink in the slice worktree that points out of it", "docs/slices/link/brief.md"]])
+    test(`real layout: refuses ${name}`, () => {
+      const r = from(main, `Tier: A\nRead ${p}`);
+      expect(r.code).toBe(2);
+      expect(r.err).toContain("BLOCKED [dispatch-guard]");
+    });
+  test("real layout: a session in a subfolder resolves against the slice worktree, not against its own checkout's top", () => {
+    const l = layout("dg-sub-");
+    mkdirSync(join(l.main, "app"));
+    sh(l.main, "git worktree add -q ../wt-008 -b slice/008-x");
+    brief(l.main, "docs/slices/007-top/brief.md", filled); // only at the main checkout's top, after the worktree was cut
+    brief(join(l.base, "wt-008"), "docs/slices/008-x/brief.md", filled);
+    const sub = join(l.main, "app");
+    expect(from(sub, "Tier: A\nRead docs/slices/008-x/brief.md").code).toBe(0);
+    const r = from(sub, "Tier: A\nRead docs/slices/007-top/brief.md");
+    expect(r.code).toBe(2);
+    expect(r.err).toContain("brief not found");
+  });
+  test("real layout: slice 001 unfilled on main and filled in its worktree passes by the relative path", () => {
+    const l = layout("dg-001-");
+    brief(l.main, "docs/slices/001-first-slice/brief.md", scaffold001);
+    sh(l.main, "git add docs && git commit -q -m scaffold && git worktree add -q ../wt-001 -b slice/001-first-slice");
+    brief(join(l.base, "wt-001"), "docs/slices/001-first-slice/brief.md", filled);
+    expect(from(l.main, "Role: planner\nTier: A\nRead docs/slices/001-first-slice/brief.md").code).toBe(0);
+  });
+  test("real layout: slice 001 unfilled everywhere is refused naming the template", () => {
+    const l = layout("dg-001u-");
+    brief(l.main, "docs/slices/001-first-slice/brief.md", scaffold001);
+    sh(l.main, "git add docs && git commit -q -m scaffold && git worktree add -q ../wt-001 -b slice/001-first-slice");
+    const r = from(l.main, "Role: planner\nTier: A\nRead docs/slices/001-first-slice/brief.md");
+    expect(r.code).toBe(2);
+    expect(r.err).toContain("template");
+  });
 });

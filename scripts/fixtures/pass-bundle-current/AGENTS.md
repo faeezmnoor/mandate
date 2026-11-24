@@ -30,6 +30,7 @@
 
 ## 7. How work is done here
 - Profile: minimal. Workflow declaration: docs/workflow.md (Standard and up).
+- Mandate's rules in one page: `.mandate/RULES.md`, of the same version as the lint.
 - Merge only through a pull request whose CI passed on that exact commit.
 - Done means: the full verification command exits 0 at the final commit, and STATE.md is updated.
 

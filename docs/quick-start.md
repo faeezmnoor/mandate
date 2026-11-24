@@ -64,10 +64,12 @@ created  AGENTS.md
 ...
 created  docs/slices/001-add-length-units/brief.md
 created  .mandate/mandate-check.mjs
+created  .mandate/gate-check.mjs
+created  .mandate/RULES.md
 created  .mandate/VERSION
 created  .github/workflows/ci.yml
 
-32 created, 0 kept. LICENSE: not written; the owner chooses (a public repository needs one).
+34 created, 0 kept. LICENSE: not written; the owner chooses (a public repository needs one).
 | file | line | rule | spec | level | message |
 | --- | --- | --- | --- | --- | --- |
 | LICENSE | 1 | S1 | HARNESS.md §2, §3 | WARN | LICENSE missing (required if the repo is public; visibility is not machine-readable) |
@@ -134,7 +136,7 @@ If you will ship through pull requests, connect GitHub now, before the first sli
 | docs/records/ | Closed slices, reviews and measurements; not read by default. |
 | docs/_archive/ | Superseded files, moved and indexed, never deleted. |
 | .claude/rules/README.md | How to add rule files scoped to paths. |
-| .mandate/ | The copied mandate-check and its version. Do not edit. |
+| .mandate/ | Copied from the plugin, all of one version; do not edit: mandate-check (the lint), gate-check (the gate script), RULES.md (Mandate's rules in one page, for an agent working here without the plugin) and VERSION. |
 | .github/workflows/ci.yml | A CI template with three jobs. `mandate-check` runs the copied lint. `build` is a placeholder that runs the full verification command from AGENTS.md section 2, and passes with a notice while none is declared. `lint-report` is a placeholder for your linter. Replace both placeholders with your stack's steps. |
 
 Before the first slice, fill AGENTS.md sections 1, 2, 4 and 8, README.md and docs/workflow.md. Compare the example's filled [AGENTS.md](example/unitconv/AGENTS.md) and [docs/workflow.md](example/unitconv/docs/workflow.md): its full verification command is `bun test && bun .mandate/mandate-check.mjs .`, and it declares no irreversible actions. Write "none yet" for a command that does not exist yet; never invent one.
@@ -151,7 +153,7 @@ Start Claude Code in the repository. Each stage below names what to type, who ac
 Build this: unitconv <value> <from> <to> converts a length between m, km, mi and ft.
 ```
 
-The orchestrator assigns a model tier (the class of model the work needs, with its reason), restates the goal, assumptions, scope and definition of done at the top of `docs/slices/001-add-length-units/brief.md`, and asks you to confirm. Reply with a confirmation or a correction; your reply is recorded on the Goal line. Compare [the example's brief](example/unitconv/docs/records/slices/001-add-length-units/brief.md).
+The orchestrator assigns a model tier (the class of model the work needs, with its reason) and, because this is the first piece of work, takes slice 001: it creates the branch `slice/001-add-length-units` in a new worktree beside the repository, for example `../unitconv-001` (its own session stays on `main`), and there fills the brief the scaffold wrote, `docs/slices/001-add-length-units/brief.md`, at `Status: INTAKE`: the goal restated, the assumptions, the scope and the definition of done. It commits on the slice branch and asks you to confirm. Reply with a confirmation or a correction; your reply is recorded on the Goal line. The bookkeeper then commits the roadmap's Now row on the slice branch, and the orchestrator sets `Status: PLAN` and dispatches the planner, citing the brief as `docs/slices/001-add-length-units/brief.md`; the dispatch guard finds it in the slice's worktree, and refuses it while it is still the unfilled template. Compare [the example's brief](example/unitconv/docs/records/slices/001-add-length-units/brief.md).
 
 **Plan.** The planner adds open questions to the brief, each with a recommended answer, then writes spec.md, plan.md, tasks.md and gates.md from the slice template. The orchestrator rules each question; a question about direction or money comes to you as a decision brief, a proposed decision record linked from docs/OWNER-QUEUE.md. Read the [gate ledger](example/unitconv/docs/records/slices/001-add-length-units/gates.md) before any code exists: each gate is a command and a decisive expected result, with an empty EVIDENCE column.
 
@@ -159,10 +161,11 @@ The orchestrator assigns a model tier (the class of model the work needs, with i
 
 **Review.** Reviewers, one per review lane, each seed at least six defects in a scratch copy and write `docs/records/reviews/001-add-length-units-<review-lane>.md` with one `VERDICT:` line. In the example the correctness reviewer blocked: a deleted not-a-number check survived every test. One fix round added the missing test and a second review approved ([round 1](example/unitconv/docs/records/reviews/001-add-length-units-correctness.md), [round 2](example/unitconv/docs/records/reviews/001-add-length-units-correctness-r2.md)).
 
-**Gates.** The stamps in the EVIDENCE column are written only by gate-check. The orchestrator runs it at the end of the build; to run it yourself from the repository root, on the slice branch, with the Mandate clone beside it:
+**Gates.** The stamps in the EVIDENCE column are written only by gate-check. The orchestrator runs it at the end of the build; to run it yourself, use the copy the scaffold placed in `.mandate/`, from the slice's worktree (the ledger is committed there, not on `main`; from elsewhere, pass the ledger's path inside the worktree). It needs Bun, git and bash, a committed ledger and a clean tree:
 
 ```sh
-bun ../mandate/scripts/gate-check.ts docs/slices/001-add-length-units/gates.md
+cd ../unitconv-001
+bun .mandate/gate-check.mjs docs/slices/001-add-length-units/gates.md
 ```
 
 ```text

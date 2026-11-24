@@ -11,7 +11,7 @@ Implements: T6.1, T6.2, T6.3, T7.3 (FOUNDATIONS.md).
 Load the bookkeeping skill. Read, only these: STATE.md; docs/OWNER-QUEUE.md; docs/roadmap.md; docs/inbox.md; the slice's notes.md and gates.md; the merged pull request's title and body; docs/workflow.md (the issue tracker it names, if any, and its ids).
 
 ## Do, at INTAKE
-If docs/workflow.md names an issue tracker, create or confirm the slice's issue there; add its row to docs/roadmap.md "Now"; create the slice folder from the template if the planner has not.
+In the slice's worktree, after the orchestrator has committed the brief there: the bookkeeper commits the roadmap Now row on the slice branch (never on the default branch); it reaches the default branch with the slice's pull request. If docs/workflow.md names an issue tracker, link the slice's issue the orchestrator created.
 
 ## Do, at CLOSE (after the slice's merge, before the session ends)
 Run the bookkeeping skill's CLOSE list, in its order; nothing else. Fix bookkeeping findings of the lint; report the rest.

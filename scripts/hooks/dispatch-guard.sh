@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# PreToolUse Agent|Task: a dispatch must cite an existing docs/slices/<id>-<slug>/brief.md (absolute, or
-# relative to the payload cwd or to a worktree of a repository directly under cwd) as a whole path whose
-# realpath (symlinks and ".." resolved) is under cwd, a worktree of cwd's repository or one of those
-# worktrees, and carry "Tier: A|B|C" at a line start or after a space, "." or ";". Other tools pass through.
-# "Task" is the subagent tool's older name. A prompt whose first line is "Brief: none (read-only)" passes
-# with the tier marker only for a read-only role (below).
+# PreToolUse Agent|Task: a dispatch must cite an existing, filled docs/slices/<id>-<slug>/brief.md (absolute, or
+# relative to the payload cwd, to a worktree of cwd's own repository, or to a worktree of a repository directly under
+# cwd) as a whole path whose realpath (symlinks and ".." resolved) is under cwd, a worktree of cwd's repository or one
+# of those worktrees, and carry "Tier: A|B|C" at a line start or after a space, "." or ";". Other tools pass through.
+# Every candidate is examined; the first filled brief passes. A brief is unfilled while its folder starts with "_", while
+# the template's title or Intake Goal line is still in place, or while it is empty (unfilled(), below); a dispatch citing
+# only unfilled briefs is refused naming the template. "Task" is the subagent tool's older name. A prompt whose first line is
+# "Brief: none (read-only)" passes with the tier marker only for a read-only role (below).
 source "${0%/*}/lib.sh"
 guard_init dispatch-guard
 tool=$(jq -r '.tool_name // empty' <<<"$INPUT")
@@ -39,20 +41,36 @@ worktrees() { # <dir>: print the physical path of each existing worktree of dir'
     [ -d "$w" ] && (cd -P "$w" && pwd -P)
   done < <(git -C "$1" worktree list --porcelain 2>/dev/null | sed -n 's/^worktree //p')
 }
-roots=("$(cd -P "$cwd" && pwd -P)")
-bases=("$cwd")            # where a relative path is resolved: cwd, then each worktree of a repository directly under it
-if command -v git >/dev/null 2>&1; then
-  while IFS= read -r w; do roots+=("$w"); done < <(worktrees "$cwd")
+here=$(cd -P "$cwd" && pwd -P)
+roots=("$here")
+bases=("$cwd")            # where a relative path is resolved: cwd, the other worktrees of its repository, then each
+if command -v git >/dev/null 2>&1; then  # worktree of a repository directly under it; none adds a root
+  own=$(cd -P "$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || echo "$cwd")" && pwd -P)  # cwd's own worktree
+  while IFS= read -r w; do roots+=("$w"); [ "$w" = "$own" ] || bases+=("$w"); done < <(worktrees "$cwd")
   for d in "$cwd"/*/; do
     [ -e "$d.git" ] || continue
     while IFS= read -r w; do roots+=("$w"); bases+=("$w"); done < <(worktrees "$d")
   done
 fi
 
+# unfilled <file> : exit 0 when the brief is still the template or empty: its first "# " line is the template's own title
+# line, or the goal of the first "Goal, restated:" line inside "## Intake" is the template's placeholder and nothing else,
+# or it holds nothing beyond its header (blank lines, comment lines, the title and a Status line).
+unfilled() {
+  awk '/^[ \t\r]*$/ {next}
+    !t && /^# / {t=1; l=$0; sub(/[ \t\r]+$/, "", l); if (l == "# <id> · <slug> — brief") u=1; next}
+    /^<!--.*-->[ \t\r]*$/ || /^Status:/ {next}
+    {c=1}
+    /^## / {i = ($0 ~ /^## Intake/)}
+    i && !g && /^Goal, restated:/ {g=1; v=$0; sub(/^Goal, restated:[ \t]*/, "", v); sub(/[ \t]*·[ \t]*Confirmed.*$/, "", v)
+      gsub(/`/, "", v); sub(/[ \t\r]+$/, "", v); if (v == "<two or three sentences>") u=1}
+    END {exit (u || !c) ? 0 : 1}' "$1"
+}
+
 B="[[:space:]\"'(\`]"          # may precede the path
 E="[[:space:]\"'\`).,;:]"      # may follow it
 P="[^[:space:]\"'\`()]"        # path characters
-found="" tried=()
+tried=() blank=()
 while IFS= read -r m; do
   [ -n "$m" ] || continue
   [[ "$m" =~ ^$B ]] && m=${m:1}
@@ -61,12 +79,20 @@ while IFS= read -r m; do
   for f in "${cands[@]}"; do
     tried+=("$f")
     [ -f "$f" ] && rp=$(realpath_of "$f") || continue
-    for r in "${roots[@]}"; do [[ "$rp" == "$r"/* ]] && { found=$f; break 3; }; done
+    for r in "${roots[@]}"; do
+      [[ "$rp" == "$r"/* ]] || continue
+      slice=${rp##*/docs/slices/}
+      if [[ "$slice" == _* ]] || unfilled "$rp"; then blank+=("$f"); else exit 0; fi
+      break
+    done
   done
 done < <(grep -oE "(^|$B)(/$P*/)?($P+/)?docs/slices/$P+/brief\.md($E|\$)" <<<"$prompt")
-[ -n "$found" ] && exit 0
 [ ${#tried[@]} -gt 0 ] || die "prompt cites no docs/slices/<id>-<slug>/brief.md path"
-# The refusal names every path tried, so it is not cut at die's 300 characters (one line, at most 2000).
-msg="brief not found at ${tried[*]} (or outside cwd and the worktrees of its repositories)"
+# The refusals name every path, so they are not cut at die's 300 characters (one line, at most 2000).
+if [ ${#blank[@]} -gt 0 ]; then
+  msg="brief is still the unfilled template, or empty, at ${blank[*]}: fill its title and the Intake section's Goal line in docs/slices/<id>-<slug>/brief.md (a folder starting with _ is the template itself)"
+else
+  msg="brief not found at ${tried[*]} (or outside cwd and the worktrees of its repositories)"
+fi
 printf 'BLOCKED [%s]: %s\n' "$RULE" "${msg:0:2000}" >&2
 exit 2

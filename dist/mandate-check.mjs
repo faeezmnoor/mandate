@@ -348,6 +348,7 @@ function structure(p) {
       p.add(".mandate/mandate-check.mjs", 1, "S9", "FAIL", "cannot compare the vendored bundle: declared Mandate version missing or not x.y.z");
     else if (bv[1] !== ver[1] || Math.abs(+bv[2] - +ver[2]) > 1)
       p.add(".mandate/mandate-check.mjs", 1, "S9", "FAIL", `vendored bundle ${bv[0].match(/\d+\.\d+\.\d+/)[0]} is more than one minor from the declared Mandate version ${dec.version}; recopy dist/mandate-check.mjs`);
+    vendoredBeside(p, bv?.[0].match(/\d+\.\d+\.\d+/)[0]);
   }
   const hdrFiles = ["AGENTS.md", "STATE.md", "DESIGN.md", "CLAUDE.md", "CHANGELOG.md"].filter((f) => p.seen(f));
   const pinned = pinnedRecords(p), examples = exampleDirs(p);
@@ -379,6 +380,27 @@ function structure(p) {
     if (want && layer && layer !== want && !pinnedOk)
       p.add(rel, h.line, "S4", "FAIL", `layer "${layer}" does not match its place (expected ${want})`);
   }
+}
+function vendoredBeside(p, bundle) {
+  const copies = [
+    [".mandate/RULES.md", /^<!-- mandate-rules-version:\s*(\d+\.\d+\.\d+)\s*-->\s*$/m],
+    [".mandate/gate-check.mjs", /^\/\/ gate-check-version:\s*(\d+\.\d+\.\d+)\s*$/m]
+  ];
+  for (const [f, re] of copies) {
+    if (!p.exists(f)) {
+      p.add(f, 1, "S9", "FAIL", `${f} missing beside the vendored bundle; copy the four files of dist/ into .mandate/ together`);
+      continue;
+    }
+    const v = p.read(f).split(`
+`).slice(0, 5).join(`
+`).match(re)?.[1];
+    if (!v)
+      p.add(f, 1, "S9", "FAIL", `${f} has no version line in its first lines`);
+    else if (bundle && v !== bundle)
+      p.add(f, 1, "S9", "FAIL", `${f} is ${v} but the vendored bundle is ${bundle}; copy the four files of dist/ into .mandate/ together`);
+  }
+  if (p.exists("AGENTS.md") && !p.read("AGENTS.md").includes(".mandate/RULES.md"))
+    p.add("AGENTS.md", 1, "S9", "WARN", "AGENTS.md does not point to .mandate/RULES.md, Mandate's rules in one page (section 7)");
 }
 
 // scripts/lib/budgets.ts

@@ -2,14 +2,14 @@
 # After the scaffold
 
 ## What the script wrote
-- Minimal: README.md, AGENTS.md, CLAUDE.md, STATE.md, `.mandate/` (the vendored lint and its VERSION), `.github/workflows/ci.yml`. No LICENSE (the owner chooses).
-- Standard: plus CHANGELOG.md, docs/ (README, OWNER-QUEUE, roadmap, workflow, inbox, lessons, product/brief, architecture/overview, _archive/index, decisions/_template and 0001-stack, records/.gitkeep, slices/.gitkeep, slices/_template/), `.claude/rules/README.md`, slice `001-<slug>` in PLANNING; DESIGN.md when UI is yes; docs/architecture/schema.md when DB is yes.
+- Minimal: README.md, AGENTS.md, CLAUDE.md, STATE.md, `.mandate/` (the four files of the plugin's dist/, all of one version: the lint `mandate-check.mjs`, the gate script `gate-check.mjs`, the rules page `RULES.md` and `VERSION`), `.github/workflows/ci.yml`. No LICENSE (the owner chooses).
+- Standard: plus CHANGELOG.md, docs/ (README, OWNER-QUEUE, roadmap, workflow, inbox, lessons, product/brief, architecture/overview, _archive/index, decisions/_template and 0001-stack, records/.gitkeep, slices/.gitkeep, slices/_template/), `.claude/rules/README.md`, slice `001-<slug>` with its brief unfilled at `Status: INTAKE`, which the first piece of work fills (the dispatch guard refuses it until then); DESIGN.md when UI is yes; docs/architecture/schema.md when DB is yes.
 - Full: plus docs/runbooks/_template.md, docs/architecture/code-map.md, and with UI yes docs/product/flows.md and docs/design/*.
 - Generated blocks (decision index, roster) are filled by the generators; schema.md and code-map.md are header-only placeholders (`generated: ... @ 0000000`) until a generator has a source: run gen-schema after the first migration and gen-code-map after the first code, from the plugin's scripts/.
 - The STATE.md verified line carries `0000000` until step 5; with git present the lint reports ST2 FAIL until that line is rewritten. That is expected and is the reason step 5 exists.
 
 ## When the script cannot finish
-- Exit 2: bad arguments or the plugin's dist/mandate-check.mjs missing; fix the call.
+- Exit 2: bad arguments, or one of the four files missing from the plugin's dist/ (nothing is written then); fix the call or rebuild dist/.
 - Exit 1: the lint FAILs on an empty target after scaffolding; that is a defect in templates/ or the script. Do not patch the generated files around it; report the rule id, file and line.
 - A repository with an existing ci.yml: the mandate-check job is appended when `jobs:` is the last key, else the script prints the block for you to place under `jobs:`.
 

@@ -1,10 +1,11 @@
 # STATE — mandate
 <!-- layer: state · status: living · budget: 80 lines -->
-verified: 2026-11-24 at ca4af7976de51e1e1e39eebfd901600bb6b17a75 by `bun test scripts/ && bun run scripts/mandate-check.ts .` on this tree (exit 0; 997 pass, 0 fail; lint 0 FAIL, 0 WARN, and the same with --deny-list; run again after the README.md release correction)   <!-- written last; COMMIT is the merge-base with the default branch (HARNESS.md §6), never the branch head -->
+verified: 2026-11-24 at d5c0db3257dfe575873c10333ebc320f728f1b91 by `bun test scripts/ && bun run scripts/mandate-check.ts .` on the branch rules-page (slice 039) at its last code commit 5325ad3 (exit 0; 1075 pass, 0 fail; lint 0 FAIL, 0 WARN); the commit is the merge-base with main
 
 ## Now
-- 0.1.0: the rules (FOUNDATIONS.md and HARNESS.md), the Claude Code plugin (nine roles, fourteen skills, three hooks), the lint with its fixtures and bundle, gate-check, the generators, the scaffold, the templates and the public documents (README.md, docs/quick-start.md, the worked example, the architecture overview, docs/anatomy.md, docs/claude-code-and-models.md, CREDITS.md, CONTRIBUTING.md, SECURITY.md). The full verification passes on this tree: 997 tests, 0 failed; lint 0 FAIL, 0 WARN.
+- 0.1.0: the rules (FOUNDATIONS.md and HARNESS.md), the Claude Code plugin (nine roles, fourteen skills, three hooks), the lint with its fixtures and bundle, gate-check, the generators, the scaffold, the templates and the public documents (README.md, docs/quick-start.md, the worked example, the architecture overview, docs/anatomy.md, docs/claude-code-and-models.md, CREDITS.md, CONTRIBUTING.md, SECURITY.md). The full verification passes on this tree; the verified line gives its counts.
 - The repository is private on GitHub and no version is tagged ("Visibility: public" in docs/README.md is the setting the lint checks against, not the state on GitHub); publishing it is a separate decision of the owner, taken after a pre-flight check.
+- Built, not merged: slice 039 on the branch rules-page: the rules page `.mandate/RULES.md` and gate-check vendored by the scaffold, rule S9 extended, the dispatch guard's worktree resolution and template refusal, the corrected intake order; the findings of review rounds 1 and 2 fixed in two rounds.
 - Known gaps: the requirements without a full mechanism are listed in docs/roadmap.md, "Known gaps".
 
 ## Next
@@ -18,7 +19,7 @@ verified: 2026-11-24 at ca4af7976de51e1e1e39eebfd901600bb6b17a75 by `bun test sc
 - Every document uses the field's terms (owner direction 2026-11-23; decision 0007, accepted), and Mandate describes itself in the opening the owner approved and amended on 2026-11-24, with two further clauses true at the smallest size, with which README.md opens (decision 0007 as amended).
 
 ## Owner items
-- none open on 2026-11-24 (docs/OWNER-QUEUE.md holds the list when there is one). The decision to publish reaches the owner only after the pre-flight check, which has not been run.
+- none open in docs/OWNER-QUEUE.md. The decision to publish reaches the owner only after the pre-flight check, which has not been run.
 
 ## Measurements
 <!-- filled by the orchestrator at CLOSE from the harness figures; builders leave this table alone -->

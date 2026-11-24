@@ -1,5 +1,6 @@
 // scaffold <target-dir> --profile minimal|standard|full --name <project> --ui yes|no --db yes|no --visibility public|private [--stack "<line>"] [--slice <slug>]
-// Copies the canonical files for the profile from templates/, fills the placeholders, vendors the lint into .mandate/, adds the CI job, opens slice 001 in PLANNING, runs the lint (HARNESS.md §2, §3, §4).
+// Copies the canonical files for the profile from templates/, fills the placeholders, vendors the four files of dist/ (the
+// lint, gate-check, the rules page and VERSION) into .mandate/, adds the CI job, writes slice 001's brief unfilled at INTAKE, runs the lint (HARNESS.md §2, §3, §4).
 // Never overwrites: a file that exists is printed as "kept". Exit 1 when the lint reports FAIL on a target that kept nothing (a template defect); exit 2 on bad arguments.
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -73,11 +74,19 @@ function tplDir(from: string, skip: (rel: string) => boolean = () => false) {
   }
 }
 
+// The four files vendored into .mandate/, checked before anything is written.
+const VENDORED = ["mandate-check.mjs", "gate-check.mjs", "RULES.md", "VERSION"];
+for (const f of VENDORED) {
+  const src = join(PLUGIN, "dist", f);
+  if (!existsSync(src)) { console.error(`dist/${f} not found next to the scaffold (${src})`); process.exit(2); }
+}
+
 mkdirSync(target, { recursive: true });
 
 // 1. Minimal set (HARNESS.md §3). LICENSE is the owner's choice: reported, never written.
 tpl("README.md"); tpl("AGENTS.md"); tpl("CLAUDE.md");
-tpl("STATE.md", "STATE.md", (s) => s.replace(/^verified: .*$/m, `verified: ${date} at 0000000 by scaffold, nothing committed yet; the new-project skill rewrites this line after the first commit`));
+tpl("STATE.md", "STATE.md", (s) => s.replace(/^verified: .*$/m, `verified: ${date} at 0000000 by scaffold, nothing committed yet; the new-project skill rewrites this line after the first commit`)
+  .replace(/^<Minimal profile: the items only the owner can do.*$/m, std ? "- none open in docs/OWNER-QUEUE.md" : "- none"));
 
 if (std) {
   // 2. Standard additions.
@@ -94,7 +103,7 @@ if (std) {
   put("CHANGELOG.md", `<!-- layer: records · status: record · verified: ${date} -->\n# Changelog — ${name}\n\n## ${date}\n- Adopted Mandate ${version} at ${profile} profile (scaffold).\n`);
   for (const f of readdirSync(join(TEMPLATES, "docs/slices/_template"))) tpl(join("docs/slices/_template", f));
   tpl("docs/slices/_template/brief.md", `docs/slices/001-${sliceSlug}/brief.md`, (s) =>
-    s.replaceAll("<id>", "001").replaceAll("<slug>", sliceSlug).replace(/^(# .*)$/m, "$1\nStatus: PLANNING. Goal, scope and rules are not yet written; no builder is dispatched until they are."));
+    s.replaceAll("<id>", "001").replaceAll("<slug>", sliceSlug).replace(/^Status: INTAKE$/m, "Status: INTAKE. Written by the scaffold: the first piece of work fills the Intake section and its Goal line, and no agent is dispatched on this brief until then."));
   if (ui === "yes") tpl("DESIGN.md");
 }
 if (full) {
@@ -102,11 +111,9 @@ if (full) {
   if (ui === "yes") { tpl("docs/product/flows.md"); tplDir("docs/design"); }
 }
 
-// 3. Vendored lint, tied to the plugin's own version.
-const bundle = join(PLUGIN, "dist/mandate-check.mjs");
-if (!existsSync(bundle)) { console.error(`dist/mandate-check.mjs not found next to the scaffold (${bundle})`); process.exit(2); }
-put(".mandate/mandate-check.mjs", readFileSync(bundle));
-put(".mandate/VERSION", readFileSync(join(PLUGIN, "dist/VERSION")));
+// 3. Vendored lint, gate script and rules page, all of the plugin's own version: ".mandate/mandate-check.mjs",
+// ".mandate/gate-check.mjs", ".mandate/RULES.md" and ".mandate/VERSION".
+for (const f of VENDORED) put(`.mandate/${f}`, readFileSync(join(PLUGIN, "dist", f)));
 
 // 4. CI: the template as ci.yml; the job block appended to an existing ci.yml; a lone workflow when other workflows exist.
 const ciTpl = readFileSync(join(TEMPLATES, ".github-ci-minimal.yml"), "utf8");

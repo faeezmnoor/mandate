@@ -1,5 +1,6 @@
 <!-- layer: knowledge · status: living (while open) · verified: YYYY-MM-DD · budget: 200 lines -->
 # <id> · <slug> — brief
+Status: INTAKE
 Source: spec.md, plan.md; decisions `<ids>`; AGENTS.md §4, §6.
 
 ## Intake (written by the orchestrator before the planner is dispatched; the planner leaves it unchanged)

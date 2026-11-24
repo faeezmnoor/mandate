@@ -18,6 +18,12 @@
 import { existsSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, relative, resolve } from "node:path";
 
+// It runs CHECKs with Bun's process API; under another runtime it stops here (exit 5) rather than exit 0 unstamped.
+if (typeof Bun === "undefined") {
+  console.error("gate-check: needs Bun (and git and bash); run it as `bun <path>/gate-check.mjs <ledger>` (see .mandate/RULES.md, section 7)");
+  process.exit(5);
+}
+
 export const STAMP = /^[0-9a-f]{7,40} \d{4}-\d{2}-\d{2}T[^ ]+ exit=\d+(?: target=[A-Za-z0-9._-]+)?$/;
 const CHECK_TIMEOUT_MS = Number(process.env.GATE_CHECK_TIMEOUT_MS) || 120_000;
 export const EXIT = { met: 0, unmet: 1, handEdit: 2, notRun: 3, dirty: 4, cannotRun: 5 } as const;

@@ -1,7 +1,7 @@
 <!-- layer: knowledge · status: living (by decision) · verified: YYYY-MM-DD · budget: 120 lines -->
 # Workflow — <project>
 
-Profile: <minimal|standard|full>. The generic contract (stages, roles, review, gates, model tiers) is Mandate; this file declares only what is specific here.
+Profile: <minimal|standard|full>. The generic contract (stages, roles, review, gates, model tiers) is Mandate's, stated in one page in `.mandate/RULES.md`; this file declares only what is specific here.
 
 ## Roster
 - Shared roles enabled: planner, builder, reviewer, challenger, qa, designer, debugger, bookkeeper, search
@@ -20,7 +20,7 @@ Profile: <minimal|standard|full>. The generic contract (stages, roles, review, g
 - `<G-name>`: <what it checks, who runs it, evidence>
 
 ## Irreversible actions
-Each is blocked by default in .claude/settings.json (permissions) or a hook, and runs only after the challenger returns PROCEED.
+Each is blocked by default in .claude/settings.json (permissions) or a hook, and runs only after the challenger returns PROCEED; where no hook runs, the agent checks this itself (`.mandate/RULES.md`, section 11).
 - <production deploy | data migration | a run billed to a paid account | publishing outside the repository>: <the command or tool, and what blocks it>
 
 ## Hygiene

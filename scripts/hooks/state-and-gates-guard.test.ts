@@ -260,4 +260,17 @@ describe("state-and-gates-guard", () => {
     expect(again.err.trim().split("\n")).toHaveLength(1);
     expect(again.err).toContain("WARN [state-and-gates-guard]");
   });
+  // Spec AC-8: the orchestrator's session on main stops whatever a slice worktree beside it holds.
+  test("real layout: session on main beside a slice worktree without gates.md stops with exit 0", () => {
+    const base = tmp("sg-real-"), main = join(base, "main");
+    mkdirSync(main);
+    sh(main, "git init -q -b main && echo a > STATE.md && git add STATE.md && git commit -q -m base && git worktree add -q ../wt-002 -b slice/002-x");
+    mkdirSync(join(base, "wt-002/docs/slices/002-x"), { recursive: true });
+    writeFileSync(join(base, "wt-002/docs/slices/002-x/brief.md"), "# 002 · x — brief\n");
+    sh(join(base, "wt-002"), "git add docs && git commit -q -m brief");
+    const r = stop(main);
+    expect(r.err).toBe("");
+    expect(r.code).toBe(0);
+    expect(stop(join(base, "wt-002")).code).toBe(2);
+  });
 });

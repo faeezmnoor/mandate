@@ -7,6 +7,8 @@ Mandate's written rules come first and its code second, so most changes are chan
 
 A typo or a broken link can go straight to a pull request. For anything else, [open an issue](https://github.com/faeezmnoor/mandate/issues) that states the problem with evidence: the failure you saw, the profile, the rule or tenet involved, and what you expected. An issue that proposes a new rule names the requirement in FOUNDATIONS.md it would implement (for example T5.3). If it implements none, say which requirement is missing; that is a change to FOUNDATIONS.md and goes through the maintainer (FOUNDATIONS.md §9).
 
+With Mandate's plugin loaded, a dispatch that is not read-only cites a filled brief: copy docs/slices/_template/brief.md to `docs/slices/<id>-<slug>/brief.md` and fill its Intake section; the guard refuses the template itself.
+
 ## How a change is proposed
 
 **A change of rule.** Write a decision record in docs/decisions/ from `docs/decisions/_template.md` (MADR format) with `status: proposed`: the context and the evidence, the options with the trade-offs of each, the outcome you recommend, and its consequences, including what an adopter has to change. Name the tenets and requirements it affects. A proposed record may be revised while it is discussed; an accepted record is never edited, and a later change supersedes it with a new record. The change itself then lands in HARNESS.md, with the requirement ids at the end of each rule it adds or alters, and in the agents, skills and templates that carry the rule.

@@ -14,7 +14,7 @@ This file holds the detail of every rule beside the code and fixtures it describ
 | S6 | the declaration line of docs/README.md parses | T8.1, T8.4 |
 | S7 | docs/README.md and the AGENTS.md header agree | T6.2, T8.4 |
 | S8 | a profile is declared | T8.1 |
-| S9 | the vendored bundle's version is within one minor of the declared version | T8.4 |
+| S9 | the vendored bundle's version is within one minor of the declared version; beside it, `.mandate/RULES.md` and `.mandate/gate-check.mjs` are present and carry the bundle's own version (FAIL), and AGENTS.md names `.mandate/RULES.md` (WARN) | T8.4 |
 | B1 | line budgets of the file map | T7.1 |
 | B2 | the AGENTS.md header comment within 3 lines | T7.1 |
 | B3 | STATE.md section budgets | T6.1, T7.1 |
@@ -61,7 +61,7 @@ This file holds the detail of every rule beside the code and fixtures it describ
 
 ## Groups
 
-- Structure (every rule that walks the tree reads `git ls-files` when the project is a git repository, so an untracked or ignored file is invisible as in CI, and the disk walk when git is absent; required files by profile, with UI and DB adding files by profile as §2 states; no retired paths; headers; version within one minor of the plugin; S9: a vendored `.mandate/mandate-check.mjs` bundle must carry a `mandate-check-version` within one minor of the declared version)
+- Structure (every rule that walks the tree reads `git ls-files` when the project is a git repository, so an untracked or ignored file is invisible as in CI, and the disk walk when git is absent; required files by profile, with UI and DB adding files by profile as §2 states; no retired paths; headers; version within one minor of the plugin; S9: a vendored `.mandate/mandate-check.mjs` bundle must carry a `mandate-check-version` within one minor of the declared version, and `.mandate/RULES.md` and `.mandate/gate-check.mjs` beside it must exist and carry exactly the bundle's version in their first lines; a WARN when AGENTS.md does not name `.mandate/RULES.md`)
 - Budgets (every budget in §2, §5–§9; unscoped rules ≤ 50; chain ≤ 600)
 - Entry file (the header line and eight numbered headings in order; required sections non-empty; no Claude-only terms; CLAUDE.md starts `@AGENTS.md`; nested files ≤ 40 in package folders only)
 - State (verified line parses and is fresh; no owner items in STATE.md above Minimal; every OWNER-QUEUE row has a Markdown link to its decision brief, none struck through; inbox empty at CLOSE)
