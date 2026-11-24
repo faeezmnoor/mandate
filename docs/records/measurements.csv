@@ -1,1 +1,5 @@
 date,repo,slice,role,model,tokens,fix_rounds,post_merge_defects,owner_minutes,cold_start,lint_fail,lint_warn
+2026-11-24,mandate,,cold-start,haiku,21500,,,,fail,0,0
+2026-11-24,mandate,,cold-start,opus,20649,,,,fail,0,0
+2026-11-24,mandate,,cold-start,haiku,21516,,,,pass,0,0
+2026-11-24,mandate,,cold-start,opus,21027,,,,pass,0,0
