@@ -24,6 +24,7 @@ FOUNDATIONS.md and HARNESS.md are the text of record; templates/ holds every can
 - Current state: STATE.md · Owner items: docs/OWNER-QUEUE.md · Direction: docs/roadmap.md
 - The rules: FOUNDATIONS.md, HARNESS.md · Lint rule detail: scripts/README-lint.md · Decisions: docs/decisions/ · Models per tier: docs/workflow-models.md
 - Contributing: CONTRIBUTING.md · Security reports: SECURITY.md · Credits and notices: CREDITS.md · Adopter guide: docs/quick-start.md
+- A project's anatomy, who reads what: docs/anatomy.md · Claude Code, other tools and newer models: docs/claude-code-and-models.md
 - Records (not reading): docs/records/
 
 ## 6. Working rules

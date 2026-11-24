@@ -1,4 +1,4 @@
-<!-- layer: knowledge · status: living · verified: 2026-11-23 · budget: 100 lines -->
+<!-- layer: knowledge · status: living · verified: 2026-11-24 · budget: 100 lines -->
 # Documents — mandate
 
 Harness: mandate 0.1.0 · Profile: standard · UI: no · DB: no · Visibility: public · Lint: `bun run scripts/mandate-check.ts .`
@@ -21,6 +21,8 @@ Harness audit (HARNESS.md §11, lint ST7): audit: last 2026-11-22 · next 2027-0
 | The harness reference | HARNESS.md (version in VERSION) |
 | Lint rule detail and fixtures | scripts/README-lint.md; scripts/fixtures/ |
 | How it is built | docs/architecture/overview.md |
+| What a project is made of, and who writes and reads each document | docs/anatomy.md |
+| How Mandate relates to Claude Code, other tools and newer models | docs/claude-code-and-models.md |
 | Decisions | docs/decisions/ |
 | Templates for every canonical file | templates/ |
 | Shared roles, skills, hooks, scripts (the plugin) | agents/, skills/, hooks/, scripts/ |
