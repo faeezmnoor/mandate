@@ -1,4 +1,4 @@
-<!-- layer: records · status: record · verified: 2026-11-23 -->
+<!-- layer: records · status: record · verified: 2026-11-24 -->
 # Changelog
 
 Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the reasons are in the decision records named. HARNESS.md §6 asks a repository for "one entry per merged slice, generated from the pull request"; Mandate's own work is planned and recorded outside this repository (decision 0005), so this file is written by hand for each release. The version heading names VERSION, as CI requires, and says Unreleased until the release is tagged.
@@ -6,7 +6,7 @@ Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachang
 ## 0.1.0 - Unreleased
 
 ### Added
-- The rules: FOUNDATIONS.md, version 0.6.1 (purpose, glossary, goals and ranked tenets), and HARNESS.md, the operating rules, in which each rule cites the requirement it implements (decisions 0002 and 0006).
+- The rules: FOUNDATIONS.md, version 0.7.0 (purpose, glossary, goals and ranked tenets), and HARNESS.md, the operating rules, in which each rule cites the requirement it implements (decisions 0002 and 0006).
 - The Claude Code plugin: nine shared roles, fourteen skills and three hooks (block-dangerous-git, the dispatch guard and the Stop hook).
 - mandate-check, a lint of 52 rules, each with a fixture it must fail or warn on, bundled as one file that each adopting repository copies (decision 0001).
 - gate-check, the generators, the scaffold and the templates an adopting repository starts from.
@@ -15,5 +15,6 @@ Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachang
 - The public documents: README.md, docs/quick-start.md, the worked example in docs/example/unitconv, docs/architecture/overview.md, CREDITS.md, CONTRIBUTING.md and SECURITY.md; the MIT licence (decision 0003).
 
 ### Changed
-- Mandate is described as a harness for Claude Code, and its names follow the field's vocabulary: HARNESS.md, mandate-check, `.mandate/`, the profile, the State rules ST1 to ST7 and the roster (decision 0007, proposed).
+- Mandate's names follow the field's vocabulary: HARNESS.md, mandate-check, `.mandate/`, the profile, the State rules ST1 to ST7 and the roster; it is to describe itself in the opening the owner approved on 2026-11-24 (decision 0007, proposed and amended).
 - A repository that adopted an earlier build renames what decision 0007 lists under its consequences.
+- FOUNDATIONS.md 0.7.0 carries the positioning the owner approved: the structure in the purpose, Claude Code for the plugin, goal G1 for any agent or AI model, the new goal G8 (decisions follow the decision rights), and the non-goals and glossary rows a newcomer needs (decision 0008). "Planted" is in use again, for a fault planted on purpose; decision 0007 is amended.

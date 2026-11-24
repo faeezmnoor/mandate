@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { RETIRED, acceptedRecord, normalise, retiredHits, words } from "./lib/retired-names";
 
 const root = join(import.meta.dir, "..");
-const S = "stan" + "dard", Sc = S[0].toUpperCase() + S.slice(1);
+const S = "stan" + "dard", Sc = S[0].toUpperCase() + S.slice(1), P = "pla" + "nt", Pc = "Pla" + "nt";
 const fires = (s: string) => RETIRED.filter((r) => { r.re.lastIndex = 0; return r.re.test(normalise(s).flat); }).map((r) => r.name);
 const hits = (s: string) => retiredHits("README.md", s);
 
@@ -55,6 +55,28 @@ describe("the checker, on samples", () => {
       "a git-guardrails hook", "the full verification command gates the merge", "the full verification gates every merge", "the full verification gates each merge",
       "a git hook such as pre-commit", "the agent finishes its response", "the session ends when you close it"])
       expect(fires(s)).toEqual([]);
+  });
+  test(`the narrowed row (decision 0008): a ${P}ed fault passes, a ${P}ed defect is caught`, () => {
+    const row = RETIRED.find((r) => r.re.source.includes("defect"))!;
+    for (const s of [`a fault ${P}ed on purpose`, `a deliberately ${P}ed fault`, `${P}ed faults`, `the ${P}ed fault was caught`, "a seeded defect"])
+      expect(fires(s)).toEqual([]);
+    for (const s of [`a ${P}ed defect`, `${P}ed defects`, `${P}s a defect`, `${P}ing the defect`, `${P}ed the defect`, `a defect ${P}ed on purpose`])
+      expect(fires(s)).toEqual([row.name]);
+  });
+  test(`the ${P}ed-defect row catches the listed forms (hyphenated, a word or two between, plural, capitalised, across a line break, after the noun, passive, bugs); a ${P}ed fault still passes`, () => {
+    const row = RETIRED.find((r) => r.re.source.includes("defect"))!;
+    for (const s of [`a ${P}ed-defect check`, `${P}ed a subtle defect`, `${P}s two defects`, `${Pc}ed defects prove it`,
+      `a ${P}ed\ndefect`, `the defect we ${P}ed`, `each defect is ${P}ed`, `${P}ed bugs`])
+      expect([s, fires(s)]).toEqual([s, [row.name]]);
+    for (const s of [`a fault ${P}ed on purpose`, `a deliberately ${P}ed fault`, `${P}ed faults`, "a seeded defect"])
+      expect([s, fires(s)]).toEqual([s, []]);
+  });
+  test(`the ${P}ed-defect row: the noun "${P}" passes, the verb beside a defect is caught`, () => {
+    const row = RETIRED.find((r) => r.re.source.includes("defect"))!;
+    for (const s of [`the power ${P} had two defects`, `a ${P} with bugs`, `the ${P}s were sold with defects`])
+      expect([s, fires(s)]).toEqual([s, []]);
+    for (const s of [`${P} a subtle defect`, `${P}s two defects`, `${P} defects in a copy`, `${Pc} the bug first`])
+      expect([s, fires(s)]).toEqual([s, [row.name]]);
   });
   test("an exempt plain-English phrase does not shield a lookalike that only shares its first letters", () => {
     const last = RETIRED[RETIRED.length - 1];

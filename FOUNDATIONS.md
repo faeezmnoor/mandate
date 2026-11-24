@@ -1,9 +1,9 @@
-<!-- layer: knowledge · status: living (changes only by decision) · verified: 2026-11-23 -->
+<!-- layer: knowledge · status: living (changes only by decision) · verified: 2026-11-24 -->
 # Foundations
 
 This document states why Mandate exists, defines its terms, and sets the goals and the ten ranked tenets that every rule of [HARNESS.md](HARNESS.md) implements; [README.md](README.md) says what Mandate is and how to install it.
 
-Version 0.6.1 · changed only by the maintainer (section 9)
+Version 0.7.0 · changed only by the maintainer (section 9)
 
 This document carries its own version, separate from the version of Mandate as a whole (0.1.0, in VERSION); a change to it is released in a new version of Mandate (section 9).
 
@@ -11,14 +11,14 @@ The key words MUST, MUST NOT, SHOULD and MAY are used as described in BCP 14 (RF
 
 ## 1. Purpose and scope
 
-These rules describe how one person directs coding agents across several repositories. They exist so that the owner can delegate planning, building, review and record-keeping to agents while keeping control of what is built, how good it is and what it costs.
+These rules describe how one person directs coding agents across several repositories. They exist so that the owner can delegate planning, building, review and record-keeping to agents while keeping control of what is built, how good it is and what it costs. Every repository has the same structure, which holds what is done and next, the product documents and who decided what, so that work is handed over, checked and decided on in the same way in each one.
 
 The rules rest on four assumptions. Where one does not hold, parts of Mandate will not fit.
 
 - **One owner.** A single person is accountable for each product and makes the decisions reserved in T1. Teams with several owners are out of scope.
 - **The owner judges outcomes, not diffs.** The owner approves goals, designs, decisions and releases, and does not review code line by line. This is why independent verification (T5) carries so much weight.
 - **Several repositories of different sizes,** from a static site to a production application.
-- **Claude Code as the runtime.** Workflows are built and tested there. Files use open formats so that other agent tools can read them; nothing is tested elsewhere.
+- **Claude Code for the plugin.** Mandate works best with Claude Code: the plugin's roles, skills and hooks run there and build on Claude Code's own features, and its checks are scripts that also run in CI. The structure is plain text in open formats that many coding tools read, and lines only Claude Code understands stay in CLAUDE.md and .claude/, so that any agent or AI model can pick a repository up (G1).
 
 ## 2. Terms
 
@@ -31,11 +31,14 @@ The rules rest on four assumptions. Where one does not hold, parts of Mandate wi
 | Sensor | A control that inspects what the agent has produced before the work moves on (to review, merge, release or close) and reports a verdict: mandate-check, a slice's gate, a review or the pre-flight check, which inspects the state the work has reached before an irreversible step. mandate-check and a slice's gates are computational sensors; reviews and the pre-flight check are inferential sensors. |
 | Computational | Said of a control that is deterministic, decided by code: a script, a hook, the lint, or Claude Code's own permission check. Every guard, the scaffold, mandate-check and a slice's gates are computational. "Computational" and "inferential" are the terms of the source credited in CREDITS.md. |
 | Inferential | Said of a control that depends on a model's judgement: a model reading a guide, or a reviewer judging the work. |
+| Enforced rule, Instructed rule | Two kinds of rule. An enforced rule is made true by a script, a hook or a permission, so that breaking it fails a check or is refused; a computational control enforces it. An instructed rule is one the agent is told to follow, and only a review catches a breach of it; it is carried by an inferential guide. |
 | Owner | The person accountable for a product. Decides direction and money, and approves work at the owner gates. An adopter of Mandate is the owner of their own repositories. |
 | Adopter | A person who installs Mandate and brings their repositories onto it. |
 | Maintainer | The person who maintains Mandate. |
+| Project | The plain word for a repository and the product built in it. |
 | Direction | Scope, priorities, target users, pricing, and anything published in the owner's name. |
-| Request | What the owner asks for, before the orchestrator restates it in a brief. |
+| Decision rights | Who decides what. The owner decides direction and money and approves work at the owner gates; the orchestrator decides everything else, records the reason and how to reverse it, and reports afterwards (T1.2, T1.3, G8). |
+| Request | What the owner asks for, before the orchestrator restates it in a brief. T2 and section 7 call it an instruction. |
 | Orchestrator | The Claude Code session that plans and dispatches; Claude Code's documentation calls it the main conversation. Decides everything not reserved to the owner, and merges once the gates have passed. |
 | Subagent | A role run in its own context: an agent started fresh for one job (plan, build, review, pre-flight check, bookkeeping), named by its role (planner, builder, reviewer, challenger, qa, designer, debugger, bookkeeper, search) and returning a report in a fixed format. |
 | Roster | The roles the orchestrator dispatches for a type of work (fix, feature, epic, design, incident, content, harness), listed in skills/deliver/references/roster.md. |
@@ -48,6 +51,7 @@ The rules rest on four assumptions. Where one does not hold, parts of Mandate wi
 | Brief | The file brief.md that scopes a slice for a subagent. It holds the restated goal and names the exact files and line ranges needed; every dispatch carries it. |
 | Structured interview | Questions put one at a time, each with a recommended answer, until the goal, assumptions, scope and definition of done are written down. |
 | Decision brief | One decision put to the owner: context, options, the trade-offs of each, a recommendation, and what happens if no answer comes. |
+| Significant decision | A decision a council deliberates before it is made (T2.3): a plan spanning several slices, a technology or vendor choice, a decision that is hard to reverse, or anything the owner will be asked to rule on. In plain words, it is a bigger choice. |
 | Owner item | Anything only the owner can do or decide. All open owner items for a repository are listed in one file. |
 | Gate | A check that must pass before work moves on. A slice's gates each have a command and an expected result and live in its gate ledger; the gate before each stage of section 4, and an owner gate, is passed by a recorded verdict or ruling. A verdict comes from a script or from an agent that did not produce the work, and is stored as a record a script can read. |
 | Gate ledger | The table of a slice's gates, gates.md: for each gate its CHECK command, its EXPECT result and its EVIDENCE column. It is written before any code. |
@@ -56,13 +60,17 @@ The rules rest on four assumptions. Where one does not hold, parts of Mandate wi
 | Owner gate | A point where work stops for the owner's approval: the plan of a large piece of work, a design, a release. |
 | Pre-flight check | A go or no-go check before an irreversible action, run by the challenger role in a separate subagent. |
 | Irreversible action | A production deploy, a data migration, a run billed to a paid account, or publishing anything outside the repository. Each repository lists its own. |
-| Seeded defect | A fault introduced on purpose, in a scratch copy, to prove that a gate or a test fails on it: mutation testing done by hand. |
+| Seeded defect | A fault planted on purpose, in a scratch copy, to prove that a gate or a test fails on it: mutation testing done by hand. |
 | Review lane | One concern of a review: correctness; security and privacy; performance and accessibility; design; or words. A reviewer covers one review lane per dispatch. |
 | Fix round | One pass in which a builder corrects the findings of a review. |
 | Council | A structured deliberation in which several subagents reason independently by different methods, one argues against the emerging view, and a chair writes the recommendation. |
-| AGENTS.md, STATE.md | The two files every session reads first. AGENTS.md says what the repository is and how to work in it. STATE.md says what is done, next and blocked. |
+| AGENTS.md, STATE.md | The entry file and the state file, the first and third files of the read-first chain. AGENTS.md says what the repository is and how to work in it. STATE.md says what is done, next and blocked. |
+| Read-first chain | The files a session reads first, in this order: AGENTS.md, CLAUDE.md, STATE.md, docs/README.md, the current slice's brief and any unscoped `.claude/rules/*.md` (a rule file with no `paths:` filter, which loads at launch); together they hold at most 600 lines (HARNESS.md §2). All of them are plain text in open formats that many coding tools read (section 1); CLAUDE.md and the rule files hold the lines only Claude Code understands. |
+| Structure | The same files in the same places in every repository: one entry file that tells an agent how to work there (AGENTS.md), one state file that says what is done, next and blocked (STATE.md), and a fixed place for everything else, given by the file map (HARNESS.md §2) and scaled by the profile. The structure rules of mandate-check, S1 to S9, check it. |
+| Layer | One of three kinds of document, each with its own rules for when it changes and who reads it: STATE (what is done, next and blocked, and the owner items; STATE.md is read in every session), KNOWLEDGE (the rules, the product documents and the decision records; outside the read-first chain, read only in the section a brief cites) and RECORDS (closed work and evidence; not read by default). A document's header names its layer (HARNESS.md §1). |
 | Single source of truth | The one file where a fact is written. Other files cite it by path and do not copy it. |
-| Cold start | Starting a session with no memory of the last one. The cold-start test checks that the read-first files are enough to resume (G1). |
+| Cold start | Starting a session with no memory of the last one. The cold-start test, which checks that the read-first chain is enough to resume, is set out in goal G1 (section 5). |
+| Handover | Passing work from one session, agent or AI model to the next. In Mandate it is not a separate step: STATE.md is rewritten each time a slice closes, so the next session, agent or AI model can start from the files (T6.1, G1). |
 | Fleet | The repositories one owner runs on Mandate. |
 | Decision record | A numbered record of one decision: context, options, outcome, consequences. A proposed record may be edited until it is accepted or rejected; an accepted record is never edited, and a later record supersedes it. A decision brief is a proposed decision record that asks the owner for a ruling (HARNESS.md §6). These are architecture decision records (ADRs) in MADR format. |
 | Lesson | A recorded failure with its cost, the rule it produced, and the artefact that now holds the rule. |
@@ -83,7 +91,7 @@ Running coding agents across several repositories produces seven recurring failu
 | 4 | Unguarded irreversible actions | A deploy, a migration or a paid run happens on one agent's judgement. A secret is committed to a public file. | T4 |
 | 5 | Unverified claims | A status is reported from assumption. The agent that produced the work also reviews it. A gate cannot fail, so its green result carries no information. | T5 |
 | 6 | State loss and context bloat | Each session starts from nothing, the same fact lives in several files, and rulings are asked for again. Agents are told to read whole plans and spend most of their tokens on context they do not need. | T6, T7 |
-| 7 | Configuration drift | Each repository grows its own layout and its own copies of the same roles, so no instruction or check can be shared. | T8 |
+| 7 | Configuration drift | Each repository puts its files in its own places and keeps its own copies of the same roles, so no instruction or check can be shared. | T8 |
 
 T9 and T10 are preventive. They exist so that the first eight keep holding as models change and as other people adopt Mandate.
 
@@ -103,23 +111,25 @@ Most tenets attach to a stage of this flow. A repository's profile decides how m
 
 ## 5. Goals and non-goals
 
-**Goals.** These seven are the acceptance tests of Mandate.
+**Goals.** These eight are the acceptance tests of Mandate.
 
 | # | Goal | Test | Tenet |
 | --- | --- | --- | --- |
-| G1 | Any agent can resume a repository cold | A fresh agent given only AGENTS.md and STATE.md states correctly what is done, next and blocked | T6 |
+| G1 | Any agent or AI model can pick a repository up from its files | The cold-start test starts a fresh agent with no memory of earlier work and no earlier conversation, hands it the repository's read-first chain and no other file from the repository, and is run on two model tiers and recorded; the record of each run names the instruction files the agent says it held before reading anything (in Claude Code, for example, the user's own instruction file); on each tier the agent states correctly what is done, next and blocked; AGENTS.md passes the lint's rule E3 (no slash command, and none of the words hook, subagent, Opus, Sonnet or Haiku); no document names another coding tool or AI model as able to do this until the same test has passed there and been recorded | T6 |
 | G2 | Status and owner items each have a single source of truth | No status section or owner-item section exists in two files | T6 |
 | G3 | The owner sees open items on one page per repository | All open owner items for a repository are in one file, and no other file lists any | T1 |
-| G4 | Shared roles come from one source | No role is defined in two repositories | T8 |
+| G4 | Shared roles and skills come from one source | No role or shared skill is defined in two repositories | T8 |
 | G5 | Drift is caught by a script | In every repository the lint, mandate-check, runs in CI and fails on a seeded defect | T5, T8 |
-| G6 | Adoption loses no rule and breaks no agent | Every rule has a home before its old file is retired | T6 |
+| G6 | Adoption loses no rule and breaks no agent | Every rule has a home before its old file is retired, and no role or skill file points at a missing path | T6 |
 | G7 | Mandate stays within its token and owner-time budgets | Tokens per slice stay under the T7 threshold and owner time under the T1 threshold | T1, T7 |
+| G8 | Decisions follow the decision rights | In each closed slice every decision recorded in it names who made it; each owner ruling came as one decision brief; each orchestrator decision records its reason and how to reverse it | T1 |
 
 **Non-goals.**
 
-- **A product method.** Mandate does not say what to build or for whom.
+- **What to build.** Mandate does not say what to build or for whom; it says which product documents a repository keeps and where, not what they say.
 - **Uniform depth.** A small repository carries fewer files and stages than a large one.
-- Teams with several owners, agents running without an owner, and other runtimes are out of scope (section 1).
+- Teams with several owners and agents running without an owner are out of scope (section 1).
+- **Replacing Claude Code.** Mandate builds on Claude Code's subagents, skills, hooks and permissions, and does not reimplement them.
 
 ## 6. Tenets, in priority order
 
@@ -223,7 +233,7 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 
 **Measured by.** Tokens per builder per slice, recorded at close: below the baseline measured over the first ten slices after adoption, and SHOULD fall to half of it.
 
-### T8. One layout and one set of roles
+### T8. One structure and one set of roles
 
 **Statement.** Every repository uses the same file map, scaled by its profile, and the same shared role definitions.
 
@@ -231,7 +241,7 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 
 - **T8.1** File names and locations MUST follow the file map (HARNESS.md §2). The profile decides which files and stages exist (HARNESS.md §3).
 - **T8.2** The roles (planner, builder, reviewer, challenger, QA, designer, debugger, bookkeeper, search) are defined once and installed everywhere. A repository MAY keep a local role only where its instructions depend on that repository's domain (HARNESS.md §10).
-- **T8.3** Formats MUST be open ones: AGENTS.md, Agent Skills, MADR decision records, Mermaid diagrams.
+- **T8.3** Formats MUST be open ones: AGENTS.md, Agent Skills, MADR decision records, Mermaid diagrams, the Google DESIGN.md format.
 - **T8.4** Mandate is versioned. Each repository MUST record the version it follows.
 - **T8.5** A new repository MUST start from the scaffold, the command that creates the required files for its profile.
 
@@ -244,11 +254,11 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 **Why.** Correcting the output alone leaves the next session free to repeat the mistake. Rules written to work around an older model's weaknesses also go on constraining a newer one, so the harness needs pruning as well as additions.
 
 - **T9.1** Every recorded lesson MUST name the artefact it changed.
-- **T9.2** The harness MUST be audited after each model upgrade and at least every six months: instructions, skills and memory. Findings that change a rule the owner made, or one of Mandate's own rules, go to the owner; the orchestrator decides the rest.
+- **T9.2** The harness MUST be audited after each model upgrade and at least every six months: instructions, skills and memory. Findings that change a rule the owner made, or one of Mandate's own rules, go to the owner; the orchestrator decides the rest. An audit that applies no finding MAY set the next date twelve months on; after two such audits in a row, whether to keep auditing goes to the owner.
 - **T9.3** A scheduled duty MUST be enforced by a check that turns red when it is overdue.
 - **T9.4** A harness change SHOULD be tested by re-running a small set of recorded runs and comparing outcomes and token counts (not yet built).
 
-**Measured by.** Recurrence of a failure already covered by a lesson: zero. Owner corrections per month: falling. Age of the last audit: within six months.
+**Measured by.** Recurrence of a failure already covered by a lesson: zero. Owner corrections per month: falling. Age of the last audit: within six months, or within twelve after an audit that applied no finding.
 
 ### T10. Legible to outsiders
 
@@ -276,7 +286,7 @@ There are ten tenets. Each block gives the statement, the reason, the requiremen
 | A cheaper model or a thinner brief (T7) against output quality (T3) | T3 | T3.5 applies: the change is reverted if escaped defects rise. |
 | Independent review and seeded defects (T5) against token cost (T7) | T5 | The owner does not read diffs, so an unverified result reaches the owner as fact. |
 | A brief quoting a rule (T7) against a single source of truth per fact (T6) | T6 | A brief cites by path and line range, and copies a rule only with its source. |
-| A uniform layout (T8) against a small repository's overhead (T7) | T8 | The profile sets the minimum; T7 decides that nothing beyond it is added. |
+| One structure (T8) against a small repository's overhead (T7) | T8 | The profile sets the minimum; T7 decides that nothing beyond it is added. |
 | An audit removing a rule (T9) against a rule the owner made (T1) | T1 | An audit proposes; the owner rules. |
 | Rulings kept in the repository (T6) against a public repository (T10) | T4 (T4.5) | Private detail is redacted, or the record stays in a private repository. |
 

@@ -37,7 +37,11 @@ export const RETIRED: Row[] = [
   row("3", words("dispatch", "prompt", "(now brief)"), `\\b${ph("dispatch", "prompt")}\\b`, words("the", "dispatch", "prompt")),
   row("3", words("verification", "command", "without", "full", "(now gate)"), `(?<!full[ -])\\b${ph("verification", "command")}\\b`, words("the", "verification", "command")),
   row("3", words("evidence", "cell", "(now stamp)"), `\\b${ph("evidence", "cell")}\\b`, words("an", "evidence", "cell")),
-  row("3", `${Pl}ed defect or fault (now seeded defect)`, `\\b${Pl}(s|ed|ing)?\\b`, `${Pl} a fault`),
+  // Narrowed by decision 0008: the verb beside "fault" is plain English again (the approved opening uses it); where it
+  // names a defect or a bug (hyphenated, up to two words between, or after it, as in "the defect we ..."), it is still
+  // a synonym of the glossary's seeded defect. The bare form, which is also a noun ("the power ..."), counts only with
+  // "defect" or "bug" next to it or after a determiner. These are the forms the test lists, not every rewording.
+  row("3", `${Pl}ed defect or bug (now seeded defect)`, `\\b${Pl}s?[ -]((a|an|the|its|one|two|three|some|each|\\d+) (\\w+ )?)?(defect|bug)s?\\b|\\b${Pl}(ed|ing)[ -](\\w+ ){0,2}(defect|bug)s?\\b|\\b(defect|bug)s? ((is|are|was|were|been|being|we|they|you) )?${Pl}ed\\b`, `${Pl} a defect`),
   row("3", words("pre-flight", "review", "(now pre-flight check)"), "\\b" + words("pre-flight", "review"), words("the", "pre-flight", "review")),
   row("3", words("one", "home", "(now single source of truth)"), `\\bone[ -]homes?\\b`, words("one", "home")),
   row("3", words("main", "session", "or", "main", "agent", "session", "(now orchestrator)"), `\\b${words("main", "(agent )?" + "session")}s?\\b`, words("the", "main", "session")),

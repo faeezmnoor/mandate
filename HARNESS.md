@@ -1,6 +1,6 @@
 # The harness reference
 
-This document is the harness reference, the operating rules of Mandate ([README.md](README.md) says what Mandate is). Its sections 1 to 12 state the rules, and FOUNDATIONS.md states the purpose, the terms (its §2), the goals G1 to G7 and the tenets T1 to T10 that the rules implement. The terms of FOUNDATIONS.md §2 apply. Every rule here is binding unless it says SHOULD or MAY, and it ends with the requirements it implements, as in (T6.1). The rules are written in the present tense, and a rule in the present tense binds as MUST does in FOUNDATIONS.md. The version is in VERSION, and the changes in each release are in CHANGELOG.md.
+This document is the harness reference, the operating rules of Mandate ([README.md](README.md) says what Mandate is). Its sections 1 to 12 state the rules, and FOUNDATIONS.md states the purpose, the terms (its §2), the goals G1 to G8 and the tenets T1 to T10 that the rules implement. The terms of FOUNDATIONS.md §2 apply. Every rule here is binding unless it says SHOULD or MAY, and it ends with the requirements it implements, as in (T6.1). The rules are written in the present tense, and a rule in the present tense binds as MUST does in FOUNDATIONS.md. The version is in VERSION, and the changes in each release are in CHANGELOG.md.
 
 ## 1. Layers
 
@@ -96,7 +96,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **The scaffold.** The plugin skill `new-project` runs this order. It asks for five answers (profile, name, UI, DB and visibility) and calls `scripts/scaffold.ts`, which copies the profile's files from templates/, fills the placeholders, copies the mandate-check bundle into `.mandate/`, adds the CI job, opens slice 001 at its planning stage and runs mandate-check. (T8.5)
 
-**Reaching the scaffold.** The pointer lines that templates/user-claude-md-snippet.md gives, which the owner places in the user-level instruction file (section 5), route a request to start a new project to the `new-project` skill. The dispatch guard, a shared hook (section 10), refuses agent dispatches in a repository that has no brief, so a session that skipped the skill stops at its first dispatch. (T8.5, T7.2)
+**Reaching the scaffold.** The pointer lines that templates/user-claude-md-snippet.md gives, which the owner places in the user's own instruction file (section 5), route a request to start a new project to the `new-project` skill. The dispatch guard, a shared hook (section 10), refuses agent dispatches in a repository that has no brief, so a session that skipped the skill stops at its first dispatch. (T8.5, T7.2)
 
 ## 5. The entry file
 
@@ -122,7 +122,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Rule files.** `.claude/rules/<topic>.md` holds behaviour rules, such as report formats, briefing and interface rules. A project rule file keeps only lines specific to its project. (T6.2)
 
-**Rules for every repository.** A rule that applies to every repository lives in Mandate's rules. The user-level instruction file holds only the owner's communication preferences and the pointer lines that tell every session to use Mandate (section 4), and no other rule lives there. (T6.2, T6.3)
+**Rules for every repository.** A rule that applies to every repository lives in Mandate's rules. The user's own instruction file holds only the owner's communication preferences and the pointer lines that tell every session to use Mandate (section 4), and no other rule lives there. (T6.2, T6.3)
 
 **Loading rule files.** A rule file with a `paths:` filter loads only when a matching file is read. Unscoped rule files load at launch, count toward the 600-line read-first chain, and total at most 50 lines. (T7.1)
 
@@ -130,7 +130,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Nested AGENTS.md.** A nested AGENTS.md exists only in a monorepo package with its own commands, and it holds only AGENTS.md sections 2 and 4. It has at most 40 lines, the closest file to the working folder wins, and it never repeats the root file. (T6.2, T7.1)
 
-**Other runtimes.** AGENTS.md is plain Markdown and stays well under 32 KiB, the most that Codex reads from its instruction files. A repository keeps no `.codex/` folder and no `AGENTS.override.md`, and behaviour under Codex is not verified (FOUNDATIONS.md §1). (T8.3)
+**Other runtimes.** AGENTS.md is plain Markdown and stays well under 32 KiB, the most that Codex reads from its instruction files. A repository keeps none of that tool's own files, no `.codex/` folder and no `AGENTS.override.md`, so that none overrides AGENTS.md or holds settings of its own; lines and settings only Claude Code understands stay in CLAUDE.md and .claude/ (FOUNDATIONS.md §1), except in Mandate's own repository, which also holds the plugin's files (section 10). (T8.3)
 
 ## 6. State and handover
 
@@ -180,7 +180,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Handover.** The read-first chain (section 2) is the handover between sessions, and a repository keeps no HANDOVER.md. (T6.1)
 
-**Cold-start test.** The orchestrator runs the cold-start test of goal G1 with the cold-start skill, at adoption and then monthly. A fresh agent given only the read-first files says what is live, what is next and what waits on the owner. A wrong answer is a defect in STATE.md or docs/README.md, and the result is recorded in STATE.md §Measurements. (T6.1, T5.1, T9.3)
+**Cold-start test.** The orchestrator runs the cold-start test of goal G1 with the cold-start skill, at adoption and then monthly. The cold-start test starts a fresh agent with no memory of earlier work and no earlier conversation, hands it the repository's read-first chain and no other file from the repository, and is run on two model tiers and recorded; the record of each run names the instruction files the agent says it held before reading anything (in Claude Code, for example, the user's own instruction file). On each tier the agent says what is live, what is next and what waits on the owner. A wrong answer is a defect in STATE.md or docs/README.md, and each tier's result is recorded in STATE.md §Measurements. (T6.1, T5.1, T9.3)
 
 **Issue tracker.** An issue tracker is optional. When docs/workflow.md names one, the bookkeeper writes to it at INTAKE and at CLOSE one issue per slice and one issue per owner item, the latter assigned to the owner, so that the tracker mirrors the repository. (T6.2, T6.3)
 
@@ -249,7 +249,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Scope.** This section governs DESIGN.md, the documents under docs/design/ and the evidence a design is judged on. (T3.3, T3.4)
 
-**DESIGN.md.** DESIGN.md (section 2) follows Google Labs' DESIGN.md format. Its YAML frontmatter holds the tokens (`colors` with semantic roles, `typography` scales, `spacing`, `rounded`, `shadows`, `motion`, `components`). Its prose follows in the format's order: Overview (the direction, the single impression the product should leave, and what it must never look like), Colors (WCAG AA pairs), Typography, Layout (the grid and the viewports the design is judged at), Elevation and depth, Shapes, Components (names and tokens, with details in docs/design/components.md), Do's and don'ts (each with its decision id), and then iconography, imagery, motion and accessibility. (T3.3, T8.3)
+**DESIGN.md.** DESIGN.md (section 2) follows the Google DESIGN.md format. Its YAML frontmatter holds the tokens (`colors` with semantic roles, `typography` scales, `spacing`, `rounded`, `shadows`, `motion`, `components`). Its prose follows in the format's order: Overview (the direction, the single impression the product should leave, and what it must never look like), Colors (WCAG AA pairs), Typography, Layout (the grid and the viewports the design is judged at), Elevation and depth, Shapes, Components (names and tokens, with details in docs/design/components.md), Do's and don'ts (each with its decision id), and then iconography, imagery, motion and accessibility. (T3.3, T8.3)
 
 **Default quality bar.** The design-process skill applies a default taste bar of colour, typography, imagery and finish, such as no pure black or pure white surfaces and licensed typefaces loaded in place of the system default. A repository's DESIGN.md may replace a check of this bar by a decision recorded in its Do's and don'ts. (T3.3, T1.5)
 
@@ -295,7 +295,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 | designer | B | produces tokens, mock-ups and components under DESIGN.md and the design-process skill, with evidence at the declared viewports | reviews its own design | T3.3 |
 | debugger | B (A on data or money paths) | finds the root cause first, reading the error tracker first, and ships a minimal fix with a regression test | patches symptoms | T9.1 |
 | bookkeeper | C | runs INTAKE and CLOSE: STATE.md, docs/OWNER-QUEUE.md, docs/roadmap.md, CHANGELOG.md, the optional issue tracker, the generators, mandate-check and the inbox drain | judges content | T6.1 |
-| search | C | makes read-only lookups and returns paths and line ranges; starts without the project instruction file, while the user-level file still loads | edits | T7.4 |
+| search | C | makes read-only lookups and returns paths and line ranges | edits | T7.4 |
 
 **Shared agents.** A shared agent file contains no project name, no path outside the file map, and no viewport, command or vocabulary of a project. It reads these from AGENTS.md sections 2 and 4, docs/workflow.md and the brief. (T8.2, T10.1)
 
@@ -502,13 +502,13 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Findings.** Every audit finding names the requirement of FOUNDATIONS.md that it serves and takes one decision: keep, rewrite, move, test or retire. A change that would weaken a goal's test is recorded as rejected. (T9.2, T5.3)
 
-**Protected rules.** An audit never retires, and never rewrites in substance, the goals G1 to G7 and their tests (FOUNDATIONS.md §5), owner rulings, memory rules the owner labelled binding, the safety hooks, and lessons whose failure can still occur. A wording correction to a text the owner ruled is a finding for the owner. (T1.5, T9.2)
+**Protected rules.** An audit never retires, and never rewrites in substance, the goals G1 to G8 and their tests (FOUNDATIONS.md §5), owner rulings, memory rules the owner labelled binding, the safety hooks, and lessons whose failure can still occur. A wording correction to a text the owner ruled is a finding for the owner. (T1.5, T9.2)
 
 **Approval.** The owner approves every finding marked needs-the-owner. The orchestrator may rule a finding marked apply-now (mechanical, verifiable, needing no judgement of taste, and touching nothing protected), and it records its authority beside the ruling. No other finding is applied. (T1.3, T9.2)
 
 **After applying.** The auditor verifies the changed files afterwards, and the cold-start skill runs in a fresh session before anyone claims that the harness improved. (T5.1, T9.2)
 
-**Audit schedule.** The audits run after every model upgrade and at least every six months, and the improve skill's signals can call one earlier. (T9.2)
+**Audit schedule.** The audits run after every model upgrade and at least every six months, and the improve skill's signals can call one earlier. An audit that applies no finding may set the next date twelve months on; after two such audits in a row, whether to keep auditing goes to the owner. (T9.2)
 
 **Overdue audits.** docs/README.md (Minimal: the AGENTS.md header) carries `audit: last YYYY-MM-DD · next YYYY-MM-DD`. Rule ST7 warns when the line is missing at Standard and Full or when the next date has passed, and it fails 30 days after that date, so that CI turns red. (T9.3)
 

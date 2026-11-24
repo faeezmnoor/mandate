@@ -13,11 +13,11 @@ Part letter and two digits, numbered in the order written, never reused within a
 5. **Proposed change or test.** The exact replacement text, the move (from → to, and which file becomes the single source of truth), or the test to run and what each outcome means. A Retire names where the protected behaviour still lives, or why none is needed.
 
 ## Goal-alignment line (every finding)
-`Serves: <requirement ids from FOUNDATIONS.md §6, and goals G1–G7 of its §5 where one applies> · weakens: none` — or the finding is recorded as **REJECTED** with the goal whose pass test it would loosen. Changes that tighten a goal's test (a new budget, a FAIL where a WARN was) go to the owner.
+`Serves: <requirement ids from FOUNDATIONS.md §6, and goals G1–G8 of its §5 where one applies> · weakens: none` — or the finding is recorded as **REJECTED** with the goal whose pass test it would loosen. Changes that tighten a goal's test (a new budget, a FAIL where a WARN was) go to the owner.
 
 ## Protected: never retired, and never rewritten in substance, by an audit
 The list is HARNESS.md §11 "Harness audit"; this copy adds the detail an auditor needs. A wording correction to an owner-ruled text is a needs-the-owner finding.
-- The goals G1 to G7 and their tests (FOUNDATIONS.md §5).
+- The goals G1 to G8 and their tests (FOUNDATIONS.md §5).
 - Owner rulings: any decision record whose `decision-makers` names the owner as ruling (`the owner (ruled by owner)`) and the HARNESS.md text it rules. An orchestrator's rulings in a slice are not owner rulings.
 - Rules the owner marked as binding, wherever they are kept (taste, communication, scope, public-name rules).
 - The safety hooks and their refusals (scripts/hooks/).

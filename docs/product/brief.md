@@ -14,7 +14,7 @@ Free and open source under the MIT licence. It works when an adopting repository
 
 ## Non-goals
 - A hosted service — the rules live in each repository and the plugin runs locally.
-- Runtimes other than Claude Code — the hooks and agent formats are Claude Code's.
+- Replacing Claude Code — Mandate builds on Claude Code's subagents, skills, hooks and permissions, and does not reimplement them (FOUNDATIONS.md §5).
 
 ## Constraints
 - No dependencies beyond Bun; the vendored lint is one file.

@@ -101,7 +101,7 @@ The rank matters only when two tenets cannot both be met (FOUNDATIONS.md §7). S
 | 5 | Evidence over assertion | gate-check and the Stop hook (checked); reviewers that did not build, seeded defects, merge after CI on the exact head (convention) |
 | 6 | State lives in the repository | STATE.md's verified line, lint rules ST1, ST2 and O1 (checked) |
 | 7 | Context is a budget | Read-first files within 600 lines, rule B5; a tier on every dispatch, the dispatch guard (checked) |
-| 8 | One layout and one set of roles | Lint rules S1 to S9, and A1 against local copies of shared roles (checked) |
+| 8 | One structure and one set of roles | Lint rules S1 to S9, and A1 against local copies of shared roles (checked) |
 | 9 | Failures change the harness | docs/lessons.md (convention); a fixture for every lint rule, the test suite (checked) |
 | 10 | Legible to outsiders | Hygiene rules H1 to H9 (checked); these documents (convention) |
 

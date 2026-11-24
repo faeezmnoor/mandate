@@ -44,7 +44,7 @@ In a build slice, one small commit per finding group. Each applied id gets one l
 ## 7. Verify the files
 - The full verification command exits 0; the lint ends at 0 FAIL.
 - For each applied id: the old text is gone (grep), the home holds the rule, every pointer names an existing file.
-- The protected list is intact (the goals G1 to G7 in FOUNDATIONS.md §5 unchanged, every owner ruling unchanged, every lesson id still present).
+- The protected list is intact (the goals G1 to G8 in FOUNDATIONS.md §5 unchanged, every owner ruling unchanged, every lesson id still present).
 
 ## 8. Fresh-session check before any claim
-Run the cold-start skill in a fresh session. Do not claim the harness improved until it passes; record the result in STATE.md, and set the `audit: last … · next …` line in docs/README.md (Minimal: the AGENTS.md header; lint ST7), with the next date as HARNESS.md §11 "Harness audit" sets it (at most six months on).
+Run the cold-start skill in a fresh session. Do not claim the harness improved until it passes; record the result in STATE.md, and set the `audit: last … · next …` line in docs/README.md (Minimal: the AGENTS.md header; lint ST7), with the next date as HARNESS.md §11 "Harness audit" sets it (at most six months on, or twelve after an audit that applied no finding; after two such audits in a row, whether to keep auditing goes to the owner).
