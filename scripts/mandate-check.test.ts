@@ -256,7 +256,7 @@ test("H10: a placeholder in AGENTS.md section 2 or STATE.md's Now fails at Stand
   expect(rows("H10-agents")).toEqual(["FAIL template placeholder `<cmd>` left unfilled in AGENTS.md section 2, where every agent finds the commands; fill it"]);
   expect(rows("H10-state")).toHaveLength(1);
   expect(rows("H10-state")[0]).toStartWith("FAIL template placeholder `<What is live");
-  expect(rows("H10-warn")).toEqual(["WARN 2 unfilled template placeholders, first `<One paragraph.>`"]);
+  expect(rows("H10-warn")).toEqual(["WARN 2 unfilled template placeholders, first `<One paragraph.>`; replace each with this project's own text, or delete the line"]);
   expect(rows("pass-h10")).toEqual([]);
 });
 test("H10: at the Minimal profile a placeholder in AGENTS.md section 2 or STATE.md's Now only warns", () => {
@@ -266,7 +266,7 @@ test("H10: at the Minimal profile a placeholder in AGENTS.md section 2 or STATE.
 test("K2: a brief waiting on the owner warns that the work waits, and never tells an agent to decide", () => {
   const k2 = at("K2-waits-owner-warn").rows.filter((x) => x.rule === "K2");
   expect(k2.map((x) => x.level)).toEqual(["WARN"]);
-  expect(k2[0].msg).toContain("waiting on the owner (OQ-03); the work it blocks waits for the ruling");
+  expect(k2[0].msg).toContain("waiting on the owner (OQ-03); the work it blocks waits for the ruling (`.mandate/RULES.md`, section 4)");
   expect(k2[0].msg).not.toMatch(/accept, reject/);
 });
 
@@ -291,5 +291,5 @@ test("H10 lookalike: a placeholder in AGENTS.md section 4, after section 2, warn
   const h10 = variant("H10-agents", "AGENTS.md", (s) => s.replace("- Never: filled", "- Never: `<cmd>`")).rows.filter((x) => x.rule === "H10");
   expect(h10.map((x) => x.level)).toEqual(["FAIL", "WARN"]);
   expect(h10[0].msg).toContain("in AGENTS.md section 2");
-  expect(h10[1].msg).toBe("1 unfilled template placeholder, first `<cmd>`");
+  expect(h10[1].msg).toBe("1 unfilled template placeholder, first `<cmd>`; replace each with this project's own text, or delete the line");
 });

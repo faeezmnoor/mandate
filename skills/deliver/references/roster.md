@@ -2,7 +2,7 @@
 | Work type | Dispatches | Review lanes |
 |---|---|---|
 | fix | builder, reviewer, bookkeeper | correctness |
-| feature | planner, builder, reviewers, bookkeeper; designer and qa if a screen | correctness; security/privacy if data or auth; design and words if a screen |
+| feature | planner; designer if a screen, after the planner (Standard and Full); builder, reviewers, bookkeeper; qa at the Full profile | correctness; security/privacy if data or auth; design and words if a screen |
 | epic | council on the epic note, then feature rosters per slice | as feature; challenger before the last slice ships |
 | design | designer, reviewer (design review lane) | design, accessibility |
 | incident | debugger, reviewer, bookkeeper; challenger before any production change | correctness, security |

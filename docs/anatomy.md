@@ -47,7 +47,7 @@ A project carries the files of its profile, and two flags add more: `UI: yes` fo
 | Minimal | README.md (with one paragraph on the product), AGENTS.md, CLAUDE.md, STATE.md, and LICENSE in a public project |
 | Standard | CHANGELOG.md; docs/README.md, the map of where each fact lives; docs/OWNER-QUEUE.md; docs/roadmap.md; docs/workflow.md, the project's own declarations; docs/inbox.md; docs/lessons.md; docs/product/brief.md; docs/architecture/overview.md; docs/decisions/; docs/slices/; docs/records/; docs/_archive/; .claude/ |
 | Full | docs/architecture/code-map.md (generated); docs/runbooks/ (kept from the standard profile when there are operations to run; required at full) |
-| `UI: yes` | DESIGN.md from the standard profile (optional at minimal); docs/product/flows.md and docs/design/ at the full profile |
+| `UI: yes` | DESIGN.md and docs/design/words.md from the standard profile (DESIGN.md optional at minimal); docs/product/flows.md and the rest of docs/design/ at the full profile |
 | `DB: yes` | docs/architecture/schema.md (generated) from the standard profile |
 
 Files at the root are named in upper case (AGENTS.md, STATE.md) and files under docs/ in lower case. A project keeps none of the files the structure replaced, such as HANDOVER.md, AGENT_TEAM.md or a root GATES.md: the lint fails on each (rule S2), and the list is in [HARNESS.md §2](../HARNESS.md#2-canonical-file-map), "Retired paths".
@@ -72,7 +72,7 @@ flowchart TB
     CM["Code map and runbooks"]
   end
   subgraph FLG["Flags add"]
-    UI["With screens: DESIGN.md; at full, flows and docs/design"]
+    UI["With screens: DESIGN.md and words.md; at full, flows and the rest of docs/design"]
     DB["With a database: schema.md"]
   end
   R --> AG --> CL --> ST --> DR --> BR

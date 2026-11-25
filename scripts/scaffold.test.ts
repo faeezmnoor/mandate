@@ -45,8 +45,8 @@ test("Standard with UI and DB: Standard set plus DESIGN.md and schema.md, every 
   const d = tmp();
   const r = run(d, "standard");
   expect(r.exitCode).toBe(0);
-  for (const f of [...MINIMAL, ...STANDARD, "DESIGN.md", "docs/architecture/schema.md"]) expect(existsSync(join(d, f))).toBe(true);
-  for (const f of ["docs/architecture/code-map.md", "docs/product/flows.md", "docs/design", "docs/runbooks"]) expect(existsSync(join(d, f))).toBe(false);
+  for (const f of [...MINIMAL, ...STANDARD, "DESIGN.md", "docs/design/words.md", "docs/architecture/schema.md"]) expect(existsSync(join(d, f))).toBe(true);
+  for (const f of ["docs/architecture/code-map.md", "docs/product/flows.md", "docs/design/ux-writing.md", "docs/design/brand.md", "docs/design/components.md", "docs/runbooks"]) expect(existsSync(join(d, f))).toBe(false);
   expect(headerless(d)).toEqual([]);
   expect(summary(r)[1]).toBe("0");
   const readme = readFileSync(join(d, "docs/README.md"), "utf8");

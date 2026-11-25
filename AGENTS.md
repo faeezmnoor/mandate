@@ -17,7 +17,7 @@ FOUNDATIONS.md and HARNESS.md are the text of record; templates/ holds every can
 
 ## 4. Boundaries
 - Never: push to main directly (pull requests only, CI green on the exact head) · force-push, reset --hard, rm -rf, `git add -A` · edit an accepted decision record (supersede it) · put a private person's name (credited authors in CREDITS.md excepted), a home path or a private project's name in any file
-- Generated, do not edit by hand: dist/ (scripts/build-lint-bundle.ts); the decision index and roster blocks in docs/README.md; EVIDENCE stamps in any gates.md
+- Generated, do not edit by hand: dist/ (scripts/build-lint-bundle.ts); the decision index and the role list in docs/README.md; EVIDENCE stamps in any gates.md
 - Stay inside the slice named in the brief. Report a needed scope change; do not make it.
 
 ## 5. Where facts live

@@ -220,7 +220,8 @@ test("brief template: _brief.md at Standard and Full with its headings, names fi
     const b = read(d, "docs/decisions/_brief.md");
     const heads = b.split("\n").filter((l) => /^#{2,3} /.test(l));
     expect(heads).toEqual(["## Context and problem statement", "## Considered options", "### A. `<first option>`",
-      "### B. `<second option>` (pros, cons and what follows, as for A)", "## Recommendation", "## Council", "## Decision outcome", "## Consequences"]);
+      "### B. `<second option>`", "## Recommendation", "## Council", "## Decision outcome", "## Consequences"]);
+    expect(b).toContain("### B. `<second option>`\n- Pros: `<one line each>`\n- Cons: `<one line each>`\n- What follows: `<one line>`\n");
     expect(b).toContain("\nwaits-on: the owner (OQ-NN)\n");
     expect(b).toContain("\nAnswer by: <the day the work it blocks needs the answer, YYYY-MM-DD> · If no answer comes: the work it blocks waits until the owner rules");
     expect(b.match(/YYYY-MM-DD/g)).toHaveLength(3);

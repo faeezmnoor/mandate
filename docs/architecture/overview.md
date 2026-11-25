@@ -34,7 +34,7 @@ The owner installs the plugin once, at user scope, from this repository as a mar
 | Roles | Markdown agent files with frontmatter | agents/ | the plugin install |
 | Skills | Agent Skills folders (SKILL.md plus references/) | skills/ | the plugin install |
 | Hooks | bash with jq, wired in hooks/hooks.json | scripts/hooks/ | the plugin install |
-| mandate-check | TypeScript on Bun; 53 rules, each with at least one fixture. scripts/fixtures/ holds 210 fixture folders: 133 on which a rule must fail, 20 on which it must warn, 47 that must pass, and 10 inputs for the generators' and check-disposition's tests | scripts/mandate-check.ts, scripts/lib/, scripts/fixtures/ | bundled to dist/, copied by each repository |
+| mandate-check | TypeScript on Bun; 53 rules, each with at least one fixture. scripts/fixtures/ holds 214 fixture folders: 134 on which a rule must fail, 23 on which it must warn, 47 that must pass, and 10 inputs for the generators' and check-disposition's tests | scripts/mandate-check.ts, scripts/lib/, scripts/fixtures/ | bundled to dist/, copied by each repository |
 | Gate runner | TypeScript on Bun | scripts/gate-check.ts | bundled to dist/gate-check.mjs and copied by each repository, or run from a clone of this repository |
 | Generators | TypeScript on Bun | scripts/gen-*.ts | run from a clone of this repository |
 | Scaffold and templates | TypeScript on Bun; Markdown and YAML | scripts/scaffold.ts, templates/ | run from a clone of this repository |
@@ -82,7 +82,7 @@ stateDiagram-v2
   Ship --> Close: merged after CI passed on the exact head
   Close --> [*]: STATE.md verified
 ```
-A slice moves from intake to plan when the owner confirms the restated goal, to build when every open question is ruled and the gate ledger is committed, to review when the full verification command exits 0, and on an APPROVE verdict to verify (the full profile, where QA checks the running behaviour) or straight to ship; a BLOCK returns it to build for a combined fix round (at most two). A large or hard-to-reverse plan goes to a council and then to the owner before build. The orchestrator merges only after CI has passed on the exact head commit of the pull request; the slice then closes, and ends when STATE.md names the merge commit. Each gate's evidence has one named writer:
+A slice moves from intake to plan when the owner confirms the restated goal, to build when every open question is ruled and the gate ledger is committed, to review when the full verification command exits 0, and on an APPROVE verdict to verify (the full profile, where QA checks the running behaviour) or straight to ship; a BLOCK returns it to build for a combined fix round (at most two). A large or hard-to-reverse plan goes to a council and then to the owner before build. At every profile a release waits at ship until the owner approves it and the challenger returns PROCEED. The orchestrator merges only after CI has passed on the exact head commit of the pull request; the slice then closes, and ends when STATE.md names the merge commit. Each gate's evidence has one named writer:
 
 | Gate | Evidence | Written by |
 | --- | --- | --- |
@@ -90,7 +90,8 @@ A slice moves from intake to plan when the owner confirms the restated goal, to 
 | Open questions | the Ruling column of the brief | the orchestrator, or the owner for direction and money |
 | Gate ledger | each stamp in the EVIDENCE column: commit, time, exit code | scripts/gate-check.ts |
 | Review | the `VERDICT:` line in docs/records/reviews/ | a reviewer that did not build |
-| Pre-flight | `CHALLENGER: PROCEED` before an irreversible action | the challenger (agent file agents/challenger.md) |
+| Pre-flight | `CHALLENGER: PROCEED` before an irreversible action | the challenger (agents/challenger.md); copied into notes.md by the orchestrator |
+| Release approval | the owner's reply in notes.md "Pre-flight and owner gates" | the orchestrator, quoting the owner |
 | Merge | required checks passed on the exact head | CI |
 | Close | the verified line in STATE.md; 0 FAIL | the bookkeeper; mandate-check |
 

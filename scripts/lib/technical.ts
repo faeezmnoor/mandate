@@ -53,7 +53,7 @@ export function technical(p: Project) {
       const wait = fm["waits-on"];
       // A brief waiting on the owner is never failed and never handed to an agent to decide (HARNESS.md §6, "No answer").
       if (wait) {
-        if (/^the owner\b/i.test(wait)) p.add(rel, 2, "K2", "WARN", `${age}, waiting on ${wait}; the work it blocks waits for the ruling (HARNESS.md §6, "No answer")`);
+        if (/^the owner\b/i.test(wait)) p.add(rel, 2, "K2", "WARN", `${age}, waiting on ${wait}` + "; the work it blocks waits for the ruling (`.mandate/RULES.md`, section 4)");
         else p.add(rel, 2, "K2", "WARN", `${age}, waiting on ${wait}; accept, reject or deprecate when it lands`);
       } else p.add(rel, 2, "K2", "FAIL", `${age}; accept, reject or deprecate within 30 days, or declare \`waits-on: <what>\` (a brief to the owner: \`waits-on: the owner (OQ-NN)\`)`);
     }

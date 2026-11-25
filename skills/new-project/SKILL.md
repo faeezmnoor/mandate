@@ -10,7 +10,7 @@ The kickoff of HARNESS.md §4 as one run. The script does the copying and the li
 
 ## Triggers
 - The owner's user instructions say: run `new-project` before the first commit of every new repository, and treat a repository with no AGENTS.md or `.mandate/` as not adopted.
-- The dispatch guard (PreToolUse Agent) refuses an agent dispatch without a slice brief in any folder, so a session that skips this skill is stopped at its first dispatch.
+- The dispatch guard (PreToolUse Agent) refuses an agent dispatch without a tier line or, unless it is read-only, without a filled slice brief, so a session that skips this skill is stopped at its first dispatch.
 
 ## Steps
 0. **Look first.** Run `git status`, `ls -a` and `git log --oneline | head`. Empty folder or only a README or licence: continue. AGENTS.md or `.mandate/` present: the repository is adopted; read AGENTS.md and stop. Code and history but no standard: say "not adopted, this is a migration" and point at HARNESS.md §12 (a slice `docs/slices/<id>-adopt-mandate/` with a planner at Standard and Full); stop. Do not scaffold over it.
@@ -30,7 +30,7 @@ The kickoff of HARNESS.md §4 as one run. The script does the copying and the li
 - The CI template's build job runs the full verification command from AGENTS.md section 2 (and passes with a notice while none is declared); lint-report is a placeholder. Replace both with the project's real build and lint before the first pull request, and protect only jobs that exist.
 - No owner name, home path, e-mail address or phone number in a committed file. Templates use placeholders; fill them from the project, not the person.
 - Never edit the files of the owner's Claude Code configuration folder; the pointer lines the owner pastes live in templates/user-claude-md-snippet.md.
-- A tier changes only by a decision record, so choose it deliberately.
+- A profile changes only by a decision record (HARNESS.md §3), so choose it deliberately.
 
 ## Report
 Fixed six lines under 300 words: Verdict · Commits · Lint summary · Files kept or created · Decisions I made (verified/inferred) · Needs the owner.

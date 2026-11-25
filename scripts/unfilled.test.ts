@@ -75,6 +75,6 @@ describe("the vocabulary", () => {
     put("README.md", "# R\nRun `<cmd>`.\n");
     const p = new Project(d);
     unfilled(p);
-    expect(p.findings.map((f) => `${f.file} ${f.level} ${f.msg}`)).toEqual(["README.md WARN 1 unfilled template placeholder, first `<cmd>`"]);
+    expect(p.findings.map((f) => `${f.file} ${f.level} ${f.msg}`)).toEqual(["README.md WARN 1 unfilled template placeholder, first `<cmd>`; replace each with this project's own text, or delete the line"]);
   });
 });

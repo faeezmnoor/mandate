@@ -18,7 +18,10 @@ Owner item: OQ-NN in docs/OWNER-QUEUE.md
 - Pros: `<one line each>`
 - Cons: `<one line each>`
 - What follows: `<one line>`
-### B. `<second option>` (pros, cons and what follows, as for A)
+### B. `<second option>`
+- Pros: `<one line each>`
+- Cons: `<one line each>`
+- What follows: `<one line>`
 
 ## Recommendation
 <The option the orchestrator recommends and why, in two or three sentences.>

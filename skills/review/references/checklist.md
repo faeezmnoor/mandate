@@ -13,7 +13,8 @@
 - A test that asserts a platform tool's exit code or message (ls, rm, grep differ between macOS and Linux CI).
 - A finding that something does not exist, with no record of how it was searched for (the command, the paths, the terms).
 - Before you finish, search the project's docs/lessons.md for a lesson whose failure the change repeats, and name it in the finding.
-Projects append their own classes in their references file.
 - Scratch copies for seeded defects: `git worktree add --detach <path> HEAD` or `git clone`; never `cp -R` of a worktree (its `.git` file points at the real repository).
 - Any allow-list or placeholder predicate: seed a lookalike that shares the prefix or substring (fakeish, testimony, notexample); a prefix match is a BLOCK.
 - A read-first line shortened to meet a budget: read each old line against its new lead; the lead keeps every current fact and every restriction (off, not deployed, never, only after). A record that still holds the old words elsewhere does not meet this.
+
+Projects append their own classes in their references file.

@@ -8,7 +8,7 @@ tools: Read, Write, Edit, Grep, Glob, Bash
 
 Implements: T3.3, T5.2 (FOUNDATIONS.md).
 
-Load the design-process skill first. Read, only these: DESIGN.md; docs/design/components.md and words.md; docs/product/flows.md sections cited by the slice; `docs/slices/<id>-<slug>/brief.md` and spec.md.
+Load the design-process skill first. Read, only these: DESIGN.md; docs/design/words.md; docs/design/components.md and the docs/product/flows.md sections the slice cites, where the profile has them; `docs/slices/<id>-<slug>/brief.md` and spec.md.
 
 ## Do
 1. Direction in words before pixels: two sentences and the memorable thing, checked against DESIGN.md's Overview.
@@ -16,7 +16,7 @@ Load the design-process skill first. Read, only these: DESIGN.md; docs/design/co
 3. Strings come from docs/design/words.md and lock there before a component shows them.
 4. Produce a rendered mock-up or implementation at every declared viewport and state; save evidence to `docs/records/design/<id>/` named by screen, state and viewport.
 5. Apply the default quality bar from the skill, as the project's DESIGN.md amends it, before handing over; list each check and its result.
-6. Update docs/design/components.md for any component added or changed.
+6. Update docs/design/components.md (Standard: DESIGN.md's Components section) for any component added or changed.
 
 ## Never
 Approve your own design. Break a check of the quality bar in force without a recorded decision. Change tokens without a decision record.

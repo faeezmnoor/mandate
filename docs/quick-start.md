@@ -76,7 +76,7 @@ created  .github/workflows/ci.yml
 36 created, 0 kept. LICENSE: not written; the owner chooses (a public repository needs one).
 | file | line | rule | spec | level | message |
 | --- | --- | --- | --- | --- | --- |
-| AGENTS.md | 6 | H10 | HARNESS.md §11 | WARN | 13 unfilled template placeholders, first `<Up to five lines: the product, for whom, what is live today.>` |
+| AGENTS.md | 6 | H10 | HARNESS.md §11 | WARN | 12 unfilled template placeholders, first `<Up to five lines: the product, for whom, what is live today.>`; replace each with this project's own text, or delete the line |
 ...
 | LICENSE | 1 | S1 | HARNESS.md §2, §3 | WARN | LICENSE missing (required if the repo is public; visibility is not machine-readable) |
 ...
@@ -120,7 +120,7 @@ bun .mandate/mandate-check.mjs .
 
 Add a LICENSE of your choice to clear the S1 warning; the H10 warnings clear as you fill each file.
 
-If you will ship through pull requests, connect GitHub now, before the first slice: `gh repo create unitconv --public --source . --push` creates the repository from this folder and pushes main, which runs the checks once; GitHub lets you choose a check only after it has passed in the repository in the past seven days. When that run has passed, protect main in the repository's branch settings with the three settings docs/permissions.md names: "Require a pull request before merging" (if you work alone, see that "Require approvals" under it is not ticked, since GitHub does not let you approve your own pull request), "Require status checks to pass before merging" with the `build` and `mandate-check` checks and "Require branches to be up to date before merging", and "Do not allow bypassing the above settings". From then on your own push to main is refused too, and every change goes through a pull request. Once the repository has a remote, the verified commit is `git merge-base origin/main HEAD` (HARNESS.md §6).
+If you will ship through pull requests, connect GitHub now, before the first slice: `gh repo create unitconv --public --source . --push` creates the repository from this folder and pushes main, which runs the checks once; GitHub lets you choose a check only after it has passed in the repository in the past seven days. When that run has passed, protect main in the repository's branch settings with the three settings docs/permissions.md names: "Require a pull request before merging" (if you work alone, see that "Require approvals" under it is not ticked, since GitHub does not let you approve your own pull request); "Require status checks to pass before merging" with the `build` and `mandate-check` checks and "Require branches to be up to date before merging"; and "Do not allow bypassing the above settings". From then on your own push to main is refused too, and every change goes through a pull request. Once the repository has a remote, the verified commit is `git merge-base origin/main HEAD` (HARNESS.md §6).
 
 ## 3. What the scaffold created
 

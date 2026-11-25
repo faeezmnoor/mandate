@@ -4,7 +4,7 @@ import { git } from "./git";
 const VERIFIED = /^verified:\s*(\d{4}-\d\d-\d\d) at ([0-9a-f]{7,40}) by (\S.*?)\s*(?:<!--.*)?$/;
 const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 
-/** State group, HARNESS.md §6 and §11: ST1 verified line parses, ST2 commit exists and is within 20 commits (the scaffold's line warns on the first commit), ST3 within 14 days of HEAD,
+/** State group, HARNESS.md §6 and §11: ST1 verified line parses, ST2 commit exists and is within 20 commits (the scaffold's line warns before and on the first commit), ST3 within 14 days of HEAD,
  *  ST4 no owner items in STATE.md above Minimal, ST5 owner-queue rows linked and not struck through, ST6 inbox empty on a CLOSE commit,
  *  ST7 the harness-audit line (HARNESS.md §11 "Harness audit"). */
 export function state(p: Project) {
@@ -16,7 +16,8 @@ export function state(p: Project) {
     if (!m) p.add("STATE.md", at + 1 || 1, "ST1", "FAIL", "verified line must read `verified: YYYY-MM-DD at <7-40 hex commit> by <evidence>`");
     else if (g) {
       const behind = g.commitExists(m[2]) ? g.behind(m[2]) : null;
-      if (behind === null && scaffoldLine(m) && firstCommit(p)) p.add("STATE.md", at + 1, "ST2", "WARN", "the scaffold's verified line, on the first commit: put this commit's short hash in place of 0000000 and commit; from the second commit ST2 fails");
+      if (behind === null && scaffoldLine(m) && noCommit(p)) p.add("STATE.md", at + 1, "ST2", "WARN", "the scaffold's verified line, nothing committed yet: after the first commit put its short hash in place of 0000000 and commit; from the second commit ST2 fails");
+      else if (behind === null && scaffoldLine(m) && firstCommit(p)) p.add("STATE.md", at + 1, "ST2", "WARN", "the scaffold's verified line, on the first commit: put this commit's short hash in place of 0000000 and commit; from the second commit ST2 fails");
       else if (behind === null) p.add("STATE.md", at + 1, "ST2", "FAIL", `commit ${m[2]} is not in this repository`);
       else if (behind > 20) p.add("STATE.md", at + 1, "ST2", "FAIL", `verified commit is ${behind} commits behind the default branch (limit 20)`);
       const head = g.headDate();
@@ -38,6 +39,8 @@ export function state(p: Project) {
 
 /** The verified line the scaffold writes (scripts/scaffold.ts): commit 0000000, "by scaffold, nothing committed yet". */
 const scaffoldLine = (m: RegExpMatchArray) => /^0{7}$/.test(m[2]) && /^scaffold, nothing committed yet\b/.test(m[3]);
+/** Nothing committed yet: HEAD does not resolve (after `git init`, or in a cloned empty repository). */
+const noCommit = (p: Project) => Bun.spawnSync(["git", "-C", p.root, "rev-parse", "--verify", "-q", "HEAD"], { stderr: "ignore" }).exitCode !== 0;
 /** HEAD exists and has no parent, in a repository that is not a shallow clone (where every HEAD looks parentless). */
 function firstCommit(p: Project) {
   const ok = (...a: string[]) => Bun.spawnSync(["git", "-C", p.root, ...a], { stderr: "ignore" });
@@ -47,7 +50,7 @@ function firstCommit(p: Project) {
 
 const AUDIT = /(?<![\w-])audit:\s*last\s+(\d{4}-\d\d-\d\d)\s*·\s*next\s+(\d{4}-\d\d-\d\d)(?![\w-])/i;
 /** ST7: docs/README.md (Minimal: the AGENTS.md header, its first 12 lines) carries `audit: last YYYY-MM-DD · next YYYY-MM-DD`.
- *  Missing at Standard and Full, or unparsable, warns; a `next` date before `today` (HEAD's date, else the clock) warns for 30 days, then fails. */
+ *  Missing at any declared profile, or unparsable, warns; a `next` date before `today` (HEAD's date, else the clock) warns for 30 days, then fails. */
 function audit(p: Project, auditAsOf: string) {
   const profile = readDeclaration(p).profile;
   const file = profile === "minimal" || (!profile && !p.exists("docs/README.md")) ? "AGENTS.md" : "docs/README.md";
@@ -56,6 +59,7 @@ function audit(p: Project, auditAsOf: string) {
   const how = "`audit: last YYYY-MM-DD · next YYYY-MM-DD`";
   if (at < 0) {
     if (profile === "standard" || profile === "full") p.add(file, 1, "ST7", "WARN", `no harness-audit line ${how}; the harness audit has no due date`);
+    if (profile === "minimal") p.add(file, 1, "ST7", "WARN", `no harness-audit line ${how} in the AGENTS.md header; the harness audit has no due date`);
     return;
   }
   const m = lines[at].match(AUDIT);

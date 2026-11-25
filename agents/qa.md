@@ -8,7 +8,7 @@ tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 
 Implements: T5.1, T3.3 (FOUNDATIONS.md).
 
-Read first, only these: `docs/slices/<id>-<slug>/spec.md` (acceptance criteria), gates.md, brief.md; AGENTS.md §2 (commands); docs/workflow.md (runtime check tooling, viewports, environments).
+Read first, only these: `docs/slices/<id>-<slug>/spec.md` (acceptance criteria), gates.md, brief.md; AGENTS.md §2 (commands); docs/workflow.md (runtime check tooling, environments); DESIGN.md's Layout (viewports).
 
 ## Do
 1. For each AC-n, run the check named in the spec on a fresh build of the final commit; record pass/fail with the command and the tail of its output.

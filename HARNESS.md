@@ -36,7 +36,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 | docs/README.md | knowledge | S | 100 | the map; living, frozen and records files; Mandate version and profile | T6.2, T8.4 |
 | docs/OWNER-QUEUE.md | state | S | 80 | the one owner page; an optional issue tracker mirrors it | T1.4, T6.2 |
 | docs/roadmap.md | state | S | 30 | now, next, later | T6.2 |
-| docs/workflow.md | knowledge | S | 120 | profile, enabled roles, specialists, viewports, full verification command, project-specific stages and gates, the irreversible actions, the references file's path; declarations such as `pinned-records:` and `generated:` (section 11) | T4.1, T8.2 |
+| docs/workflow.md | knowledge | S | 120 | profile, enabled roles, specialists, full verification command, the core path, the owner's weekly time budget, project-specific stages and gates, the irreversible actions, the references file's path; declarations such as `pinned-records:` and `generated:` (section 11) | T4.1, T8.2 |
 | docs/inbox.md | state | S | — | hook-captured feedback, drained at CLOSE | T9.1 |
 | docs/lessons.md | knowledge | S | — | lessons register | T9.1 |
 | docs/product/brief.md | knowledge | S | 200 | who, job, promise, non-goals, success measure | T1.5, T6.2 |
@@ -45,12 +45,13 @@ This document is the harness reference, the operating rules of Mandate ([README.
 | docs/architecture/schema.md | knowledge, generated | S and F when DB is yes | — | entities and tables from the migrations | T6.2 |
 | docs/architecture/code-map.md | knowledge, generated | F | — | modules, exports, busiest files | T6.2 |
 | docs/decisions/NNNN-slug.md | knowledge | S (M optional) | 80 each | MADR with status; owner rulings marked "ruled by owner" | T1.5, T6.3 |
-| docs/design/*.md | knowledge | F when UI is yes | — | UX writing, string register, components, brand | T3.4 |
+| docs/design/words.md | knowledge | F when UI is yes; S when UI is yes, warned while missing (lint S1) | — | the string register | T3.4 |
+| docs/design/*.md, the others | knowledge | F when UI is yes | — | UX writing, components, brand | T3.4 |
 | `docs/slices/<id>-<slug>/` | knowledge while open | S | section 7 | brief.md (the brief), spec.md, plan.md, tasks.md, notes.md, gates.md | T7.2 |
 | `docs/slices/<epic-id>-<slug>/epic.md` | knowledge while open | S | 150 | the epic note: the goal, the exit bar, the child slices by id and the decisions it depends on (section 7) | T6.2, T7.2 |
 | docs/runbooks/*.md | knowledge | S as needed | — | deploy, release, incident, recovery | T4.3 |
 | docs/research/, content/, legal/, gtm/, strategy/ | knowledge, domain | optional | — | each file has a header; classified in docs/README.md; strategy/ holds the strategy documents behind the product brief | T8.1 |
-| docs/records/ | records | S | — | gate-log.md, evidence/, reviews/, closed slices | T7.2 |
+| docs/records/ | records | S | — | evidence/, reviews/, closed slices, measurements.csv | T7.2 |
 | docs/_archive/ | records | S | — | the superseded-files folder: moved, never deleted, never read | T7.2 |
 | .claude/ | knowledge | S | section 10 | rules/, agents/ (specialists and overrides), skills/ | T8.2 |
 | .claude/settings.json | — | M | — | the permission rules the scaffold writes from templates/.claude/settings.json, and the project's own hooks (section 10) | T4.1, T8.2 |
@@ -99,7 +100,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **The scaffold.** The plugin skill `new-project` runs this order. It asks for five answers (profile, name, UI, DB and visibility) and calls `scripts/scaffold.ts`, which copies the profile's files from templates/, fills the placeholders, copies the four files of the plugin's dist/ into `.mandate/`, adds the CI job, writes decision 0001 accepted and ruled by the owner when the owner gave the stack (`--stack`) and otherwise proposed and waiting on that answer, writes slice 001's brief unfilled at `Status: INTAKE` for the first piece of work to fill, and runs mandate-check. (T8.5)
 
-**Reaching the scaffold.** The pointer lines that templates/user-claude-md-snippet.md gives, which the owner places in the user's own instruction file (section 5), route a request to start a new project to the `new-project` skill. The dispatch guard, a shared hook (section 10), refuses agent dispatches in a repository that has no brief, so a session that skipped the skill stops at its first dispatch. (T8.5, T7.2)
+**Reaching the scaffold.** The pointer lines that templates/user-claude-md-snippet.md gives, which the owner places in the user's own instruction file (section 5), route a request to start a new project to the `new-project` skill. The dispatch guard, a shared hook (section 10), refuses agent dispatches other than read-only ones in a repository that has no brief, so a session that skipped the skill stops at its first dispatch. (T8.5, T7.2)
 
 ## 5. The entry file
 
@@ -211,7 +212,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 | plan.md | 200 | what was looked up (existing code, prior decisions, external sources) and what it changed in the approach; technical approach; files to change with line ranges; data changes; risks and pre-mortem; review lanes; gate ledger skeleton | T3.1 |
 | tasks.md | 150 | tasks T001… in order, exact paths, parallel markers, a checkbox each, the AC each serves | T7.2 |
 | brief.md | 200 | the brief: the orchestrator's intake section (the tier with its reason, the restated goal, assumptions, in and out of scope, definition of done), the open questions table (each question's id, the question, its options, the recommended answer, what it blocks and the ruling), stop conditions, rules copied in with their source, approved wording, files with line ranges, carry-overs, decisions already made | T2.1, T7.2 |
-| notes.md | — | builder decisions tagged verified or inferred; review verdict lines; what was not checked | T1.3, T5.1 |
+| notes.md | — | orchestrator decisions with reason and how to reverse; builder decisions tagged verified or inferred; review verdict lines; pre-flight and owner gate lines; dispatch costs; what was not checked | T1.3, T5.1 |
 | gates.md | — | the slice's gate ledger, written before code | T5.4 |
 
 **Lifecycle.** At CLOSE, after STATE.md and the roadmap are updated, the bookkeeper sets the brief's line to `Status: CLOSED` and moves the slice folder, otherwise unchanged, to docs/records/slices/. Reviews, council passes and evidence go to notes.md or docs/records/, never into spec.md or plan.md. (T7.2, T6.2)
@@ -304,7 +305,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 | bookkeeper | C | runs INTAKE and CLOSE: STATE.md, docs/OWNER-QUEUE.md, docs/roadmap.md, CHANGELOG.md, the optional issue tracker, the generators, mandate-check and the inbox drain | judges content | T6.1 |
 | search | C | makes read-only lookups and returns paths and line ranges | edits | T7.4 |
 
-**Shared agents.** A shared agent file contains no project name, no path outside the file map, and no viewport, command or vocabulary of a project. It reads these from AGENTS.md sections 2 and 4, docs/workflow.md and the brief. (T8.2, T10.1)
+**Shared agents.** A shared agent file contains no project name, no path outside the file map, and no viewport, command or vocabulary of a project. It reads these from AGENTS.md sections 2 and 4, docs/workflow.md, DESIGN.md and the brief. (T8.2, T10.1)
 
 **Overrides.** A project override is a local agent in the project's .claude/agents/, at most 40 lines long, that states what differs from the shared role and why. (T8.2)
 
@@ -326,29 +327,29 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 ### Intake and decisions
 
-**Intake.** At intake, after answering what the code, the records and research can answer, the orchestrator restates the goal and records it with the assumptions, the scope and the definition of done. At the Standard and Full profiles the orchestrator chooses the slice id (slice 001 while the brief the scaffold wrote is unfilled; while slice 001 is open on its branch, the next piece of work takes 002), creates the slice branch in a new worktree while its own session stays on the default branch, and there writes these four items as the opening section of the slice's brief.md under the line `Status: INTAKE`, committed on the slice branch before the bookkeeper and then the planner are dispatched; the bookkeeper commits the roadmap Now row on the slice branch, and the planner completes the brief and leaves that section unchanged. The deliver skill gives the steps in order. At the Minimal profile, which keeps no slice folder, the same four items open the pull request description. (T2.1, T2.2)
+**Intake.** At intake, after answering what the code, the records and research can answer, the orchestrator restates the goal and records it with the assumptions, the scope and the definition of done. At the Standard and Full profiles the orchestrator chooses the slice id (slice 001 while the brief the scaffold wrote is unfilled; while slice 001 is open on its branch every later piece of work takes the next free number), creates the slice branch in a new worktree while its own session stays on the default branch, and there writes these four items as the opening section of the slice's brief.md under the line `Status: INTAKE`, committed on the slice branch before the bookkeeper and then the planner are dispatched; the bookkeeper commits the roadmap Now row on the slice branch, and the planner completes the brief and leaves that section unchanged. The deliver skill gives the steps in order. At the Minimal profile, which keeps no slice folder, the same four items open the pull request description. (T2.1, T2.2)
 
 **Owner confirmation.** Before planning starts, the owner confirms the restated goal and definition of done by a reply that the orchestrator records beside them: on the brief's Goal line, or at the Minimal profile in the pull request description. A routine change needs no confirmation. (T1.1)
 
 **Structured interview.** For a new feature, an epic or anything hard to reverse, the orchestrator runs a structured interview with the owner: one question at a time, each with a recommended answer. (T2.1, T2.2)
 
-**Orchestrator decisions.** The orchestrator records each decision it makes itself, with the reason and the way to reverse it, in the slice's notes.md or a decision record, and reports it to the owner afterwards. (T1.3)
+**Orchestrator decisions.** The orchestrator records each decision it makes itself, with the reason and the way to reverse it, in the slice's notes.md or a decision record, and reports it to the owner afterwards, in the report the deliver skill gives at the end of each slice. (T1.3)
 
 **Small sample first.** Before money is spent on a paid service or a large run, the orchestrator tries the method on a small sample and records the result in notes.md. (T3.2)
 
 ### How work runs
 
-**Work at the Minimal profile.** One session runs the deliver skill alone and does the planning, building and bookkeeping itself. It merges through a pull request with green CI, and it dispatches a reviewer only for tier A work. (T5.2, T5.5)
+**Work at the Minimal profile.** One session runs the deliver skill alone and does the planning, building and bookkeeping itself, on a branch named for the work, never `slice/…`, which the Stop hook keeps for a slice with a gate ledger. The pull request description holds what a slice folder holds at the other profiles: the intake items and the tier, the gates written before code, the orchestrator's decisions and the verdict lines; CI passing on the exact head certifies the gates. It merges through a pull request with green CI, and it dispatches a reviewer, as a read-only dispatch, only for tier A work. (T5.2, T5.4, T5.5)
 
-**Work at the Standard profile.** The orchestrator stays on one model and effort for the whole session. It dispatches fresh single-purpose subagents in sequence: the planner, one builder, the reviewers in parallel with one review lane each, one combined fix round by a fresh builder (two rounds at most), and the bookkeeper. (T5.2, T7.4)
+**Work at the Standard profile.** The orchestrator stays on one model and effort for the whole session. It dispatches fresh single-purpose subagents in sequence: the planner, the designer for screens when docs/README.md declares UI: yes, one builder, the reviewers in parallel with one review lane each, one combined fix round by a fresh builder (two rounds at most), and the bookkeeper. (T5.2, T7.4)
 
-**Work at the Full profile.** The orchestrator works as at the Standard profile. It also dispatches the designer for screens and the qa role at VERIFY. (T3.3, T5.1)
+**Work at the Full profile.** The orchestrator works as at the Standard profile. It also dispatches the qa role at VERIFY. (T3.3, T5.1)
 
 **Council.** At every profile, the orchestrator convenes a council for each decision T2.3 lists: a plan spanning several slices, a technology or vendor choice, a decision that is hard to reverse, and anything the owner will be asked to rule on; it convenes none for any other decision. The council skill describes how the council runs. (T2.3)
 
 **Council independence.** Council members who read the same material count as one opinion, whatever their reasoning methods. Where independence matters, the orchestrator gives each advisor a different body of evidence, and the chair states in the verdict when the advisors' agreement rests on one shared body of material. (T2.5, T2.4)
 
-**Pre-flight check.** At every profile, the challenger returns PROCEED before each irreversible action. At the Minimal profile the single session dispatches the challenger as a separate subagent. (T4.2)
+**Pre-flight check.** At every profile, the challenger returns PROCEED before each irreversible action. At the Minimal profile the single session dispatches the challenger as a separate subagent. The orchestrator copies its verdict line into notes.md under "Pre-flight and owner gates" (Minimal: the pull request description). (T4.2)
 
 **Release approval.** At every profile a release is an owner gate (FOUNDATIONS.md §4): the orchestrator stops at SHIP until the owner approves the release, and, as for every irreversible action, the challenger returns PROCEED before the release. (T4.2)
 
@@ -368,7 +369,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Model tiers.** Model tiers are defined by role and capability: tier A is the strongest model, tier B the mid model at high effort, and tier C the small model. The current model for each tier is written in one place, docs/workflow-models.md. (T7.3)
 
-**Tier by risk.** Tier A serves security, privacy, money, migrations, access rules, the core path, public claims and the reviews of these, the planner and the challenger. Tier B serves screens, the wiring of copy, tests, refactors, documents and design reviews. Tier C serves bookkeeping, search and watching CI. (T7.3)
+**Tier by risk.** Tier A serves security, privacy, money, migrations, access rules, the core path (the flows that do the job the product brief names, which docs/workflow.md lists under "Core path"), public claims and the reviews of these, the planner and the challenger. Tier B serves screens, the wiring of copy, tests, refactors, documents and design reviews. Tier C serves bookkeeping, search and watching CI. (T7.3)
 
 **Assigning a tier.** The orchestrator assigns the model tier of each slice at intake, by the risk classes of T7.3 that the rule above lists, and records it with its reason on the brief's Tier line (at the Minimal profile, beside the intake items in the pull request description); the dispatch repeats it. The planner may propose a higher tier and never a lower one. A brief may raise an agent's default tier and never lowers it. A tier B agent that meets tier A work stops and reports `HALTED: tier A work`. (T7.3)
 
@@ -378,7 +379,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Status claims.** A status is stated from an observation made in the same session and quoted in the report, or it is reported as unknown. Command output is read by its summary lines (the pass and fail counts) or by its exit code. (T5.1)
 
-**Cost of each dispatch.** The orchestrator records the token cost of each dispatch in the COST column of its row in docs/records/gate-log.md. (T7.5)
+**Cost of each dispatch.** The orchestrator records the token cost each dispatch reports in the slice's notes.md under "Dispatch costs" (Minimal: the pull request description), and the bookkeeper sums it by role into docs/records/measurements.csv at CLOSE. (T7.5)
 
 ### Delivery
 
@@ -490,7 +491,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Reading the measurements.** The improve skill reads the measurements monthly and reports in docs/records/improve/. (T9.3, T3.5)
 
-**Baseline and targets.** The baseline is the builder tokens per slice, measured over the first ten slices after adoption. The targets are half the baseline, one fix round or fewer per slice, no rise in defects after merge, and owner time within the weekly budget the owner sets at adoption. (T7.5, T3.5)
+**Baseline and targets.** The baseline is the builder tokens per slice, measured over the first ten slices after adoption. The targets are half the baseline, one fix round or fewer per slice, no rise in defects after merge, and owner time within the weekly budget the owner sets at adoption (docs/workflow.md, "Owner time budget"). (T7.5, T3.5)
 
 **Token-saving changes.** A change made to save tokens is measured before and after, and it is kept only if defects after merge do not rise. (T7.5)
 
@@ -522,7 +523,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Audit schedule.** The audits run after every model upgrade and at least every six months, and the improve skill's signals can call one earlier. An audit that applies no finding may set the next date twelve months on; after two such audits in a row, whether to keep auditing goes to the owner. (T9.2)
 
-**Overdue audits.** docs/README.md (Minimal: the AGENTS.md header) carries `audit: last YYYY-MM-DD · next YYYY-MM-DD`. Rule ST7 warns when the line is missing at Standard and Full or when the next date has passed, and it fails 30 days after that date, so that CI turns red. (T9.3)
+**Overdue audits.** docs/README.md (Minimal: the AGENTS.md header) carries `audit: last YYYY-MM-DD · next YYYY-MM-DD`. Rule ST7 warns when the line is missing or when the next date has passed, and it fails 30 days after that date, so that CI turns red. (T9.3)
 
 **Model check date.** docs/workflow-models.md carries `models-verified: YYYY-MM-DD`, and scripts/fleet-check.ts prints that date and warns when it is more than 90 days old. (T9.3)
 
@@ -572,4 +573,4 @@ This document is the harness reference, the operating rules of Mandate ([README.
 - The committed files hold no personal name, no home path and no secret value, and each grep gate first asserts with `test -e` that every file it scans exists, because `! grep` passes on a missing file. (T4.5, T5.3)
 - The project's build command exits 0 where it can run locally; otherwise CI's build job is the gate. (T5.4)
 
-**Secrets in history.** A secret found in a public repository's history is reported to the owner for rotation and redacted in the working tree, and the history is never rewritten. (T4.5)
+**Secrets in history.** A secret found in a public repository's history is reported to the owner for rotation and redacted in the working tree, and the history is never rewritten. Before a repository is made public, the challenger scans its whole history, changes, commit messages and commit addresses apart (agents/challenger.md). (T4.5)

@@ -1,5 +1,5 @@
 # AGENTS.md — <project>
-<!-- mandate: <version> · profile: minimal|standard|full · ui: yes|no · db: yes|no · verified: YYYY-MM-DD -->
+<!-- mandate: <version> · profile: minimal|standard|full · ui: yes|no · db: yes|no · verified: YYYY-MM-DD · audit: last YYYY-MM-DD · next YYYY-MM-DD -->
 <!-- Budget 150 lines. Eight numbered sections plus this header line, this order. Concrete commands and paths; no aspirations; no Claude-only features (those go in CLAUDE.md or .claude/rules/). -->
 
 ## 1. What this is
@@ -12,7 +12,7 @@
 
 ## 3. Read first, in this order (nothing else unless a brief or section 7 cites it)
 1. STATE.md — what is done, next, blocked
-2. docs/README.md — where every fact lives (Standard profile and up; Minimal: skip)
+2. docs/README.md — where every fact lives
 3. The current slice's `docs/slices/<id>-<slug>/brief.md`
 
 ## 4. Boundaries
@@ -29,7 +29,7 @@
 <Up to 25 one-line rules that have cost this project something. Standard profile and up: each ends with (lesson L-NN) or (decision 00NN). Minimal: a plain rule is enough.>
 
 ## 7. How work is done here
-- Profile: <minimal|standard|full>. Workflow declaration: docs/workflow.md (Standard and up).
+- Profile: <minimal|standard|full>. Workflow declaration: docs/workflow.md.
 - Mandate's rules in one page: `.mandate/RULES.md`, of the same version as the lint. Read it before your first piece of work unless Mandate's plugin is loaded in your tool.
 - Merge only through a pull request whose CI passed on that exact commit.
 - Done means: the full verification command exits 0 at the final commit, and STATE.md is updated.

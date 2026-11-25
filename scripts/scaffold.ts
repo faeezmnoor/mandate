@@ -3,10 +3,12 @@
 // project's default branch (HARNESS.md §10, "A project's settings"), vendors the four files of dist/ (the lint, gate-check,
 // the rules page and VERSION) into .mandate/, adds the CI job, writes slice 001's brief unfilled at INTAKE, runs the lint (HARNESS.md §2, §3, §4).
 // Never overwrites: a file that exists is printed as "kept" (for a kept settings file, with each template rule it lacks);
-// a symbolic link at .claude or .claude/settings.json is "refused" and the settings file is not written through it.
+// a symbolic link below the target on the way to a file it or a generator would write, or a file with a second hard link,
+// is "refused", and nothing is written through it; the vendored lint is not run through a linked .mandate.
 // Exit 1 when the lint reports FAIL on a target that kept nothing (a template defect); exit 2 on bad arguments.
-import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { hardLinked, linkOnPath, refusal, writeNew, writeOver } from "./lib/gen-common";
 import { SETTINGS, defaultBranch, lacking, templateText, withBranch } from "./lib/settings";
 
 const HERE = import.meta.dir;
@@ -68,12 +70,17 @@ const stackRecord = (s: string) => `---\nstatus: accepted\ndate: ${date}\ndecisi
 ## Decision outcome\nChosen: A, ruled by the owner on ${date}. AGENTS.md section 2 names the commands that go with it.\n
 ## Consequences\n- Good: every agent reads one stack, from this record and AGENTS.md section 2.\n- Bad: changing it takes a new decision record that supersedes this one.\n`;
 
-function put(rel: string, content: string | Buffer, mode?: number) {
+/** Write a new file; a symbolic link on the way (checked below the target), or one made after the check, is refused. */
+function put(rel: string, content: string | Buffer) {
   const dest = join(target, rel);
+  const onPath = linkOnPath(target, rel);
+  if (onPath) { kept++; return note("refused", refusal(rel, onPath)); }
   if (existsSync(dest)) { kept++; return note("kept", rel); }
   mkdirSync(dirname(dest), { recursive: true });
-  writeFileSync(dest, content);
-  if (mode) chmodSync(dest, mode);
+  try { writeNew(dest, content); } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
+    kept++; return note("refused", refusal(rel, rel)); // a link made at the last segment after the check
+  }
   created++; note("created", rel);
 }
 /** Copy one template file (path relative to templates/) to `to` (default: same path), filling placeholders. */
@@ -98,7 +105,17 @@ for (const f of VENDORED) {
 mkdirSync(target, { recursive: true });
 
 // 1. Minimal set (HARNESS.md §3). LICENSE is the owner's choice: reported, never written.
-tpl("README.md"); tpl("AGENTS.md"); tpl("CLAUDE.md");
+// At Minimal, AGENTS.md and CLAUDE.md name no file the profile lacks, and AGENTS.md's header carries the audit line (rule
+// ST7 reads it there); at Standard and Full the audit line is in docs/README.md and the owner-items cell names the queue.
+const AUDIT_FIELD = / · audit: last \S+ · next \S+(?= -->)/;
+const minimalAgents = (s: string) => s
+  .replace(/^2\. docs\/README\.md — where every fact lives\n/m, "")
+  .replace(/^3\. The current slice's .*$/m, "2. The open pull request's description: the intake items, gates and decisions of the current work")
+  .replace(/^- Current state: STATE\.md · Owner items: .*\n- Decisions: .*\n- Records \(not reading\): docs\/records\/$/m, "- Current state and owner items: STATE.md")
+  .replace(/^- Profile: minimal\. Workflow declaration: docs\/workflow\.md\.$/m, '- Profile: minimal. How work runs: the deliver skill, "At the Minimal profile" (without the plugin, `.mandate/RULES.md` section 2).');
+const standardAgents = (s: string) => s.replace(AUDIT_FIELD, "").replace("<STATE.md §Owner items | docs/OWNER-QUEUE.md>", "docs/OWNER-QUEUE.md");
+const minimalClaude = (s: string) => s.replace(/^- Status: read STATE\.md and docs\/OWNER-QUEUE\.md and live-verify; no status-report skill\.$/m, "- Status: read STATE.md and live-verify; no status-report skill.");
+tpl("README.md"); tpl("AGENTS.md", "AGENTS.md", std ? standardAgents : minimalAgents); tpl("CLAUDE.md", "CLAUDE.md", std ? undefined : minimalClaude);
 tpl("STATE.md", "STATE.md", (s) => s.replace(/^verified: .*$/m, `verified: ${date} at 0000000 by scaffold, nothing committed yet; rewrite this line after the first commit`)
   .replace(/^<Minimal profile: the items only the owner can do.*$/m, std ? "- none open in docs/OWNER-QUEUE.md" : "- none"));
 
@@ -140,6 +157,7 @@ if (std) {
   tpl("docs/slices/_template/brief.md", `docs/slices/001-${sliceSlug}/brief.md`, (s) =>
     s.replaceAll("<id>", "001").replaceAll("<slug>", sliceSlug).replace(/^Status: INTAKE$/m, "Status: INTAKE. Written by the scaffold: the first piece of work fills the Intake section and its Goal line, and no agent is dispatched on this brief until then."));
   if (ui === "yes") tpl("DESIGN.md");
+  if (ui === "yes" && !full) tpl("docs/design/words.md"); // Full copies the whole of docs/design/ below
 }
 if (full) {
   tpl("docs/runbooks/_template.md");
@@ -154,24 +172,36 @@ for (const f of VENDORED) put(`.mandate/${f}`, readFileSync(join(PLUGIN, "dist",
 const ciTpl = readFileSync(join(TEMPLATES, ".github-ci-minimal.yml"), "utf8");
 const job = ciTpl.slice(ciTpl.indexOf("  mandate-check:"), ciTpl.indexOf("  # A lint the repo"));
 const wf = join(target, ".github/workflows");
-const ciPath = join(wf, "ci.yml");
+const CI = ".github/workflows/ci.yml", ciPath = join(target, CI);
 const others = existsSync(wf) ? readdirSync(wf).filter((f) => /\.ya?ml$/.test(f)) : [];
-if (others.some((f) => /mandate-check/.test(readFileSync(join(wf, f), "utf8")))) { kept++; note("kept", ".github/workflows (mandate-check job present)"); }
+// A workflow reached through a symbolic link, dangling or live, is not read: refused here, ci.yml by the update below.
+const wfLink = (f: string) => linkOnPath(target, `.github/workflows/${f}`);
+for (const f of others) { const l = f === "ci.yml" ? null : wfLink(f); if (l) { kept++; note("refused", refusal(`.github/workflows/${f}`, l)); } }
+const ciLink = linkOnPath(target, CI);
+if (others.some((f) => !wfLink(f) && /mandate-check/.test(readFileSync(join(wf, f), "utf8")))) { kept++; note("kept", ".github/workflows (mandate-check job present)"); }
+else if (ciLink) { kept++; note("refused", refusal(CI, ciLink)); }
 else if (existsSync(ciPath)) {
   const cur = readFileSync(ciPath, "utf8");
   const tops = cur.split("\n").filter((l) => /^[A-Za-z_-]+:/.test(l));
   if (tops[tops.length - 1]?.startsWith("jobs:")) {
-    writeFileSync(ciPath, cur.replace(/\n*$/, "\n") + job); created++; note("updated", ".github/workflows/ci.yml (mandate-check job appended)");
+    try { writeOver(ciPath, cur.replace(/\n*$/, "\n") + job); created++; note("updated", ".github/workflows/ci.yml (mandate-check job appended)"); }
+    catch (e) { if ((e as NodeJS.ErrnoException).code !== "EMLINK") throw e; kept++; note("refused", hardLinked(CI)); }
   } else { kept++; note("kept", ".github/workflows/ci.yml; add this job by hand under jobs: (not the last key)\n" + job); }
 } else if (others.length) {
   put(".github/workflows/mandate-check.yml", `name: mandate-check\non:\n  pull_request:\n  push:\n    branches: [main]\njobs:\n${job}`);
 } else put(".github/workflows/ci.yml", ciTpl);
 
 // 5. Generated documents and blocks, from this plugin's own generators.
-const gen = (script: string) => Bun.spawnSync(["bun", join(HERE, script), target], { env: { ...process.env, MANDATE_PLUGIN: PLUGIN } });
-if (std) for (const g of ["gen-decision-index.ts", "gen-roster.ts"]) { const r = gen(g); if (r.exitCode !== 0) console.error(`${g}: exit ${r.exitCode} ${r.stderr.toString().trim()}`); }
-if (full) gen("gen-code-map.ts"); // exits 1 on a tree with no code: the placeholder below stands in
-if (std && db === "yes") gen("gen-schema.ts"); // exits 2 until a schema source exists
+// A generator's refusal (a symbolic link on the way to the file it writes) is always relayed, and counts as kept.
+const gen = (script: string, quiet = false) => {
+  const r = Bun.spawnSync(["bun", join(HERE, script), target], { env: { ...process.env, MANDATE_PLUGIN: PLUGIN } });
+  const err = r.stderr.toString().trim(), refused = /: refused `/.test(err);
+  if (refused) kept++;
+  if (r.exitCode !== 0 && (!quiet || refused)) console.error(`${script}: exit ${r.exitCode} ${err}`);
+};
+if (std) for (const g of ["gen-decision-index.ts", "gen-roster.ts"]) gen(g);
+if (full) gen("gen-code-map.ts", true); // exits 1 on a tree with no code: the placeholder below stands in
+if (std && db === "yes") gen("gen-schema.ts", true); // exits 2 until a schema source exists
 
 // A generated document with nothing to read yet still needs its header (K4) so the lint can follow it once a generator has a source.
 const placeholder = (rel: string, what: string, gen: string) => put(rel, `<!-- layer: knowledge · status: living · generated: ${what} @ 0000000 · verified: ${date} -->\n# ${rel.endsWith("schema.md") ? "Schema" : "Code map"} — ${name}\n\nNothing to read yet. After the first ${what}, run \`bun scripts/${gen} .\` from the Mandate plugin and commit the result.\n`);
@@ -180,9 +210,13 @@ if (full) placeholder("docs/architecture/code-map.md", "code", "gen-code-map.ts"
 
 console.log(`\n${created} created, ${kept} kept. LICENSE: not written; the owner chooses (a public repository needs one).`);
 
-// 6. The lint, last.
-const lint = Bun.spawnSync(["bun", join(target, ".mandate/mandate-check.mjs"), target], { cwd: target });
-const out = lint.stdout.toString() + lint.stderr.toString();
-console.log(out.trimEnd());
-const fails = Number(out.match(/(\d+) FAIL/)?.[1] ?? 0);
-if (fails > 0 && kept === 0) { console.error("\nscaffold: the lint FAILs on a freshly scaffolded empty target; that is a template defect."); process.exit(1); }
+// 6. The lint, last; never run through a symbolic link (it would run whatever script lies at the other end).
+const lintLink = linkOnPath(target, ".mandate/mandate-check.mjs");
+if (lintLink) note("refused", `the lint: \`${lintLink}\` is a symbolic link, so \`.mandate/mandate-check.mjs\` was not run; replace the link with a folder and run again`);
+else {
+  const lint = Bun.spawnSync(["bun", join(target, ".mandate/mandate-check.mjs"), target], { cwd: target });
+  const out = lint.stdout.toString() + lint.stderr.toString();
+  console.log(out.trimEnd());
+  const fails = Number(out.match(/(\d+) FAIL/)?.[1] ?? 0);
+  if (fails > 0 && kept === 0) { console.error("\nscaffold: the lint FAILs on a freshly scaffolded empty target; that is a template defect."); process.exit(1); }
+}

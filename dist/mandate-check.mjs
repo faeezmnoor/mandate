@@ -319,6 +319,8 @@ function structure(p) {
     if (!p.exists(f.replace(/\/$/, "")))
       p.add(f, 1, "S1", "FAIL", `required at ${profile} profile${/DESIGN|flows|design\/|schema/.test(f) ? " with this UI/DB declaration" : ""} but missing`);
   }
+  if (profile === "standard" && dec.ui === "yes" && !p.exists("docs/design/words.md"))
+    p.add("docs/design/words.md", 1, "S1", "WARN", "docs/design/words.md is missing: at Standard with UI: yes it holds every interface string before a component shows it");
   if (profile !== "minimal") {
     for (const [k, v] of [["UI", dec.ui], ["DB", dec.db]])
       if (v !== "yes" && v !== "no")
@@ -798,7 +800,7 @@ function technical(p) {
       const wait = fm["waits-on"];
       if (wait) {
         if (/^the owner\b/i.test(wait))
-          p.add(rel, 2, "K2", "WARN", `${age}, waiting on ${wait}; the work it blocks waits for the ruling (HARNESS.md \xA76, "No answer")`);
+          p.add(rel, 2, "K2", "WARN", `${age}, waiting on ${wait}` + "; the work it blocks waits for the ruling (`.mandate/RULES.md`, section 4)");
         else
           p.add(rel, 2, "K2", "WARN", `${age}, waiting on ${wait}; accept, reject or deprecate when it lands`);
       } else
@@ -1065,7 +1067,6 @@ if (false) {}
 
 // scripts/lib/template-tokens.ts
 var TEMPLATE_TOKENS = new Set([
-  "<360\xD7800, 1440\xD7900>",
   "<A|B|C>",
   "<Boundary flow, e.g. sign-in>",
   "<Capitalisation; numbers; dates; currency; rules for each language the product ships in, if more than one.>",
@@ -1089,6 +1090,7 @@ var TEMPLATE_TOKENS = new Set([
   "<One sentence. When not to: \u2026>",
   "<One sentence.>",
   "<One sentence: what this shows.>",
+  "<PROCEED | STOP \u2014 reason>",
   "<Playwright | Maestro | \u2026>",
   "<Pricing shape, or why it is free. The number that says it works.>",
   "<Project name>",
@@ -1122,6 +1124,7 @@ var TEMPLATE_TOKENS = new Set([
   "<YYYY-MM-DD \xB7 who/agent \xB7 outcome>",
   "<access/tool/state>",
   "<answer, with its source>",
+  "<approved | changes asked>",
   "<assumption>",
   "<bet>",
   "<case>",
@@ -1149,12 +1152,14 @@ var TEMPLATE_TOKENS = new Set([
   "<first option>",
   "<gates that fired, from closed slices' gates.md>",
   "<handle>",
+  "<how to reverse it>",
   "<how>",
   "<id>",
   "<ids>",
   "<item>",
   "<legal, platform, budget, owner-time constraints every slice inherits>",
   "<minimal|standard|full>",
+  "<minutes>",
   "<mitigation>",
   "<n>",
   "<name \u2014 job>",
@@ -1174,6 +1179,7 @@ var TEMPLATE_TOKENS = new Set([
   "<path or glob>",
   "<path>",
   "<paths>",
+  "<plan | design | release>",
   "<production deploy | data migration | a run billed to a paid account>",
   "<project>",
   `<proposal \u2192 issue on the Mandate repository, or this project's queue or roadmap "Later">`,
@@ -1184,6 +1190,7 @@ var TEMPLATE_TOKENS = new Set([
   '<reply "x" / click y>',
   "<review-lane>",
   "<reviewer>",
+  "<role>",
   "<rule the project applies to every string, for example: no two adjacent surfaces repeat a phrase>",
   "<rule>",
   '<ruling, or "to the owner: decision 00NN">',
@@ -1197,12 +1204,17 @@ var TEMPLATE_TOKENS = new Set([
   "<term>",
   "<text>",
   "<the AGENTS.md \xA72 full verification command>",
+  "<the action and its exact command>",
   "<the command>",
   "<the day the work it blocks needs the answer, YYYY-MM-DD>",
   "<the definition of done, each item checkable>",
+  "<the flows or paths that do the job the product brief names>",
   "<the full original line, unchanged>",
+  "<the owner's reply>",
   "<the shortened line now in STATE.md>",
+  "<tier>",
   "<tokens per slice, fix rounds, owner minutes, from docs/records/measurements.csv>",
+  "<tokens>",
   "<two or three sentences>",
   "<user>",
   "<version>",
@@ -1383,7 +1395,7 @@ function unfilled(p) {
     for (const line of [...new Set(failing.map((h) => h.line))])
       p.add(rel, line, "H10", "FAIL", `template placeholder ${show(failing.find((h) => h.line === line).token)} left unfilled in ${ZONES[rel][1]}; fill it`);
     if (rest.length)
-      p.add(rel, rest[0].line, "H10", "WARN", `${rest.length} unfilled template placeholder${rest.length > 1 ? "s" : ""}, first ${show(rest[0].token)}`);
+      p.add(rel, rest[0].line, "H10", "WARN", `${rest.length} unfilled template placeholder${rest.length > 1 ? "s" : ""}, first ${show(rest[0].token)}; replace each with this project's own text, or delete the line`);
   }
 }
 
@@ -1497,7 +1509,9 @@ function state(p) {
       p.add("STATE.md", at2 + 1 || 1, "ST1", "FAIL", "verified line must read `verified: YYYY-MM-DD at <7-40 hex commit> by <evidence>`");
     else if (g) {
       const behind = g.commitExists(m[2]) ? g.behind(m[2]) : null;
-      if (behind === null && scaffoldLine(m) && firstCommit(p))
+      if (behind === null && scaffoldLine(m) && noCommit(p))
+        p.add("STATE.md", at2 + 1, "ST2", "WARN", "the scaffold's verified line, nothing committed yet: after the first commit put its short hash in place of 0000000 and commit; from the second commit ST2 fails");
+      else if (behind === null && scaffoldLine(m) && firstCommit(p))
         p.add("STATE.md", at2 + 1, "ST2", "WARN", "the scaffold's verified line, on the first commit: put this commit's short hash in place of 0000000 and commit; from the second commit ST2 fails");
       else if (behind === null)
         p.add("STATE.md", at2 + 1, "ST2", "FAIL", `commit ${m[2]} is not in this repository`);
@@ -1525,6 +1539,7 @@ function state(p) {
   }
 }
 var scaffoldLine = (m) => /^0{7}$/.test(m[2]) && /^scaffold, nothing committed yet\b/.test(m[3]);
+var noCommit = (p) => Bun.spawnSync(["git", "-C", p.root, "rev-parse", "--verify", "-q", "HEAD"], { stderr: "ignore" }).exitCode !== 0;
 function firstCommit(p) {
   const ok = (...a) => Bun.spawnSync(["git", "-C", p.root, ...a], { stderr: "ignore" });
   const firstCommit2 = ok("rev-parse", "--verify", "-q", "HEAD").exitCode === 0 && ok("rev-parse", "--verify", "-q", "HEAD^").exitCode !== 0;
@@ -1541,6 +1556,8 @@ function audit(p, auditAsOf) {
   if (at2 < 0) {
     if (profile === "standard" || profile === "full")
       p.add(file, 1, "ST7", "WARN", `no harness-audit line ${how}; the harness audit has no due date`);
+    if (profile === "minimal")
+      p.add(file, 1, "ST7", "WARN", `no harness-audit line ${how} in the AGENTS.md header; the harness audit has no due date`);
     return;
   }
   const m = lines[at2].match(AUDIT);

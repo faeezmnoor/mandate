@@ -9,6 +9,8 @@ Implements: T3.3 (FOUNDATIONS.md).
 ## The gated process
 Direction in words → tokens (DESIGN.md frontmatter; a missing token is a decision request) → rendered mockup at every declared viewport and state → owner gate → build → review by an agent that did not build or design it.
 
+Owner gate: put the rendered mock-ups to the owner as an owner item whose decision page links `docs/records/design/<id>/`, and record the reply in the slice's notes.md under "Pre-flight and owner gates"; a rule the owner gives becomes a decision record and a line in DESIGN.md's Do's and don'ts.
+
 ## Default quality bar (each a check with pass or fail)
 These checks are the taste bar: colour, typography, imagery and finish. The project's DESIGN.md may replace one of them only by a decision ruled by the owner and recorded in its Do's and don'ts. No pure black or pure white surfaces. Licensed typefaces, loaded, rather than the system default. Every image and icon serves a stated purpose on its screen. Motion shows a change of state.
 

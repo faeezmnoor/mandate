@@ -79,7 +79,7 @@ From then on your own push to the default branch is refused too: every change, y
 pull request. If you work alone, see that "Require approvals" under the first setting is not ticked, since GitHub does
 not let you approve your own pull request and nothing would merge; under the second, also tick "Require branches to be
 up to date before merging". GitHub lets you choose a check only once it has passed in the repository in the past seven
-days, so tick these after your checks have passed once. Branch protection does not cover tags, releases, packages or the
+days, so choose the checks after they have passed once. Branch protection does not cover tags, releases, packages or the
 repository's own settings. A private repository on a free GitHub plan cannot be protected. These rules catch the usual
 way an agent writes a command; they do not make a mistake impossible. Never rely on them alone.
 

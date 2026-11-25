@@ -41,3 +41,16 @@ test("a ledger copied from the slice template is read by the Stop hook and gate-
   const lint = Bun.spawnSync(["bun", join(d, ".mandate/mandate-check.mjs"), "."], { cwd: d, env }).stdout.toString();
   expect(lint).not.toMatch(/001-demo\/notes\.md.*S3/);
 });
+
+// The notes form the rules page names (AC-8): six headings in this order in both copies of notes.md, and the G-pre
+// gate sentence in both copies of gates.md.
+const NOTES_HEADINGS = ["## Orchestrator decisions (reason · how to reverse)", "## Builder decisions", "## Review verdicts",
+  "## Pre-flight and owner gates", "## Dispatch costs (role · tier · tokens)", "## Not checked"];
+const GPRE = "A slice with an irreversible action adds a gate before SHIP whose CHECK is `grep -qF -- '- CHALLENGER: PROCEED · <the action and its exact command> · <commit>' docs/slices/<id>-<slug>/notes.md`, with the action and the commit filled in, and whose EXPECT is `exit 0`.";
+test("notes headings and the G-pre sentence: both notes.md copies hold the six headings in order, both gates.md copies the sentence", () => {
+  for (const base of ["templates/docs/slices/_template", "docs/slices/_template"]) {
+    const notes = readFileSync(join(here, "..", base, "notes.md"), "utf8").split("\n").filter((l) => l.startsWith("## "));
+    expect(notes, base).toEqual(NOTES_HEADINGS);
+    expect(readFileSync(join(here, "..", base, "gates.md"), "utf8").split("\n"), base).toContain(GPRE);
+  }
+});

@@ -131,6 +131,6 @@ export function unfilled(p: Project) {
     const failing = hits.filter((h) => z.has(h.line)), rest = hits.filter((h) => !z.has(h.line));
     for (const line of [...new Set(failing.map((h) => h.line))])
       p.add(rel, line, "H10", "FAIL", `template placeholder ${show(failing.find((h) => h.line === line)!.token)} left unfilled in ${ZONES[rel][1]}; fill it`);
-    if (rest.length) p.add(rel, rest[0].line, "H10", "WARN", `${rest.length} unfilled template placeholder${rest.length > 1 ? "s" : ""}, first ${show(rest[0].token)}`);
+    if (rest.length) p.add(rel, rest[0].line, "H10", "WARN", `${rest.length} unfilled template placeholder${rest.length > 1 ? "s" : ""}, first ${show(rest[0].token)}; replace each with this project's own text, or delete the line`);
   }
 }

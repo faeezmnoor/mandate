@@ -45,6 +45,9 @@ export function structure(p: Project) {
   for (const f of required(profile, dec.ui, dec.db)) {
     if (!p.exists(f.replace(/\/$/, ""))) p.add(f, 1, "S1", "FAIL", `required at ${profile} profile${/DESIGN|flows|design\/|schema/.test(f) ? " with this UI/DB declaration" : ""} but missing`);
   }
+  // The string register at Standard with UI: warned, never failed, so a project adopted before it was scaffolded stays green.
+  if (profile === "standard" && dec.ui === "yes" && !p.exists("docs/design/words.md"))
+    p.add("docs/design/words.md", 1, "S1", "WARN", "docs/design/words.md is missing: at Standard with UI: yes it holds every interface string before a component shows it");
   if (profile !== "minimal") for (const [k, v] of [["UI", dec.ui], ["DB", dec.db]])
     if (v !== "yes" && v !== "no") p.add(dec.source, 1, "S1", "WARN", `${k}: yes|no not declared`);
   if (!p.exists("LICENSE")) p.add("LICENSE", 1, "S1", "WARN", "LICENSE missing (required if the repo is public; visibility is not machine-readable)");
