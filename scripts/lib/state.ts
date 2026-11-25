@@ -4,7 +4,7 @@ import { git } from "./git";
 const VERIFIED = /^verified:\s*(\d{4}-\d\d-\d\d) at ([0-9a-f]{7,40}) by (\S.*?)\s*(?:<!--.*)?$/;
 const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 
-/** State group, HARNESS.md §6 and §11: ST1 verified line parses, ST2 commit exists and is within 20 commits, ST3 within 14 days of HEAD,
+/** State group, HARNESS.md §6 and §11: ST1 verified line parses, ST2 commit exists and is within 20 commits (the scaffold's line warns on the first commit), ST3 within 14 days of HEAD,
  *  ST4 no owner items in STATE.md above Minimal, ST5 owner-queue rows linked and not struck through, ST6 inbox empty on a CLOSE commit,
  *  ST7 the harness-audit line (HARNESS.md §11 "Harness audit"). */
 export function state(p: Project) {
@@ -16,7 +16,8 @@ export function state(p: Project) {
     if (!m) p.add("STATE.md", at + 1 || 1, "ST1", "FAIL", "verified line must read `verified: YYYY-MM-DD at <7-40 hex commit> by <evidence>`");
     else if (g) {
       const behind = g.commitExists(m[2]) ? g.behind(m[2]) : null;
-      if (behind === null) p.add("STATE.md", at + 1, "ST2", "FAIL", `commit ${m[2]} is not in this repository`);
+      if (behind === null && scaffoldLine(m) && firstCommit(p)) p.add("STATE.md", at + 1, "ST2", "WARN", "the scaffold's verified line, on the first commit: put this commit's short hash in place of 0000000 and commit; from the second commit ST2 fails");
+      else if (behind === null) p.add("STATE.md", at + 1, "ST2", "FAIL", `commit ${m[2]} is not in this repository`);
       else if (behind > 20) p.add("STATE.md", at + 1, "ST2", "FAIL", `verified commit is ${behind} commits behind the default branch (limit 20)`);
       const head = g.headDate();
       if (head && days(m[1], head) > 14) p.add("STATE.md", at + 1, "ST3", "FAIL", `verified ${m[1]} is ${days(m[1], head)} days behind HEAD (${head}); limit 14`);
@@ -33,6 +34,15 @@ export function state(p: Project) {
     const l = p.read("docs/inbox.md").split("\n").findIndex((x) => /^\s*([-*+]|\d+[.)])\s/.test(x));
     if (l >= 0) p.add("docs/inbox.md", l + 1, "ST6", "FAIL", "inbox must be empty on a CLOSE commit; drain it into a slice, lesson, decision, owner item or archive line");
   }
+}
+
+/** The verified line the scaffold writes (scripts/scaffold.ts): commit 0000000, "by scaffold, nothing committed yet". */
+const scaffoldLine = (m: RegExpMatchArray) => /^0{7}$/.test(m[2]) && /^scaffold, nothing committed yet\b/.test(m[3]);
+/** HEAD exists and has no parent, in a repository that is not a shallow clone (where every HEAD looks parentless). */
+function firstCommit(p: Project) {
+  const ok = (...a: string[]) => Bun.spawnSync(["git", "-C", p.root, ...a], { stderr: "ignore" });
+  const firstCommit = ok("rev-parse", "--verify", "-q", "HEAD").exitCode === 0 && ok("rev-parse", "--verify", "-q", "HEAD^").exitCode !== 0;
+  return firstCommit && ok("rev-parse", "--is-shallow-repository").stdout.toString().trim() === "false";
 }
 
 const AUDIT = /(?<![\w-])audit:\s*last\s+(\d{4}-\d\d-\d\d)\s*·\s*next\s+(\d{4}-\d\d-\d\d)(?![\w-])/i;

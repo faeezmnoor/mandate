@@ -61,6 +61,10 @@ Cloning into 'mandate'...
 ...
 created  README.md
 created  AGENTS.md
+created  CLAUDE.md
+created  STATE.md
+settings: default branch main (no remote default and no init.defaultBranch)
+created  .claude/settings.json
 ...
 created  docs/slices/001-add-length-units/brief.md
 created  .mandate/mandate-check.mjs
@@ -69,15 +73,18 @@ created  .mandate/RULES.md
 created  .mandate/VERSION
 created  .github/workflows/ci.yml
 
-34 created, 0 kept. LICENSE: not written; the owner chooses (a public repository needs one).
+36 created, 0 kept. LICENSE: not written; the owner chooses (a public repository needs one).
 | file | line | rule | spec | level | message |
 | --- | --- | --- | --- | --- | --- |
+| AGENTS.md | 6 | H10 | HARNESS.md §11 | WARN | 13 unfilled template placeholders, first `<Up to five lines: the product, for whom, what is live today.>` |
+...
 | LICENSE | 1 | S1 | HARNESS.md §2, §3 | WARN | LICENSE missing (required if the repo is public; visibility is not machine-readable) |
+...
 
-0 FAIL, 1 WARN
+0 FAIL, 12 WARN
 ```
 
-The scaffold never overwrites: a file that already exists is reported as `kept`. Commit the result. In a terminal `git add .` works; inside a Claude Code session block-dangerous-git, a Claude Code hook that runs before each Bash command in a session, refuses it, so the files are staged by path, which works in both:
+The H10 warnings name each file that still holds a template placeholder; they go as you fill the files (below). The scaffold writes your default branch's name into `.claude/settings.json` (docs/permissions.md says what its rules do). The scaffold never overwrites: a file that already exists is reported as `kept`; for a settings file it keeps, it prints each rule of the template that file lacks. Commit the result. In a terminal `git add .` works; inside a Claude Code session block-dangerous-git, a Claude Code hook that runs before each Bash command in a session, refuses it, so the files are staged by path, which works in both:
 
 ```sh
 cd ../unitconv
@@ -89,15 +96,16 @@ bun .mandate/mandate-check.mjs .
 
 ```text
 ...
-| STATE.md | 3 | ST2 | HARNESS.md §6, §11 | FAIL | commit 0000000 is not in this repository |
+| STATE.md | 3 | ST2 | HARNESS.md §6, §11 | WARN | the scaffold's verified line, on the first commit: put this commit's short hash in place of 0000000 and commit; from the second commit ST2 fails |
+...
 
-1 FAIL, 1 WARN
+0 FAIL, 13 WARN
 ```
 
-This failure is expected. STATE.md's verified line names the commit its contents were checked against, and the scaffold wrote `0000000` because no commit existed yet. Put the first commit's short hash in its place (this form of `sed` works on macOS and Linux), commit, and run the check again:
+This warning is expected. STATE.md's verified line names the commit its contents were checked against, and the scaffold wrote `0000000` because no commit existed yet; from the next commit on, the check fails until the line is rewritten. Put the first commit's short hash in its place, and say it is the first commit (this form of `sed` works on macOS and Linux), then commit and run the check again:
 
 ```sh
-sed -i.bak "3s/0000000/$(git rev-parse --short HEAD)/" STATE.md
+sed -i.bak "3s/ at 0000000 by scaffold.*/ at $(git rev-parse --short HEAD) by scaffold, then the first commit/" STATE.md
 rm STATE.md.bak
 git commit -am "STATE.md: verified line names the first commit"
 bun .mandate/mandate-check.mjs .
@@ -107,12 +115,12 @@ bun .mandate/mandate-check.mjs .
 ...
 | LICENSE | 1 | S1 | HARNESS.md §2, §3 | WARN | LICENSE missing (required if the repo is public; visibility is not machine-readable) |
 
-0 FAIL, 1 WARN
+0 FAIL, 12 WARN
 ```
 
-Add a LICENSE of your choice to clear the warning.
+Add a LICENSE of your choice to clear the S1 warning; the H10 warnings clear as you fill each file.
 
-If you will ship through pull requests, connect GitHub now, before the first slice: `gh repo create unitconv --public --source . --push` creates the repository from this folder and pushes main. Then, in the repository's branch settings, protect main and require the `build` and `mandate-check` checks to pass. Once the repository has a remote, the verified commit is `git merge-base origin/main HEAD` (HARNESS.md §6).
+If you will ship through pull requests, connect GitHub now, before the first slice: `gh repo create unitconv --public --source . --push` creates the repository from this folder and pushes main, which runs the checks once; GitHub lets you choose a check only after it has passed in the repository in the past seven days. When that run has passed, protect main in the repository's branch settings with the three settings docs/permissions.md names: "Require a pull request before merging" (if you work alone, see that "Require approvals" under it is not ticked, since GitHub does not let you approve your own pull request), "Require status checks to pass before merging" with the `build` and `mandate-check` checks and "Require branches to be up to date before merging", and "Do not allow bypassing the above settings". From then on your own push to main is refused too, and every change goes through a pull request. Once the repository has a remote, the verified commit is `git merge-base origin/main HEAD` (HARNESS.md §6).
 
 ## 3. What the scaffold created
 
@@ -131,15 +139,16 @@ If you will ship through pull requests, connect GitHub now, before the first sli
 | docs/lessons.md | Failures with their cost and the rule each produced. |
 | docs/product/brief.md | Who it is for, the job, non-goals, success measures. |
 | docs/architecture/overview.md | System context, containers and key flows in Mermaid. |
-| docs/decisions/ | Decision records in MADR format; 0001 is the stack. |
+| docs/decisions/ | Decision records in MADR format; 0001 is the stack, accepted as the owner's ruling when the scaffold was given it. |
 | docs/slices/ | Open slices, one folder each; `_template/` holds the files a slice starts from. |
 | docs/records/ | Closed slices, reviews and measurements; not read by default. |
 | docs/_archive/ | Superseded files, moved and indexed, never deleted. |
 | .claude/rules/README.md | How to add rule files scoped to paths. |
+| .claude/settings.json | The permission rules: what no agent does, and the release actions that ask you first. |
 | .mandate/ | Copied from the plugin, all of one version; do not edit: mandate-check (the lint), gate-check (the gate script), RULES.md (Mandate's rules in one page, for an agent working here without the plugin) and VERSION. |
 | .github/workflows/ci.yml | A CI template with three jobs. `mandate-check` runs the copied lint. `build` is a placeholder that runs the full verification command from AGENTS.md section 2, and passes with a notice while none is declared. `lint-report` is a placeholder for your linter. Replace both placeholders with your stack's steps. |
 
-Before the first slice, fill AGENTS.md sections 1, 2, 4 and 8, README.md and docs/workflow.md. Compare the example's filled [AGENTS.md](example/unitconv/AGENTS.md) and [docs/workflow.md](example/unitconv/docs/workflow.md): its full verification command is `bun test && bun .mandate/mandate-check.mjs .`, and it declares no irreversible actions. Write "none yet" for a command that does not exist yet; never invent one.
+Before the first slice, fill AGENTS.md sections 1, 2, 4 and 8, README.md and docs/workflow.md. Compare the example's filled [AGENTS.md](example/unitconv/AGENTS.md) and [docs/workflow.md](example/unitconv/docs/workflow.md): its full verification command is `bun test && bun .mandate/mandate-check.mjs .`, and it declares no irreversible actions. Write "none yet" for a command that does not exist yet; never invent one. Until then rule H10 warns once for each file that still holds a template placeholder; at Standard and Full, a placeholder left in AGENTS.md section 2 or in STATE.md's Now section fails once a slice is on record.
 
 The scaffold creates every file in the table above in one run. Without the scaffold, create them in the order of HARNESS.md §4: README.md, AGENTS.md and CLAUDE.md, then STATE.md, where a minimal repository stops; then docs/README.md and docs/workflow.md, the product brief, the app flows where required, the architecture overview with decision 0001, DESIGN.md where required, the schema after the first migration, and the first slice.
 
@@ -214,7 +223,7 @@ An existing repository is migrated, never scaffolded over. Adopt one repository 
 3. Rehome rules (step 3): every rule that lives only in a handover note, CLAUDE.md or a risk register becomes an AGENTS.md section 6 line with a lesson, before anything is archived.
 4. Canonical files (step 4): add the files from templates/ and write STATE.md from the live code and CI, never from a handover.
 5. Moves and generators (steps 5 and 6): move documents word for word to their canonical paths until rule H2 reports no dead link, then run the generators.
-6. Agents and settings (steps 7 and 8): enable the plugin, delete local copies of shared roles and skills, and deny each irreversible action in `.claude/settings.json`.
+6. Agents and settings (steps 7 and 8): enable the plugin, delete local copies of shared roles and skills, and add to `.claude/settings.json` every rule of the template it lacks.
 7. CI, cold start, close (steps 9 to 13): add the `mandate-check` job and protect the default branch on it, run the cold-start test, reconcile any issue tracker, close and archive, and turn every finding into a lesson, template change, fix or decision.
 
 A minimal repository runs steps 2, 3, 4, 9, 10, 12 and 13.

@@ -50,8 +50,12 @@ export function technical(p: Project) {
     else if (NAME_PAIR.test(dm)) p.add(rel, 2, "K1", "WARN", `decision-makers "${dm}" looks like a person's name; roles only`);
     if (fm.status === "proposed" && ISO.test(fm.date ?? "") && days(fm.date, today()) > 30) {
       const age = `proposed since ${fm.date} (${days(fm.date, today())} days)`;
-      if (fm["waits-on"]) p.add(rel, 2, "K2", "WARN", `${age}, waiting on ${fm["waits-on"]}; accept, reject or deprecate when it lands`);
-      else p.add(rel, 2, "K2", "FAIL", `${age}; accept, reject or deprecate within 30 days, or declare \`waits-on: <what>\``);
+      const wait = fm["waits-on"];
+      // A brief waiting on the owner is never failed and never handed to an agent to decide (HARNESS.md §6, "No answer").
+      if (wait) {
+        if (/^the owner\b/i.test(wait)) p.add(rel, 2, "K2", "WARN", `${age}, waiting on ${wait}; the work it blocks waits for the ruling (HARNESS.md §6, "No answer")`);
+        else p.add(rel, 2, "K2", "WARN", `${age}, waiting on ${wait}; accept, reject or deprecate when it lands`);
+      } else p.add(rel, 2, "K2", "FAIL", `${age}; accept, reject or deprecate within 30 days, or declare \`waits-on: <what>\` (a brief to the owner: \`waits-on: the owner (OQ-NN)\`)`);
     }
   }
   decisionIndex(p, dir);

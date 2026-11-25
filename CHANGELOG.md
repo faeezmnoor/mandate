@@ -8,7 +8,7 @@ Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachang
 ### Added
 - The rules: FOUNDATIONS.md, version 0.7.0 (purpose, glossary, goals and ranked tenets), and HARNESS.md, the operating rules, in which each rule cites the requirement it implements (decisions 0002 and 0006).
 - The Claude Code plugin: nine shared roles, fourteen skills and three hooks (block-dangerous-git, the dispatch guard and the Stop hook).
-- mandate-check, a lint of 52 rules, each with a fixture it must fail or warn on, bundled as one file that each adopting repository copies (decision 0001).
+- mandate-check, a lint of 53 rules, each with a fixture it must fail or warn on, bundled as one file that each adopting repository copies (decision 0001).
 - gate-check, the generators, the scaffold and the templates an adopting repository starts from.
 - scripts/retired-names.test.ts, which fails when a tracked file uses a name that decision 0007 retired.
 - The rules page, scripts/RULES.md: Mandate's rules in one page for an agent without the plugin, built into dist/RULES.md with its version and vendored as `.mandate/RULES.md`; scripts/rules-page.test.ts checks its budget, citations and rule ids.
@@ -16,8 +16,14 @@ Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachang
 - scripts/placeholders.test.ts, which fails when a tracked Markdown file holds a placeholder such as `<id>` outside a code span, where a Markdown renderer would read it as an HTML tag and drop it.
 - docs/anatomy.md, what a project is made of: the three layers, the files at each profile, who writes and reads each document, and who decides what; and docs/claude-code-and-models.md: what any tool can read and what needs Claude Code, working without the plugin, Claude Code's own features, and staying necessary as models improve.
 - The public documents: README.md, docs/quick-start.md, the worked example in docs/example/unitconv, docs/architecture/overview.md, CREDITS.md, CONTRIBUTING.md and SECURITY.md; the MIT licence (decision 0003).
+- A settings template, templates/.claude/settings.json, which the scaffold writes at every profile with the project's default branch filled in: `deny` refuses what no agent does in any project (a forced push, skipping hooks, merging past required checks, deleting a repository or changing who can see it, an agent editing the settings files) and `ask` puts each release action to the owner at a prompt (a push to the default branch, of every branch or of tags, publishing a package, a release or its files, a `gh api` call that names a write method). An existing settings file is kept, and the scaffold prints the rules it lacks; it never writes the file through a symbolic link, and writes a branch name only when it is plain (otherwise `main`, and says so). docs/permissions.md says what the rules miss and what each permission mode does to them.
+- Rule H10: a template placeholder left unfilled warns once per file, and fails in AGENTS.md section 2 or STATE.md's Now section at Standard and Full once a slice is on record; only the templates' own tokens count (scripts/gen-template-tokens.ts writes the list).
+- A decision brief template, docs/decisions/_brief.md: options with pros, cons and what follows, a recommendation, the council, an answer date and what happens if no answer comes.
 
 ### Changed
+- Rule K2 lets a brief that declares `waits-on: the owner (OQ-NN)` wait, warning that the work it blocks waits for the ruling; HARNESS.md §6 "No answer" says no agent decides in the owner's place.
+- The scaffold writes decision 0001 accepted and ruled by the owner when given the stack, and leaves the dates of the two decision templates for the copy to fill; a scaffold committed once lints 0 FAIL, since rule ST2 warns on the scaffold's verified line while HEAD has no parent.
+- The dispatch guard refuses a brief holding only a comment over several lines, and a Goal that is the template's placeholder followed by a full stop.
 - Mandate's names follow the field's vocabulary: HARNESS.md, mandate-check, `.mandate/`, the profile, the State rules ST1 to ST7 and the roster; it describes itself in the opening the owner approved on 2026-11-24 (decision 0007, accepted).
 - A repository that adopted an earlier build renames what decision 0007 lists under its consequences.
 - The scaffold vendors four files into `.mandate/`; rule S9 fails a vendored bundle without the rules page or gate-check beside it at its version, and warns when AGENTS.md does not point to the rules page.

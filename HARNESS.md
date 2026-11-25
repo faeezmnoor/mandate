@@ -52,7 +52,8 @@ This document is the harness reference, the operating rules of Mandate ([README.
 | docs/research/, content/, legal/, gtm/, strategy/ | knowledge, domain | optional | — | each file has a header; classified in docs/README.md; strategy/ holds the strategy documents behind the product brief | T8.1 |
 | docs/records/ | records | S | — | gate-log.md, evidence/, reviews/, closed slices | T7.2 |
 | docs/_archive/ | records | S | — | the superseded-files folder: moved, never deleted, never read | T7.2 |
-| .claude/ | knowledge | S | section 10 | rules/, agents/ (specialists and overrides), skills/, settings.json | T8.2 |
+| .claude/ | knowledge | S | section 10 | rules/, agents/ (specialists and overrides), skills/ | T8.2 |
+| .claude/settings.json | — | M | — | the permission rules the scaffold writes from templates/.claude/settings.json, and the project's own hooks (section 10) | T4.1, T8.2 |
 | `.mandate/` | — | M | — | four files copied together from the plugin's dist/ by the scaffold and never edited by hand: the mandate-check bundle, the gate-check script, the rules page RULES.md (section 10) and their VERSION (section 11) | T5.4, T8.4 |
 
 **Read-first chain.** The read-first chain is AGENTS.md, CLAUDE.md, STATE.md, docs/README.md, the current slice's brief and any unscoped `.claude/rules/*.md`. Together they hold at most 600 lines. (T7.1, T7.2)
@@ -96,7 +97,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 9. docs/architecture/schema.md, after the first migration.
 10. `docs/slices/001-<slug>/`.
 
-**The scaffold.** The plugin skill `new-project` runs this order. It asks for five answers (profile, name, UI, DB and visibility) and calls `scripts/scaffold.ts`, which copies the profile's files from templates/, fills the placeholders, copies the four files of the plugin's dist/ into `.mandate/`, adds the CI job, writes slice 001's brief unfilled at `Status: INTAKE` for the first piece of work to fill, and runs mandate-check. (T8.5)
+**The scaffold.** The plugin skill `new-project` runs this order. It asks for five answers (profile, name, UI, DB and visibility) and calls `scripts/scaffold.ts`, which copies the profile's files from templates/, fills the placeholders, copies the four files of the plugin's dist/ into `.mandate/`, adds the CI job, writes decision 0001 accepted and ruled by the owner when the owner gave the stack (`--stack`) and otherwise proposed and waiting on that answer, writes slice 001's brief unfilled at `Status: INTAKE` for the first piece of work to fill, and runs mandate-check. (T8.5)
 
 **Reaching the scaffold.** The pointer lines that templates/user-claude-md-snippet.md gives, which the owner places in the user's own instruction file (section 5), route a request to start a new project to the `new-project` skill. The dispatch guard, a shared hook (section 10), refuses agent dispatches in a repository that has no brief, so a session that skipped the skill stops at its first dispatch. (T8.5, T7.2)
 
@@ -166,7 +167,9 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Owner items.** Each item in the owner queue has an id and a title, the reason only the owner can act, what it blocks, the exact action the owner takes, a relative link to its decision brief, and the date it was raised. A task that a tool can perform is not an owner item. (T1.2, T1.4)
 
-**Decision briefs.** A decision brief is a decision record under docs/decisions/ with `status: proposed`. It holds the context, the options with the trade-offs of each, a recommendation, and what happens if no answer comes. Where a council sat (section 10), it also holds the council's recommendation and its strongest dissent. When the owner rules, the same record becomes accepted or rejected and is marked "ruled by owner". (T1.2, T1.5)
+**Decision briefs.** A decision brief is a decision record under docs/decisions/ with `status: proposed`, copied from docs/decisions/_brief.md. It holds the context, the options with the trade-offs of each, a recommendation, the council's recommendation and its strongest dissent (every question put to the owner has a council, FOUNDATIONS.md T2.3; section 10), the date its answer is needed by, and what happens if no answer comes. When the owner rules, the same record becomes accepted or rejected and is marked "ruled by owner". (T1.2, T1.5)
+
+**No answer.** A decision brief declares `waits-on: the owner (OQ-NN)`, so rule K2 warns about its age and never fails it. Until the owner rules, the work it blocks waits; when its answer date passes, the orchestrator says so in its next report to the owner, and no agent decides in the owner's place. The answer date is the day the blocked work needs the answer. A record that waits on something other than the owner names that instead. (T1.2, T1.5)
 
 **Public queues.** In a public repository the owner queue uses generic wording and carries no external or private links. (T4.5)
 
@@ -319,7 +322,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Precedence.** FOUNDATIONS.md and this file state the rules, and skill and agent files state the procedures that carry them out. When two texts disagree, the order is FOUNDATIONS.md, then this file, then a project's `.mandate/RULES.md`, then the project's AGENTS.md and docs/workflow.md, then a skill, then an agent file. The orchestrator fixes the disagreement in the same slice, and the harness audit lists any disagreement it finds. (T6.2, T9.2)
 
-**The rules page.** scripts/RULES.md states the rules of this file in one page, for an agent in a project that holds neither this file nor FOUNDATIONS.md: each rule once, ending with the section and bold rule name it summarises, with the lint's rule ids, the gate script's EXPECT forms and what the hooks would refuse. The build copies it into dist/ with its version filled, the scaffold vendors it as `.mandate/RULES.md`, AGENTS.md section 7 points to it, and rule S9 fails a copy of another version than the vendored bundle. scripts/rules-page.test.ts checks its budget (190 lines, 4,400 words), its citations and its rule ids. (T7.1, T8.3, T8.4)
+**The rules page.** scripts/RULES.md states the rules of this file in one page, for an agent in a project that holds neither this file nor FOUNDATIONS.md: each rule once, ending with the section and bold rule name it summarises, with the lint's rule ids, the gate script's EXPECT forms and what the hooks would refuse. The build copies it into dist/ with its version filled, the scaffold vendors it as `.mandate/RULES.md`, AGENTS.md section 7 points to it, and rule S9 fails a copy of another version than the vendored bundle. scripts/rules-page.test.ts checks its budget (190 lines, 4,700 words), its citations and its rule ids. (T7.1, T8.3, T8.4)
 
 ### Intake and decisions
 
@@ -385,7 +388,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **Read-only dispatches.** A dispatch whose first line is exactly `Brief: none (read-only)` needs a tier marker and no brief. The dispatch guard refuses it, even with a brief, when the prompt or the subagent type names builder, designer or debugger as a whole word. Otherwise it lets it through for a read-only role, named by a subagent type such as mandate:reviewer or by a prompt line `Role: reviewer`, `Role: challenger`, `Role: qa` or `Role: search`, and it trusts that line as written. Its script, scripts/hooks/dispatch-guard.sh, is the authority on the forms it accepts. (T7.2, T5.2)
 
-**A project's settings.** A project's .claude/settings.json holds the permissions, including a block on each irreversible action docs/workflow.md lists, and the project's own hooks. (T4.1, T8.2)
+**A project's settings.** A project's .claude/settings.json holds its permission rules and its own hooks. The scaffold writes it at every profile from templates/.claude/settings.json with the project's default branch filled in, and never over an existing file, for which it prints the rules that file lacks. The template has two lists: `deny`, for what no agent does in any project (a forced push, skipping hooks, merging past required checks, deleting the repository or changing its visibility, an agent editing the settings files), and `ask`, for the release actions (a push to the default branch, of every branch or of tags, publishing a package, creating, editing or deleting a release or its files, a `gh api` call that names a write method). A release action runs only after the challenger returns PROCEED, when the owner approves its prompt; the owner adds each of the project's own irreversible actions to `ask` by hand, since the template refuses an agent's edit of the file with its editing tools. An agent whose command a rule refuses does not write it another way: it stops that action and reports the refusal to the owner. The rules match command text, so they are a second line behind the hooks, the review and branch protection, never a boundary; docs/permissions.md says what they miss and what each permission mode does to them. (T4.1, T4.2, T8.2)
 
 **Settings above the repositories.** A `.claude/settings.json` in a folder that holds several repositories stays empty, because Claude Code would apply it to every session started in that folder. (T8.2)
 
@@ -445,6 +448,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 | H7 | an archive file missing from the archive index | docs/records/ and docs/_archive/ | FAIL | T7.2 |
 | H8 | a phone number | as H1 | FAIL | T4.5 |
 | H9 | a term from a deny-list, only when the check runs with `--deny-list <file>` | every tracked text file | FAIL | T4.5, T10.1 |
+| H10 | a template placeholder left unfilled: a token whose exact text a template holds | the canonical documents, proposed decision records and open slices' briefs, never a path with a segment starting `_` | WARN per file; FAIL in AGENTS.md section 2 or STATE.md's Now section at Standard and Full once docs/records/slices/ holds a tracked file | T6.1, T8.5 |
 
 **Fixtures.** Every check ships with a committed fixture under `scripts/fixtures/<rule-id>/` on which it must FAIL, and a check without one is not merged. (T5.3)
 
@@ -498,7 +502,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 
 **The mandate-check job.** Every adopted repository runs a CI job named `mandate-check`. It checks out the full history (`fetch-depth: 0`), because the State rules read commits, and runs the copied single-file bundle `.mandate/mandate-check.mjs`, which comes from the plugin's dist/ with gate-check, the rules page and their VERSION and needs no secret and no access to Mandate's repository. Running the generators in verify mode in project CI is not yet built. (T5.4, T8.4)
 
-**Branch protection.** Branch protection requires the mandate-check job and the project's verification job to pass on the exact head commit. (T5.5)
+**Branch protection.** Branch protection requires a pull request before merging and the mandate-check job and the project's verification job to pass on the exact head commit, and allows no bypassing, so administrators are held to it too; docs/permissions.md names the three settings on GitHub. (T5.5)
 
 **The Stop hook.** The Stop hook refuses to let the agent finish its response on a slice branch while a gate is unmet, on a close branch without a committed STATE.md change, and on a detached HEAD holding commits that are not on the default branch; SECURITY.md gives the rest, including the repeat stop it lets pass with a warning so that a gate that cannot be stamped cannot trap the session, and its refusal of every stop without jq or git. A stamp typed by hand in the gate-check form and naming a commit in HEAD's history gets past the hook, which does not re-run the gates. Its script, scripts/hooks/state-and-gates-guard.sh, is the authority on the forms it accepts. (T5.4, T6.1)
 
@@ -553,7 +557,7 @@ This document is the harness reference, the operating rules of Mandate ([README.
 5. **Moves.** The builder moves plans to slices or records, decisions to MADR records, engineering notes to the architecture overview or runbooks, and design rules to DESIGN.md, whose tokens follow the two phases of section 9. Domain folders stay where they are, with headers, and older archives move under `docs/_archive/<yyyy-mm>/`. Links in README.md, in docs and in code comments are updated by path only, so that nothing points at a moved file. A move keeps the content word for word apart from the header, redactions and path fixes, and any correction to a moved document is its own slice. Gate: rule H2 reports no dead link and rule M1 passes. (T6.4, T6.2)
 6. **Generators.** The builder runs the generators the repository's flags call for. Gate: each generator's `--check` mode passes. (T6.2)
 7. **Agents and skills.** The builder enables the plugin, deletes duplicates of shared roles and skills, keeps specialists and overrides within the limits of section 10, completes docs/workflow.md, and checks that no agent or skill file points at a missing path. Gate: rules A1 to A3 report nothing. (T8.2)
-8. **Hooks and settings.** The builder reduces the project's settings to permissions and project hooks, each failing closed. Gate: settings.json denies each irreversible action that docs/workflow.md lists. (T4.1)
+8. **Hooks and settings.** The builder reduces the project's settings to permissions and project hooks, each failing closed, and adds every rule of templates/.claude/settings.json the file lacks, with the default branch's name. Gate: settings.json holds those rules and a deny or ask rule for each irreversible action that docs/workflow.md lists. (T4.1)
 9. **CI and branch protection.** The builder adds the CI job named `mandate-check`, and branch protection lists the required jobs by their display names. Gate: the pull request shows the mandate-check job passing on its exact head. (T5.5)
 10. **Cold-start test.** The orchestrator runs the cold-start skill. Gate: the fresh agent answers all three questions correctly. (T6.1)
 11. **Issue tracker.** If docs/workflow.md names an issue tracker, the bookkeeper reconciles it with the repository, and the repository is correct where they differ. Gate: the tracker holds one open issue per open slice and per owner item. (T6.2)

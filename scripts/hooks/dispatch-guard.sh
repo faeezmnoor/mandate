@@ -55,15 +55,18 @@ fi
 
 # unfilled <file> : exit 0 when the brief is still the template or empty: its first "# " line is the template's own title
 # line, or the goal of the first "Goal, restated:" line inside "## Intake" is the template's placeholder and nothing else,
-# or it holds nothing beyond its header (blank lines, comment lines, the title and a Status line).
+# or it holds nothing beyond its header (blank lines, comments on one line or across lines, the title and a Status line).
+# The Goal counts as the placeholder also when only a full stop follows it.
 unfilled() {
-  awk '/^[ \t\r]*$/ {next}
+  awk 'cm { if (/-->/) cm=0; next }
+    /^[ \t\r]*$/ {next}
     !t && /^# / {t=1; l=$0; sub(/[ \t\r]+$/, "", l); if (l == "# <id> · <slug> — brief") u=1; next}
+    /^<!--/ && !/-->/ {cm=1; next}
     /^<!--.*-->[ \t\r]*$/ || /^Status:/ {next}
     {c=1}
     /^## / {i = ($0 ~ /^## Intake/)}
     i && !g && /^Goal, restated:/ {g=1; v=$0; sub(/^Goal, restated:[ \t]*/, "", v); sub(/[ \t]*·[ \t]*Confirmed.*$/, "", v)
-      gsub(/`/, "", v); sub(/[ \t\r]+$/, "", v); if (v == "<two or three sentences>") u=1}
+      gsub(/`/, "", v); sub(/[ \t\r]+$/, "", v); sub(/[.]$/, "", v); if (v == "<two or three sentences>") u=1}
     END {exit (u || !c) ? 0 : 1}' "$1"
 }
 

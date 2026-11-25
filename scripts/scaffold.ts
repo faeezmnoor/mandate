@@ -1,9 +1,13 @@
 // scaffold <target-dir> --profile minimal|standard|full --name <project> --ui yes|no --db yes|no --visibility public|private [--stack "<line>"] [--slice <slug>]
-// Copies the canonical files for the profile from templates/, fills the placeholders, vendors the four files of dist/ (the
-// lint, gate-check, the rules page and VERSION) into .mandate/, adds the CI job, writes slice 001's brief unfilled at INTAKE, runs the lint (HARNESS.md §2, §3, §4).
-// Never overwrites: a file that exists is printed as "kept". Exit 1 when the lint reports FAIL on a target that kept nothing (a template defect); exit 2 on bad arguments.
-import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+// Copies the canonical files for the profile from templates/, fills the placeholders, writes .claude/settings.json with the
+// project's default branch (HARNESS.md §10, "A project's settings"), vendors the four files of dist/ (the lint, gate-check,
+// the rules page and VERSION) into .mandate/, adds the CI job, writes slice 001's brief unfilled at INTAKE, runs the lint (HARNESS.md §2, §3, §4).
+// Never overwrites: a file that exists is printed as "kept" (for a kept settings file, with each template rule it lacks);
+// a symbolic link at .claude or .claude/settings.json is "refused" and the settings file is not written through it.
+// Exit 1 when the lint reports FAIL on a target that kept nothing (a template defect); exit 2 on bad arguments.
+import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { SETTINGS, defaultBranch, lacking, templateText, withBranch } from "./lib/settings";
 
 const HERE = import.meta.dir;
 const PLUGIN = resolve(HERE, "..");
@@ -40,7 +44,8 @@ let created = 0, kept = 0;
 const note = (verb: string, rel: string) => console.log(`${verb.padEnd(8)} ${rel}`);
 
 /** The placeholders every template shares; anything else in angle brackets is for the session to fill. */
-function fill(text: string): string {
+/** `keepDates`: leave every `YYYY-MM-DD` for the session to fill (a template the project copies later, whose date is its own). */
+function fill(text: string, o: { keepDates?: boolean } = {}): string {
   let t = text
     .replaceAll("<project name>", name!).replaceAll("<Project name>", name!).replaceAll("<project>", name!).replaceAll("<Project>", name!)
     .replaceAll("<minimal|standard|full>", profile!)
@@ -49,10 +54,19 @@ function fill(text: string): string {
     .replaceAll("ui: yes|no", `ui: ${ui}`).replaceAll("db: yes|no", `db: ${db}`)
     .replaceAll("UI: <yes|no>", `UI: ${ui}`).replaceAll("DB: <yes|no>", `DB: ${db}`)
     .replaceAll("Visibility: <public|private>", `Visibility: ${visibility}`)
-    .replaceAll("next YYYY-MM-DD", `next ${auditDue}`).replaceAll("YYYY-MM-DD", date);
+    .replaceAll("next YYYY-MM-DD", `next ${auditDue}`);
+  if (!o.keepDates) t = t.replaceAll("YYYY-MM-DD", date);
   if (stack) t = t.replaceAll("<e.g. Bun 1.x, TypeScript ESM>", stack);
   return t;
 }
+
+/** Decision 0001 when the owner gave the stack at kickoff: accepted and ruled by the owner, with no placeholder left. */
+const stackRecord = (s: string) => `---\nstatus: accepted\ndate: ${date}\ndecision-makers: the owner (ruled by owner)\n---
+<!-- layer: knowledge · status: frozen · verified: ${date} · budget: 80 lines -->\n# Build \`${name}\` on \`${s}\`\n
+## Context and problem statement\nThe project needs its runtime and language before the first piece of work. The owner gave them when the project was set up (the new-project skill, step 1).\n
+## Considered options\n- A. \`${s}\`, the owner's answer at kickoff.\n
+## Decision outcome\nChosen: A, ruled by the owner on ${date}. AGENTS.md section 2 names the commands that go with it.\n
+## Consequences\n- Good: every agent reads one stack, from this record and AGENTS.md section 2.\n- Bad: changing it takes a new decision record that supersedes this one.\n`;
 
 function put(rel: string, content: string | Buffer, mode?: number) {
   const dest = join(target, rel);
@@ -63,8 +77,8 @@ function put(rel: string, content: string | Buffer, mode?: number) {
   created++; note("created", rel);
 }
 /** Copy one template file (path relative to templates/) to `to` (default: same path), filling placeholders. */
-function tpl(from: string, to = from, edit: (s: string) => string = (s) => s) {
-  put(to, edit(fill(readFileSync(join(TEMPLATES, from), "utf8"))));
+function tpl(from: string, to = from, edit: (s: string) => string = (s) => s, o: { keepDates?: boolean } = {}) {
+  put(to, edit(fill(readFileSync(join(TEMPLATES, from), "utf8"), o)));
 }
 function tplDir(from: string, skip: (rel: string) => boolean = () => false) {
   for (const e of readdirSync(join(TEMPLATES, from), { withFileTypes: true })) {
@@ -85,16 +99,37 @@ mkdirSync(target, { recursive: true });
 
 // 1. Minimal set (HARNESS.md §3). LICENSE is the owner's choice: reported, never written.
 tpl("README.md"); tpl("AGENTS.md"); tpl("CLAUDE.md");
-tpl("STATE.md", "STATE.md", (s) => s.replace(/^verified: .*$/m, `verified: ${date} at 0000000 by scaffold, nothing committed yet; the new-project skill rewrites this line after the first commit`)
+tpl("STATE.md", "STATE.md", (s) => s.replace(/^verified: .*$/m, `verified: ${date} at 0000000 by scaffold, nothing committed yet; rewrite this line after the first commit`)
   .replace(/^<Minimal profile: the items only the owner can do.*$/m, std ? "- none open in docs/OWNER-QUEUE.md" : "- none"));
+
+// The permission rules (docs/permissions.md), at every profile, with the default branch filled; an existing file is kept
+// byte for byte and the scaffold prints each template rule it lacks; a symbolic link on the way is never written
+// through.
+const branch = defaultBranch(target);
+const settings = withBranch(templateText(PLUGIN), branch.name);
+console.log(`settings: default branch ${branch.name} (${branch.from})`);
+const link = [".claude", SETTINGS].find((rel) => { try { return lstatSync(join(target, rel)).isSymbolicLink(); } catch { return false; } });
+if (link) {
+  kept++; note("refused", `${link} is a symbolic link; the scaffold never writes a settings file through one: replace it with a folder or file and add the rules of the plugin's templates/${SETTINGS} by hand`);
+} else if (existsSync(join(target, SETTINGS))) {
+  kept++; note("kept", SETTINGS);
+  const miss = lacking(readFileSync(join(target, SETTINGS), "utf8"), settings);
+  if (miss === null) console.log(`         ${SETTINGS} is not JSON: add the rules of the plugin's templates/${SETTINGS} by hand`);
+  else for (const l of miss) console.log(`         ${l}`);
+} else {
+  put(SETTINGS, settings);
+}
 
 if (std) {
   // 2. Standard additions.
   tpl("docs/README.md"); tpl("docs/OWNER-QUEUE.md", "docs/OWNER-QUEUE.md", (s) => s.replace(/^\| OQ-01 .*\n?/m, "")); tpl("docs/roadmap.md"); tpl("docs/workflow.md"); tpl("docs/inbox.md");
   tpl("docs/lessons.md"); tpl("docs/product/brief.md"); tpl("docs/architecture/overview.md"); tpl("docs/_archive/index.md");
-  tpl("docs/decisions/_template.md");
-  put("docs/decisions/0001-stack.md", fill(readFileSync(join(TEMPLATES, "docs/decisions/_template.md"), "utf8"))
+  tpl("docs/decisions/_template.md", undefined, undefined, { keepDates: true }); tpl("docs/decisions/_brief.md", undefined, undefined, { keepDates: true });
+  // Decision 0001: the owner's stack answer (--stack) is a ruling, so the record is accepted; without one it waits on it.
+  if (stack) put("docs/decisions/0001-stack.md", stackRecord(stack));
+  else put("docs/decisions/0001-stack.md", fill(readFileSync(join(TEMPLATES, "docs/decisions/_template.md"), "utf8"))
     .replace("status: proposed | accepted | rejected | deprecated | superseded", "status: proposed")
+    .replace(/^date: .*$/m, (l) => `${l}\nwaits-on: the owner's stack answer (new-project step 1)`)
     .replace(/^<!-- layer: knowledge · status: frozen once accepted.*-->$/m, `<!-- layer: knowledge · status: living (proposed until accepted) · verified: ${date} · budget: 80 lines -->`)
     .replace(/^(consulted|supersedes|superseded-by): <optional.*\n/gm, "")
     .replace(/^decision-makers: .*$/m, "decision-makers: the orchestrator")

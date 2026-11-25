@@ -20,8 +20,12 @@ Profile: <minimal|standard|full>. The generic contract (stages, roles, review, g
 - `<G-name>`: <what it checks, who runs it, evidence>
 
 ## Irreversible actions
-Each is blocked by default in .claude/settings.json (permissions) or a hook, and runs only after the challenger returns PROCEED; where no hook runs, the agent checks this itself (`.mandate/RULES.md`, section 11).
-- <production deploy | data migration | a run billed to a paid account | publishing outside the repository>: <the command or tool, and what blocks it>
+Each is refused or asked in .claude/settings.json, or blocked by a hook, and runs only after the challenger returns PROCEED; where no hook runs, the agent checks this itself (`.mandate/RULES.md`, section 11). The owner approves each release action at its prompt (`.mandate/RULES.md`, section 9).
+- Pushing to the default branch or pushing tags, publishing a package, creating a release: asked.
+- <production deploy | data migration | a run billed to a paid account>: `<the command>`; the owner adds
+`Bash(<the command> *)` to `ask` in .claude/settings.json by hand (no agent edits that file).
+
+Refused in every project, whatever the action: a forced push, skipping hooks, merging past the required checks, deleting the repository or changing its visibility, an agent editing the settings files.
 
 ## Hygiene
 - owner-names: [`<first name>`, `<handle>`]  <!-- words the lint treats as the owner's name; FAIL in a public repo -->

@@ -33,12 +33,12 @@ function pageSection(title: string): string {
 
 describe("the rules page", () => {
   test("its first line is the version line the build fills", () => expect(lines[0]).toBe(VERSION_LINE));
-  // 4,400 words: raised from 4,200 in slice 039's fix round, for the review's answers to what an agent holding only this
-  // page would otherwise guess (where the full text is, the review file, the manual checks without hooks, the slice id).
-  test("budget: at most 190 lines, no line over 600 characters, at most 4,400 words", () => {
+  // 4,700 words: raised from 4,400 in slice 040, and no further in that slice (orchestrator ruling Q1), for the settings
+  // rules, the decision brief and its "No answer" rule, and rule H10; 4,400 came from slice 039's fix round.
+  test("budget: at most 190 lines, no line over 600 characters, at most 4,700 words", () => {
     expect(lines.length).toBeLessThanOrEqual(190);
     expect(lines.filter((l) => l.length > 600)).toEqual([]);
-    expect(page.split(/\s+/).filter(Boolean).length).toBeLessThanOrEqual(4400);
+    expect(page.split(/\s+/).filter(Boolean).length).toBeLessThanOrEqual(4700);
   });
   test("every citation names a bold rule of that HARNESS.md section, and each rule is cited once", () => {
     const cs = citations(page);

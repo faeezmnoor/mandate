@@ -24,6 +24,7 @@ Harness audit (HARNESS.md §11, lint ST7): audit: last 2026-11-22 · next 2027-0
 | How it is built | docs/architecture/overview.md |
 | What a project is made of, and who writes and reads each document | docs/anatomy.md |
 | How Mandate relates to Claude Code, other tools and newer models | docs/claude-code-and-models.md |
+| What the settings file refuses, asks and misses | docs/permissions.md |
 | Decisions | docs/decisions/ |
 | Templates for every canonical file | templates/ |
 | Shared roles, skills, hooks, scripts (the plugin) | agents/, skills/, hooks/, scripts/ |

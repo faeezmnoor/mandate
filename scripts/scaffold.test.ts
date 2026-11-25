@@ -51,7 +51,7 @@ test("Standard with UI and DB: Standard set plus DESIGN.md and schema.md, every 
   expect(summary(r)[1]).toBe("0");
   const readme = readFileSync(join(d, "docs/README.md"), "utf8");
   expect(readme).toContain(`Harness: mandate ${version} · Profile: standard · UI: yes · DB: yes · Visibility: private`);
-  expect(readme).toContain("| 0001 | Stack and runtime | proposed |");
+  expect(readme).toContain("| 0001 | Build `demo-app` on `Bun, TypeScript` | accepted |");
   expect(readme).toMatch(/^Harness audit .*audit: last \d{4}-\d\d-\d\d · next \d{4}-\d\d-\d\d$/m);
   const [, last, next] = readme.match(/audit: last (\S+) · next (\S+)/)!;
   expect(Math.round((Date.parse(next) - Date.parse(last)) / 86400000)).toBeGreaterThanOrEqual(181);

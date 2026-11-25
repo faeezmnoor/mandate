@@ -34,7 +34,7 @@ The owner installs the plugin once, at user scope, from this repository as a mar
 | Roles | Markdown agent files with frontmatter | agents/ | the plugin install |
 | Skills | Agent Skills folders (SKILL.md plus references/) | skills/ | the plugin install |
 | Hooks | bash with jq, wired in hooks/hooks.json | scripts/hooks/ | the plugin install |
-| mandate-check | TypeScript on Bun; 52 rules, each with at least one fixture. scripts/fixtures/ holds 199 fixture folders: 127 on which a rule must fail, 17 on which it must warn, 45 that must pass, and 10 inputs for the generators' and check-disposition's tests | scripts/mandate-check.ts, scripts/lib/, scripts/fixtures/ | bundled to dist/, copied by each repository |
+| mandate-check | TypeScript on Bun; 53 rules, each with at least one fixture. scripts/fixtures/ holds 210 fixture folders: 133 on which a rule must fail, 20 on which it must warn, 47 that must pass, and 10 inputs for the generators' and check-disposition's tests | scripts/mandate-check.ts, scripts/lib/, scripts/fixtures/ | bundled to dist/, copied by each repository |
 | Gate runner | TypeScript on Bun | scripts/gate-check.ts | bundled to dist/gate-check.mjs and copied by each repository, or run from a clone of this repository |
 | Generators | TypeScript on Bun | scripts/gen-*.ts | run from a clone of this repository |
 | Scaffold and templates | TypeScript on Bun; Markdown and YAML | scripts/scaffold.ts, templates/ | run from a clone of this repository |
@@ -128,7 +128,7 @@ flowchart LR
   subgraph GD["Guards, computational: refuse the action as it is attempted"]
     D1[block-dangerous-git]
     D2[dispatch guard]
-    D3[permission denies in settings]
+    D3[permission rules in settings: deny and ask]
     D4[Stop hook]
   end
   A([Agent at work])

@@ -18,7 +18,8 @@ for (const o of [{ profile: "minimal", ui: "no", db: "no" }, { profile: "standar
     try {
       assemble(dir, o);
       const r = run(dir, {}); // real VERSION file
-      expect(r.rows).toEqual([]);
+      expect(r.rows.filter((x) => x.rule !== "H10")).toEqual([]); // the templates' own placeholders warn under H10, and nothing else
+      expect(r.rows.filter((x) => x.level !== "WARN")).toEqual([]);
       expect(r.code).toBe(0);
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
@@ -240,4 +241,55 @@ test("S9 fixtures: each fails for its own reason only", () => {
     expect(got.length, name).toBe(want.length);
     want.forEach((w, i) => expect(got[i], name).toContain(w));
   }
+});
+
+test("ST2-scaffold: the scaffold's verified line warns on the first commit and fails from the second", () => {
+  const warn = at("ST2-scaffold-warn").rows.filter((x) => x.rule === "ST2");
+  expect(warn.map((x) => x.level)).toEqual(["WARN"]);
+  expect(warn[0].msg).toBe("the scaffold's verified line, on the first commit: put this commit's short hash in place of 0000000 and commit; from the second commit ST2 fails");
+  expect(at("ST2-scaffold").rows.filter((x) => x.rule === "ST2").map((x) => `${x.level} ${x.msg}`)).toEqual(["FAIL commit 0000000 is not in this repository"]);
+});
+
+// Rule H10 (scripts/lib/unfilled.ts): which files fail, which warn, and the profile and record that turn the FAIL arm on.
+test("H10: a placeholder in AGENTS.md section 2 or STATE.md's Now fails at Standard once a slice is on record; elsewhere it warns", () => {
+  const rows = (name: string) => at(name).rows.filter((x) => x.rule === "H10").map((x) => `${x.level} ${x.msg}`);
+  expect(rows("H10-agents")).toEqual(["FAIL template placeholder `<cmd>` left unfilled in AGENTS.md section 2, where every agent finds the commands; fill it"]);
+  expect(rows("H10-state")).toHaveLength(1);
+  expect(rows("H10-state")[0]).toStartWith("FAIL template placeholder `<What is live");
+  expect(rows("H10-warn")).toEqual(["WARN 2 unfilled template placeholders, first `<One paragraph.>`"]);
+  expect(rows("pass-h10")).toEqual([]);
+});
+test("H10: at the Minimal profile a placeholder in AGENTS.md section 2 or STATE.md's Now only warns", () => {
+  const h10 = at("pass-h10-minimal").rows.filter((x) => x.rule === "H10");
+  expect(h10.map((x) => x.level)).toEqual(["WARN", "WARN", "WARN"]);
+});
+test("K2: a brief waiting on the owner warns that the work waits, and never tells an agent to decide", () => {
+  const k2 = at("K2-waits-owner-warn").rows.filter((x) => x.rule === "K2");
+  expect(k2.map((x) => x.level)).toEqual(["WARN"]);
+  expect(k2[0].msg).toContain("waiting on the owner (OQ-03); the work it blocks waits for the ruling");
+  expect(k2[0].msg).not.toMatch(/accept, reject/);
+});
+
+// Lookalikes (review round 1, F6): a copy of a fixture changed in one place, which each predicate must tell apart.
+const variant = (name: string, rel: string, edit: (s: string) => string) => {
+  const { cpSync } = require("node:fs");
+  const d = mkdtempSync(join(tmpdir(), "look-"));
+  cpSync(join(fixtures, name), d, { recursive: true });
+  writeFileSync(join(d, rel), edit(readFileSync(join(d, rel), "utf8")));
+  return run(withHistory(d));
+};
+test("K2 lookalike: a waits-on line that names the owner after other words is not waiting on the owner", () => {
+  const k2 = variant("K2-waits-owner-warn", "docs/decisions/0001-example.md", (s) => s.replace("waits-on: the owner (OQ-03)", "waits-on: the vendor, not the owner (OQ-03)")).rows.filter((x) => x.rule === "K2");
+  expect(k2.map((x) => x.level)).toEqual(["WARN"]);
+  expect(k2[0].msg).toContain("waiting on the vendor, not the owner (OQ-03); accept, reject or deprecate when it lands");
+});
+test("ST2 lookalike: commit 0000000 without the scaffold's own words fails on the first commit", () => {
+  const st2 = variant("ST2-scaffold-warn", "STATE.md", (s) => s.replace("by scaffold, nothing committed yet", "by review")).rows.filter((x) => x.rule === "ST2");
+  expect(st2.map((x) => `${x.level} ${x.msg}`)).toEqual(["FAIL commit 0000000 is not in this repository"]);
+});
+test("H10 lookalike: a placeholder in AGENTS.md section 4, after section 2, warns and does not fail", () => {
+  const h10 = variant("H10-agents", "AGENTS.md", (s) => s.replace("- Never: filled", "- Never: `<cmd>`")).rows.filter((x) => x.rule === "H10");
+  expect(h10.map((x) => x.level)).toEqual(["FAIL", "WARN"]);
+  expect(h10[0].msg).toContain("in AGENTS.md section 2");
+  expect(h10[1].msg).toBe("1 unfilled template placeholder, first `<cmd>`");
 });

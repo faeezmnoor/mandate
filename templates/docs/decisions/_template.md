@@ -10,7 +10,7 @@ superseded-by: <optional NNNN>
 # <The decision as a short sentence, e.g. "Use Drizzle over Prisma">
 
 ## Context and problem statement
-<Three to six sentences with the evidence that made this a decision. A decision brief to the owner is this record with status: proposed, linked from the owner queue.>
+<Three to six sentences with the evidence that made this a decision. A decision brief to the owner starts from docs/decisions/_brief.md instead.>
 
 ## Considered options
 - A. `<one line>`

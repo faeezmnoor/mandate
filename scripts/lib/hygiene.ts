@@ -2,11 +2,12 @@ import { Project, LAYERS, STATUSES, parseHeader } from "./common";
 import { links } from "./links";
 import { hygieneRepo } from "./hygiene-repo";
 import { repoFiles } from "./mdfiles";
+import { unfilled } from "./unfilled";
 
 const HOME_PATH = /(?<![\w.\-\/])\/(?:Users|home)\/[^\/\s]+\//;
 const ROOT_FILES = ["AGENTS.md", "CLAUDE.md", "STATE.md", "DESIGN.md", "README.md", "CHANGELOG.md"];
 
-/** Hygiene group, HARNESS.md §11: H1 absolute home paths, H2 dead relative links, H3 headers on records and archive files; H4-H8 in hygiene-repo.ts. */
+/** Hygiene group, HARNESS.md §11: H1 absolute home paths, H2 dead relative links, H3 headers on records and archive files; H4-H8 in hygiene-repo.ts; H10 in unfilled.ts. */
 export function hygiene(p: Project) {
   const docs = p.walk("docs");
   // H1 reads the same files as H4 to H8 (every tracked Markdown file, and .github/ and .claude/), as HARNESS.md §11 states.
@@ -24,4 +25,5 @@ export function hygiene(p: Project) {
     if (!LAYERS.includes(layer) || !STATUSES.includes(status)) p.add(rel, h.line, "H3", "FAIL", `layer/status invalid (layer=${h.fields.layer}, status=${h.fields.status})`);
   }
   hygieneRepo(p); // H4-H8 scan every tracked file, not only docs/
+  unfilled(p); // H10: a template placeholder left unfilled
 }

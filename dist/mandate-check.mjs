@@ -3,8 +3,8 @@
 // mandate-check-version: 0.1.0
 
 // scripts/mandate-check.ts
-import { resolve, join as join4 } from "path";
-import { existsSync as existsSync3, statSync as statSync3, readFileSync as readFileSync4 } from "fs";
+import { resolve, join as join5 } from "path";
+import { existsSync as existsSync4, statSync as statSync4, readFileSync as readFileSync5 } from "fs";
 
 // scripts/lib/version.ts
 var EMBEDDED_VERSION = "0.1.0";
@@ -59,6 +59,7 @@ var RULES = {
   H7: "\xA711",
   H8: "\xA711",
   H9: "\xA711",
+  H10: "\xA711",
   M1: "\xA712",
   B8: "\xA72",
   B9: "\xA72",
@@ -794,10 +795,14 @@ function technical(p) {
       p.add(rel, 2, "K1", "WARN", `decision-makers "${dm}" looks like a person's name; roles only`);
     if (fm.status === "proposed" && ISO.test(fm.date ?? "") && days(fm.date, today()) > 30) {
       const age = `proposed since ${fm.date} (${days(fm.date, today())} days)`;
-      if (fm["waits-on"])
-        p.add(rel, 2, "K2", "WARN", `${age}, waiting on ${fm["waits-on"]}; accept, reject or deprecate when it lands`);
-      else
-        p.add(rel, 2, "K2", "FAIL", `${age}; accept, reject or deprecate within 30 days, or declare \`waits-on: <what>\``);
+      const wait = fm["waits-on"];
+      if (wait) {
+        if (/^the owner\b/i.test(wait))
+          p.add(rel, 2, "K2", "WARN", `${age}, waiting on ${wait}; the work it blocks waits for the ruling (HARNESS.md \xA76, "No answer")`);
+        else
+          p.add(rel, 2, "K2", "WARN", `${age}, waiting on ${wait}; accept, reject or deprecate when it lands`);
+      } else
+        p.add(rel, 2, "K2", "FAIL", `${age}; accept, reject or deprecate within 30 days, or declare \`waits-on: <what>\` (a brief to the owner: \`waits-on: the owner (OQ-NN)\`)`);
     }
   }
   decisionIndex(p, dir);
@@ -950,6 +955,438 @@ function hygieneRepo(p) {
   archiveIndex(p);
 }
 
+// scripts/lib/placeholders.ts
+import { existsSync as existsSync3, readFileSync as readFileSync3, readdirSync as readdirSync3, statSync as statSync3 } from "fs";
+import { dirname as dirname2, join as join4, relative } from "path";
+
+// scripts/lib/retired-names.ts
+var S = "stan" + "dard";
+var Ti = "ti" + "er";
+var Ca = "ca" + "st";
+var Pl = "pla" + "nt";
+var La = "la" + "ne";
+var ph = (...w) => w.join(" ") + "s?";
+var words = (...w) => w.join(" ");
+var row = (section, name, src, sample) => ({ section, name, re: new RegExp(src, "gi"), sample });
+var RETIRED2 = [
+  row("2", `${S}.md (now HARNESS.md)`, `\\b${S}\\.md\\b`, `see ${S.toUpperCase()}.md \xA73`),
+  row("2", `${S}-check or ${S} check (now mandate-check)`, `\\b${S}[ -]checks?\\b`, `bun ${S}-check.ts`),
+  row("2", `.${S}/ (now .mandate/)`, `(?<!\\.\\.)\\.${S}\\b`, `copy .${S}/ by hand`),
+  row("2", `the ${S}: header key (now mandate:)`, `<!-- ?${S}:`, `<!-- ${S}: 0.1.0 -->`),
+  row("2", `the ${S}: declaration (now Harness:)`, `\\b${S}: ?mandate\\b`, `${S}: mandate 0.1.0`),
+  row("2", `${S}_ variables (now MANDATE_)`, `\\b_?_?${S}_[a-z]`, `${S.toUpperCase()}_GEN_DATE`),
+  row("2", `adopt-${S} (now adopt-mandate)`, `\\badopt-${S}\\b`, `001-adopt-${S}`),
+  row("2", `${Ti}: key or value (now profile:)`, `\\b${Ti}: ?<?(minimal|${S}|full)\\b`, `${Ti}: full`),
+  row("2", `--${Ti} (now --profile)`, `--${Ti}\\b`, `--${Ti} minimal`),
+  row("2", `repository ${Ti} (now profile)`, `\\b(repository|minimal|${S}|full)[ -]${Ti}s?\\b`, words("the", "repository", Ti)),
+  row("2", "State rule ids (now ST1 to ST7)", `((rules?|lint|check) t[1-7]\\b|\\bt1[\u2013-]t7\\b|"t[1-7]"|\\bt[1-7]: "\xA7)`, words("rule", "T" + "7", "warns")),
+  row("2", `${Ca} (now roster)`, `\\b${Ca}s?\\b`, words("feature", Ca + "s")),
+  row("3", words("unit", "of", "work", "(now slice)"), `\\b${words("unit", "of", "work").replace("unit", "units?")}\\b`, words("a", "unit", "of", "work")),
+  row("3", words("task", "brief", "(now brief)"), `\\btask[ -]${ph("brief")}\\b`, words("the", "task", "brief")),
+  row("3", words("dispatch", "prompt", "(now brief)"), `\\b${ph("dispatch", "prompt")}\\b`, words("the", "dispatch", "prompt")),
+  row("3", words("verification", "command", "without", "full", "(now gate)"), `(?<!full[ -])\\b${ph("verification", "command")}\\b`, words("the", "verification", "command")),
+  row("3", words("evidence", "cell", "(now stamp)"), `\\b${ph("evidence", "cell")}\\b`, words("an", "evidence", "cell")),
+  row("3", `${Pl}ed defect or bug (now seeded defect)`, `\\b${Pl}s?[ -]((a|an|the|its|one|two|three|some|each|\\d+) (\\w+ )?)?(defect|bug)s?\\b|\\b${Pl}(ed|ing)[ -](\\w+ ){0,2}(defect|bug)s?\\b|\\b(defect|bug)s? ((is|are|was|were|been|being|we|they|you) )?${Pl}ed\\b`, `${Pl} a defect`),
+  row("3", words("pre-flight", "review", "(now pre-flight check)"), "\\b" + words("pre-flight", "review"), words("the", "pre-flight", "review")),
+  row("3", words("one", "home", "(now single source of truth)"), `\\bone[ -]homes?\\b`, words("one", "home")),
+  row("3", words("main", "session", "or", "main", "agent", "session", "(now orchestrator)"), `\\b${words("main", "(agent )?" + "session")}s?\\b`, words("the", "main", "session")),
+  row("3", `bare ${La} (now review ${La})`, `(?<!review[ -])\\b${La}s?\\b`, words("one", La, "each")),
+  row("3", words("full-verification", "gate", "(now full verification command)"), `\\bfull-verification gates?\\b|\\bfull verification gate\\b(?!s)|\\bfull verification gates\\b(?! (every|each)\\b)`, words("the", "full-verification", "gate")),
+  row("3", words("lead", "agent", "(now orchestrator; Claude Code says main conversation)"), `\\blead[ -]agents?\\b`, words("the", "lead", "agent")),
+  row("3", words("the", "git", "hook", "(now block-dangerous-git)"), `\\b(the|our|this|[\\w-]+['\u2019]s) ${ph("git", "hook")}\\b`, words("the", "git", "hook")),
+  row("3", words("the", "Stop", "hook's", "session-end", "wording", "(now the agent finishing its response)"), `\\b(session ${words("tries", "to", "end")}|${words("when", "the", "session", "ends")}|(refus(es|ed|ing)|attempts?|attempting) (ending|to end) the session)\\b`, words("refuses", "ending", "the", "session")),
+  row("3", words("Names", "used", "in", "this", "document", "(now the glossary)"), `\\b${words("names", "used", "in", "this", "document")}\\b`, words("Names", "used", "in", "this", "document")),
+  row("1", `the, this, our or a written ${S}, as a name for Mandate`, `\\b(the|this|our|a written) ${S}(['\u2019]?s)?\\b(?! (profile|and full|files|set|repositories|error|output|input|library|tool)\\b)`, `the ${S}'s rules`)
+];
+function acceptedRecord(path, text) {
+  if (!/^docs\/decisions\/\d{4}-[^/]+\.md$/.test(path))
+    return false;
+  const fm = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(text);
+  return !!fm && /^status:[ \t]*accepted[ \t]*$/m.test(fm[1]);
+}
+
+// scripts/lib/placeholders.ts
+var ALLOWED_TAGS = new Set;
+var T = "templates/";
+var EX = "docs/example/unitconv/";
+var at = (rel, ...pre) => pre.map((p) => p + rel);
+var SLICE = (f) => at(`docs/slices/_template/${f}`, T, "", EX);
+var LEFT_TITLES = new Map([
+  ...["brief", "gate ledger", "notes", "plan", "spec", "tasks"].map((k) => [`# <id> \xB7 <slug> \u2014 ${k}`, SLICE(`${k === "gate ledger" ? "gates" : k}.md`)]),
+  ["# <epic-id> \xB7 <slug> \u2014 epic", SLICE("epic.md")],
+  ["# <id> \xB7 adopt-mandate \u2014 gate ledger", at("docs/slices/_migration/gates.md", T)],
+  ["# <Project name>", at("README.md", T)],
+  ["# <Project> design", at("DESIGN.md", T)],
+  ["# AGENTS.md \u2014 <project>", at("AGENTS.md", T)],
+  ["# STATE \u2014 <project>", at("STATE.md", T)],
+  ["# Runbook \u2014 <operation>", at("docs/runbooks/_template.md", T, "")],
+  ...[
+    ["Owner queue", "OWNER-QUEUE"],
+    ["Documents", "README"],
+    ["Architecture", "architecture/overview"],
+    ["Brand", "design/brand"],
+    ["Components", "design/components"],
+    ["UX writing", "design/ux-writing"],
+    ["Words", "design/words"],
+    ["Inbox", "inbox"],
+    ["Lessons", "lessons"],
+    ["Product brief", "product/brief"],
+    ["Flows", "product/flows"],
+    ["Roadmap", "roadmap"],
+    ["Workflow", "workflow"]
+  ].map(([k, f]) => [`# ${k} \u2014 <project>`, at(`docs/${f}.md`, T)]),
+  ["## <Component>", at("docs/design/components.md", T, "")],
+  ["## Core job 1: <name>", at("docs/product/flows.md", T, "")],
+  ["### F-03 \xB7 <Object lifecycle>", at("docs/product/flows.md", T, "")],
+  ["# Archive index \u2014 <project>", at("docs/_archive/index.md", T)],
+  ["# Improve report \u2014 YYYY-MM (copy to docs/records/improve/<date>.md; under 300 words)", at("docs/records/improve/_template.md", T, "", EX)],
+  ["# State detail \u2014 YYYY-MM (docs/records/state-detail-<yyyy-mm>.md; created the first time a STATE.md budget pushes detail out)", at("docs/records/state-detail.md", T)]
+]);
+var ATTR = String.raw`(?:\s+[A-Za-z_:][A-Za-z0-9_.:-]*(?:\s*=\s*(?:[^\s"'=<>\x60]+|'[^']*'|"[^"]*"))?)`;
+var TAG = new RegExp(String.raw`<(/?)([A-Za-z][A-Za-z0-9-]*)(?:${ATTR}*\s*/?|\s*)>`, "g");
+function closedBrief(text) {
+  const lines = text.replace(/\r\n?/g, `
+`).split(`
+`), h = lines.findIndex((l) => /^# /.test(l));
+  return h >= 0 && /^Status: CLOSED(?:\.(?: |$)|$)/.test(lines[h + 1] ?? "");
+}
+function frozen(root, file, text) {
+  const ex = exampleDirs(new Project(root)).find((d) => file.startsWith(d + "/"));
+  const rel = ex ? file.slice(ex.length + 1) : file;
+  if (acceptedRecord(rel, text.replace(/\r\n?/g, `
+`)))
+    return true;
+  if (!/^docs\/(records\/)?slices\/[^_/][^/]*$/.test(dirname2(rel)))
+    return false;
+  const brief = join4(root, dirname2(file), "brief.md");
+  return existsSync3(brief) && closedBrief(readFileSync3(brief, "utf8"));
+}
+if (false) {}
+
+// scripts/lib/template-tokens.ts
+var TEMPLATE_TOKENS = new Set([
+  "<360\xD7800, 1440\xD7900>",
+  "<A|B|C>",
+  "<Boundary flow, e.g. sign-in>",
+  "<Capitalisation; numbers; dates; currency; rules for each language the product ships in, if more than one.>",
+  "<Component>",
+  "<Direction in two sentences. The one memorable thing. What it must never look like.>",
+  '<Existing code, prior decisions and external sources read for this plan, each with its path or link, and what each changed in the approach; "nothing changed" is an answer.>',
+  "<External system>",
+  "<G-name>",
+  "<Grid; spacing use; viewports the design is judged at: e.g. 360\xD7800 and 1440\xD7900.>",
+  "<How a person runs or visits it.>",
+  "<How the name is written; logo use; clear space; what never to do.>",
+  "<Icon set and weight; imagery rules; motion explains, never decorates; 44-pt targets; visible focus; reduced motion respected; labels on every control.>",
+  '<Migrations, new tables or fields; or "none". Regenerate docs/architecture/schema.md in this slice if any.>',
+  "<Names and the tokens each uses. Details: docs/design/components.md.>",
+  "<Navigation: screens and actions>",
+  "<One line on status. Licence: see LICENSE.>",
+  "<One number that says the slice worked.>",
+  "<One paragraph.>",
+  "<One paragraph: what it is, for whom, and the one thing that makes it worth using. A public README also says how to run it; never agent instructions or owner items here.>",
+  "<One paragraph; link docs/product/brief.md.>",
+  "<One sentence. When not to: \u2026>",
+  "<One sentence.>",
+  "<One sentence: what this shows.>",
+  "<Playwright | Maestro | \u2026>",
+  "<Pricing shape, or why it is free. The number that says it works.>",
+  "<Project name>",
+  "<Project>",
+  "<STATE.md section>",
+  "<STATE.md \xA7Owner items | docs/OWNER-QUEUE.md>",
+  "<Technical approach in a paragraph. Cite docs/architecture/overview.md sections by line range; do not redraw.>",
+  "<The council's recommendation and its strongest dissent. For a small question two lines are enough: what the council recommends, and the best argument against it.>",
+  '<The decision as a sentence, e.g. "Charge a monthly subscription">',
+  '<The decision as a short sentence, e.g. "Use Drizzle over Prisma">',
+  "<The job they hire it for. The promise in one sentence. The moment of value.>",
+  "<The one or two users, in their words; who it is not for.>",
+  "<The option taken and why, one paragraph. The measurable consequence if any.>",
+  "<The option the orchestrator recommends and why, in two or three sentences.>",
+  "<The typefaces and why; licence; how loaded. Scale use.>",
+  "<Three adjectives with an example each.>",
+  "<Three to six sentences with the evidence that made this a decision. A decision brief to the owner starts from docs/decisions/_brief.md instead.>",
+  "<Three to six sentences: what is decided, why now, and the evidence.>",
+  "<Top-level folders, one line each; name the busiest files.>",
+  "<Two or three sentences, or a link to docs/architecture/overview.md at Standard profile and up.>",
+  "<Two sentences.>",
+  "<Up to 25 one-line rules that have cost this project something. Standard profile and up: each ends with (lesson L-NN) or (decision 00NN). Minimal: a plain rule is enough.>",
+  "<Up to five lines: the product, for whom, what is live today.>",
+  "<VERDICT LINE>",
+  "<What is live \xB7 merged but not deployed \xB7 built but not merged. Each line with a commit or date. No adjectives.>",
+  "<What this step does>",
+  "<Where data lives, ownership, retention. Diagram: docs/architecture/schema.md (generated).>",
+  "<Where it differs from the product UI.>",
+  "<Why these. Contrast pairs that pass WCAG AA. No pure black or pure white surfaces (decision 00NN).>",
+  '<Written when the owner rules: the option taken, the date and the reply. decision-makers becomes "the owner (ruled by owner)", status becomes accepted or rejected, and the waits-on line goes.>',
+  "<YYYY-MM-DD \xB7 who/agent \xB7 outcome>",
+  "<access/tool/state>",
+  "<answer, with its source>",
+  "<assumption>",
+  "<bet>",
+  "<case>",
+  "<check>",
+  "<cmd>",
+  "<commit>",
+  "<condition>",
+  "<correctness | security and privacy | performance and a11y | design | words>",
+  '<date and reply, or "routine change">',
+  "<date, pass|fail>",
+  "<date>",
+  "<debt>",
+  "<decision>",
+  "<deploy \xB7 push to main \xB7 read .env* or other secrets \xB7 call paid services \xB7 force-push, reset --hard, rm -rf>",
+  "<do>",
+  "<e.g. Bun 1.x, TypeScript ESM>",
+  "<each option, with its trade-off>",
+  "<each tagged verified or inferred>",
+  "<epic-id>",
+  "<evidence: CI run #, full verification command, manual check>",
+  "<exact line to look for>",
+  "<exact output>",
+  "<expected>",
+  "<first name>",
+  "<first option>",
+  "<gates that fired, from closed slices' gates.md>",
+  "<handle>",
+  "<how>",
+  "<id>",
+  "<ids>",
+  "<item>",
+  "<legal, platform, budget, owner-time constraints every slice inherits>",
+  "<minimal|standard|full>",
+  "<mitigation>",
+  "<n>",
+  "<name \u2014 job>",
+  "<name \u2014 what differs>",
+  "<name>",
+  "<none | human-readable mirror of docs/product/brief.md, owner's choice>",
+  "<none | name and project key>",
+  "<none | which, with date>",
+  "<nothing | item>",
+  "<number>",
+  "<observable result>",
+  "<one command that exits 0 when everything passes>",
+  "<one line each>",
+  "<one line>",
+  "<operation>",
+  "<outcome>",
+  "<path or glob>",
+  "<path>",
+  "<paths>",
+  "<production deploy | data migration | a run billed to a paid account>",
+  "<project>",
+  `<proposal \u2192 issue on the Mandate repository, or this project's queue or roadmap "Later">`,
+  "<public|private>",
+  "<question>",
+  "<reason>",
+  "<rejected pattern>",
+  '<reply "x" / click y>',
+  "<review-lane>",
+  "<reviewer>",
+  "<rule the project applies to every string, for example: no two adjacent surfaces repeat a phrase>",
+  "<rule>",
+  '<ruling, or "to the owner: decision 00NN">',
+  "<second option>",
+  "<slice id>",
+  "<slice or epic id>",
+  "<slug>",
+  "<source: hook | agent | owner>",
+  "<step>",
+  "<string-id>",
+  "<term>",
+  "<text>",
+  "<the AGENTS.md \xA72 full verification command>",
+  "<the command>",
+  "<the day the work it blocks needs the answer, YYYY-MM-DD>",
+  "<the definition of done, each item checkable>",
+  "<the full original line, unchanged>",
+  "<the shortened line now in STATE.md>",
+  "<tokens per slice, fix rounds, owner minutes, from docs/records/measurements.csv>",
+  "<two or three sentences>",
+  "<user>",
+  "<version>",
+  "<what could fail>",
+  "<what crosses the boundary>",
+  "<what it checks, who runs it, evidence>",
+  "<what it will not do>",
+  "<what must be true when the last slice closes>",
+  "<what to do instead>",
+  "<what waits on the ruling>",
+  "<what waits>",
+  "<what, by what, since when>",
+  "<why>",
+  "<word>",
+  "<yes|no>",
+  "<yyyy-mm>"
+]);
+
+// scripts/lib/unfilled.ts
+var ELEMENTS = new Set(("a abbr address area article aside audio b base bdi bdo blockquote body br button canvas caption cite code col " + "colgroup data datalist dd del details dfn dialog div dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head " + "header hgroup hr html i iframe img input ins kbd label legend li link main map mark math menu meta meter nav noscript object ol " + "optgroup option output p picture pre progress q rp rt ruby s samp script search section select slot small source span strong " + "style sub summary sup svg table tbody td template textarea tfoot th thead time title tr track u ul var video wbr").split(" "));
+var AUTOLINK = /^(?:[A-Za-z][A-Za-z0-9+.-]{1,31}:[^\s<>]*|[^\s@<>]+@[^\s@<>]+)$/;
+var TOKEN = /<[A-Za-z0-9][^<>`\n]{0,199}>/g;
+var WHOLE = /^<[A-Za-z0-9][^<>`\n]{0,199}>$/;
+var blank = (s) => s.replace(/[^\n]/g, " ");
+var show = (tok) => "`" + tok.replace(/\|/g, "/") + "`";
+function counts(tok, o = {}) {
+  const x = tok.slice(1, -1);
+  if (x.includes("=") || x.endsWith("/"))
+    return false;
+  if (AUTOLINK.test(x))
+    return false;
+  if (o.elements !== false && ELEMENTS.has(x.split(/\s/)[0].toLowerCase()))
+    return false;
+  return true;
+}
+function split(text) {
+  let t = text.replace(/\r\n?/g, `
+`);
+  const fm = /^---\n[\s\S]*?\n---(?:\n|$)/.exec(t);
+  if (fm)
+    t = blank(fm[0]) + t.slice(fm[0].length);
+  const lines = t.split(`
+`);
+  let fence = null;
+  for (let i2 = 0;i2 < lines.length; i2++) {
+    const m = /^\s*(?:>\s*)*(`{3,}|~{3,})/.exec(lines[i2]);
+    if (fence) {
+      const close = m && m[1][0] === fence.ch && m[1].length >= fence.n && lines[i2].trim().replace(/^(>\s*)*/, "").replace(/[`~]+/, "").trim() === "";
+      lines[i2] = blank(lines[i2]);
+      if (close)
+        fence = null;
+    } else if (m && !(m[1][0] === "`" && lines[i2].slice(m.index + m[0].length).includes("`"))) {
+      fence = { ch: m[1][0], n: m[1].length };
+      lines[i2] = blank(lines[i2]);
+    }
+  }
+  t = lines.join(`
+`).replace(/<!--[\s\S]*?-->/g, blank);
+  const spans = [];
+  let out = "", i = 0;
+  while (i < t.length) {
+    if (t[i] === "\\" && t[i + 1] === "`") {
+      out += "  ";
+      i += 2;
+      continue;
+    }
+    if (t[i] !== "`") {
+      out += t[i++];
+      continue;
+    }
+    let n = 0;
+    while (t[i + n] === "`")
+      n++;
+    const run = "`".repeat(n);
+    let j = i + n, end = -1;
+    while (j < t.length) {
+      const k = t.indexOf(run, j);
+      if (k < 0)
+        break;
+      if (/\n[ \t]*\n/.test(t.slice(i + n, k)))
+        break;
+      if (t[k + n] === "`") {
+        j = k + n;
+        while (t[j] === "`")
+          j++;
+        continue;
+      }
+      end = k;
+      break;
+    }
+    if (end < 0) {
+      out += run;
+      i += n;
+      continue;
+    }
+    spans.push({ at: i, inner: t.slice(i + n, end) });
+    out += blank(t.slice(i, end + n));
+    i = end + n;
+  }
+  const bare = out.replace(/\]\((<[^<>\n]*>|[^\s()<][^\s()]*(?:\([^\s()]*\)[^\s()]*)*)(?=[ \t]*\n?[ \t]*\)|\s+(?:"[^"]*"|'[^']*'|\([^()]*\))\s*\))/g, (_, d) => "](" + blank(d));
+  return { bare, spans };
+}
+function scan(text, o = {}) {
+  const { bare, spans } = split(text), out = [];
+  for (const s of spans) {
+    const inner = /^ .*[^ ].* $/s.test(s.inner) ? s.inner.slice(1, -1) : s.inner, whole = inner.trim() === inner ? inner : "";
+    if (WHOLE.test(whole)) {
+      if (counts(whole, o))
+        out.push({ at: s.at, token: whole });
+    }
+  }
+  for (const m of bare.matchAll(TOKEN)) {
+    const at2 = m.index, end = at2 + m[0].length, before = bare.slice(Math.max(0, at2 - 2), at2), after = bare.slice(end, end + 2);
+    if (after[0] === "/" || before.endsWith("/"))
+      continue;
+    if (/^[-.]</.test(after) || />[-.]$/.test(before))
+      continue;
+    if (counts(m[0], o))
+      out.push({ at: at2, token: m[0] });
+  }
+  return out.sort((a, b) => a.at - b.at).map((h) => ({ line: text.slice(0, h.at).split(`
+`).length, token: h.token }));
+}
+var ROOTS = [
+  "AGENTS.md",
+  "CLAUDE.md",
+  "STATE.md",
+  "README.md",
+  "DESIGN.md",
+  "docs/README.md",
+  "docs/OWNER-QUEUE.md",
+  "docs/roadmap.md",
+  "docs/workflow.md",
+  "docs/inbox.md",
+  "docs/lessons.md",
+  "docs/architecture/overview.md"
+];
+function readable2(rel, text) {
+  if (rel.split("/").some((s) => s.startsWith("_")))
+    return false;
+  if (/^docs\/(records|_archive)\//.test(rel))
+    return false;
+  if (ROOTS.includes(rel) || /^docs\/(product|design)\/[^/]+\.md$/.test(rel))
+    return true;
+  if (/^docs\/decisions\/\d+-[^/]*\.md$/.test(rel))
+    return /^status:\s*proposed\s*$/m.test(/^---\n([\s\S]*?)\n---/.exec(text)?.[1] ?? "");
+  return /^docs\/slices\/[^/]+\/brief\.md$/.test(rel);
+}
+function zone(text, head2) {
+  const lines = text.split(`
+`), at2 = lines.findIndex((l) => head2.test(l)), out = new Set;
+  if (at2 < 0)
+    return out;
+  for (let i = at2 + 1;i < lines.length && !/^## /.test(lines[i]); i++)
+    out.add(i + 1);
+  return out;
+}
+var ZONES = {
+  "AGENTS.md": [/^## 2\. /, "AGENTS.md section 2, where every agent finds the commands"],
+  "STATE.md": [/^## Now\b/, "STATE.md's Now section, which every agent reads first"]
+};
+function unfilled(p) {
+  const profile = readDeclaration(p).profile, t = p.tracked();
+  const failArm = (profile === "standard" || profile === "full") && !!t && [...t].some((f) => f.startsWith("docs/records/slices/"));
+  const files = [...ROOTS.filter((f) => p.seen(f)), ...["docs/product", "docs/design", "docs/decisions", "docs/slices"].flatMap((d) => p.walk(d))];
+  for (const rel of [...new Set(files)]) {
+    const text = p.read(rel);
+    if (!readable2(rel, text) || frozen(p.root, rel, text))
+      continue;
+    const hits = [];
+    for (const h of scan(text)) {
+      if (!TEMPLATE_TOKENS.has(h.token))
+        continue;
+      hits.push(h);
+    }
+    const z = failArm && ZONES[rel] ? zone(text, ZONES[rel][0]) : new Set;
+    const failing = hits.filter((h) => z.has(h.line)), rest = hits.filter((h) => !z.has(h.line));
+    for (const line of [...new Set(failing.map((h) => h.line))])
+      p.add(rel, line, "H10", "FAIL", `template placeholder ${show(failing.find((h) => h.line === line).token)} left unfilled in ${ZONES[rel][1]}; fill it`);
+    if (rest.length)
+      p.add(rel, rest[0].line, "H10", "WARN", `${rest.length} unfilled template placeholder${rest.length > 1 ? "s" : ""}, first ${show(rest[0].token)}`);
+  }
+}
+
 // scripts/lib/hygiene.ts
 var HOME_PATH = /(?<![\w.\-\/])\/(?:Users|home)\/[^\/\s]+\//;
 var ROOT_FILES = ["AGENTS.md", "CLAUDE.md", "STATE.md", "DESIGN.md", "README.md", "CHANGELOG.md"];
@@ -976,6 +1413,7 @@ function hygiene(p) {
       p.add(rel, h.line, "H3", "FAIL", `layer/status invalid (layer=${h.fields.layer}, status=${h.fields.status})`);
   }
   hygieneRepo(p);
+  unfilled(p);
 }
 
 // scripts/lib/entry.ts
@@ -1020,13 +1458,13 @@ function entry(p) {
       if (hit)
         p.add("AGENTS.md", i + 1, "E3", "FAIL", `Claude-only term (${hit[1]}); move it to CLAUDE.md or .claude/rules/`);
     });
-    const at = lines.findIndex((l) => /^- Full verification/.test(l));
-    if (at < 0)
+    const at2 = lines.findIndex((l) => /^- Full verification/.test(l));
+    if (at2 < 0)
       p.add("AGENTS.md", 1, "E6", "FAIL", 'section 2 has no "Full verification" line');
     else {
-      const n = (lines[at].match(/`[^`]+`/g) ?? []).length;
+      const n = (lines[at2].match(/`[^`]+`/g) ?? []).length;
       if (n !== 1)
-        p.add("AGENTS.md", at + 1, "E6", "FAIL", `"Full verification" line must hold exactly one backtick-quoted command (found ${n})`);
+        p.add("AGENTS.md", at2 + 1, "E6", "FAIL", `"Full verification" line must hold exactly one backtick-quoted command (found ${n})`);
     }
   }
   if (p.exists("CLAUDE.md") && p.read("CLAUDE.md").split(`
@@ -1053,19 +1491,21 @@ function state(p) {
   if (p.exists("STATE.md")) {
     const lines = p.read("STATE.md").split(`
 `);
-    const at = lines.findIndex((l) => /^verified:/.test(l));
-    const m = at >= 0 ? lines[at].match(VERIFIED) : null;
+    const at2 = lines.findIndex((l) => /^verified:/.test(l));
+    const m = at2 >= 0 ? lines[at2].match(VERIFIED) : null;
     if (!m)
-      p.add("STATE.md", at + 1 || 1, "ST1", "FAIL", "verified line must read `verified: YYYY-MM-DD at <7-40 hex commit> by <evidence>`");
+      p.add("STATE.md", at2 + 1 || 1, "ST1", "FAIL", "verified line must read `verified: YYYY-MM-DD at <7-40 hex commit> by <evidence>`");
     else if (g) {
       const behind = g.commitExists(m[2]) ? g.behind(m[2]) : null;
-      if (behind === null)
-        p.add("STATE.md", at + 1, "ST2", "FAIL", `commit ${m[2]} is not in this repository`);
+      if (behind === null && scaffoldLine(m) && firstCommit(p))
+        p.add("STATE.md", at2 + 1, "ST2", "WARN", "the scaffold's verified line, on the first commit: put this commit's short hash in place of 0000000 and commit; from the second commit ST2 fails");
+      else if (behind === null)
+        p.add("STATE.md", at2 + 1, "ST2", "FAIL", `commit ${m[2]} is not in this repository`);
       else if (behind > 20)
-        p.add("STATE.md", at + 1, "ST2", "FAIL", `verified commit is ${behind} commits behind the default branch (limit 20)`);
+        p.add("STATE.md", at2 + 1, "ST2", "FAIL", `verified commit is ${behind} commits behind the default branch (limit 20)`);
       const head2 = g.headDate();
       if (head2 && days2(m[1], head2) > 14)
-        p.add("STATE.md", at + 1, "ST3", "FAIL", `verified ${m[1]} is ${days2(m[1], head2)} days behind HEAD (${head2}); limit 14`);
+        p.add("STATE.md", at2 + 1, "ST3", "FAIL", `verified ${m[1]} is ${days2(m[1], head2)} days behind HEAD (${head2}); limit 14`);
     }
     const profile = readDeclaration(p).profile;
     if (profile === "standard" || profile === "full") {
@@ -1084,29 +1524,35 @@ function state(p) {
       p.add("docs/inbox.md", l + 1, "ST6", "FAIL", "inbox must be empty on a CLOSE commit; drain it into a slice, lesson, decision, owner item or archive line");
   }
 }
+var scaffoldLine = (m) => /^0{7}$/.test(m[2]) && /^scaffold, nothing committed yet\b/.test(m[3]);
+function firstCommit(p) {
+  const ok = (...a) => Bun.spawnSync(["git", "-C", p.root, ...a], { stderr: "ignore" });
+  const firstCommit2 = ok("rev-parse", "--verify", "-q", "HEAD").exitCode === 0 && ok("rev-parse", "--verify", "-q", "HEAD^").exitCode !== 0;
+  return firstCommit2 && ok("rev-parse", "--is-shallow-repository").stdout.toString().trim() === "false";
+}
 var AUDIT = /(?<![\w-])audit:\s*last\s+(\d{4}-\d\d-\d\d)\s*\u00B7\s*next\s+(\d{4}-\d\d-\d\d)(?![\w-])/i;
 function audit(p, auditAsOf) {
   const profile = readDeclaration(p).profile;
   const file = profile === "minimal" || !profile && !p.exists("docs/README.md") ? "AGENTS.md" : "docs/README.md";
   const lines = p.read(file).split(`
 `).slice(0, file === "AGENTS.md" ? 12 : undefined);
-  const at = lines.findIndex((l) => /(?<![\w-])audit:\s*last\b/i.test(l));
+  const at2 = lines.findIndex((l) => /(?<![\w-])audit:\s*last\b/i.test(l));
   const how = "`audit: last YYYY-MM-DD \xB7 next YYYY-MM-DD`";
-  if (at < 0) {
+  if (at2 < 0) {
     if (profile === "standard" || profile === "full")
       p.add(file, 1, "ST7", "WARN", `no harness-audit line ${how}; the harness audit has no due date`);
     return;
   }
-  const m = lines[at].match(AUDIT);
+  const m = lines[at2].match(AUDIT);
   if (!m) {
-    p.add(file, at + 1, "ST7", "WARN", `harness-audit line does not parse; write ${how}`);
+    p.add(file, at2 + 1, "ST7", "WARN", `harness-audit line does not parse; write ${how}`);
     return;
   }
   const late = days2(m[2], auditAsOf);
   if (late > 30)
-    p.add(file, at + 1, "ST7", "FAIL", `harness audit was due ${m[2]}, ${late} days before ${auditAsOf} (limit 30); run audit-instructions, audit-skills and audit-memory, then set the next date`);
+    p.add(file, at2 + 1, "ST7", "FAIL", `harness audit was due ${m[2]}, ${late} days before ${auditAsOf} (limit 30); run audit-instructions, audit-skills and audit-memory, then set the next date`);
   else if (late > 0)
-    p.add(file, at + 1, "ST7", "WARN", `harness audit was due ${m[2]}, ${late} days before ${auditAsOf}; it fails after 30 days`);
+    p.add(file, at2 + 1, "ST7", "WARN", `harness audit was due ${m[2]}, ${late} days before ${auditAsOf}; it fails after 30 days`);
 }
 function section(lines, name) {
   const out = [];
@@ -1160,13 +1606,13 @@ function dispositionRows(text) {
   const cells = (l) => l.split("|").slice(1, -1).map((c) => c.trim());
   const hdrAt = (from) => lines.findIndex((l, i) => i >= from && /^\s*\|/.test(l) && ["source", "destination", "action"].every((k) => cells(l).some((c) => c.toLowerCase() === k)));
   const h = lines.findIndex((l) => /^#{1,6}\s.*disposition/i.test(l));
-  const at = hdrAt(h < 0 ? 0 : h);
-  if (at < 0)
+  const at2 = hdrAt(h < 0 ? 0 : h);
+  if (at2 < 0)
     return null;
-  const head2 = cells(lines[at]).map((c) => c.toLowerCase());
+  const head2 = cells(lines[at2]).map((c) => c.toLowerCase());
   const col = (k) => head2.indexOf(k);
   const rows = [];
-  for (let i = at + 2;i < lines.length && /^\s*\|/.test(lines[i]); i++) {
+  for (let i = at2 + 2;i < lines.length && /^\s*\|/.test(lines[i]); i++) {
     const c = cells(lines[i]);
     rows.push({ source: clean2(c[col("source")] ?? ""), dest: clean2(c[col("destination")] ?? ""), action: (c[col("action")] ?? "").toLowerCase().replace(/[*`]/g, "").trim(), line: i + 1 });
   }
@@ -1253,10 +1699,10 @@ function agentsAndSkills(p) {
   ];
   const wf = p.exists("docs/workflow.md") ? p.read("docs/workflow.md").split(`
 `) : [];
-  const at = wf.findIndex((l) => /^\s*(?:[-*]\s+)?specialists:/i.test(l)) + 1;
+  const at2 = wf.findIndex((l) => /^\s*(?:[-*]\s+)?specialists:/i.test(l)) + 1;
   for (const n of specialists)
     if (SHARED_ROLES.includes(n))
-      p.add("docs/workflow.md", at, "A1", strict ? "FAIL" : "WARN", `${n} is a shared role and cannot be declared under specialists:; declare a local copy under local-overrides: instead`);
+      p.add("docs/workflow.md", at2, "A1", strict ? "FAIL" : "WARN", `${n} is a shared role and cannot be declared under specialists:; declare a local copy under local-overrides: instead`);
   for (const { f, name, kind } of local) {
     const shared = sharedName(name, kind, specialists);
     const n = p.lines(f);
@@ -1273,9 +1719,9 @@ function agentsAndSkills(p) {
 }
 
 // scripts/lib/denylist.ts
-import { readFileSync as readFileSync3 } from "fs";
+import { readFileSync as readFileSync4 } from "fs";
 function readDenyList(file) {
-  return readFileSync3(file, "utf8").split(/\r?\n/).map((t, i) => ({ term: t.trim(), line: i + 1 })).filter((x) => x.term && !x.term.startsWith("#"));
+  return readFileSync4(file, "utf8").split(/\r?\n/).map((t, i) => ({ term: t.trim(), line: i + 1 })).filter((x) => x.term && !x.term.startsWith("#"));
 }
 function denyList(p, list) {
   const terms = list.map((x) => ({ ...x, re: wordRe([x.term]) }));
@@ -1293,7 +1739,7 @@ function denyList(p, list) {
 
 // scripts/mandate-check.ts
 if (process.argv.includes("--version")) {
-  console.log(EMBEDDED_VERSION ?? readFileSync4(join4(import.meta.dir, "../VERSION"), "utf8").trim());
+  console.log(EMBEDDED_VERSION ?? readFileSync5(join5(import.meta.dir, "../VERSION"), "utf8").trim());
   process.exit(0);
 }
 var args = process.argv.slice(2);
@@ -1302,7 +1748,7 @@ var denyFile = dl >= 0 ? resolve(args.splice(dl, 2)[1] ?? "") : null;
 var denyTerms = null;
 if (denyFile) {
   try {
-    if (!statSync3(denyFile).isFile())
+    if (!statSync4(denyFile).isFile())
       throw new Error;
     denyTerms = readDenyList(denyFile);
   } catch {
@@ -1311,7 +1757,7 @@ if (denyFile) {
   }
 }
 var root = resolve(args[0] ?? ".");
-if (!existsSync3(root) || !statSync3(root).isDirectory()) {
+if (!existsSync4(root) || !statSync4(root).isDirectory()) {
   console.error(`mandate-check: project root not found or not a directory: ${root}
 Usage: bun run scripts/mandate-check.ts [project-root] [--deny-list <file>]`);
   process.exit(2);

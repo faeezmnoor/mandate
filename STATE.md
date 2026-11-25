@@ -1,11 +1,11 @@
 # STATE — mandate
 <!-- layer: state · status: living · budget: 80 lines -->
-verified: 2026-11-24 at d5c0db3257dfe575873c10333ebc320f728f1b91 by `bun test scripts/ && bun run scripts/mandate-check.ts .` on the branch rules-page (slice 039) at its last code commit 5325ad3 (exit 0; 1075 pass, 0 fail; lint 0 FAIL, 0 WARN); the commit is the merge-base with main
+verified: 2026-11-25 at f51895c0e934a1c8883ebb84a7ef930b621498f2 by `bun test scripts/ && bun run scripts/mandate-check.ts .` on the branch templates (slice 040) at its last code commit a42945c and its last commit before this line 82040c1 (documents only), after the round 5 re-plan (exit 0; 1137 pass, 0 fail; lint 0 FAIL, 0 WARN); the commit is the merge-base with main
 
 ## Now
 - 0.1.0: the rules (FOUNDATIONS.md and HARNESS.md), the Claude Code plugin (nine roles, fourteen skills, three hooks), the lint with its fixtures and bundle, gate-check, the generators, the scaffold, the templates and the public documents (README.md, docs/quick-start.md, the worked example, the architecture overview, docs/anatomy.md, docs/claude-code-and-models.md, CREDITS.md, CONTRIBUTING.md, SECURITY.md). The full verification passes on this tree; the verified line gives its counts.
 - The repository is private on GitHub and no version is tagged ("Visibility: public" in docs/README.md is the setting the lint checks against, not the state on GitHub); publishing it is a separate decision of the owner, taken after a pre-flight check.
-- Built, not merged: slice 039 on the branch rules-page: the rules page `.mandate/RULES.md` and gate-check vendored by the scaffold, rule S9 extended, the dispatch guard's worktree resolution and template refusal, the corrected intake order; the findings of review rounds 1 and 2 fixed in two rounds.
+- Built, not merged: slice 040 on the branch templates: a settings template every scaffold writes (deny what no agent does, ask before each release action; docs/permissions.md says what it misses), rule H10 for a template placeholder left unfilled, decision 0001 accepted when the owner gave the stack, a decision brief template with "No answer", a scaffold's first commit at 0 FAIL, and two edge cases of the dispatch guard; review findings fixed in three rounds (the third documents only); the round 4 words review and the real-session test of the settings are next.
 - Known gaps: the requirements without a full mechanism are listed in docs/roadmap.md, "Known gaps".
 
 ## Next
