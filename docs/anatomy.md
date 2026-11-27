@@ -150,7 +150,7 @@ A generated file is never edited by hand; its generator rewrites it. In a projec
 
 ## Where closed work goes
 
-A slice lives in `docs/slices/<id>-<slug>/` while it is open: its brief, spec, plan, tasks, notes and gate ledger, the list of the slice's pass-or-fail checks, whose results only the gate-check script records. At the close the bookkeeper sets the brief's line to `Status: CLOSED` and moves the folder, otherwise unchanged, to docs/records/slices/. Review verdicts, a council's verdict and evidence go to notes.md or docs/records/, never into the spec or the plan; the lint fails a verdict found there (rule O3).
+A slice lives in `docs/slices/<id>-<slug>/` while it is open: its brief, spec, plan, tasks, notes and gate ledger, the list of the slice's pass-or-fail checks, whose results only the gate-check script records. At the close the bookkeeper sets the brief's line to `Status: CLOSED`, moves the folder to docs/records/slices/ and sets each file's header to `layer: records · status: record`. Review verdicts, a council's verdict and evidence go to notes.md or docs/records/, never into the spec or the plan; the lint fails a verdict found there (rule O3).
 
 A larger piece of work is an epic: one note, `docs/slices/<epic-id>-<slug>/epic.md`, with its goal, what must be true for it to be done (its exit bar) and its child slices, each an ordinary slice folder. A project keeps no plan.md outside its slice folders, because the roadmap is the only place where the order of work is written ([HARNESS.md §7](../HARNESS.md#7-planning-documents), "Epics").
 

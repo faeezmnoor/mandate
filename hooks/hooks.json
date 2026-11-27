@@ -1,9 +1,12 @@
 {
-  "$comment": "Shared hook set for Mandate: the scripts live in scripts/hooks/; each wrapper fails closed and times out. Project-only hooks live in each project's .claude/settings.json.",
+  "$comment": "Shared hook set for Mandate: the scripts live in scripts/hooks/; the three that refuse fail closed and time out, and the version notice refuses nothing and always exits 0. Project-only hooks live in each project's .claude/settings.json.",
   "hooks": {
     "PreToolUse": [
       { "matcher": "Bash", "hooks": [ { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/block-dangerous-git.sh\"", "timeout": 10 } ] },
       { "matcher": "Agent|Task", "hooks": [ { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/dispatch-guard.sh\"", "timeout": 10 } ] }
+    ],
+    "SessionStart": [
+      { "matcher": "startup", "hooks": [ { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/version-notice.sh\"", "timeout": 5 } ] }
     ],
     "Stop": [
       { "hooks": [ { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/state-and-gates-guard.sh\"", "timeout": 20 } ] }

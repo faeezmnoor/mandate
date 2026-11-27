@@ -1,7 +1,7 @@
 import { Project, readDeclaration } from "./common";
 import { entries } from "./declared";
 
-// Agents and skills group A1–A3 (HARNESS.md §10; detail in scripts/README-lint.md).
+// Agents and skills group A1–A4 (HARNESS.md §10; detail in scripts/README-lint.md).
 // The shared roster and skills, by name. scripts/agents-lint.test.ts keeps these lists equal to agents/ and skills/.
 export const SHARED_ROLES = ["bookkeeper", "builder", "challenger", "debugger", "designer", "planner", "qa", "reviewer", "search"];
 export const SHARED_SKILLS = ["audit-instructions", "audit-memory", "audit-skills", "bookkeeping", "build-wave", "cold-start", "council",
@@ -51,4 +51,19 @@ export function agentsAndSkills(p: Project) {
     if (!shared && kind === "agent" && n > 80) p.add(f, 81, "A2", "WARN", `specialist ${name} has ${n} lines, budget 80; move method detail to a references file it reads`);
     if (kind === "skill") { const b = bodyLines(p.read(f)); if (b > 150) p.add(f, 1, "A3", "WARN", `skill body has ${b} lines, budget 150; move detail to references/`); }
   }
+  if (strict) undeclared(p, agents, specialists, at);
+}
+
+/** A4 (WARN, Standard and Full): a local agent that is neither an override of a shared role (A1's name match) nor declared
+ *  under `specialists:` in docs/workflow.md, and a declared specialist whose .claude/agents/<name>.md does not exist. */
+function undeclared(p: Project, agents: string[], specialists: Set<string>, at: number) {
+  const have = new Set<string>();
+  for (const f of agents) {
+    const name = f.split("/")[2].replace(/\.md$/, "");
+    have.add(name.toLowerCase());
+    if (!specialists.has(name.toLowerCase()) && !sharedName(name, "agent"))
+      p.add(f, 1, "A4", "WARN", `local agent ${name} is neither a declared specialist nor an override of a shared role; declare it under specialists: in docs/workflow.md`);
+  }
+  for (const n of specialists) if (!SHARED_ROLES.includes(n) && !have.has(n))
+    p.add("docs/workflow.md", at, "A4", "WARN", `${n} is declared under specialists: in docs/workflow.md, but .claude/agents/${n}.md does not exist`);
 }

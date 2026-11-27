@@ -13,7 +13,7 @@ export const RULES: Record<string, string> = {
   O1: "§6, §11", O2: "§6, §11", O3: "§7, §11",
   K1: "§8, §11", K2: "§8, §11", K3: "§8, §11", K4: "§8, §11", K5: "§8, §11",
   H4: "§11", H5: "§11", H6: "§11", H7: "§11", H8: "§11", H9: "§11", H10: "§11", M1: "§12",
-  B8: "§2", B9: "§2", A1: "§10, §11", A2: "§10, §11", A3: "§10, §11",
+  B8: "§2", B9: "§2", A1: "§10, §11", A2: "§10, §11", A3: "§10, §11", A4: "§10, §11",
 };
 export const LAYERS = ["state", "knowledge", "records"];
 export const STATUSES = ["living", "frozen", "record", "archived"];
@@ -63,7 +63,7 @@ export class Project {
   }
 }
 
-/** Archived and record files are inert history: exempt from the Entry and Single-source-of-truth groups; hygiene (H), S3 and H3 still read them (HARNESS.md §11). */
+/** Archived and record files are inert history: exempt from the Entry and Single-source-of-truth groups; hygiene (H), H3 and S4 (records only, a warning) still read them; S3 does not (HARNESS.md §11). */
 export const inert = (rel: string) => /^docs\/(_archive|records)\//.test(rel);
 
 /** wc -l semantics: a trailing newline does not add a line. */

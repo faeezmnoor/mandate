@@ -202,7 +202,7 @@ test("vendored gate-check: in a scaffolded repository it stamps a met gate and e
 });
 
 // The cold-start findings of 2026-11-24 (spec AC-9, AC-10) and the pointer to the rules page.
-const VISIBILITY = "Visibility is the declared setting the lint applies (rules H4 and H6), not a reading of the hosting site; making the repository public is the owner's decision.";
+const VISIBILITY = "Visibility is the declared setting the lint applies (rules S1, H4 and H6), not a reading of the hosting site; making the repository public is the owner's decision.";
 const POINTER = "- Mandate's rules in one page: `.mandate/RULES.md`, of the same version as the lint. Read it before your first piece of work unless Mandate's plugin is loaded in your tool.";
 const STATUS_001 = "Status: INTAKE. Written by the scaffold: the first piece of work fills the Intake section and its Goal line, and no agent is dispatched on this brief until then.";
 const ownerItems = (d: string) => readFileSync(join(d, "STATE.md"), "utf8").split("## Owner items\n")[1].split("\n\n")[0].trim();

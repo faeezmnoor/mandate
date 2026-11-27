@@ -4,7 +4,7 @@
 
 // scripts/mandate-check.ts
 import { resolve, join as join5 } from "path";
-import { existsSync as existsSync4, statSync as statSync4, readFileSync as readFileSync5 } from "fs";
+import { existsSync as existsSync4, statSync as statSync5, readFileSync as readFileSync5 } from "fs";
 
 // scripts/lib/version.ts
 var EMBEDDED_VERSION = "0.1.0";
@@ -65,7 +65,8 @@ var RULES = {
   B9: "\xA72",
   A1: "\xA710, \xA711",
   A2: "\xA710, \xA711",
-  A3: "\xA710, \xA711"
+  A3: "\xA710, \xA711",
+  A4: "\xA710, \xA711"
 };
 var LAYERS = ["state", "knowledge", "records"];
 var STATUSES = ["living", "frozen", "record", "archived"];
@@ -207,7 +208,7 @@ function parseDeclLine(text) {
 }
 
 // scripts/lib/structure.ts
-import { readFileSync as readFileSync2, existsSync as existsSync2 } from "fs";
+import { readFileSync as readFileSync2, existsSync as existsSync2, readdirSync as readdirSync2, statSync as statSync2 } from "fs";
 import { join as join2 } from "path";
 
 // scripts/lib/declared.ts
@@ -260,390 +261,6 @@ function listedPinned(p, rel) {
       return true;
   }
   return false;
-}
-
-// scripts/lib/structure.ts
-var MINIMAL = ["README.md", "AGENTS.md", "CLAUDE.md", "STATE.md"];
-var STANDARD = [
-  "CHANGELOG.md",
-  "docs/README.md",
-  "docs/OWNER-QUEUE.md",
-  "docs/roadmap.md",
-  "docs/workflow.md",
-  "docs/inbox.md",
-  "docs/lessons.md",
-  "docs/product/brief.md",
-  "docs/architecture/overview.md",
-  "docs/decisions/",
-  "docs/slices/",
-  "docs/records/",
-  ".claude/"
-];
-var FULL = ["docs/architecture/code-map.md", "docs/runbooks/"];
-var UI_FILES = { minimal: [], standard: ["DESIGN.md"], full: ["DESIGN.md", "docs/product/flows.md", "docs/design/"] };
-var DB_FILES = { minimal: [], standard: ["docs/architecture/schema.md"], full: ["docs/architecture/schema.md"] };
-var RETIRED = ["HANDOVER.md", "workflow-state.md", "AGENT_TEAM.md", "risky_areas.md", "GATES.md", "docs/backlog.md"];
-function required(profile, ui, db) {
-  const set = [...MINIMAL, ...profile === "minimal" ? [] : STANDARD, ...profile === "full" ? FULL : []];
-  return [...set, ...ui === "yes" ? UI_FILES[profile] : [], ...db === "yes" ? DB_FILES[profile] : []];
-}
-function layerFor(rel) {
-  if (/^docs\/(OWNER-QUEUE|roadmap|inbox)\.md$/.test(rel))
-    return "state";
-  if (/^docs\/slices\/.*\/gates\.md$/.test(rel))
-    return "records";
-  if (rel === "STATE.md")
-    return "state";
-  if (rel === "CHANGELOG.md")
-    return "records";
-  return "knowledge";
-}
-function structure(p) {
-  const dec = readDeclaration(p);
-  const known = (t) => !!t && PROFILES.includes(t);
-  let profile = "minimal";
-  if (!dec.profile)
-    p.add(dec.source, 1, "S8", "FAIL", "no profile declared (docs/README.md declaration line, or the AGENTS.md header at Minimal)");
-  else if (!known(dec.profile))
-    p.add(dec.source, 1, "S6", "FAIL", `profile must be one of ${PROFILES.join(", ")} (got "${dec.profile}")`);
-  else
-    profile = dec.profile;
-  if (dec.docsProfile && dec.agentsProfile && dec.docsProfile !== dec.agentsProfile)
-    p.add("docs/README.md", 1, "S7", "FAIL", `profile "${dec.docsProfile}" here but "${dec.agentsProfile}" in the AGENTS.md header`);
-  for (const [k, a, b] of [["UI", dec.docsUi, dec.agentsUi], ["DB", dec.docsDb, dec.agentsDb]])
-    if (a && b && a !== b)
-      p.add("docs/README.md", 1, "S7", "FAIL", `${k} "${a}" here but "${b}" in the AGENTS.md header`);
-  if (dec.docsMalformed && dec.agentsProfile && dec.agentsProfile !== "minimal")
-    p.add("docs/README.md", 1, "S6", "FAIL", "declaration line missing or malformed (Harness: mandate X \xB7 Profile: Y \xB7 UI: yes|no \xB7 DB: yes|no)");
-  for (const f of required(profile, dec.ui, dec.db)) {
-    if (!p.exists(f.replace(/\/$/, "")))
-      p.add(f, 1, "S1", "FAIL", `required at ${profile} profile${/DESIGN|flows|design\/|schema/.test(f) ? " with this UI/DB declaration" : ""} but missing`);
-  }
-  if (profile === "standard" && dec.ui === "yes" && !p.exists("docs/design/words.md"))
-    p.add("docs/design/words.md", 1, "S1", "WARN", "docs/design/words.md is missing: at Standard with UI: yes it holds every interface string before a component shows it");
-  if (profile !== "minimal") {
-    for (const [k, v] of [["UI", dec.ui], ["DB", dec.db]])
-      if (v !== "yes" && v !== "no")
-        p.add(dec.source, 1, "S1", "WARN", `${k}: yes|no not declared`);
-  }
-  if (!p.exists("LICENSE"))
-    p.add("LICENSE", 1, "S1", "WARN", "LICENSE missing (required if the repo is public; visibility is not machine-readable)");
-  for (const r of RETIRED)
-    if (p.seen(r))
-      p.add(r, 1, "S2", "FAIL", "retired path (HARNESS.md \xA72 'Not in the map')");
-  const ver = dec.version?.match(/^(\d+)\.(\d+)\.\d+$/);
-  const vfile = process.env.MANDATE_VERSION_FILE ?? (EMBEDDED_VERSION ? "" : join2(import.meta.dir, "../../VERSION"));
-  const plugin = EMBEDDED_VERSION && !process.env.MANDATE_VERSION_FILE ? EMBEDDED_VERSION.match(/^(\d+)\.(\d+)\./) : existsSync2(vfile) ? readFileSync2(vfile, "utf8").trim().match(/^(\d+)\.(\d+)\./) : null;
-  if (!ver)
-    p.add(dec.source, 1, "S5", "FAIL", `Mandate version missing or not x.y.z (got "${dec.version ?? ""}")`);
-  else if (!plugin)
-    p.add(dec.source, 1, "S5", "FAIL", "plugin VERSION file missing or unreadable; cannot compare");
-  else if (ver[1] !== plugin[1] || Math.abs(+ver[2] - +plugin[2]) > 1)
-    p.add(dec.source, 1, "S5", "FAIL", `Mandate ${dec.version} is more than one minor from the plugin (${plugin[1]}.${plugin[2]})`);
-  if (p.exists(".mandate/mandate-check.mjs")) {
-    const head = p.read(".mandate/mandate-check.mjs").split(`
-`).slice(0, 5).join(`
-`);
-    const bv = head.match(/^\/\/ mandate-check-version:\s*(\d+)\.(\d+)\.\d+\s*$/m);
-    if (!bv)
-      p.add(".mandate/mandate-check.mjs", 1, "S9", "FAIL", "vendored bundle has no `// mandate-check-version: x.y.z` comment in its first lines");
-    else if (!ver)
-      p.add(".mandate/mandate-check.mjs", 1, "S9", "FAIL", "cannot compare the vendored bundle: declared Mandate version missing or not x.y.z");
-    else if (bv[1] !== ver[1] || Math.abs(+bv[2] - +ver[2]) > 1)
-      p.add(".mandate/mandate-check.mjs", 1, "S9", "FAIL", `vendored bundle ${bv[0].match(/\d+\.\d+\.\d+/)[0]} is more than one minor from the declared Mandate version ${dec.version}; recopy dist/mandate-check.mjs`);
-    vendoredBeside(p, bv?.[0].match(/\d+\.\d+\.\d+/)[0]);
-  }
-  const hdrFiles = ["AGENTS.md", "STATE.md", "DESIGN.md", "CLAUDE.md", "CHANGELOG.md"].filter((f) => p.seen(f));
-  const pinned = pinnedRecords(p), examples = exampleDirs(p);
-  for (const rel of [...hdrFiles, ...p.walk("docs").filter((f) => f.endsWith(".md"))]) {
-    if (/^docs\/(records|_archive)\//.test(rel) || /\/_/.test(rel) || inExample(examples, rel))
-      continue;
-    const h = parseHeader(p.read(rel));
-    const isRoot = !rel.includes("/");
-    if (!h) {
-      if (!isRoot || rel === "AGENTS.md" || rel === "STATE.md")
-        p.add(rel, 1, "S3", "FAIL", "no header comment");
-      continue;
-    }
-    const f = h.fields;
-    if (rel === "STATE.md" && !/^\d{4}-\d\d-\d\d$/.test(f.verified ?? "") && !/^verified:\s*\d{4}-\d\d-\d\d/m.test(p.read(rel)))
-      p.add(rel, h.line, "S3", "FAIL", "STATE.md needs a `verified: YYYY-MM-DD` line");
-    if (rel === "AGENTS.md") {
-      if (!f.mandate || !/^\d{4}-\d\d-\d\d$/.test(f.verified ?? ""))
-        p.add(rel, h.line, "S3", "FAIL", "header needs mandate and verified (YYYY-MM-DD); profile is checked by S6/S8");
-      continue;
-    }
-    const layer = f.layer?.split(/\s/)[0], status = f.status?.split(/\s/)[0];
-    if (!LAYERS.includes(layer) || !STATUSES.includes(status))
-      p.add(rel, h.line, "S3", "FAIL", `layer/status invalid (layer=${f.layer}, status=${f.status})`);
-    else if (layer !== "records" && rel.startsWith("docs/") && !/^\d{4}-\d\d-\d\d$/.test(f.verified ?? ""))
-      p.add(rel, h.line, "S3", "FAIL", "verified date missing or not YYYY-MM-DD");
-    const want = layerFor(rel);
-    const pinnedOk = layer === "records" && pinned.some((re) => re.test(rel)) && listedPinned(p, rel);
-    if (want && layer && layer !== want && !pinnedOk)
-      p.add(rel, h.line, "S4", "FAIL", `layer "${layer}" does not match its place (expected ${want})`);
-  }
-}
-function vendoredBeside(p, bundle) {
-  const copies = [
-    [".mandate/RULES.md", /^<!-- mandate-rules-version:\s*(\d+\.\d+\.\d+)\s*-->\s*$/m],
-    [".mandate/gate-check.mjs", /^\/\/ gate-check-version:\s*(\d+\.\d+\.\d+)\s*$/m]
-  ];
-  for (const [f, re] of copies) {
-    if (!p.exists(f)) {
-      p.add(f, 1, "S9", "FAIL", `${f} missing beside the vendored bundle; copy the four files of dist/ into .mandate/ together`);
-      continue;
-    }
-    const v = p.read(f).split(`
-`).slice(0, 5).join(`
-`).match(re)?.[1];
-    if (!v)
-      p.add(f, 1, "S9", "FAIL", `${f} has no version line in its first lines`);
-    else if (bundle && v !== bundle)
-      p.add(f, 1, "S9", "FAIL", `${f} is ${v} but the vendored bundle is ${bundle}; copy the four files of dist/ into .mandate/ together`);
-  }
-  if (p.exists("AGENTS.md") && !p.read("AGENTS.md").includes(".mandate/RULES.md"))
-    p.add("AGENTS.md", 1, "S9", "WARN", "AGENTS.md does not point to .mandate/RULES.md, Mandate's rules in one page (section 7)");
-}
-
-// scripts/lib/budgets.ts
-import { statSync as statSync2 } from "fs";
-
-// scripts/lib/git.ts
-function git(p) {
-  if (!p.exists(".git"))
-    return null;
-  const run = (...a) => {
-    const r = Bun.spawnSync(["git", "-C", p.root, ...a]);
-    return r.exitCode === 0 ? r.stdout.toString().trim() : null;
-  };
-  return {
-    commitExists: (h) => run("cat-file", "-e", `${h}^{commit}`) !== null,
-    behind: (h) => {
-      const heads = (run("for-each-ref", "--format=%(symref)", "refs/remotes/*/HEAD") ?? "").split(`
-`).filter(Boolean);
-      const def = ["refs/remotes/origin/main", "refs/remotes/backup/main", ...heads].find((r) => run("rev-parse", "--verify", "-q", `${r}^{commit}`) !== null);
-      const n = run("rev-list", "--count", `${h}..${def ?? "HEAD"}`);
-      return n === null ? null : Number(n);
-    },
-    headDate: () => run("log", "-1", "--format=%cs"),
-    headMessage: () => run("log", "-1", "--format=%s")
-  };
-}
-
-// scripts/lib/budgets.ts
-var FILE_BUDGETS = [
-  [/^AGENTS\.md$/, 150],
-  [/^CLAUDE\.md$/, 20],
-  [/^STATE\.md$/, 80],
-  [/^DESIGN\.md$/, 200],
-  [/^docs\/README\.md$/, 100],
-  [/^docs\/OWNER-QUEUE\.md$/, 80],
-  [/^docs\/roadmap\.md$/, 30],
-  [/^docs\/workflow\.md$/, 120],
-  [/^docs\/product\/brief\.md$/, 200],
-  [/^docs\/architecture\/overview\.md$/, 300],
-  [/^docs\/decisions\/\d{4}-.*\.md$/, 80],
-  [/^docs\/design\/ux-writing\.md$/, 150],
-  [/^docs\/slices\/[^_][^/]*\/brief\.md$/, 200],
-  [/^docs\/slices\/[^_][^/]*\/spec\.md$/, 300],
-  [/^docs\/slices\/[^_][^/]*\/plan\.md$/, 200],
-  [/^docs\/slices\/[^_][^/]*\/tasks\.md$/, 150],
-  [/^docs\/slices\/[^_][^/]*\/epic\.md$/, 150]
-];
-var READ_FIRST_FAIL_FROM = "2026-12-14";
-var AGENTS_SECTIONS = { "1": 5, "2": 15, "3": 8, "4": 15, "5": 10, "6": 25, "7": 10, "8": 15 };
-var STATE_SECTIONS = { now: 15, next: 10, blocked: 10, "direction in force": 10, "owner items": 15, measurements: 10 };
-var BRIEF_SECTIONS = {
-  "who it is for": 20,
-  "the job and the promise": 20,
-  "how it earns its keep": 15,
-  "non-goals": 20,
-  constraints: 20,
-  "success measures": 15,
-  "bets in force": 20,
-  glossary: 30
-};
-var OVERVIEW_SECTIONS = {
-  "what it is": 10,
-  "system context": 30,
-  containers: 50,
-  "key runtime flows": 60,
-  data: 20,
-  "cross-cutting": 50,
-  "environments and deploy path": 30,
-  "constraints and debts": 30,
-  "code map": 5
-};
-function sections(text, key) {
-  const out = [];
-  const unclosed = [];
-  const lines = text.split(`
-`);
-  let cur = null;
-  let fence = null;
-  let broken = false;
-  lines.forEach((l, i) => {
-    const f = l.match(/^ {0,3}(```|~~~)/)?.[1];
-    if (fence !== null && broken && /^## /.test(l))
-      fence = null;
-    else if (f && (fence === null || fence === f)) {
-      if (fence)
-        fence = null;
-      else {
-        fence = f;
-        broken = !lines.slice(i + 1).some((x) => new RegExp(`^ {0,3}${f}`).test(x));
-        if (broken)
-          unclosed.push(i + 1);
-      }
-    }
-    if (fence === null && !f && /^#{1,2} /.test(l)) {
-      const k = /^## /.test(l) ? key(l.slice(3).trim()) : null;
-      cur = k ? { key: k, line: i + 1, n: 0 } : null;
-      if (cur)
-        out.push(cur);
-    } else if (cur && l.trim())
-      cur.n++;
-  });
-  return { out, unclosed };
-}
-function checkSections(p, file, rule, budgets, key) {
-  const { out, unclosed } = sections(p.read(file), key);
-  for (const line of unclosed)
-    p.add(file, line, "B7", "WARN", "unclosed code fence; section budgets read it as closed at the next ## heading");
-  for (const s of out)
-    if (s.n > budgets[s.key])
-      p.add(file, s.line, rule, "FAIL", `section "${s.key}" has ${s.n} lines, budget ${budgets[s.key]}`);
-}
-var byPrefix = (b) => (h) => Object.keys(b).find((k) => h.toLowerCase().startsWith(k)) ?? null;
-function budgets(p, chainClock = () => new Date) {
-  for (const f of ["AGENTS.md", "CLAUDE.md", "STATE.md", "DESIGN.md", ...p.walk("docs").filter((x) => x.endsWith(".md"))]) {
-    const hit = FILE_BUDGETS.find(([re]) => re.test(f));
-    if (hit && p.lines(f) > hit[1])
-      p.add(f, hit[1] + 1, "B1", "FAIL", `${p.lines(f)} lines, budget ${hit[1]}`);
-  }
-  if (p.exists("AGENTS.md")) {
-    checkSections(p, "AGENTS.md", "B2", AGENTS_SECTIONS, (h) => h.match(/^(\d)\./)?.[1] ?? null);
-    const head = p.read("AGENTS.md").split(`
-`).slice(1).findIndex((l) => l.startsWith("## "));
-    const hdr = p.read("AGENTS.md").split(`
-`).slice(1, head < 0 ? undefined : head + 1).filter((l) => l.trim()).length;
-    if (hdr > 3)
-      p.add("AGENTS.md", 2, "B2", "FAIL", `header comment has ${hdr} lines, budget 3`);
-  }
-  checkSections(p, "STATE.md", "B3", STATE_SECTIONS, byPrefix(STATE_SECTIONS));
-  checkSections(p, "docs/product/brief.md", "B6", BRIEF_SECTIONS, byPrefix(BRIEF_SECTIONS));
-  checkSections(p, "docs/architecture/overview.md", "B6", OVERVIEW_SECTIONS, byPrefix(OVERVIEW_SECTIONS));
-  const unscoped = p.walk(".claude/rules").filter((f) => f.endsWith(".md") && !f.endsWith("README.md")).filter((f) => !/^paths:/m.test(p.read(f).match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1] ?? ""));
-  const ruleLines = unscoped.reduce((n, f) => n + p.lines(f), 0);
-  if (ruleLines > 50)
-    p.add(".claude/rules", 1, "B4", "FAIL", `unscoped rules total ${ruleLines} lines, budget 50`);
-  const slice = currentSlice(p);
-  const chainFiles = ["AGENTS.md", "CLAUDE.md", "STATE.md", "docs/README.md", ...slice ? [slice] : [], ...unscoped];
-  const chain = chainFiles.filter((f) => !unscoped.includes(f)).reduce((n, f) => n + p.lines(f), ruleLines);
-  if (chain > 600)
-    p.add("AGENTS.md", 1, "B5", "FAIL", `read-first chain is ${chain} lines, budget 600${slice ? ` (current slice ${slice.split("/")[2]})` : ""}`);
-  const chainAsOf = git(p)?.headDate() ?? chainClock().toISOString().slice(0, 10);
-  const chainLevel = chainAsOf >= READ_FIRST_FAIL_FROM ? "FAIL" : "WARN";
-  const chainWhen = chainLevel === "WARN" ? `; it fails from ${READ_FIRST_FAIL_FROM}` : "";
-  let words = 0;
-  for (const f of chainFiles.filter((x) => p.exists(x))) {
-    const text = p.read(f);
-    words += text.split(/\s+/).filter(Boolean).length;
-    text.split(`
-`).forEach((l, i) => {
-      const n = [...l].length;
-      if (n > 600)
-        p.add(f, i + 1, "B8", chainLevel, `line of ${n} characters in a read-first file, budget 600${chainWhen}`);
-    });
-  }
-  if (words > 6000)
-    p.add("AGENTS.md", 1, "B9", chainLevel, `read-first chain is ${words} words, budget 6,000${chainWhen}`);
-}
-function currentSlice(p) {
-  const dirs = p.walk("docs/slices").map((f) => f.split("/")[2]).filter((d, i, a) => !d.startsWith("_") && a.indexOf(d) === i).filter((d) => p.exists(`docs/slices/${d}/brief.md`));
-  const m = (d) => statSync2(p.path(`docs/slices/${d}`)).mtimeMs;
-  const num = (d) => parseInt(d.match(/^\d+/)?.[0] ?? "-1", 10);
-  dirs.sort((a, b) => m(b) - m(a) || num(b) - num(a) || (a < b ? 1 : -1));
-  return dirs[0] ? `docs/slices/${dirs[0]}/brief.md` : null;
-}
-
-// scripts/lib/links.ts
-import { dirname, join as join3, normalize } from "path";
-
-// scripts/lib/onehome.ts
-import { readdirSync as readdirSync2 } from "fs";
-function prose(text) {
-  let fence = false;
-  return text.split(`
-`).map((t, i) => ({ t, n: i + 1 })).filter(({ t }) => {
-    if (/^ {0,3}(```|~~~)/.test(t)) {
-      fence = !fence;
-      return false;
-    }
-    return !fence;
-  });
-}
-var ROADMAP = "docs/roadmap.md";
-function onehome(p) {
-  const md = [...readdirSync2(p.root).filter((f) => f.endsWith(".md") && p.visible(f)), ...p.walk("docs").filter((f) => f.endsWith(".md"))];
-  const examples = exampleDirs(p);
-  for (const rel of md) {
-    if (rel === "STATE.md" || rel === ROADMAP || inert(rel) || inExample(examples, rel))
-      continue;
-    const hit = prose(p.read(rel)).find(({ t }) => /^##\s+Now\s*$/i.test(t));
-    if (hit)
-      p.add(rel, hit.n, "O1", "FAIL", 'a second "## Now" heading; current state has a single source of truth, STATE.md');
-  }
-  if (p.exists("docs/roadmap.md")) {
-    const text = p.read("docs/roadmap.md");
-    const hdr = parseHeader(text)?.line;
-    for (const { t, n } of prose(text))
-      if (n !== hdr && (/^Status:/i.test(t) || /verified:/i.test(t))) {
-        p.add("docs/roadmap.md", n, "O2", "FAIL", "status prose in the roadmap; the roadmap holds direction, status lives in STATE.md");
-        break;
-      }
-  }
-  for (const rel of p.walk("docs/slices").filter((f) => /\/(spec|plan)\.md$/.test(f))) {
-    const hit = prose(p.read(rel)).find(({ t }) => /^(VERDICT|COUNCIL):/.test(t));
-    if (hit)
-      p.add(rel, hit.n, "O3", "FAIL", "verdict or council text in a spec or plan; reviews are records under docs/records/");
-  }
-}
-
-// scripts/lib/links.ts
-var LINK = /!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^)]*["'])?\s*\)/g;
-var slug = (h) => h.trim().toLowerCase().replace(/[`*_~]/g, "").replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s/g, "-");
-function anchors(text) {
-  const seen = new Map, out = new Set;
-  for (const { t } of prose(text)) {
-    const m = t.match(/^#{1,6}\s+(.*?)\s*#*\s*$/);
-    if (!m)
-      continue;
-    const s = slug(m[1]), n = seen.get(s) ?? 0;
-    seen.set(s, n + 1);
-    out.add(n ? `${s}-${n}` : s);
-  }
-  return out;
-}
-function links(p, files) {
-  for (const rel of files) {
-    const level = inert(rel) ? "WARN" : "FAIL";
-    for (const { t, n } of prose(p.read(rel))) {
-      for (const m of t.replace(/`[^`]*`/g, "").matchAll(LINK)) {
-        const [path, frag] = m[1].split("#");
-        if (/^[a-z][a-z0-9+.-]*:/i.test(m[1]) || m[1].startsWith("/") || !path && !frag)
-          continue;
-        const target = path ? normalize(join3(dirname(rel), decodeURI(path.split("?")[0]))) : rel;
-        if (target.startsWith("..") || !p.exists(target)) {
-          p.add(rel, n, "H2", level, `dead link: ${m[1]} (no such file)`);
-          continue;
-        }
-        if (frag && target.endsWith(".md") && !anchors(p.read(target)).has(frag.toLowerCase()))
-          p.add(rel, n, "H2", level, `dead link: ${m[1]} (no heading "${frag}" in ${target})`);
-      }
-    }
-  }
 }
 
 // scripts/lib/mdfiles.ts
@@ -957,8 +574,407 @@ function hygieneRepo(p) {
   archiveIndex(p);
 }
 
+// scripts/lib/structure.ts
+var MINIMAL = ["README.md", "AGENTS.md", "CLAUDE.md", "STATE.md"];
+var STANDARD = [
+  "CHANGELOG.md",
+  "docs/README.md",
+  "docs/OWNER-QUEUE.md",
+  "docs/roadmap.md",
+  "docs/workflow.md",
+  "docs/inbox.md",
+  "docs/lessons.md",
+  "docs/product/brief.md",
+  "docs/architecture/overview.md",
+  "docs/decisions/",
+  "docs/slices/",
+  "docs/records/",
+  ".claude/"
+];
+var FULL = ["docs/architecture/code-map.md", "docs/runbooks/"];
+var UI_FILES = { minimal: [], standard: ["DESIGN.md"], full: ["DESIGN.md", "docs/product/flows.md", "docs/design/"] };
+var DB_FILES = { minimal: [], standard: ["docs/architecture/schema.md"], full: ["docs/architecture/schema.md"] };
+var RETIRED = ["handover.md", "workflow-state.md", "agent_team.md", "risky_areas.md", "gates.md"];
+var RETIRED_MSG = 'retired path (HARNESS.md \xA72, "Retired paths")';
+var names = (p, dir) => p.exists(dir || ".") && statSync2(p.path(dir || ".")).isDirectory() ? readdirSync2(p.path(dir || "."), { withFileTypes: true }).filter((e) => !e.isDirectory()).map((e) => e.name) : [];
+function required(profile, ui, db) {
+  const set = [...MINIMAL, ...profile === "minimal" ? [] : STANDARD, ...profile === "full" ? FULL : []];
+  return [...set, ...ui === "yes" ? UI_FILES[profile] : [], ...db === "yes" ? DB_FILES[profile] : []];
+}
+function layerFor(rel) {
+  if (/^docs\/(OWNER-QUEUE|roadmap|inbox)\.md$/.test(rel))
+    return "state";
+  if (/^docs\/slices\/.*\/gates\.md$/.test(rel))
+    return "records";
+  if (rel === "STATE.md")
+    return "state";
+  if (rel === "CHANGELOG.md")
+    return "records";
+  return "knowledge";
+}
+function structure(p) {
+  const dec = readDeclaration(p);
+  const known = (t) => !!t && PROFILES.includes(t);
+  let profile = "minimal";
+  if (!dec.profile)
+    p.add(dec.source, 1, "S8", "FAIL", "no profile declared (docs/README.md declaration line, or the AGENTS.md header at Minimal)");
+  else if (!known(dec.profile))
+    p.add(dec.source, 1, "S6", "FAIL", `profile must be one of ${PROFILES.join(", ")} (got "${dec.profile}")`);
+  else
+    profile = dec.profile;
+  if (dec.docsProfile && dec.agentsProfile && dec.docsProfile !== dec.agentsProfile)
+    p.add("docs/README.md", 1, "S7", "FAIL", `profile "${dec.docsProfile}" here but "${dec.agentsProfile}" in the AGENTS.md header`);
+  for (const [k, a, b] of [["UI", dec.docsUi, dec.agentsUi], ["DB", dec.docsDb, dec.agentsDb]])
+    if (a && b && a !== b)
+      p.add("docs/README.md", 1, "S7", "FAIL", `${k} "${a}" here but "${b}" in the AGENTS.md header`);
+  if (dec.docsMalformed && dec.agentsProfile && dec.agentsProfile !== "minimal")
+    p.add("docs/README.md", 1, "S6", "FAIL", "declaration line missing or malformed (Harness: mandate X \xB7 Profile: Y \xB7 UI: yes|no \xB7 DB: yes|no)");
+  for (const f of required(profile, dec.ui, dec.db)) {
+    if (!p.exists(f.replace(/\/$/, "")))
+      p.add(f, 1, "S1", "FAIL", `required at ${profile} profile${/DESIGN|flows|design\/|schema/.test(f) ? " with this UI/DB declaration" : ""} but missing`);
+  }
+  if (profile === "standard" && dec.ui === "yes" && !p.exists("docs/design/words.md"))
+    p.add("docs/design/words.md", 1, "S1", "WARN", "docs/design/words.md is missing: at Standard with UI: yes it holds every interface string before a component shows it");
+  if (profile !== "minimal") {
+    for (const [k, v] of [["UI", dec.ui], ["DB", dec.db]])
+      if (v !== "yes" && v !== "no")
+        p.add(dec.source, 1, "S1", "WARN", `${k}: yes|no not declared`);
+  }
+  const vis = visibility(p);
+  if (!p.exists("LICENSE") && vis !== "private")
+    p.add("LICENSE", 1, "S1", "WARN", vis === "public" ? "LICENSE missing: docs/README.md declares Visibility: public, and a public repository needs a licence or a deliberate all-rights-reserved notice" : "LICENSE missing (required if the repository is public; docs/README.md declares no Visibility)");
+  for (const dir of ["", "docs/"])
+    for (const name of names(p, dir))
+      if (RETIRED.includes(name.toLowerCase()) && p.seen(dir + name))
+        p.add(dir + name, 1, "S2", "FAIL", RETIRED_MSG);
+  if (p.seen("docs/backlog.md"))
+    p.add("docs/backlog.md", 1, "S2", "FAIL", RETIRED_MSG);
+  const ver = dec.version?.match(/^(\d+)\.(\d+)\.\d+$/);
+  const vfile = process.env.MANDATE_VERSION_FILE ?? (EMBEDDED_VERSION ? "" : join2(import.meta.dir, "../../VERSION"));
+  const plugin = EMBEDDED_VERSION && !process.env.MANDATE_VERSION_FILE ? EMBEDDED_VERSION.match(/^(\d+)\.(\d+)\./) : existsSync2(vfile) ? readFileSync2(vfile, "utf8").trim().match(/^(\d+)\.(\d+)\./) : null;
+  if (!ver)
+    p.add(dec.source, 1, "S5", "FAIL", `Mandate version missing or not x.y.z (got "${dec.version ?? ""}")`);
+  else if (!plugin)
+    p.add(dec.source, 1, "S5", "FAIL", "plugin VERSION file missing or unreadable; cannot compare");
+  else if (ver[1] !== plugin[1] || Math.abs(+ver[2] - +plugin[2]) > 1)
+    p.add(dec.source, 1, "S5", "FAIL", `Mandate ${dec.version} is more than one minor from the plugin (${plugin[1]}.${plugin[2]})`);
+  if (p.exists(".mandate/mandate-check.mjs")) {
+    const head2 = p.read(".mandate/mandate-check.mjs").split(`
+`).slice(0, 5).join(`
+`);
+    const bv = head2.match(/^\/\/ mandate-check-version:\s*(\d+)\.(\d+)\.\d+\s*$/m);
+    if (!bv)
+      p.add(".mandate/mandate-check.mjs", 1, "S9", "FAIL", "vendored bundle has no `// mandate-check-version: x.y.z` comment in its first lines");
+    else if (!ver)
+      p.add(".mandate/mandate-check.mjs", 1, "S9", "FAIL", "cannot compare the vendored bundle: declared Mandate version missing or not x.y.z");
+    else if (bv[1] !== ver[1] || Math.abs(+bv[2] - +ver[2]) > 1)
+      p.add(".mandate/mandate-check.mjs", 1, "S9", "FAIL", `vendored bundle ${bv[0].match(/\d+\.\d+\.\d+/)[0]} is more than one minor from the declared Mandate version ${dec.version}; recopy dist/mandate-check.mjs`);
+    vendoredBeside(p, bv?.[0].match(/\d+\.\d+\.\d+/)[0]);
+  }
+  const hdrFiles = ["AGENTS.md", "STATE.md", "DESIGN.md", "CLAUDE.md", "CHANGELOG.md"].filter((f) => p.seen(f));
+  const pinned = pinnedRecords(p), examples = exampleDirs(p);
+  for (const rel of [...hdrFiles, ...p.walk("docs").filter((f) => f.endsWith(".md"))]) {
+    if (/^docs\/records\//.test(rel)) {
+      recordLayer(p, rel);
+      continue;
+    }
+    if (/^docs\/_archive\//.test(rel) || /\/_/.test(rel) || inExample(examples, rel))
+      continue;
+    const h = parseHeader(p.read(rel));
+    const isRoot = !rel.includes("/");
+    if (!h) {
+      if (!isRoot || rel === "AGENTS.md" || rel === "STATE.md")
+        p.add(rel, 1, "S3", "FAIL", "no header comment");
+      continue;
+    }
+    const f = h.fields;
+    if (rel === "STATE.md" && !/^\d{4}-\d\d-\d\d$/.test(f.verified ?? "") && !/^verified:\s*\d{4}-\d\d-\d\d/m.test(p.read(rel)))
+      p.add(rel, h.line, "S3", "FAIL", "STATE.md needs a `verified: YYYY-MM-DD` line");
+    if (rel === "AGENTS.md") {
+      if (!f.mandate || !/^\d{4}-\d\d-\d\d$/.test(f.verified ?? ""))
+        p.add(rel, h.line, "S3", "FAIL", "header needs mandate and verified (YYYY-MM-DD); profile is checked by S6/S8");
+      continue;
+    }
+    const layer = f.layer?.split(/\s/)[0], status = f.status?.split(/\s/)[0];
+    if (!LAYERS.includes(layer) || !STATUSES.includes(status))
+      p.add(rel, h.line, "S3", "FAIL", `layer/status invalid (layer=${f.layer}, status=${f.status})`);
+    else if (layer !== "records" && rel.startsWith("docs/") && !/^\d{4}-\d\d-\d\d$/.test(f.verified ?? ""))
+      p.add(rel, h.line, "S3", "FAIL", "verified date missing or not YYYY-MM-DD");
+    const want = layerFor(rel);
+    const pinnedOk = layer === "records" && pinned.some((re) => re.test(rel)) && listedPinned(p, rel);
+    if (want && layer && layer !== want && !pinnedOk)
+      p.add(rel, h.line, "S4", "FAIL", `layer "${layer}" does not match its place (expected ${want})`);
+  }
+}
+function recordLayer(p, rel) {
+  const h = parseHeader(p.read(rel)), layer = h?.fields.layer?.split(/\s/)[0];
+  if (h && layer && layer !== "records")
+    p.add(rel, h.line, "S4", "WARN", `layer "${layer}" in a record (expected records); set the header to layer: records \xB7 status: record`);
+}
+function vendoredBeside(p, bundle) {
+  const copies = [
+    [".mandate/RULES.md", /^<!-- mandate-rules-version:\s*(\d+\.\d+\.\d+)\s*-->\s*$/m],
+    [".mandate/gate-check.mjs", /^\/\/ gate-check-version:\s*(\d+\.\d+\.\d+)\s*$/m]
+  ];
+  for (const [f, re] of copies) {
+    if (!p.exists(f)) {
+      p.add(f, 1, "S9", "FAIL", `${f} missing beside the vendored bundle; copy the four files of dist/ into .mandate/ together`);
+      continue;
+    }
+    const v = p.read(f).split(`
+`).slice(0, 5).join(`
+`).match(re)?.[1];
+    if (!v)
+      p.add(f, 1, "S9", "FAIL", `${f} has no version line in its first lines`);
+    else if (bundle && v !== bundle)
+      p.add(f, 1, "S9", "FAIL", `${f} is ${v} but the vendored bundle is ${bundle}; copy the four files of dist/ into .mandate/ together`);
+  }
+  if (p.exists("AGENTS.md") && !p.read("AGENTS.md").includes(".mandate/RULES.md"))
+    p.add("AGENTS.md", 1, "S9", "WARN", "AGENTS.md does not point to .mandate/RULES.md, Mandate's rules in one page (section 7)");
+}
+
+// scripts/lib/budgets.ts
+import { statSync as statSync3 } from "fs";
+
+// scripts/lib/git.ts
+function git(p) {
+  if (!p.exists(".git"))
+    return null;
+  const run = (...a) => {
+    const r = Bun.spawnSync(["git", "-C", p.root, ...a]);
+    return r.exitCode === 0 ? r.stdout.toString().trim() : null;
+  };
+  return {
+    commitExists: (h) => run("cat-file", "-e", `${h}^{commit}`) !== null,
+    behind: (h) => {
+      const heads = (run("for-each-ref", "--format=%(symref)", "refs/remotes/*/HEAD") ?? "").split(`
+`).filter(Boolean);
+      const def = ["refs/remotes/origin/main", "refs/remotes/backup/main", ...heads].find((r) => run("rev-parse", "--verify", "-q", `${r}^{commit}`) !== null);
+      const n = run("rev-list", "--count", `${h}..${def ?? "HEAD"}`);
+      return n === null ? null : Number(n);
+    },
+    headDate: () => run("log", "-1", "--format=%cs"),
+    headMessage: () => run("log", "-1", "--format=%s")
+  };
+}
+
+// scripts/lib/budgets.ts
+var FILE_BUDGETS = [
+  [/^AGENTS\.md$/, 150],
+  [/^CLAUDE\.md$/, 20],
+  [/^STATE\.md$/, 80],
+  [/^DESIGN\.md$/, 200],
+  [/^docs\/README\.md$/, 100],
+  [/^docs\/OWNER-QUEUE\.md$/, 80],
+  [/^docs\/roadmap\.md$/, 30],
+  [/^docs\/workflow\.md$/, 120],
+  [/^docs\/product\/brief\.md$/, 200],
+  [/^docs\/architecture\/overview\.md$/, 300],
+  [/^docs\/decisions\/\d{4}-.*\.md$/, 80],
+  [/^docs\/design\/ux-writing\.md$/, 150],
+  [/^docs\/slices\/[^_][^/]*\/brief\.md$/, 200],
+  [/^docs\/slices\/[^_][^/]*\/spec\.md$/, 300],
+  [/^docs\/slices\/[^_][^/]*\/plan\.md$/, 200],
+  [/^docs\/slices\/[^_][^/]*\/tasks\.md$/, 150],
+  [/^docs\/slices\/[^_][^/]*\/epic\.md$/, 150]
+];
+var READ_FIRST_FAIL_FROM = "2026-12-14";
+var AGENTS_SECTIONS = { "1": 5, "2": 15, "3": 8, "4": 15, "5": 10, "6": 25, "7": 10, "8": 15 };
+var STATE_SECTIONS = { now: 15, next: 10, blocked: 10, "direction in force": 10, "owner items": 15, measurements: 10 };
+var BRIEF_SECTIONS = {
+  "who it is for": 20,
+  "the job and the promise": 20,
+  "how it earns its keep": 15,
+  "non-goals": 20,
+  constraints: 20,
+  "success measures": 15,
+  "bets in force": 20,
+  glossary: 30
+};
+var OVERVIEW_SECTIONS = {
+  "what it is": 10,
+  "system context": 30,
+  containers: 50,
+  "key runtime flows": 60,
+  data: 20,
+  "cross-cutting": 50,
+  "environments and deploy path": 30,
+  "constraints and debts": 30,
+  "code map": 5
+};
+function sections(text, key) {
+  const out = [];
+  const unclosed = [];
+  const lines = text.split(`
+`);
+  let cur = null;
+  let fence = null;
+  let broken = false;
+  lines.forEach((l, i) => {
+    const f = l.match(/^ {0,3}(```|~~~)/)?.[1];
+    if (fence !== null && broken && /^## /.test(l))
+      fence = null;
+    else if (f && (fence === null || fence === f)) {
+      if (fence)
+        fence = null;
+      else {
+        fence = f;
+        broken = !lines.slice(i + 1).some((x) => new RegExp(`^ {0,3}${f}`).test(x));
+        if (broken)
+          unclosed.push(i + 1);
+      }
+    }
+    if (fence === null && !f && /^#{1,2} /.test(l)) {
+      const k = /^## /.test(l) ? key(l.slice(3).trim()) : null;
+      cur = k ? { key: k, line: i + 1, n: 0 } : null;
+      if (cur)
+        out.push(cur);
+    } else if (cur && l.trim())
+      cur.n++;
+  });
+  return { out, unclosed };
+}
+function checkSections(p, file, rule, budgets, key) {
+  const { out, unclosed } = sections(p.read(file), key);
+  for (const line of unclosed)
+    p.add(file, line, "B7", "WARN", "unclosed code fence; section budgets read it as closed at the next ## heading");
+  for (const s of out)
+    if (s.n > budgets[s.key])
+      p.add(file, s.line, rule, "FAIL", `section "${s.key}" has ${s.n} lines, budget ${budgets[s.key]}`);
+}
+var byPrefix = (b) => (h) => Object.keys(b).find((k) => h.toLowerCase().startsWith(k)) ?? null;
+function budgets(p, chainClock = () => new Date) {
+  for (const f of ["AGENTS.md", "CLAUDE.md", "STATE.md", "DESIGN.md", ...p.walk("docs").filter((x) => x.endsWith(".md"))]) {
+    const hit = FILE_BUDGETS.find(([re]) => re.test(f));
+    if (hit && p.lines(f) > hit[1])
+      p.add(f, hit[1] + 1, "B1", "FAIL", `${p.lines(f)} lines, budget ${hit[1]}`);
+  }
+  if (p.exists("AGENTS.md")) {
+    checkSections(p, "AGENTS.md", "B2", AGENTS_SECTIONS, (h) => h.match(/^(\d)\./)?.[1] ?? null);
+    const head2 = p.read("AGENTS.md").split(`
+`).slice(1).findIndex((l) => l.startsWith("## "));
+    const hdr = p.read("AGENTS.md").split(`
+`).slice(1, head2 < 0 ? undefined : head2 + 1).filter((l) => l.trim()).length;
+    if (hdr > 3)
+      p.add("AGENTS.md", 2, "B2", "FAIL", `header comment has ${hdr} lines, budget 3`);
+  }
+  checkSections(p, "STATE.md", "B3", STATE_SECTIONS, byPrefix(STATE_SECTIONS));
+  checkSections(p, "docs/product/brief.md", "B6", BRIEF_SECTIONS, byPrefix(BRIEF_SECTIONS));
+  checkSections(p, "docs/architecture/overview.md", "B6", OVERVIEW_SECTIONS, byPrefix(OVERVIEW_SECTIONS));
+  const unscoped = p.walk(".claude/rules").filter((f) => f.endsWith(".md") && !f.endsWith("README.md")).filter((f) => !/^paths:/m.test(p.read(f).match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1] ?? ""));
+  const ruleLines = unscoped.reduce((n, f) => n + p.lines(f), 0);
+  if (ruleLines > 50)
+    p.add(".claude/rules", 1, "B4", "FAIL", `unscoped rules total ${ruleLines} lines, budget 50`);
+  const slice = currentSlice(p);
+  const chainFiles = ["AGENTS.md", "CLAUDE.md", "STATE.md", "docs/README.md", ...slice ? [slice] : [], ...unscoped];
+  const chain = chainFiles.filter((f) => !unscoped.includes(f)).reduce((n, f) => n + p.lines(f), ruleLines);
+  if (chain > 600)
+    p.add("AGENTS.md", 1, "B5", "FAIL", `read-first chain is ${chain} lines, budget 600${slice ? ` (current slice ${slice.split("/")[2]})` : ""}`);
+  const chainAsOf = git(p)?.headDate() ?? chainClock().toISOString().slice(0, 10);
+  const chainLevel = chainAsOf >= READ_FIRST_FAIL_FROM ? "FAIL" : "WARN";
+  const chainWhen = chainLevel === "WARN" ? `; it fails from ${READ_FIRST_FAIL_FROM}` : "";
+  let words = 0;
+  for (const f of chainFiles.filter((x) => p.exists(x))) {
+    const text = p.read(f);
+    words += text.split(/\s+/).filter(Boolean).length;
+    text.split(`
+`).forEach((l, i) => {
+      const n = [...l].length;
+      if (n > 600)
+        p.add(f, i + 1, "B8", chainLevel, `line of ${n} characters in a read-first file, budget 600${chainWhen}`);
+    });
+  }
+  if (words > 6000)
+    p.add("AGENTS.md", 1, "B9", chainLevel, `read-first chain is ${words} words, budget 6,000${chainWhen}`);
+}
+function currentSlice(p) {
+  const dirs = p.walk("docs/slices").map((f) => f.split("/")[2]).filter((d, i, a) => !d.startsWith("_") && a.indexOf(d) === i).filter((d) => p.exists(`docs/slices/${d}/brief.md`));
+  const m = (d) => statSync3(p.path(`docs/slices/${d}`)).mtimeMs;
+  const num = (d) => parseInt(d.match(/^\d+/)?.[0] ?? "-1", 10);
+  dirs.sort((a, b) => m(b) - m(a) || num(b) - num(a) || (a < b ? 1 : -1));
+  return dirs[0] ? `docs/slices/${dirs[0]}/brief.md` : null;
+}
+
+// scripts/lib/links.ts
+import { dirname, join as join3, normalize } from "path";
+
+// scripts/lib/onehome.ts
+import { readdirSync as readdirSync3 } from "fs";
+function prose(text) {
+  let fence = false;
+  return text.split(`
+`).map((t, i) => ({ t, n: i + 1 })).filter(({ t }) => {
+    if (/^ {0,3}(```|~~~)/.test(t)) {
+      fence = !fence;
+      return false;
+    }
+    return !fence;
+  });
+}
+var ROADMAP = "docs/roadmap.md";
+function onehome(p) {
+  const md = [...readdirSync3(p.root).filter((f) => f.endsWith(".md") && p.visible(f)), ...p.walk("docs").filter((f) => f.endsWith(".md"))];
+  const examples = exampleDirs(p);
+  for (const rel of md) {
+    if (rel === "STATE.md" || rel === ROADMAP || inert(rel) || inExample(examples, rel))
+      continue;
+    const hit = prose(p.read(rel)).find(({ t }) => /^##\s+Now\s*$/i.test(t));
+    if (hit)
+      p.add(rel, hit.n, "O1", "FAIL", 'a second "## Now" heading; current state has a single source of truth, STATE.md');
+  }
+  if (p.exists("docs/roadmap.md")) {
+    const text = p.read("docs/roadmap.md");
+    const hdr = parseHeader(text)?.line;
+    for (const { t, n } of prose(text))
+      if (n !== hdr && (/^Status:/i.test(t) || /verified:/i.test(t))) {
+        p.add("docs/roadmap.md", n, "O2", "FAIL", "status prose in the roadmap; the roadmap holds direction, status lives in STATE.md");
+        break;
+      }
+  }
+  for (const rel of p.walk("docs/slices").filter((f) => /\/(spec|plan)\.md$/.test(f))) {
+    const hit = prose(p.read(rel)).find(({ t }) => /^(VERDICT|COUNCIL):/.test(t));
+    if (hit)
+      p.add(rel, hit.n, "O3", "FAIL", "verdict or council text in a spec or plan; reviews are records under docs/records/");
+  }
+}
+
+// scripts/lib/links.ts
+var LINK = /!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^)]*["'])?\s*\)/g;
+var slug = (h) => h.trim().toLowerCase().replace(/[`*_~]/g, "").replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s/g, "-");
+function anchors(text) {
+  const seen = new Map, out = new Set;
+  for (const { t } of prose(text)) {
+    const m = t.match(/^#{1,6}\s+(.*?)\s*#*\s*$/);
+    if (!m)
+      continue;
+    const s = slug(m[1]), n = seen.get(s) ?? 0;
+    seen.set(s, n + 1);
+    out.add(n ? `${s}-${n}` : s);
+  }
+  return out;
+}
+function links(p, files) {
+  for (const rel of files) {
+    const level = inert(rel) ? "WARN" : "FAIL";
+    for (const { t, n } of prose(p.read(rel))) {
+      for (const m of t.replace(/`[^`]*`/g, "").matchAll(LINK)) {
+        const [path, frag] = m[1].split("#");
+        if (/^[a-z][a-z0-9+.-]*:/i.test(m[1]) || m[1].startsWith("/") || !path && !frag)
+          continue;
+        const target = path ? normalize(join3(dirname(rel), decodeURI(path.split("?")[0]))) : rel;
+        if (target.startsWith("..") || !p.exists(target)) {
+          p.add(rel, n, "H2", level, `dead link: ${m[1]} (no such file)`);
+          continue;
+        }
+        if (frag && target.endsWith(".md") && !anchors(p.read(target)).has(frag.toLowerCase()))
+          p.add(rel, n, "H2", level, `dead link: ${m[1]} (no heading "${frag}" in ${target})`);
+      }
+    }
+  }
+}
+
 // scripts/lib/placeholders.ts
-import { existsSync as existsSync3, readFileSync as readFileSync3, readdirSync as readdirSync3, statSync as statSync3 } from "fs";
+import { existsSync as existsSync3, readFileSync as readFileSync3, readdirSync as readdirSync4, statSync as statSync4 } from "fs";
 import { dirname as dirname2, join as join4, relative } from "path";
 
 // scripts/lib/retired-names.ts
@@ -1523,9 +1539,13 @@ function state(p) {
     }
     const profile = readDeclaration(p).profile;
     if (profile === "standard" || profile === "full") {
-      const own = section(lines, "owner items").filter((l) => !/OWNER-QUEUE\.md/.test(l.text));
+      const sec = section(lines, "owner items");
+      const own = sec.filter((l) => !/OWNER-QUEUE\.md/.test(l.text));
       if (own.length)
         p.add("STATE.md", own[0].line, "ST4", "FAIL", `owner items above Minimal live in docs/OWNER-QUEUE.md; STATE.md keeps only a pointer (found ${own.length} other line(s))`);
+      const ptr = sec.find((l) => !l.text.replace(/^\s*[-*]\s+/, "").trimStart().startsWith("<") && /docs\/OWNER-QUEUE\.md/.test(l.text));
+      if (ptr && p.exists("docs/OWNER-QUEUE.md"))
+        ownerCount(p, ptr);
     }
   }
   audit(p, g?.headDate() ?? new Date().toISOString().slice(0, 10));
@@ -1593,6 +1613,17 @@ function section(lines, name) {
       out.push({ text: l, line: i + 1 });
   });
   return out;
+}
+function queueRows(text) {
+  const rows = text.split(`
+`).map((l) => l.trim()).filter((l) => l.startsWith("|"));
+  return rows.slice(1).filter((l) => !/^\|[\s|:-]+\|?$/.test(l)).length;
+}
+function ownerCount(p, ptr) {
+  const n = ptr.text.match(/(\d+)`?\s+open\b/)?.[1], said = n !== undefined ? +n : /\bnone open\b/i.test(ptr.text) ? 0 : null;
+  const rows = queueRows(p.read("docs/OWNER-QUEUE.md"));
+  if (said !== null && said !== rows)
+    p.add("STATE.md", ptr.line, "ST4", "WARN", `the Owner items line says ${said} open, but docs/OWNER-QUEUE.md has ${rows} row(s); write the line from the queue after the queue step of CLOSE`);
 }
 function queue(p) {
   const rows = p.read("docs/OWNER-QUEUE.md").split(`
@@ -1733,6 +1764,20 @@ function agentsAndSkills(p) {
         p.add(f, 1, "A3", "WARN", `skill body has ${b} lines, budget 150; move detail to references/`);
     }
   }
+  if (strict)
+    undeclared(p, agents, specialists, at2);
+}
+function undeclared(p, agents, specialists, at2) {
+  const have = new Set;
+  for (const f of agents) {
+    const name = f.split("/")[2].replace(/\.md$/, "");
+    have.add(name.toLowerCase());
+    if (!specialists.has(name.toLowerCase()) && !sharedName(name, "agent"))
+      p.add(f, 1, "A4", "WARN", `local agent ${name} is neither a declared specialist nor an override of a shared role; declare it under specialists: in docs/workflow.md`);
+  }
+  for (const n of specialists)
+    if (!SHARED_ROLES.includes(n) && !have.has(n))
+      p.add("docs/workflow.md", at2, "A4", "WARN", `${n} is declared under specialists: in docs/workflow.md, but .claude/agents/${n}.md does not exist`);
 }
 
 // scripts/lib/denylist.ts
@@ -1765,7 +1810,7 @@ var denyFile = dl >= 0 ? resolve(args.splice(dl, 2)[1] ?? "") : null;
 var denyTerms = null;
 if (denyFile) {
   try {
-    if (!statSync4(denyFile).isFile())
+    if (!statSync5(denyFile).isFile())
       throw new Error;
     denyTerms = readDenyList(denyFile);
   } catch {
@@ -1774,7 +1819,7 @@ if (denyFile) {
   }
 }
 var root = resolve(args[0] ?? ".");
-if (!existsSync4(root) || !statSync4(root).isDirectory()) {
+if (!existsSync4(root) || !statSync5(root).isDirectory()) {
   console.error(`mandate-check: project root not found or not a directory: ${root}
 Usage: bun run scripts/mandate-check.ts [project-root] [--deny-list <file>]`);
   process.exit(2);

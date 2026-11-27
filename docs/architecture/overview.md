@@ -34,7 +34,7 @@ The owner installs the plugin once, at user scope, from this repository as a mar
 | Roles | Markdown agent files with frontmatter | agents/ | the plugin install |
 | Skills | Agent Skills folders (SKILL.md plus references/) | skills/ | the plugin install |
 | Hooks | bash with jq, wired in hooks/hooks.json | scripts/hooks/ | the plugin install |
-| mandate-check | TypeScript on Bun; 53 rules, each with at least one fixture. scripts/fixtures/ holds 214 fixture folders: 134 on which a rule must fail, 23 on which it must warn, 47 that must pass, and 10 inputs for the generators' and check-disposition's tests | scripts/mandate-check.ts, scripts/lib/, scripts/fixtures/ | bundled to dist/, copied by each repository |
+| mandate-check | TypeScript on Bun; 54 rules, each with at least one fixture. scripts/fixtures/ holds 222 fixture folders: 136 on which a rule must fail, 29 on which it must warn, 47 that must pass, and 10 inputs for the generators' and check-disposition's tests | scripts/mandate-check.ts, scripts/lib/, scripts/fixtures/ | bundled to dist/, copied by each repository |
 | Gate runner | TypeScript on Bun | scripts/gate-check.ts | bundled to dist/gate-check.mjs and copied by each repository, or run from a clone of this repository |
 | Generators | TypeScript on Bun | scripts/gen-*.ts | run from a clone of this repository |
 | Scaffold and templates | TypeScript on Bun; Markdown and YAML | scripts/scaffold.ts, templates/ | run from a clone of this repository |
@@ -108,7 +108,7 @@ flowchart LR
 Every session starts by reading the read-first chain, which mandate-check limits to 600 lines and 6,000 words; STATE.md is part of it. KNOWLEDGE files are read only at the path and line range a brief cites. RECORDS are append-only history and are opened only when a brief cites one. A skill's body loads when its description matches the request.
 
 ## Cross-cutting
-- Failure behaviour: every hook fails closed under an 8-second inner timeout and prints one line naming the rule it applied (scripts/hooks/README.md).
+- Failure behaviour: the three hooks that refuse fail closed under an 8-second inner timeout and print one line naming the rule they applied; the version notice refuses nothing and always exits 0 (scripts/hooks/README.md).
 - Configuration: a repository declares its profile, flags, version and visibility on one line of docs/README.md, and its project facts in docs/workflow.md.
 - Secrets: no script reads or needs one. What the hygiene rules of mandate-check report in a committed file, and what they miss, is in SECURITY.md, "What the hooks protect against", and in scripts/README-lint.md.
 
@@ -157,7 +157,7 @@ In words: the guides, which are the rule documents, AGENTS.md and CLAUDE.md, the
 
 ## Constraints and debts
 - The scripts are Bun and TypeScript with no dependency beyond Bun, one small entry script per tool with helpers in scripts/lib/ (decision 0001), each script and test file at most 300 lines (AGENTS.md section 6; scripts/size.test.ts enforces it). No Mermaid parser is pinned in this repository; the lint's Planning group, which would parse diagrams, is not built (docs/roadmap.md).
-- Built: the hook scripts and gate-check; the Structure, Budgets, Entry file, State, Single source of truth, Technical, Hygiene and Disposition groups and Agents and skills A1 to A3; the generators gen-schema, gen-code-map, gen-decision-index, gen-roster and gen-changelog; scripts/fleet-check.ts. Not yet built: docs/roadmap.md, Later.
+- Built: the hook scripts and gate-check; the Structure, Budgets, Entry file, State, Single source of truth, Technical, Hygiene and Disposition groups and Agents and skills A1 to A4; the generators gen-schema, gen-code-map, gen-decision-index, gen-roster and gen-changelog; scripts/fleet-check.ts. Not yet built: docs/roadmap.md, Later.
 
 ## Code map
 None is generated at the standard profile; scripts/README-lint.md maps each lint rule to its code and fixtures.

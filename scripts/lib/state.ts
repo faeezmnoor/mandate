@@ -5,7 +5,7 @@ const VERIFIED = /^verified:\s*(\d{4}-\d\d-\d\d) at ([0-9a-f]{7,40}) by (\S.*?)\
 const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 
 /** State group, HARNESS.md §6 and §11: ST1 verified line parses, ST2 commit exists and is within 20 commits (the scaffold's line warns before and on the first commit), ST3 within 14 days of HEAD,
- *  ST4 no owner items in STATE.md above Minimal, ST5 owner-queue rows linked and not struck through, ST6 inbox empty on a CLOSE commit,
+ *  ST4 no owner items in STATE.md above Minimal and their count equal to the queue's rows (a WARN), ST5 owner-queue rows linked and not struck through, ST6 inbox empty on a CLOSE commit,
  *  ST7 the harness-audit line (HARNESS.md §11 "Harness audit"). */
 export function state(p: Project) {
   const g = git(p);
@@ -25,8 +25,13 @@ export function state(p: Project) {
     }
     const profile = readDeclaration(p).profile;
     if (profile === "standard" || profile === "full") {
-      const own = section(lines, "owner items").filter((l) => !/OWNER-QUEUE\.md/.test(l.text));
+      const sec = section(lines, "owner items");
+      const own = sec.filter((l) => !/OWNER-QUEUE\.md/.test(l.text));
       if (own.length) p.add("STATE.md", own[0].line, "ST4", "FAIL", `owner items above Minimal live in docs/OWNER-QUEUE.md; STATE.md keeps only a pointer (found ${own.length} other line(s))`);
+      // The count: the first line naming the queue, a list item or plain text; a template's placeholder line (it starts
+      // with `<`) is never read.
+      const ptr = sec.find((l) => !l.text.replace(/^\s*[-*]\s+/, "").trimStart().startsWith("<") && /docs\/OWNER-QUEUE\.md/.test(l.text));
+      if (ptr && p.exists("docs/OWNER-QUEUE.md")) ownerCount(p, ptr);
     }
   }
   audit(p, g?.headDate() ?? new Date().toISOString().slice(0, 10));
@@ -81,6 +86,20 @@ function section(lines: string[], name: string) {
     if (l.trim()) out.push({ text: l, line: i + 1 });
   });
   return out;
+}
+
+/** The rows of an owner-queue table, the header and the separator excluded. */
+export function queueRows(text: string): number {
+  const rows = text.split("\n").map((l) => l.trim()).filter((l) => l.startsWith("|"));
+  return rows.slice(1).filter((l) => !/^\|[\s|:-]+\|?$/.test(l)).length;
+}
+
+/** ST4's count: "`<n>` open" or "none open" on STATE.md's pointer line against the queue's rows (a WARN). */
+function ownerCount(p: Project, ptr: { text: string; line: number }) {
+  const n = ptr.text.match(/(\d+)`?\s+open\b/)?.[1], said = n !== undefined ? +n : /\bnone open\b/i.test(ptr.text) ? 0 : null;
+  const rows = queueRows(p.read("docs/OWNER-QUEUE.md"));
+  if (said !== null && said !== rows)
+    p.add("STATE.md", ptr.line, "ST4", "WARN", `the Owner items line says ${said} open, but docs/OWNER-QUEUE.md has ${rows} row(s); write the line from the queue after the queue step of CLOSE`);
 }
 
 function queue(p: Project) {

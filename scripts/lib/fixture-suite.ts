@@ -17,6 +17,8 @@ const also: Record<string, string[]> = { B5: ["B1", "B5"], "S1-noprofile": ["S1"
 // K1-email: the address in decision-makers is also an e-mail address anywhere (H4).
 // B7 is a WARN rule: its fixture must warn and exit 0.
 const warnOnly = new Set(["B7"]);
+// A warn fixture whose rule warned before its change too: the WARN must carry this part of the new message.
+const warnMessage: Record<string, string> = { "S1-license-public-warn": "docs/README.md declares Visibility: public" };
 // H9 needs the committed sample deny-list: the fixture pair runs with --deny-list; every other fixture runs without it.
 const denyList = ["--deny-list", join(fixtures, "H9.deny-list.txt")];
 const extraArgs = (name: string) => (name === "H9" || name === "pass-H9" ? denyList : []);
@@ -57,7 +59,7 @@ export function fixtureSuite(script: string) {
         test(`${name} warns naming ${id} and does not fail`, () => {
           const r = run(withHistory(dir), pinned);
           expect(r.code).toBe(0);
-          expect(r.rows.some((x) => x.rule === id && x.level === "WARN")).toBe(true);
+          expect(r.rows.some((x) => x.rule === id && x.level === "WARN" && x.msg.includes(warnMessage[name] ?? ""))).toBe(true);
         });
         continue;
       }

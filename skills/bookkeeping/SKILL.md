@@ -21,7 +21,7 @@ At the Minimal profile only steps 1, 3, 10, 11, 12 and 13 apply, on `close/<slug
 6. docs/roadmap.md: move the slice out of Now; at most 30 lines.
 7. CHANGELOG.md: one entry from the pull request, newest first (or the generator).
 8. Generators, from the plugin root: `bun <plugin root>/scripts/gen-schema.ts <project>` and `gen-code-map.ts` when the project has them, `gen-decision-index.ts` and `gen-roster.ts` (write mode; `--check` verifies).
-9. Set the brief's line to `Status: CLOSED` and move `docs/slices/<id>-<slug>/`, otherwise unchanged, to docs/records/slices/.
+9. Set the brief's line to `Status: CLOSED`, move `docs/slices/<id>-<slug>/` to docs/records/slices/, and set each moved file's header to `layer: records · status: record`; change nothing else.
 10. Verified line, written last, by the one definition in HARNESS.md §6 (`git merge-base origin/<default> HEAD`, never the branch head).
 11. Lint on this commit, before pushing: `bun .mandate/mandate-check.mjs .` in a project (`bun run scripts/mandate-check.ts .` in the Mandate repository); 0 FAIL.
 12. Push `close/<id>-<slug>`, open its pull request, merge only when CI is green on that exact head.

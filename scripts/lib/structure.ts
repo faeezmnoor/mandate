@@ -1,8 +1,9 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { EMBEDDED_VERSION } from "./version";
 import { pinnedRecords, listedPinned, exampleDirs, inExample } from "./declared";
 import { Project, PROFILES, LAYERS, STATUSES, parseHeader, readDeclaration } from "./common";
+import { visibility } from "./hygiene-repo";
 
 const MINIMAL = ["README.md", "AGENTS.md", "CLAUDE.md", "STATE.md"];
 const STANDARD = ["CHANGELOG.md", "docs/README.md", "docs/OWNER-QUEUE.md", "docs/roadmap.md", "docs/workflow.md", "docs/inbox.md",
@@ -11,7 +12,13 @@ const FULL = ["docs/architecture/code-map.md", "docs/runbooks/"];
 // UI/DB add requirements by profile: none at Minimal; Standard needs DESIGN.md (UI) or schema.md (DB); Full adds flows.md and docs/design/.
 const UI_FILES: Record<string, string[]> = { minimal: [], standard: ["DESIGN.md"], full: ["DESIGN.md", "docs/product/flows.md", "docs/design/"] };
 const DB_FILES: Record<string, string[]> = { minimal: [], standard: ["docs/architecture/schema.md"], full: ["docs/architecture/schema.md"] };
-const RETIRED = ["HANDOVER.md", "workflow-state.md", "AGENT_TEAM.md", "risky_areas.md", "GATES.md", "docs/backlog.md"];
+// Retired names (HARNESS.md §2, "Retired paths"), in any letter case, at the root or directly under docs/; docs/backlog.md
+// by its path. A slice's or a record's gates.md lies deeper and is never one of them.
+const RETIRED = ["handover.md", "workflow-state.md", "agent_team.md", "risky_areas.md", "gates.md"];
+const RETIRED_MSG = 'retired path (HARNESS.md §2, "Retired paths")';
+/** The file names directly in a project folder ("" or "docs/"), as the directory listing spells them. */
+const names = (p: Project, dir: string) => p.exists(dir || ".") && statSync(p.path(dir || ".")).isDirectory()
+  ? readdirSync(p.path(dir || "."), { withFileTypes: true }).filter((e) => !e.isDirectory()).map((e) => e.name) : [];
 
 
 
@@ -50,9 +57,15 @@ export function structure(p: Project) {
     p.add("docs/design/words.md", 1, "S1", "WARN", "docs/design/words.md is missing: at Standard with UI: yes it holds every interface string before a component shows it");
   if (profile !== "minimal") for (const [k, v] of [["UI", dec.ui], ["DB", dec.db]])
     if (v !== "yes" && v !== "no") p.add(dec.source, 1, "S1", "WARN", `${k}: yes|no not declared`);
-  if (!p.exists("LICENSE")) p.add("LICENSE", 1, "S1", "WARN", "LICENSE missing (required if the repo is public; visibility is not machine-readable)");
+  // LICENSE by the declared Visibility (docs/README.md's declaration line): none asked of a private repository.
+  const vis = visibility(p);
+  if (!p.exists("LICENSE") && vis !== "private") p.add("LICENSE", 1, "S1", "WARN", vis === "public"
+    ? "LICENSE missing: docs/README.md declares Visibility: public, and a public repository needs a licence or a deliberate all-rights-reserved notice"
+    : "LICENSE missing (required if the repository is public; docs/README.md declares no Visibility)");
 
-  for (const r of RETIRED) if (p.seen(r)) p.add(r, 1, "S2", "FAIL", "retired path (HARNESS.md §2 'Not in the map')");
+  for (const dir of ["", "docs/"]) for (const name of names(p, dir)) if (RETIRED.includes(name.toLowerCase()) && p.seen(dir + name))
+    p.add(dir + name, 1, "S2", "FAIL", RETIRED_MSG);
+  if (p.seen("docs/backlog.md")) p.add("docs/backlog.md", 1, "S2", "FAIL", RETIRED_MSG);
 
   const ver = dec.version?.match(/^(\d+)\.(\d+)\.\d+$/);
   // Bundled: the embedded version is the plugin version unless a VERSION file is pointed at; from source the repo VERSION file is read.
@@ -79,7 +92,8 @@ export function structure(p: Project) {
   const hdrFiles = ["AGENTS.md", "STATE.md", "DESIGN.md", "CLAUDE.md", "CHANGELOG.md"].filter((f) => p.seen(f));
   const pinned = pinnedRecords(p), examples = exampleDirs(p);
   for (const rel of [...hdrFiles, ...p.walk("docs").filter((f) => f.endsWith(".md"))]) {
-    if (/^docs\/(records|_archive)\//.test(rel) || /\/_/.test(rel) || inExample(examples, rel)) continue; // records and archive: H3 checks their header; templates: location only; declared examples: their own root
+    if (/^docs\/records\//.test(rel)) { recordLayer(p, rel); continue; } // records: H3 checks their header, S4 warns on a layer that is not records
+    if (/^docs\/_archive\//.test(rel) || /\/_/.test(rel) || inExample(examples, rel)) continue; // archive: H3 checks its header; templates: location only; declared examples: their own root
     const h = parseHeader(p.read(rel));
     const isRoot = !rel.includes("/");
     if (!h) { if (!isRoot || rel === "AGENTS.md" || rel === "STATE.md") p.add(rel, 1, "S3", "FAIL", "no header comment"); continue; }
@@ -99,6 +113,13 @@ export function structure(p: Project) {
     const pinnedOk = layer === "records" && pinned.some((re) => re.test(rel)) && listedPinned(p, rel);
     if (want && layer && layer !== want && !pinnedOk) p.add(rel, h.line, "S4", "FAIL", `layer "${layer}" does not match its place (expected ${want})`);
   }
+}
+
+/** S4 in docs/records/ (a WARN): the CLOSE step sets each moved file's header to `layer: records · status: record`. */
+function recordLayer(p: Project, rel: string) {
+  const h = parseHeader(p.read(rel)), layer = h?.fields.layer?.split(/\s/)[0];
+  if (h && layer && layer !== "records")
+    p.add(rel, h.line, "S4", "WARN", `layer "${layer}" in a record (expected records); set the header to layer: records · status: record`);
 }
 
 /** S9, beside a vendored bundle: the rules page and the gate script are present and carry the bundle's own version

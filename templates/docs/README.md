@@ -2,7 +2,7 @@
 # Documents — <project>
 
 Harness: mandate `<version>` · Profile: <minimal|standard|full> · UI: <yes|no> · DB: <yes|no> · Visibility: <public|private> · Lint: `bun .mandate/mandate-check.mjs .`
-Visibility is the declared setting the lint applies (rules H4 and H6), not a reading of the hosting site; making the repository public is the owner's decision.
+Visibility is the declared setting the lint applies (rules S1, H4 and H6), not a reading of the hosting site; making the repository public is the owner's decision.
 Harness audit (HARNESS.md §11, mandate-check rule ST7): audit: last YYYY-MM-DD · next YYYY-MM-DD
 
 ## Read first

@@ -54,7 +54,7 @@ flowchart LR
     CL["CLAUDE.md and .claude/rules: lines only Claude Code reads"]
     R["The nine roles, as subagents"]
     K["The fourteen skills: an open format, with bodies written for Claude Code"]
-    H["Three hooks: block-dangerous-git, dispatch guard, Stop hook"]
+    H["Four hooks: block-dangerous-git, dispatch guard, Stop hook, version notice"]
     P["Permission rules, deny and ask, in .claude/settings.json"]
   end
   AG(["Any agent or AI model"]) --> N
@@ -62,7 +62,7 @@ flowchart LR
   CC --> C
 ```
 
-In words: the files a project keeps are plain text in standard formats that many coding tools read: AGENTS.md, STATE.md, the documents under docs/, the slice folders, the decision records, the diagrams and DESIGN.md. Beside them, and not plain text, the lint and the gate script are single scripts copied into the project's `.mandate/` folder, with the rules page; they run with Bun, a program that runs JavaScript and TypeScript, the lint in CI or by hand and the gate script by hand. What needs Claude Code and the plugin is the machinery: CLAUDE.md and the rule files, the roles as subagents, the skills, whose format is open but whose bodies are written for Claude Code, the three hooks and the permission settings.
+In words: the files a project keeps are plain text in standard formats that many coding tools read: AGENTS.md, STATE.md, the documents under docs/, the slice folders, the decision records, the diagrams and DESIGN.md. Beside them, and not plain text, the lint and the gate script are single scripts copied into the project's `.mandate/` folder, with the rules page; they run with Bun, a program that runs JavaScript and TypeScript, the lint in CI or by hand and the gate script by hand. What needs Claude Code and the plugin is the machinery: CLAUDE.md and the rule files, the roles as subagents, the skills, whose format is open but whose bodies are written for Claude Code, the four hooks and the permission settings.
 
 The structure keeps the shared files free of Claude Code's own terms. AGENTS.md holds no slash command (a Claude Code command typed after a slash), none of the words hook or subagent, and no name of a Claude model, and the lint fails it when it does (rule E3). Lines only Claude Code understands go in CLAUDE.md and `.claude/`. AGENTS.md is plain Markdown and stays small, and a project keeps none of the files that [HARNESS.md §5](../HARNESS.md#5-the-entry-file), "Other runtimes", names for one other tool (its own folder and its override file), so that none overrides AGENTS.md; no script checks that part.
 
@@ -85,7 +85,7 @@ It cannot have, from those files:
 - the full text of the rules: the rules page names the section of HARNESS.md behind each rule and the version and repository where HARNESS.md and FOUNDATIONS.md are kept, and the project holds neither;
 - the procedures of the skills and the role files, which the page condenses (a council without the plugin is three fresh sessions given the question alone, for example).
 
-And nothing stops it from breaking the rules the hooks enforce: the three hooks run only in a Claude Code session with the plugin enabled, and the permission rules apply in Claude Code and nowhere else. A project's docs/workflow.md says each irreversible action is refused or asked in `.claude/settings.json` or blocked by a hook, and that where no hook runs the agent checks this itself. Outside Claude Code nothing blocks it. Inside Claude Code the scaffold, Mandate's script that creates a project's files, writes the settings file with rules for the common cases; the owner adds a project's own actions by hand, and no check confirms them (docs/roadmap.md lists this among its known gaps). Without Bun, neither the lint nor the gate script runs on the agent's machine: CI still runs the lint, and no gate ledger can be stamped.
+And nothing stops it from breaking the rules the hooks enforce: the hooks run only in a Claude Code session with the plugin enabled, and the permission rules apply in Claude Code and nowhere else. A project's docs/workflow.md says each irreversible action is refused or asked in `.claude/settings.json` or blocked by a hook, and that where no hook runs the agent checks this itself. Outside Claude Code nothing blocks it. Inside Claude Code the scaffold, Mandate's script that creates a project's files, writes the settings file with rules for the common cases; the owner adds a project's own actions by hand, and no check confirms them (docs/roadmap.md lists this among its known gaps). Without Bun, neither the lint nor the gate script runs on the agent's machine: CI still runs the lint, and no gate ledger can be stamped.
 
 ## Claude Code's own features, and what Mandate does with each
 

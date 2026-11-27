@@ -2,7 +2,7 @@
 # Documents — mandate
 
 Harness: mandate 0.1.0 · Profile: standard · UI: no · DB: no · Visibility: public · Lint: `bun run scripts/mandate-check.ts .`
-Visibility is the declared setting the lint applies (rules H4 and H6), not a reading of the hosting site; making the repository public is the owner's decision.
+Visibility is the declared setting the lint applies (rules S1, H4 and H6), not a reading of the hosting site; making the repository public is the owner's decision.
 Harness audit (HARNESS.md §11, lint ST7): audit: last 2026-11-22 · next 2027-05-22
 
 ## Read first

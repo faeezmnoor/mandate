@@ -7,8 +7,8 @@ Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachang
 
 ### Added
 - The rules: FOUNDATIONS.md, version 0.7.0 (purpose, glossary, goals and ranked tenets), and HARNESS.md, the operating rules, in which each rule cites the requirement it implements (decisions 0002 and 0006).
-- The Claude Code plugin: nine shared roles, fourteen skills and three hooks (block-dangerous-git, the dispatch guard and the Stop hook).
-- mandate-check, a lint of 53 rules, each with a fixture it must fail or warn on, bundled as one file that each adopting repository copies (decision 0001).
+- The Claude Code plugin: nine shared roles, fourteen skills and four hooks (block-dangerous-git, the dispatch guard, the Stop hook and the version notice).
+- mandate-check, a lint of 54 rules, each with a fixture it must fail or warn on, bundled as one file that each adopting repository copies (decision 0001).
 - gate-check, the generators, the scaffold and the templates an adopting repository starts from.
 - scripts/retired-names.test.ts, which fails when a tracked file uses a name that decision 0007 retired.
 - The rules page, scripts/RULES.md: Mandate's rules in one page for an agent without the plugin, built into dist/RULES.md with its version and vendored as `.mandate/RULES.md`; scripts/rules-page.test.ts checks its budget, citations and rule ids.
@@ -22,9 +22,14 @@ Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachang
 - The deliver skill's "At the Minimal profile" section: one written path for a project at the smallest size, with the read-only dispatch form for its challenger and reviewer, and the CLOSE steps the bookkeeping skill marks for Minimal.
 - Fixtures ST7-minimal-missing-warn, S1-standard-ui-words-warn, ST2-unborn-warn and ST2-unborn; scripts/scaffold-paths.test.ts, scripts/scaffold-links.test.ts, scripts/scaffold-refusals.test.ts and scripts/profile-warns.test.ts.
 - The notes template's sections for the orchestrator's decisions, the pre-flight and owner gate lines and the dispatch costs; the gates template's sentence for a slice with an irreversible action; one form for the report to the owner (skills/deliver/references/briefs.md).
-- The challenger's history scan before a repository is made public: six case-insensitive patterns over the lines every branch's changes added and over every commit message, then the commit addresses.
+- The challenger's history scan before a repository is made public: six case-insensitive patterns over the lines every branch's changes added and over every commit message, then the commit addresses; an address of the two exact no-reply forms (`noreply@` or `no-reply@` a host, as on an agent's attribution trailer, and GitHub's users.noreply.github.com) is not counted, and an address that only holds the word is.
+- Rule A4: a local agent that is not declared, or a declared specialist without its file, warns at Standard and Full.
+- A SessionStart hook, the version notice: when a project's `.mandate/` copies are older than the plugin, it tells the agent, which tells the person.
+- fleet-check prints each repository's open owner items and its last cold-start test.
+- scripts/history-scan.test.ts runs the challenger's history scan on a sample repository, a second branch included.
 
 ### Changed
+- Rule S1 reads the declared Visibility: no LICENSE warning for a private repository. Rule S2 also fails a retired name directly under docs/. Rule ST4 warns when STATE.md's owner-items count differs from the queue. At CLOSE a moved slice's files get the records header, and rule S4 warns on a record whose layer is not records.
 - A Minimal scaffold's AGENTS.md and CLAUDE.md name no file the profile lacks, and its AGENTS.md header carries the harness-audit line; rule ST7 warns at Minimal when that line is missing.
 - A Standard project with a user interface gets docs/design/words.md, and rule S1 warns while it is missing; viewports are declared in DESIGN.md's Layout only.
 - Neither the scaffold nor a generator writes through a symbolic link below the target; each prints `refused` and writes nothing there. A file with a second hard link is not replaced, a workflow reached through a link is not read, and the lint is not run through a linked `.mandate` or `.mandate/mandate-check.mjs`.
@@ -44,7 +49,7 @@ Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachang
 - README.md opens with the text the owner approved and amended on 2026-11-24; both plugin manifests carry its first two sentences. A table says, for each of its seven points, what a script or hook enforces and what the agent is only told to do, with the files, rules and limits listed beneath; both diagrams are in plain words; "What it costs you" replaces "What you accept" (decision 0007).
 - agents/search.md's description no longer says what the agent starts with, which differs by role; the plugin's always-on estimate is re-measured with it. The roadmap's second-tool item reads "a recorded handover test in a second tool".
 - docs/architecture/overview.md points to the glossary for the guides, guards and sensors, to HARNESS.md §10 for the dispatch guard's accepted forms, and to SECURITY.md for what the hygiene rules report.
-- HARNESS.md and scripts/README-lint.md say what each check does as its code does it: rule K4 fails a generated document without its header and warns when one is stale; rules S3 and S4 skip records, whose headers rule H3 checks; the staleness limits of knowledge files, the overview and runbooks, and the frozen-file rule, are instructed and have no check.
+- HARNESS.md and scripts/README-lint.md say what each check does as its code does it: rule K4 fails a generated document without its header and warns when one is stale; rule S3 skips records, whose headers rule H3 checks, and rule S4 warns on a record whose layer is not records; the staleness limits of knowledge files, the overview and runbooks, and the frozen-file rule, are instructed and have no check.
 - HARNESS.md: the epic note, strategy/ and .mandate/ in the file map; the machine-made design habits as rules, with a departure from the design rules needing a decision ruled by the owner; a release waits for the owner at every profile, as the deliver and new-project skills now say; the generated table of roles is the role list.
 - The DESIGN.md template lists the machine-made design habits as don'ts; all three copies of the brief template carry the same open-questions columns; HARNESS.md says gen-schema reads Drizzle schema files and Supabase migrations only, and that gen-code-map's --check compares only the part above its activity section.
 - The brief template, HARNESS.md §7 and the planner give each open question its options and what it blocks; the review checklist gains two lesson themes and a search of the lessons register; the quick start, CONTRIBUTING.md and the roadmap explain ideas from the earlier rules that no page explained; decision 0007 is accepted.

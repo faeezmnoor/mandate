@@ -130,7 +130,7 @@ Each point of "What it gives you" is held in two ways. Part of it is an enforced
   - The lint fails when no profile is declared (S8) and when a file the profile requires is missing (S1; both in [scripts/lib/structure.ts](scripts/lib/structure.ts)).
   - The audit line, `audit: last YYYY-MM-DD · next YYYY-MM-DD`, is in `docs/README.md`, or at the minimal profile in the first 12 lines of `AGENTS.md`. The lint warns when that line cannot be read, when it is missing, and when its next date is before the date of the latest commit; 30 days after the next date it fails (ST7, [scripts/lib/state.ts](scripts/lib/state.ts)). It reads the date line, not whether an audit ran.
 
-A rule the lint enforces holds where the lint runs. Once it is in the project's CI (the scaffold or, for an existing repository, the migration puts it there; if the scaffold cannot, it prints the job for you to add), it runs on every pull request; a failing run stops a merge only when the project's branch protection on GitHub requires it, which you set yourself ([HARNESS.md §11](HARNESS.md#11-hygiene-and-enforcement)). [SECURITY.md](SECURITY.md) says what each of Mandate's three hooks refuses and what gets past it.
+A rule the lint enforces holds where the lint runs. Once it is in the project's CI (the scaffold or, for an existing repository, the migration puts it there; if the scaffold cannot, it prints the job for you to add), it runs on every pull request; a failing run stops a merge only when the project's branch protection on GitHub requires it, which you set yourself ([HARNESS.md §11](HARNESS.md#11-hygiene-and-enforcement)). [SECURITY.md](SECURITY.md) says what each of Mandate's four hooks does and what gets past the three that refuse.
 
 ```mermaid
 flowchart LR
@@ -151,7 +151,7 @@ flowchart LR
   I --> RV["A review by an agent that did not build the work"]
 ```
 
-In words: an enforced rule is held by code. Three hooks refuse an action when the agent attempts it (the Stop hook lets a second attempt straight after through), the lint fails CI when a project's files break a rule, and gate-check records each test that passes. An instructed rule is text in a role or skill file that the agent is told to follow; when the agent does not follow it, only a review by an agent that did not build the work can catch it.
+In words: an enforced rule is held by code. Three hooks refuse an action when the agent attempts it (the Stop hook lets a second attempt straight after through), and a fourth tells the agent, as a session starts, when the project's copies are older than the plugin, so that the agent tells you; the lint fails CI when a project's files break a rule, and gate-check records each test that passes. An instructed rule is text in a role or skill file that the agent is told to follow; when the agent does not follow it, only a review by an agent that did not build the work can catch it.
 
 ### How a piece of work moves
 

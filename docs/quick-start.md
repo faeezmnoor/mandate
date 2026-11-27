@@ -38,13 +38,13 @@ mandate 0.1.0
 Component inventory
   Skills (14)  audit-instructions, audit-memory, audit-skills, bookkeeping, build-wave, cold-start, council, deliver, design-process, fix-pass, gates, improve, new-project, review
   Agents (9)  reviewer, search, builder, debugger, designer, qa, challenger, planner, bookkeeper
-  Hooks (2)  PreToolUse, Stop  (harness-only — no model context cost)
+  Hooks (3)  PreToolUse, SessionStart, Stop  (harness-only — no model context cost)
 ...
 Projected token cost
   Always-on:   ~2,103 tok   added to every session
 ```
 
-The two hook events carry three hooks: two on PreToolUse (destructive git commands; dispatches without a brief) and one on Stop (unmet gates).
+The three hook events carry four hooks: two on PreToolUse (destructive git commands; dispatches without a brief), one on SessionStart (it tells the agent when the project's copies are older than the plugin, and the agent tells you) and one on Stop (unmet gates).
 
 ## 2. Scaffold a repository
 
@@ -78,7 +78,7 @@ created  .github/workflows/ci.yml
 | --- | --- | --- | --- | --- | --- |
 | AGENTS.md | 6 | H10 | HARNESS.md §11 | WARN | 12 unfilled template placeholders, first `<Up to five lines: the product, for whom, what is live today.>`; replace each with this project's own text, or delete the line |
 ...
-| LICENSE | 1 | S1 | HARNESS.md §2, §3 | WARN | LICENSE missing (required if the repo is public; visibility is not machine-readable) |
+| LICENSE | 1 | S1 | HARNESS.md §2, §3 | WARN | LICENSE missing: docs/README.md declares Visibility: public, and a public repository needs a licence or a deliberate all-rights-reserved notice |
 ...
 
 0 FAIL, 12 WARN
@@ -113,7 +113,7 @@ bun .mandate/mandate-check.mjs .
 
 ```text
 ...
-| LICENSE | 1 | S1 | HARNESS.md §2, §3 | WARN | LICENSE missing (required if the repo is public; visibility is not machine-readable) |
+| LICENSE | 1 | S1 | HARNESS.md §2, §3 | WARN | LICENSE missing: docs/README.md declares Visibility: public, and a public repository needs a licence or a deliberate all-rights-reserved notice |
 
 0 FAIL, 12 WARN
 ```
