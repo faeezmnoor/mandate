@@ -1,7 +1,7 @@
 <!-- layer: knowledge · status: living · verified: 2026-11-24 · budget: 100 lines -->
 # Documents — mandate
 
-Harness: mandate 0.1.0 · Profile: standard · UI: no · DB: no · Visibility: public · Lint: `bun run scripts/mandate-check.ts .`
+Harness: mandate 0.2.0 · Profile: standard · UI: no · DB: no · Visibility: public · Lint: `bun run scripts/mandate-check.ts .`
 Visibility is the declared setting the lint applies (rules S1, H4 and H6), not a reading of the hosting site; making the repository public is the owner's decision.
 Harness audit (HARNESS.md §11, lint ST7): audit: last 2026-11-22 · next 2027-05-22
 
@@ -43,6 +43,7 @@ Harness audit (HARNESS.md §11, lint ST7): audit: last 2026-11-22 · next 2027-0
 <!-- gen-decision-index -->
 | No. | Title | Status | Date |
 | --- | --- | --- | --- |
+| 0009 | FOUNDATIONS.md names no version of Mandate | proposed | 2026-11-27 |
 | 0008 | Foundations 0.7.0: the structure leads the mechanisms, under a plain statement of purpose | accepted | 2026-11-24 |
 | 0007 | Mandate's names follow the field's vocabulary, and it describes itself in the opening the owner approved | accepted | 2026-11-24 |
 | 0006 | FOUNDATIONS.md cites the sections of STANDARD.md as "STANDARD.md §N" | accepted | 2026-11-22 |

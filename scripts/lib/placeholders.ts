@@ -5,7 +5,7 @@
 // exits 1 on any hit.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import { Project } from "./common";
+import { Project, regular } from "./common";
 import { exampleDirs } from "./declared";
 import { acceptedRecord } from "./retired-names";
 
@@ -136,7 +136,7 @@ export function frozen(root: string, file: string, text: string): boolean {
   if (acceptedRecord(rel, text.replace(/\r\n?/g, "\n"))) return true;
   if (!/^docs\/(records\/)?slices\/[^_/][^/]*$/.test(dirname(rel))) return false;
   const brief = join(root, dirname(file), "brief.md");
-  return existsSync(brief) && closedBrief(readFileSync(brief, "utf8"));
+  return regular(brief) && closedBrief(readFileSync(brief, "utf8"));
 }
 
 /** Hits in each file, as "path:line: token"; frozen records are skipped and listed apart with their count. */

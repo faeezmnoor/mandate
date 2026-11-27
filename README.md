@@ -52,7 +52,7 @@ claude plugin list
 
 ```text
   ❯ mandate@mandate
-    Version: 0.1.0
+    Version: 0.2.0
     Scope: user
     Status: ✔ enabled
 ```
@@ -180,7 +180,7 @@ flowchart TD
   class Q,RL,X aside
 ```
 
-In words: you ask for something, and the orchestrator states the goal back to you and asks about anything unclear until you confirm it; a routine change, one a revert undoes that adds no dependency and changes nothing a user sees, needs no confirmation. The planner writes the brief, the plan and the pass-or-fail tests. A bigger choice goes to a council first, and a large plan to you. A builder writes its own tests first and then the code, until all of the project's tests and checks pass. Separate reviewers each check one concern; when they ask for changes, a fresh builder makes them, in at most two rounds of changes. At the full profile only, the qa role then checks the running product. The work is merged once CI passes on that exact commit, and the bookkeeper rewrites `STATE.md`. At every profile you approve each release. At any step, before anything that cannot be undone, the challenger must answer PROCEED. The diagram shows a feature at the standard profile; a fix skips the planner.
+In words: you ask for something, and the orchestrator states the goal back to you and asks about anything unclear until you confirm it; a routine change, one a revert undoes that adds no dependency and changes nothing a user sees, needs no confirmation. The planner writes the brief, the plan and the pass-or-fail tests. A bigger choice goes to a council first, and a large plan to you. A builder writes its own tests first and then the code, until all of the project's tests and checks pass. Separate reviewers each check one concern; when they ask for changes, a fresh builder makes them, in at most two rounds of changes. At the full profile only, the qa role then checks the running product. The work is merged once CI passes on that exact commit, and the bookkeeper rewrites `STATE.md`. At every profile you approve each release. At any step, before anything that cannot be undone, the challenger must answer PROCEED. The diagram shows a feature at the standard profile; a fix skips the planner, and for a product with screens the designer works between the planner and the builder.
 
 The rules rest on ten ranked principles (the Foundations call them tenets), and the rank decides which gives way when two cannot both be met ([FOUNDATIONS.md §6 and §7](FOUNDATIONS.md#6-tenets-in-priority-order)).
 
@@ -192,7 +192,7 @@ Spec Kit gives a repository a spec, a plan and tasks; Kiro writes requirements, 
 
 ## Status and limits
 
-Version 0.1.0. No version has been tagged yet. The plugin installs from the repository's main branch ([CHANGELOG.md](CHANGELOG.md)).
+Version 0.2.0 ([CHANGELOG.md](CHANGELOG.md)). A release is tagged once the owner approves it; the plugin installs from the repository's main branch.
 
 - Some rules have no script or hook behind them yet; [docs/roadmap.md](docs/roadmap.md) lists them.
 - The lint does not check diagrams written in Mermaid (the text format of the two diagrams above), and does not compare design tokens (the named colours, sizes and fonts a design uses) with the code.

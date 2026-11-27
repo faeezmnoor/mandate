@@ -18,6 +18,7 @@ The instructions audit, one of the three harness audits (HARNESS.md §11 "Harnes
 - Every plugin file an agent reads as instruction: agents/*.md, skills/*/SKILL.md and references/, hooks/hooks.json, scripts/hooks/*.sh, templates/AGENTS.md, CLAUDE.md, STATE.md, .claude/rules/.
 - The Mandate block of the user-level instruction file (templates/user-claude-md-snippet.md is its source; the owner's file: read it, propose, never edit it).
 - In each adopted repository named by the slice: AGENTS.md, CLAUDE.md, unscoped .claude/rules/*.md, docs/workflow.md, the head of STATE.md, the lesson ids.
+- A finding in a plugin file is a change to Mandate, offered upstream or made in your fork; a finding in a project's own file is applied in that project.
 
 ## 2. Measure the always-loaded cost
 For each file in each read-first chain and for the user-level file: lines, words, characters, the longest line. Run the lint (`bun .mandate/mandate-check.mjs .` in a project) and note B8 and B9. Write the table in the output's "Always-loaded cost" section; it is the baseline the next audit compares against.

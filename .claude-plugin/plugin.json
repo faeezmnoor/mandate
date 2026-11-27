@@ -1,6 +1,6 @@
 {
   "name": "mandate",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Mandate is a plugin for Claude Code. It gives every project you build with AI coding agents the same structure, so that work is handed over, checked and decided on in the same way in every project.",
   "author": {
     "name": "the Mandate contributors"

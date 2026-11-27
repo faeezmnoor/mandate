@@ -2,6 +2,7 @@
 // plugin's VERSION, compared as numbers part by part; silent in every other case; always exit 0. The hook script runs
 // directly with a made-up plugin folder and project folder, never through Claude Code.
 import { afterAll, expect, test } from "bun:test";
+import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -29,16 +30,22 @@ function run(env: Record<string, string | undefined>, cwd = root, path = process
   outputs.push(out);
   return out;
 }
-/** The script under a time limit in milliseconds, well inside hooks.json's 5 s: whether it finished, and how fast. */
-function timed(env: Record<string, string>, limit = 2000) {
-  const t = Date.now();
-  const p = Bun.spawnSync(["/bin/bash", script], { env: { PATH: process.env.PATH ?? "", ...env }, cwd: root, timeout: limit, killSignal: "SIGKILL" });
-  const late = p.exitedDueToTimeout === true;
-  if (late) Bun.spawnSync(["pkill", "-9", "-f", script]); // the timeout kills the script, not the subshell still reading
-  return { ms: Date.now() - t, code: p.exitCode, late, out: p.stdout.toString() };
+/** The script under a time limit in milliseconds, well inside hooks.json's 5 s: whether it finished, and how fast. The run
+ *  has its own process group; a late run is stopped by killing that group, which holds only this run's processes (the
+ *  script and a subshell still reading), never by a match on a name or a path. */
+function timed(env: Record<string, string>, file = script, limit = 2000): Promise<{ ms: number; code: number | null; late: boolean; out: string }> {
+  return new Promise((done) => {
+    const t = Date.now();
+    let out = "", late = false;
+    const child = spawn("/bin/bash", [file], { env: { PATH: process.env.PATH ?? "", ...env }, cwd: root, detached: true, stdio: ["ignore", "pipe", "ignore"] });
+    const pid = child.pid as number;
+    child.stdout?.on("data", (d) => (out += d));
+    const timer = setTimeout(() => { late = true; process.kill(-pid, "SIGKILL"); }, limit);
+    child.on("close", (code) => { clearTimeout(timer); done({ ms: Date.now() - t, code, late, out }); });
+  });
 }
 const both = (s: { pl: string; pr: string }) => ({ CLAUDE_PLUGIN_ROOT: s.pl, CLAUDE_PROJECT_DIR: s.pr });
-const line = (v: string, p: string) => `Mandate: this project's .mandate/ copies are version ${v}, older than the plugin's ${p}. Tell the user that the project can be upgraded: CHANGELOG.md in the plugin's folder says what changed, and the upgrade copies the four files of the plugin's dist/ into .mandate/ together.\n`;
+const line = (v: string, p: string) => `Mandate: this project's .mandate/ copies are version ${v}, older than the plugin's ${p}. Tell the user that the project can be upgraded: section 6 of docs/quick-start.md in the plugin's folder, "Upgrading", gives the steps, and CHANGELOG.md there says what changed and what a project must change.\n`;
 
 test("1 project 0.9.0, plugin 0.10.0: the line with both numbers (numbers, not text)", () => {
   expect(run(both(setup("0.10.0\n", "0.9.0\n")))).toBe(line("0.9.0", "0.10.0"));
@@ -94,16 +101,33 @@ test("14 hooks.json runs version-notice.sh on SessionStart at startup, timeout 5
 test("15 a 20-digit part, past bash's arithmetic, against a plugin of 0.9.0: nothing", () => {
   expect(run(both(setup("0.9.0\n", "12345678901234567890.0.0\n")))).toBe("");
 });
-test("16 .mandate/VERSION is a FIFO with no writer: nothing, at once (reading it would wait for the timeout)", () => {
+test("16 .mandate/VERSION is a FIFO with no writer: nothing, at once (reading it would wait for the timeout)", async () => {
   const s = setup("0.9.0\n", null);
   expect(Bun.spawnSync(["mkfifo", join(s.pr, ".mandate/VERSION")]).exitCode).toBe(0);
-  expect(timed(both(s))).toMatchObject({ late: false, code: 0, out: "" });
+  expect(await timed(both(s))).toMatchObject({ late: false, code: 0, out: "" });
 });
-test("17 a 20 MB one-line VERSION, the project's and then the plugin's: nothing, in under a second", () => {
+test("17 a 20 MB one-line VERSION, the project's and then the plugin's: nothing, in under a second", async () => {
   const big = "0.8.0" + "7".repeat(20_000_000) + "\n";
   for (const s of [setup("0.9.0\n", big), setup(big, "0.8.0\n")]) {
-    const r = timed(both(s));
+    const r = await timed(both(s));
     expect(r).toMatchObject({ late: false, code: 0, out: "" });
     expect(r.ms).toBeLessThan(1000);
   }
+});
+test("18 a behind version of 29 characters, nine digits in each part, prints (the read bound cuts no valid line)", () => {
+  const p = "123456789.123456789.123456789", v = "123456789.123456789.123456788";
+  expect(run(both(setup(`${p}\n`, `${v}\n`)))).toBe(line(v, p));
+});
+test("19 a late run is stopped with its own process group: its subshell goes, a process that only names the script stays", async () => {
+  const dir = mkdtempSync(join(root, "late-")), hang = join(dir, "hang.sh"), pidFile = join(dir, "pid");
+  writeFileSync(hang, `sleep 20 &\necho $! > "${pidFile}"\nwait\n`);
+  const other = Bun.spawn(["/bin/bash", "-c", "sleep 20; true", hang]); // not started by the run, but its arguments name the script
+  const alive = (pid: number) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+  try {
+    const r = await timed({}, hang, 300);
+    expect(r.late).toBe(true);
+    await Bun.sleep(100);
+    expect(alive(Number(readFileSync(pidFile, "utf8")))).toBe(false);
+    expect(alive(other.pid)).toBe(true);
+  } finally { other.kill("SIGKILL"); }
 });

@@ -46,7 +46,8 @@ export class Project {
   present(rel: string) { try { lstatSync(this.path(rel)); return true; } catch { return false; } }
   /** a symlink entry whose target is absent. */
   dangling(rel: string) { return this.present(rel) && !this.exists(rel); }
-  read(rel: string) { return this.exists(rel) ? readFileSync(this.path(rel), "utf8") : ""; }
+  /** the text of a regular file (a link is followed), else "": a named pipe or a device is never read, so a run cannot block on one. */
+  read(rel: string) { return regular(this.path(rel)) ? readFileSync(this.path(rel), "utf8") : ""; }
   lines(rel: string) { return countLines(this.read(rel)); }
   add(file: string, line: number, rule: string, level: Level, msg: string) {
     this.findings.push({ file, line, rule, level, msg });
@@ -65,6 +66,9 @@ export class Project {
 
 /** Archived and record files are inert history: exempt from the Entry and Single-source-of-truth groups; hygiene (H), H3 and S4 (records only, a warning) still read them; S3 does not (HARNESS.md §11). */
 export const inert = (rel: string) => /^docs\/(_archive|records)\//.test(rel);
+
+/** True for a regular file, a link to one included (stat follows links); false for a folder, a named pipe, a device or nothing. */
+export function regular(path: string) { try { return statSync(path).isFile(); } catch { return false; } }
 
 /** wc -l semantics: a trailing newline does not add a line. */
 export function countLines(text: string) {

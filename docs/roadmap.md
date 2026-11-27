@@ -1,7 +1,7 @@
 <!-- layer: state · status: living · verified: 2026-11-24 · budget: 30 lines -->
 # Roadmap — mandate
 
-Direction: a first public release, 0.1.0, that an outside developer can install, adopt and trust (FOUNDATIONS.md §1; decision 0004).
+Direction: a first public release, 0.2.0, that an outside developer can install, adopt and trust (FOUNDATIONS.md §1; decision 0004).
 
 ## Now
 - nothing
@@ -12,11 +12,11 @@ Direction: a first public release, 0.1.0, that an outside developer can install,
 ## Later
 - The lint groups marked "not yet built" in scripts/README-lint.md: Planning (Mermaid parses, cited flow ids exist) and Design (DESIGN.md tokens)
 - The other parts HARNESS.md marks "not yet built": docs-gc, gen-fleet and FLEET.md, the mandate-check and docs-gc skills, generators in project CI, a sync command for a plugin copy, and the check that the token copies of two repositories of one product are equal (HARNESS.md §9)
-- Rule ids for HARNESS.md: a stable id for each rule paragraph, so that a rule can be cited as precisely as a requirement of FOUNDATIONS.md (waits on: a decision record)
-- Installing the plugin: HARNESS.md §10 names a local plugin marketplace while the README and the quick start install from GitHub; a decision record reconciles the rule and the install steps
+- A stable id for each rule paragraph of HARNESS.md, and the install rule (HARNESS.md §10 names a local marketplace, the README and quick start install from GitHub), each waiting on a decision record; whether a project's own stages may rename the seven stages or only add to them (R9); and a page for the owner of a project on what Mandate asks of them and what it costs them in time (after 0.2.0)
 - A stale text in the scripts: scripts/traceability.test.ts's preamble check still admits a self-description line in HARNESS.md that the preamble no longer holds (remove the dead admission)
-- Design documents (docs/design/) for projects whose product shows text to its users without declaring a user interface, and the rest of docs/design/ below the full profile; the standard profile with a user interface already gets docs/design/words.md. This changes rule S1, its fixtures and the scaffold, so it waits for the next minor version of the lint, after the repositories that use Mandate have moved to 0.1.0.
+- Design documents (docs/design/) for projects whose product shows text to its users without declaring a user interface, and the rest of docs/design/ below the full profile; the standard profile with a user interface already gets docs/design/words.md. This changes rule S1, its fixtures and the scaffold, so it waits for the next minor version of the lint, after the repositories that use Mandate have moved to 0.2.0.
 ## Known gaps (requirements known to lack a full mechanism, and what each means for an adopter; kept by hand, so a gap not listed here is not proof that one is covered)
+- T1.1 — the owner's confirmation of the restated goal is recorded on the brief's Goal line, but no check refuses a plan or a build without it: do not start before you have replied.
 - T3.1 — the plan template asks what was looked up, but no check refuses a build whose plan leaves it empty: your reviewers must notice.
 - T4.1 — docs/workflow.md lists the irreversible actions, but no check proves each is denied in .claude/settings.json: verify the deny rules yourself; the rules in the settings template were checked against Claude Code's documentation and have not been tried in a real session.
 - T4.4 — nothing stops an agent from holding a credential that can spend money: keep such credentials out of the agent's environment.

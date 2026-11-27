@@ -33,7 +33,7 @@ This file holds the detail of every rule beside the code and fixtures it describ
 | ST1 | the STATE.md verified line parses | T6.1, T5.1 |
 | ST2 | the verified commit exists and is within 20 commits of the default branch, which the rule looks for in this order: origin/main, backup/main, the target of a remote HEAD; HEAD when none exists. The line the scaffold writes (`0000000`, "by scaffold, nothing committed yet") warns instead while nothing is committed or HEAD has no parent, in a clone that is not shallow, so a scaffold committed once lints 0 FAIL | T6.1, T5.1 |
 | ST3 | the verified date is within 14 days of HEAD | T6.1, T9.3 |
-| ST4 | at Standard and Full, STATE.md's Owner items section holds only lines that name docs/OWNER-QUEUE.md; a WARN when the number on that line ("none" is 0) differs from the queue's rows | T6.2 |
+| ST4 | at Standard and Full, STATE.md's Owner items section holds only lines that name docs/OWNER-QUEUE.md; a WARN when the number on that line ("none open" is 0) differs from the queue's rows | T6.2 |
 | ST5 | every owner-queue row has a Markdown link in its Decision page column (a relative path to the proposed decision record, or a URL in a private repository; H2 fails a relative link to a missing file) and none is struck through | T1.2, T1.5 |
 | ST6 | the inbox is empty on a CLOSE commit | T6.3 |
 | ST7 | the harness-audit line is present and not past due | T9.2, T9.3 |

@@ -1,9 +1,9 @@
-<!-- mandate-rules-version: 0.1.0 -->
-# The rules of Mandate 0.1.0, in one page
+<!-- mandate-rules-version: 0.2.0 -->
+# The rules of Mandate 0.2.0, in one page
 
-This page gives the rules of Mandate 0.1.0 to any agent working in this project, whether or not Mandate's plugin is loaded in its tool. Mandate is a set of rules, files and checks for building software with AI coding agents: it fixes where each fact lives, who decides what, and which checks must pass before work moves on.
+This page gives the rules of Mandate 0.2.0 to any agent working in this project, whether or not Mandate's plugin is loaded in its tool. Mandate is a set of rules, files and checks for building software with AI coding agents: it fixes where each fact lives, who decides what, and which checks must pass before work moves on.
 
-The full text is HARNESS.md and FOUNDATIONS.md of Mandate 0.1.0, at tag v0.1.0 of Mandate's repository, `https://github.com/faeezmnoor/mandate` (the repository the plugin is installed from); this project does not hold them.
+The full text is HARNESS.md and FOUNDATIONS.md of Mandate 0.2.0, at tag v0.2.0 of Mandate's repository, `https://github.com/faeezmnoor/mandate` (the repository the plugin is installed from); this project does not hold them.
 Where you can read them, they prevail over this page. Where you cannot, this page is the rule. This project's AGENTS.md and docs/workflow.md decide what is specific to this project; where they disagree with this page, this page prevails (HARNESS.md §10, "Precedence"). The scaffold copies this page from the plugin into `.mandate/RULES.md`, beside the lint (`.mandate/mandate-check.mjs`) and the gate script (`.mandate/gate-check.mjs`) of the same version; never edit it by hand. (HARNESS.md §10, "The rules page") A rule that ends with a section of HARNESS.md is stated there in full.
 
 ## 1. Words used here
@@ -48,7 +48,7 @@ the owner confirms the goal (INTAKE); a council and an owner gate for large or h
 | A council, then the decider | each significant decision, before it is made; the owner rules where it is the owner's to rule |
 | The orchestrator | everything else: the slice id, the model tier, the rulings on open questions, merging once the gates pass |
 - The orchestrator records each decision it makes itself, with the reason and how to reverse it, in the slice's notes.md under "Orchestrator decisions" (Minimal: the pull request description) or a decision record, and reports it to the owner afterwards. (HARNESS.md §10, "Orchestrator decisions")
-- A question about direction or money goes to the owner as one decision brief: a decision record copied from docs/decisions/_brief.md with `status: proposed`, holding the context, the options with the trade-offs of each, a recommendation, the council's recommendation and strongest dissent, the date an answer is needed by and what happens if none comes; at Minimal, which lacks that template, write the same parts in that order in the pull request description. When the owner rules, the record becomes accepted or rejected and is marked "ruled by owner". (HARNESS.md §6, "Decision briefs")
+- A question about direction or money goes to the owner as one decision brief: a decision record copied from docs/decisions/_brief.md with `status: proposed`, holding the context, the options with the trade-offs of each, a recommendation, the council's recommendation and strongest dissent, the date an answer is needed by and what happens if none comes; at Minimal, write the same parts in that order in the pull request description. When the owner rules, the record (at Minimal, the description) becomes accepted or rejected and is marked "ruled by owner". (HARNESS.md §6, "Decision briefs")
 - A decision brief declares `waits-on: the owner (OQ-NN)`. Until the owner rules, the work it blocks waits; when its answer date passes, the next report to the owner says so; never decide it yourself. (HARNESS.md §6, "No answer")
 - A council is convened for each significant decision and for no other decision, at every profile. Without the plugin, a council is three fresh sessions each given the question alone, reasoning independently by different methods, one of them arguing against the emerging view; a chair writes the recommendation and the strongest dissent into the decision brief. (HARNESS.md §10, "Council")
 - Advisors who read the same material count as one opinion; where independence matters, give each a different body of evidence. (HARNESS.md §10, "Council independence")

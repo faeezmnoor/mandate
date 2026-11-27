@@ -26,6 +26,8 @@ Adding marketplace…✔ Successfully added marketplace: mandate (declared in us
 Installing plugin "mandate@mandate"...✔ Successfully installed plugin: mandate@mandate (scope: user)
 ```
 
+So that a new session starts Mandate on its own, paste the three lines of templates/user-claude-md-snippet.md under "## Mandate" in the user-level `CLAUDE.md` of your Claude Code configuration folder, with your own two paths in place of the placeholders.
+
 Confirm what loaded:
 
 ```sh
@@ -33,7 +35,7 @@ claude plugin details mandate@mandate
 ```
 
 ```text
-mandate 0.1.0
+mandate 0.2.0
 ...
 Component inventory
   Skills (14)  audit-instructions, audit-memory, audit-skills, bookkeeping, build-wave, cold-start, council, deliver, design-process, fix-pass, gates, improve, new-project, review
@@ -84,13 +86,13 @@ created  .github/workflows/ci.yml
 0 FAIL, 12 WARN
 ```
 
-The H10 warnings name each file that still holds a template placeholder; they go as you fill the files (below). The scaffold writes your default branch's name into `.claude/settings.json` (docs/permissions.md says what its rules do). The scaffold never overwrites: a file that already exists is reported as `kept`; for a settings file it keeps, it prints each rule of the template that file lacks. Commit the result. In a terminal `git add .` works; inside a Claude Code session block-dangerous-git, a Claude Code hook that runs before each Bash command in a session, refuses it, so the files are staged by path, which works in both:
+The H10 warnings name each file that still holds a template placeholder; they go as you fill the files (below). The scaffold writes your default branch's name into `.claude/settings.json` (docs/permissions.md says what its rules do). The scaffold never puts a template over a file that already exists: it reports that file as `kept`, and for a settings file it keeps, it prints each rule of the template that file lacks; section 5 names the few existing files it does change, each reported as `updated`. Commit the result. In a terminal `git add .` works; inside a Claude Code session block-dangerous-git, a Claude Code hook that runs before each Bash command in a session, refuses it, so the files are staged by path, which works in both:
 
 ```sh
 cd ../unitconv
 git init -b main
 git add -- $(git ls-files --others --exclude-standard)
-git commit -m "Scaffold from Mandate 0.1.0"
+git commit -m "Scaffold from Mandate 0.2.0"
 bun .mandate/mandate-check.mjs .
 ```
 
@@ -210,20 +212,35 @@ Squash commit -- not updating HEAD
 
 Without CI nothing checks the merge on a clean machine: the `build` and `mandate-check` jobs do not run, and no branch protection holds the default branch.
 
-**Close.** The bookkeeper moves the slice folder to docs/records/slices/, rewrites STATE.md, the roadmap and CHANGELOG.md, appends the measurements, writes the verified line last, and lands all of it through its own pull request (or a local merge, as above). Afterwards mandate-check reports 0 FAIL. The `cold-start` skill tests the result: a fresh agent given only AGENTS.md, STATE.md, docs/README.md and the brief must say what is live, what is next and what waits on you. The example shows the [closed STATE.md](example/unitconv/STATE.md).
+**Close.** The bookkeeper moves the slice folder to docs/records/slices/, rewrites STATE.md, the roadmap and CHANGELOG.md, appends the measurements, writes the verified line last, and lands all of it through its own pull request (or a local merge, as above). Afterwards mandate-check reports 0 FAIL. The `cold-start` skill tests the result: two fresh agents, on two model tiers, given only the read-first chain, must each say what is done, next and blocked, what waits on you, and the open slice's next step. The example shows the [closed STATE.md](example/unitconv/STATE.md).
 
 At the close the bookkeeper also runs the generators: gen-decision-index and gen-roster, which write the decision index and the role list in docs/README.md, and gen-schema and gen-code-map where the profile and flags call for them. Each generator has a `--check` mode that writes nothing and exits 1 when the committed output differs from a fresh run (gen-code-map compares only the part above its activity section); no CI job runs it yet, so run it yourself, for example `bun ../mandate/scripts/gen-decision-index.ts . --check`.
 
 ## 5. Adopting an existing repository
 
-An existing repository is migrated, never scaffolded over. Adopt one repository at a time, never two in parallel: minimal repositories first, then standard, then full; among the standard repositories, the one with the least ongoing work first; and a repository with pending deploys waits until they are done. HARNESS.md §12 sets this order and gives thirteen steps, each ending at a gate:
+An existing repository is migrated, never scaffolded over: no file it holds is replaced by a template. Adopt one repository at a time, never two in parallel: minimal repositories first, then standard, then full; among the standard repositories, the one with the least ongoing work first; and a repository with pending deploys waits until they are done. HARNESS.md §12 sets this order and gives thirteen steps, each ending at a gate:
 
 1. Freeze (step 1): open one migration slice, `docs/slices/<id>-adopt-mandate/`, with the gates in `templates/docs/slices/_migration/gates.md`; no other slice is open.
-2. Inventory (step 2): the planner lists every tracked file with its fate (keep, move, merge or retire), and rule M1 checks the list against the tree.
+2. Inventory (step 2): the planner lists every tracked file with its fate (keep, move, merge or retire), and rule M1 checks the list against the tree; `bun ../mandate/scripts/check-disposition.ts . <plan.md>` runs it.
 3. Rehome rules (step 3): every rule that lives only in a handover note, CLAUDE.md or a risk register becomes an AGENTS.md section 6 line with a lesson, before anything is archived.
-4. Canonical files (step 4): add the files from templates/ and write STATE.md from the live code and CI, never from a handover.
+4. Canonical files (step 4): add the files from templates/ and write STATE.md from the live code and CI, never from a handover. The scaffold, run with `--slice adopt-mandate` inside the migration slice, adds the files and is not scaffolding over the repository, because it writes only the files that are missing and never puts a template over one that exists. The existing files it changes are these, each reported as `updated`: `.github/workflows/ci.yml`, to which it appends the `mandate-check` job; docs/README.md, whose generated blocks it rewrites; at Full, docs/architecture/code-map.md, which it rewrites whole from the code; and with a database, docs/architecture/schema.md, which it rewrites whole from the schema. It also writes the settings file and the CI job of items 6 and 7 where they are missing, and an unfilled docs/slices/001-adopt-mandate/brief.md, which you delete when the migration slice has another id.
 5. Moves and generators (steps 5 and 6): move documents word for word to their canonical paths until rule H2 reports no dead link, then run the generators.
 6. Agents and settings (steps 7 and 8): enable the plugin, delete local copies of shared roles and skills, and add to `.claude/settings.json` every rule of the template it lacks.
 7. CI, cold start, close (steps 9 to 13): add the `mandate-check` job and protect the default branch on it, run the cold-start test, reconcile any issue tracker, close and archive, and turn every finding into a lesson, template change, fix or decision.
 
 A minimal repository runs steps 2, 3, 4, 9, 10, 12 and 13.
+
+## 6. Upgrading
+
+Mandate reaches a project in three copies, which can be at different versions: the plugin in Claude Code (roles, skills and hooks), your clone of this repository (the scaffold), and the four files in the project's `.mandate/` folder (the lint, which CI runs, the gate script and the rules page, with their VERSION). When `.mandate/VERSION` is older than the plugin, the version notice tells the agent as a Claude Code session starts, and the agent tells you. To move a project to a new release:
+
+1. Update the plugin, then restart Claude Code: `claude plugin marketplace update mandate`, then `claude plugin update mandate@mandate`.
+2. Bring your clone to the release's tag: `git -C ../mandate fetch --tags`, then `git -C ../mandate checkout v0.2.0` (the tag of the release you move to). Your clone stays on the tag until you run `git -C ../mandate switch main`.
+3. In the project, on a new branch, copy the four files together: `cp ../mandate/dist/mandate-check.mjs ../mandate/dist/gate-check.mjs ../mandate/dist/RULES.md ../mandate/dist/VERSION .mandate/`
+4. Set the new version in the AGENTS.md header and on the declaration line of docs/README.md, in the same commit (a Minimal project has only the header).
+5. Make each change the release's "Adopters must" list in [CHANGELOG.md](../CHANGELOG.md) names.
+6. Run `bun .mandate/mandate-check.mjs .` until it reports 0 FAIL, and open one pull request with all of it.
+
+The new files can report rows the old ones did not. Moving to 0.2.0, rule S2 fails each retired file kept directly under docs/, rule S4 warns once for each file under docs/records/ whose header names a layer other than records, rule A4 warns for each local agent that is not declared, and rule H10 warns once for each file that still holds a template placeholder; in the three projects that had adopted Mandate before this release, that was from 11 to 169 S4 warnings each, from 3 to 9 A4 warnings each, one H10 warning in one of them, and in another two S2 failures. The "Adopters must" list says what to do with each: the failures block the pull request, and the warnings can be cleared in later work. A retired file that other documents still link to is work of its own: what it says moves to its canonical file before it is archived.
+
+Running the scaffold again does not upgrade a project: it keeps every file that exists, `.mandate/` included, except the generated files section 5 names (docs/README.md's generated blocks, the code map at Full and the schema page with a database), which its generators bring up to date.

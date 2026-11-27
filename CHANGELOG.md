@@ -1,11 +1,17 @@
 <!-- layer: records · status: record · verified: 2026-11-24 -->
 # Changelog
 
-Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the reasons are in the decision records named. HARNESS.md §6 asks a repository for "one entry per merged slice, generated from the pull request"; Mandate's own work is planned and recorded outside this repository (decision 0005), so this file is written by hand for each release. The version heading names VERSION, as CI requires, and says Unreleased until the release is tagged.
+Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the reasons are in the decision records named. HARNESS.md §6 asks a repository for "one entry per merged slice, generated from the pull request"; Mandate's own work is planned and recorded outside this repository (decision 0005), so this file is written by hand for each release. The version heading names VERSION, as CI requires, with the date the release was prepared; a release is tagged `v` and its version once the owner approves it.
 
-## 0.1.0 - Unreleased
+## 0.2.0 - 2026-11-27
+
+The first release. Version 0.1.0 was never tagged; its entries are kept below.
+Each list runs from the first work to this release, so a project that adopted an earlier build reads the Adopters must list for what it changes.
 
 ### Added
+- Section 6 of docs/quick-start.md, "Upgrading", and an "Adopters must" list in each release's entry.
+- A pull-request template and an issue template in .github/.
+- Map rows in HARNESS.md §2 for docs/workflow-references.md and docs/workflow-models.md.
 - The rules: FOUNDATIONS.md, version 0.7.0 (purpose, glossary, goals and ranked tenets), and HARNESS.md, the operating rules, in which each rule cites the requirement it implements (decisions 0002 and 0006).
 - The Claude Code plugin: nine shared roles, fourteen skills and four hooks (block-dangerous-git, the dispatch guard, the Stop hook and the version notice).
 - mandate-check, a lint of 54 rules, each with a fixture it must fail or warn on, bundled as one file that each adopting repository copies (decision 0001).
@@ -27,8 +33,18 @@ Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachang
 - A SessionStart hook, the version notice: when a project's `.mandate/` copies are older than the plugin, it tells the agent, which tells the person.
 - fleet-check prints each repository's open owner items and its last cold-start test.
 - scripts/history-scan.test.ts runs the challenger's history scan on a sample repository, a second branch included.
+- scripts/version-list.test.ts, which fails when a line that states Mandate's current version differs from VERSION.
+- scripts/lint-fifo.test.ts, which fails when the lint blocks on a named pipe in place of a file it reads.
 
 ### Changed
+- The scaffold prints `updated`, never `kept`, for an existing file its generators rewrite (docs/README.md's generated blocks, the code map at Full, the schema page with a database), and `created` for one they write new.
+- mandate-check reads only regular files: a named pipe or a device in place of a file it reads is read as empty, so a run cannot block on one.
+- The cold-start skill asks four questions, the open slice's next step among them.
+- Skills name the plugin's folder as `${CLAUDE_PLUGIN_ROOT}`, which Claude Code fills in.
+- The new-project skill commits the scaffold on main as the first commit.
+- HARNESS.md §12 names the tools of migration steps 2 and 4 and says how a repository upgrades; the quick start says where the user-level lines go.
+- At Minimal, no measurements.csv and a fix branch cut from the default branch, as the pages now say.
+- The version notice names the quick start's upgrading section.
 - Rule S1 reads the declared Visibility: no LICENSE warning for a private repository. Rule S2 also fails a retired name directly under docs/. Rule ST4 warns when STATE.md's owner-items count differs from the queue. At CLOSE a moved slice's files get the records header, and rule S4 warns on a record whose layer is not records.
 - A Minimal scaffold's AGENTS.md and CLAUDE.md name no file the profile lacks, and its AGENTS.md header carries the harness-audit line; rule ST7 warns at Minimal when that line is missing.
 - A Standard project with a user interface gets docs/design/words.md, and rule S1 warns while it is missing; viewports are declared in DESIGN.md's Layout only.
@@ -40,7 +56,6 @@ Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachang
 - The scaffold writes decision 0001 accepted and ruled by the owner when given the stack, and leaves the dates of the two decision templates for the copy to fill; a scaffold committed once lints 0 FAIL, since rule ST2 warns on the scaffold's verified line while HEAD has no parent.
 - The dispatch guard refuses a brief holding only a comment over several lines, and a Goal that is the template's placeholder followed by a full stop.
 - Mandate's names follow the field's vocabulary: HARNESS.md, mandate-check, `.mandate/`, the profile, the State rules ST1 to ST7 and the roster; it describes itself in the opening the owner approved on 2026-11-24 (decision 0007, accepted).
-- A repository that adopted an earlier build renames what decision 0007 lists under its consequences.
 - The scaffold vendors four files into `.mandate/`; rule S9 fails a vendored bundle without the rules page or gate-check beside it at its version, and warns when AGENTS.md does not point to the rules page.
 - The dispatch guard finds a relative brief path in the other worktrees of the session's own repository, examines every copy, and refuses a brief that is still the unfilled template (its own title line or goal) or empty.
 - Intake: the orchestrator creates the slice's worktree and commits the brief first; the bookkeeper then commits the roadmap Now row on the slice branch. The brief carries a `Status:` line, which the bookkeeper sets to `Status: CLOSED` at CLOSE, and slice 001 is the brief the scaffold wrote. The next slice id also counts the `slice/*` branches that `git branch --all` lists after `git fetch`, so while slice 001 is open on its branch every later piece of work takes the next free number.
@@ -54,3 +69,16 @@ Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachang
 - The DESIGN.md template lists the machine-made design habits as don'ts; all three copies of the brief template carry the same open-questions columns; HARNESS.md says gen-schema reads Drizzle schema files and Supabase migrations only, and that gen-code-map's --check compares only the part above its activity section.
 - The brief template, HARNESS.md §7 and the planner give each open question its options and what it blocks; the review checklist gains two lesson themes and a search of the lessons register; the quick start, CONTRIBUTING.md and the roadmap explain ideas from the earlier rules that no page explained; decision 0007 is accepted.
 - README.md says you approve each release at every profile, in the list of profiles, the workflow diagram and its description in words; the qa role, which checks the running product, stays at the full profile. The new-project skill describes the full profile in the words of HARNESS.md §3.
+
+### Adopters must (a project that adopted a build of 0.1.0)
+- Copy the four files of dist/ into `.mandate/` together (rule S9 fails a rules page or gate script missing or of another version).
+- Rename what decision 0007 lists under its consequences if the project still uses an old name: the vendored folder becomes `.mandate/`, the AGENTS.md header key `mandate:` and the docs/README.md declaration `Harness:` (the lint keeps no alias: rule S3 fails the old header and rule S6 the old declaration).
+- Point to `.mandate/RULES.md` in AGENTS.md section 7 (S9 warns without it).
+- Add to `.claude/settings.json` every rule of templates/.claude/settings.json it lacks, with your default branch (docs/permissions.md); `jq -r '.permissions.deny[], .permissions.ask[]'` on each of the two files lists its rules to compare, and the template's rules name `main` where yours name your default branch.
+- Write STATE.md's Owner items line as the template does (ST4 warns when its number differs from the queue).
+- Retire a HANDOVER.md, workflow-state.md, AGENT_TEAM.md, risky_areas.md or gates.md, in any letter case, kept directly under docs/ (S2 fails): move what it still says to its canonical file first (HARNESS.md §12, steps 3 and 5), then archive it as `docs/_archive/<yyyy-mm>/<original path>` (HARNESS.md §11, "Archiving a file") with a row in docs/_archive/index.md (H7) and re-point every link to it (H2).
+- Replace any template placeholder left in AGENTS.md section 2 or STATE.md's Now section (H10 fails there at Standard and Full).
+- Copy templates/docs/decisions/_brief.md to docs/decisions/, and from templates/docs/slices/_template/ take the brief's `Status:` line, the notes sections "Orchestrator decisions", "Pre-flight and owner gates" and "Dispatch costs", and the gates sentence for a slice with an irreversible action; `git diff --no-index ../mandate/templates/<file> <file>` shows what one of your files lacks.
+- In docs/workflow.md, take from templates/docs/workflow.md the opening line that names `.mandate/RULES.md`, the heading "Roles" in place of "Roster", the Core path and Owner time budget lines, and the Irreversible actions section that lists the release actions as asked.
+- In docs/README.md, take from templates/docs/README.md the sentence under the declaration line on Visibility and the map row for `.mandate/RULES.md`.
+- Expect the new rows, which warn and do not fail: rule S4 on each file under docs/records/ whose header names a layer other than records (from 11 to 169 in each of the three projects measured; set the header to `layer: records · status: record` on each, now or in later work), rule H10 on each file that still holds a template placeholder (one in the three; replace it or delete the line), rule A4 on each local agent that is not declared (3 to 9 in each; declare it under `specialists:` in docs/workflow.md, or delete it), and, at Minimal, rule ST7 while the AGENTS.md header lacks the harness-audit line. A private project no longer gets the LICENSE warning of rule S1.
