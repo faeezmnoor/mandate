@@ -65,7 +65,7 @@ cd mandate
 bun run scripts/scaffold.ts ../unitconv --profile standard --name unitconv --ui no --db no --visibility public --slice add-length-units
 ```
 
-Choose the profile by the project: minimal for a small single-purpose tool, site or scheduled job; standard for a web service or a marketing site; full for a mobile or web app with releases, design and data ([HARNESS.md §3](HARNESS.md#3-profiles)). The scaffold reports 0 FAIL and one warning, for the LICENSE it leaves to you. The `new-project` skill runs the same script in a session. An existing repository is migrated, never scaffolded over. [docs/quick-start.md](docs/quick-start.md) takes the new repository through its first piece of work (a slice, which `--slice` names), with the output of each command, and its section 5 covers migration.
+Choose the profile by the project: minimal for a small single-purpose tool, site or scheduled job; standard for a web service or a marketing site; full for a mobile or web app with releases, design and data ([HARNESS.md §3](HARNESS.md#3-profiles)). The scaffold reports 0 FAIL, 12 WARN: one warning for each of the 11 files that still hold a template placeholder for you to fill, and one for the LICENSE it leaves to you. The `new-project` skill runs the same script in a session. An existing repository is migrated, never scaffolded over. [docs/quick-start.md](docs/quick-start.md) takes the new repository through its first piece of work (a slice, which `--slice` names), with the output of each command, and its section 5 covers migration.
 
 ## How it works
 

@@ -5,7 +5,7 @@ This document states why Mandate exists, defines its terms, and sets the goals a
 
 Version 0.7.0 · changed only by the maintainer (section 9)
 
-This document carries its own version, separate from the version of Mandate as a whole (0.1.0, in VERSION); a change to it is released in a new version of Mandate (section 9).
+This document carries its own version, separate from the version of Mandate as a whole (in VERSION); a change to it is released in a new version of Mandate (section 9).
 
 The key words MUST, MUST NOT, SHOULD and MAY are used as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in capitals. Every numbered requirement in section 6 is mandatory unless it says SHOULD or MAY; a departure from a SHOULD needs a recorded reason, and MAY marks what is permitted.
 

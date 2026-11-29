@@ -3,7 +3,7 @@
 
 Notable changes to Mandate, in the form of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the reasons are in the decision records named. HARNESS.md §6 asks a repository for "one entry per merged slice, generated from the pull request"; Mandate's own work is planned and recorded outside this repository (decision 0005), so this file is written by hand for each release. The version heading names VERSION, as CI requires, with the date the release was prepared; a release is tagged `v` and its version once the owner approves it.
 
-## 0.2.0 - 2026-11-27
+## 0.2.0 - 2026-11-29
 
 The first release. Version 0.1.0 was never tagged; its entries are kept below.
 Each list runs from the first work to this release, so a project that adopted an earlier build reads the Adopters must list for what it changes.
@@ -44,6 +44,7 @@ Each list runs from the first work to this release, so a project that adopted an
 - The new-project skill commits the scaffold on main as the first commit.
 - HARNESS.md §12 names the tools of migration steps 2 and 4 and says how a repository upgrades; the quick start says where the user-level lines go.
 - At Minimal, no measurements.csv and a fix branch cut from the default branch, as the pages now say.
+- Decision 0009: FOUNDATIONS.md names no version of Mandate; the number is in VERSION.
 - The version notice names the quick start's upgrading section.
 - Rule S1 reads the declared Visibility: no LICENSE warning for a private repository. Rule S2 also fails a retired name directly under docs/. Rule ST4 warns when STATE.md's owner-items count differs from the queue. At CLOSE a moved slice's files get the records header, and rule S4 warns on a record whose layer is not records.
 - A Minimal scaffold's AGENTS.md and CLAUDE.md name no file the profile lacks, and its AGENTS.md header carries the harness-audit line; rule ST7 warns at Minimal when that line is missing.
