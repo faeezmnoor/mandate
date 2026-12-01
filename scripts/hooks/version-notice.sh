@@ -38,7 +38,7 @@ main() {
   v=$(first_version "$project/.mandate/VERSION") || return 0
   p=$(first_version "$plugin/VERSION") || return 0
   older "$v" "$p" || return 0
-  printf '%s\n' "Mandate: this project's .mandate/ copies are version $v, older than the plugin's $p. Tell the user that the project can be upgraded: CHANGELOG.md in the plugin's folder says what changed, and the upgrade copies the four files of the plugin's dist/ into .mandate/ together."
+  printf '%s\n' "Mandate: this project's .mandate/ copies are version $v, older than the plugin's $p. Tell the user that the project can be upgraded: section 6 of docs/quick-start.md in the plugin's folder, \"Upgrading\", gives the steps, and CHANGELOG.md there says what changed and what a project must change."
 }
 
 main 2>/dev/null

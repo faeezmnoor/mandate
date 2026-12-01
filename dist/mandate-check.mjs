@@ -1,13 +1,13 @@
 #!/usr/bin/env bun
 // @bun
-// mandate-check-version: 0.1.0
+// mandate-check-version: 0.2.0
 
 // scripts/mandate-check.ts
 import { resolve, join as join5 } from "path";
 import { existsSync as existsSync4, statSync as statSync5, readFileSync as readFileSync5 } from "fs";
 
 // scripts/lib/version.ts
-var EMBEDDED_VERSION = "0.1.0";
+var EMBEDDED_VERSION = "0.2.0";
 
 // scripts/lib/common.ts
 import { existsSync, lstatSync, readFileSync, readdirSync, statSync } from "fs";
@@ -119,7 +119,7 @@ class Project {
     return this.present(rel) && !this.exists(rel);
   }
   read(rel) {
-    return this.exists(rel) ? readFileSync(this.path(rel), "utf8") : "";
+    return regular(this.path(rel)) ? readFileSync(this.path(rel), "utf8") : "";
   }
   lines(rel) {
     return countLines(this.read(rel));
@@ -140,6 +140,13 @@ class Project {
   }
 }
 var inert = (rel) => /^docs\/(_archive|records)\//.test(rel);
+function regular(path) {
+  try {
+    return statSync(path).isFile();
+  } catch {
+    return false;
+  }
+}
 function countLines(text) {
   if (text === "")
     return 0;
@@ -974,7 +981,7 @@ function links(p, files) {
 }
 
 // scripts/lib/placeholders.ts
-import { existsSync as existsSync3, readFileSync as readFileSync3, readdirSync as readdirSync4, statSync as statSync4 } from "fs";
+import { readFileSync as readFileSync3, readdirSync as readdirSync4, statSync as statSync4 } from "fs";
 import { dirname as dirname2, join as join4, relative } from "path";
 
 // scripts/lib/retired-names.ts
@@ -1077,7 +1084,7 @@ function frozen(root, file, text) {
   if (!/^docs\/(records\/)?slices\/[^_/][^/]*$/.test(dirname2(rel)))
     return false;
   const brief = join4(root, dirname2(file), "brief.md");
-  return existsSync3(brief) && closedBrief(readFileSync3(brief, "utf8"));
+  return regular(brief) && closedBrief(readFileSync3(brief, "utf8"));
 }
 if (false) {}
 

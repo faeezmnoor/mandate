@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // @bun
-// gate-check-version: 0.1.0
+// gate-check-version: 0.2.0
 
 // scripts/gate-check.ts
 import { existsSync, readFileSync, realpathSync, statSync, writeFileSync } from "fs";

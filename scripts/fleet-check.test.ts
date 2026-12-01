@@ -1,6 +1,6 @@
 // fleet-check (A22): one row per repository with declared version, bundle version, both lint results and STATE age.
 import { expect, test } from "bun:test";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -104,4 +104,16 @@ test("owner items: a queue that is a folder, a Standard project without a queue;
   const cold = (date: string) => { writeFileSync(state, text.replace(/Last cold-start test: [^\n]*/, `Last cold-start test: ${date}, pass.`)); return rows(run([d]).stdout.toString())[0][7]; };
   expect(cold("2026-10-07")).toBe("2026-10-07 pass (35 days)");
   expect(cold("2026-10-06")).toBe("WARN 2026-10-06 pass (36 days, limit 35)");
+});
+
+// The queue is read only when it is a regular file: a FIFO there would hang the read, so a queue that is a link to a
+// device is not read either; at Minimal the count is then STATE.md's own list lines.
+test("owner items: a queue that is not a regular file is not read", () => {
+  const d = repo(false), state = join(d, "STATE.md");
+  mkdirSync(join(d, "docs"), { recursive: true });
+  symlinkSync("/dev/null", join(d, "docs/OWNER-QUEUE.md"));
+  writeFileSync(state, readFileSync(state, "utf8").replace(/## Owner items\n[^\n]*\n/, "## Owner items\n- Choose a licence\n"));
+  const r = run([d]);
+  expect(r.exitCode).toBe(0);
+  expect(rows(r.stdout.toString())[0][6]).toBe("1");
 });

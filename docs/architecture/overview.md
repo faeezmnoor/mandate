@@ -28,6 +28,8 @@ flowchart LR
 
 The owner installs the plugin once, at user scope, from this repository as a marketplace; its hooks and roles then act in every session the owner starts. The scaffold copies the templates into a new repository and copies the four files of dist/ into the repository's `.mandate/` folder, all of one version: the bundled lint, dist/mandate-check.mjs; the bundled gate runner, dist/gate-check.mjs; the rules page, dist/RULES.md, which states Mandate's rules in one page for an agent without the plugin; and VERSION. The repository's CI job, named `mandate-check`, runs that copy with full git history; it needs no secret and no access to this repository. The copy must stay within one minor version of the version the repository declares (rule S9), so an adopter re-copies it when Mandate moves by copying all four files of dist/ (mandate-check.mjs, gate-check.mjs, RULES.md and VERSION) together from a clone of this repository into its `.mandate/` folder, because rule S9 fails a rules page or gate script of another version than the bundle (running the scaffold again keeps the existing copies).
 
+docs/quick-start.md section 6 names the three copies of Mandate a project meets, the plugin, a clone and `.mandate/`, and moves a project to a new release; fleet-check shows the declared and copied versions across repositories.
+
 ## Containers (C4 level 2)
 | Container | Technology | Code | Deployed by |
 | --- | --- | --- | --- |

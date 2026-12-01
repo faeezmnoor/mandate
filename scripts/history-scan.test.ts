@@ -1,7 +1,7 @@
 // The challenger's history scan (agents/challenger.md step 7), run as written on a sample repository: its two commands
 // and six patterns are read from the role file, so a change to the step is what this test runs. The repository holds
 // one sample per pattern in an added line and in a commit message, an owner name in a message only, an agent's
-// attribution trailer with a no-reply address, and one sample committed only on a second branch not merged into HEAD.
+// attribution trailers with a no-reply address (one carrying a declared owner name), and one sample committed only on a second branch not merged into HEAD.
 // Samples are assembled at run time, so this file holds no address, key or path the lint would flag.
 import { afterAll, expect, test } from "bun:test";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -28,6 +28,8 @@ const SAMPLES = [
 ];
 const OWNER = "Robin Quill";
 const TRAILER = "Co-Authored-By: Agent <no" + "reply" + at + "vendor.dev>";
+const NAMED = "Sam Lark"; // a declared owner name that appears only on an attribution line with a no-reply address
+const NAMED_TRAILER = `Co-Authored-By: ${NAMED} <no` + "reply" + at + "vendor.dev>";
 
 const repo = mkdtempSync(join(tmpdir(), "history-scan-"));
 afterAll(() => rmSync(repo, { recursive: true, force: true }));
@@ -39,7 +41,7 @@ const git = (...a: string[]) => {
 const commit = (file: string, text: string, message: string) => { writeFileSync(join(repo, file), text); git("add", "--", file); git("commit", "-q", "-m", message); };
 git("init", "-q", "-b", "main");
 commit("samples.txt", SAMPLES.join("\n") + "\n", `Add samples\n\n${SAMPLES.join("\n")}\nReviewed by ${OWNER}`);
-commit("notes.txt", "notes\n", `Add notes\n\n${TRAILER}`);
+commit("notes.txt", "notes\n", `Add notes\n\n${TRAILER}\n${NAMED_TRAILER}`);
 git("switch", "-q", "-c", "side");
 commit("side.txt", SAMPLES[4] + "\n", `Side work ${SAMPLES[4]}`);
 git("switch", "-q", "main");
@@ -84,6 +86,12 @@ test("a no-reply address on an attribution trailer is not counted; a plain addre
   expect(count(messagePass, EMAIL)).toBe(1);
 });
 
+test("the owner-names pass reads an attribution line, whose no-reply address the e-mail count leaves out", () => {
+  const run = (c: string) => Number(Bun.spawnSync(["bash", "-c", `${c} | ${nameGrep} -- ${quote(NAMED)}`], { cwd: repo, env }).stdout.toString().trim());
+  expect(run(messagePass.replace(/ \| grep -ciE -- '<pattern>'$/, ""))).toBe(1);
+  expect(count(messagePass, EMAIL)).toBe(1);
+});
+
 test("a sample committed only on a second branch, not merged into HEAD, is counted by both passes", () => {
   const onHead = Bun.spawnSync(["git", "-C", repo, "log", "--format=%B"], { env }).stdout.toString();
   expect(onHead).not.toContain("Side work");
@@ -95,7 +103,9 @@ test("a sample committed only on a second branch, not merged into HEAD, is count
 // The exemption is the two exact no-reply forms, matched on the whole address: `noreply@` or `no-reply@` a host, and an
 // address at GitHub's users.noreply.github.com host. A lookalike that only holds the word is counted. Counts only.
 const LOOKALIKES = ["robin.noreply" + at + "example.org", "no-reply-robin" + at + "example.org", "noreplyrobin" + at + "example.org",
-  "robin" + at + "noreply.example.org", "robin" + at + "users.noreply.github.com.example.org"];
+  "robin" + at + "noreply.example.org", "robin" + at + "users.noreply.github.com.example.org",
+  // each differs from GitHub's no-reply host at one dot only, so each dot of the exemption is pinned alone
+  "robin" + at + "usersxnoreply.github.com", "robin" + at + "users.noreplyxgithub.com", "robin" + at + "users.noreply.githubxcom"];
 const EXEMPT = ["no" + "reply" + at + "example.net", "No-Reply" + at + "example.net", "1234+robin" + at + "users.no" + "reply.github.com"];
 const look = mkdtempSync(join(tmpdir(), "history-scan-look-"));
 afterAll(() => rmSync(look, { recursive: true, force: true }));

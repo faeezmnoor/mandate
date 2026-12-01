@@ -5,7 +5,7 @@ Mandate's written rules come first and its code second, so most changes are chan
 
 ## Before you start
 
-A typo or a broken link can go straight to a pull request. For anything else, [open an issue](https://github.com/faeezmnoor/mandate/issues) that states the problem with evidence: the failure you saw, the profile, the rule or tenet involved, and what you expected. An issue that proposes a new rule names the requirement in FOUNDATIONS.md it would implement (for example T5.3). If it implements none, say which requirement is missing; that is a change to FOUNDATIONS.md and goes through the maintainer (FOUNDATIONS.md §9).
+A typo or a broken link can go straight to a pull request. For anything else, [open an issue](https://github.com/faeezmnoor/mandate/issues) that states the problem with evidence: the failure you saw, the profile, the rule or tenet involved, and what you expected. An issue that proposes a new rule names the requirement in FOUNDATIONS.md it would implement (for example T5.3). If it implements none, say which requirement is missing; that is a change to FOUNDATIONS.md and goes through the maintainer (FOUNDATIONS.md §9). The issue and pull-request templates in .github/ ask for the same.
 
 With Mandate's plugin loaded, a dispatch that is not read-only cites a filled brief: copy docs/slices/_template/brief.md to `docs/slices/<id>-<slug>/brief.md` and fill its Intake section; the guard refuses the template itself.
 

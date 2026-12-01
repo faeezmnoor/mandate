@@ -2,12 +2,15 @@
 // Copies the canonical files for the profile from templates/, fills the placeholders, writes .claude/settings.json with the
 // project's default branch (HARNESS.md §10, "A project's settings"), vendors the four files of dist/ (the lint, gate-check,
 // the rules page and VERSION) into .mandate/, adds the CI job, writes slice 001's brief unfilled at INTAKE, runs the lint (HARNESS.md §2, §3, §4).
-// Never overwrites: a file that exists is printed as "kept" (for a kept settings file, with each template rule it lacks);
+// Never overwrites with a template: a file that exists is printed as "kept" (for a kept settings file, with each template
+// rule it lacks); the CI job appended to an existing ci.yml, and a file its generators replace (docs/README.md's generated
+// blocks, the code map at Full, the schema page with a database), are printed as "updated";
 // a symbolic link below the target on the way to a file it or a generator would write, or a file with a second hard link,
 // is "refused", and nothing is written through it; the vendored lint is not run through a linked .mandate.
-// Exit 1 when the lint reports FAIL on a target that kept nothing (a template defect); exit 2 on bad arguments.
+// Exit 1 when the lint reports FAIL on a target that was empty before the run (a template defect); exit 2 on bad arguments.
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { regular } from "./lib/common";
 import { hardLinked, linkOnPath, refusal, writeNew, writeOver } from "./lib/gen-common";
 import { SETTINGS, defaultBranch, lacking, templateText, withBranch } from "./lib/settings";
 
@@ -42,8 +45,25 @@ const auditDue = due.toISOString().slice(0, 10); // the first harness audit is d
 const rank = { minimal: 0, standard: 1, full: 2 }[profile]!;
 const std = rank >= 1, full = rank >= 2;
 
-let created = 0, kept = 0;
+let created = 0, kept = 0, updated = 0;
+// Empty before the run (a `.git` folder aside): only then is a lint FAIL the templates' own (a template defect).
+const empty = !existsSync(target) || readdirSync(target).every((e) => e === ".git");
 const note = (verb: string, rel: string) => console.log(`${verb.padEnd(8)} ${rel}`);
+// The files a generator may write, and their text before this run (null: missing; undefined: a link on the way, which
+// put and the generator refuse, or not a regular file, which is never read: put reports it kept). Each is reported once,
+// after its generator: created, updated or kept.
+const before = new Map<string, string | null | undefined>();
+for (const rel of ["docs/README.md", "docs/architecture/code-map.md", "docs/architecture/schema.md"])
+  before.set(rel, linkOnPath(target, rel) || (existsSync(join(target, rel)) && !regular(join(target, rel))) ? undefined
+    : existsSync(join(target, rel)) ? readFileSync(join(target, rel), "utf8") : null);
+/** Report a generated file by what its generator did to it; `fallback` runs when nothing is there to report. */
+function generated(rel: string, fallback?: () => void) {
+  const was = before.get(rel), file = join(target, rel);
+  if (was === undefined || linkOnPath(target, rel) || !regular(file)) return fallback?.();
+  if (was === null) { if (fallback) { created++; note("created", rel); } return; } // without a fallback, put created it
+  if (readFileSync(file, "utf8") === was) { kept++; return note("kept", rel); }
+  updated++; note("updated", `${rel} (rewritten by its generator)`);
+}
 
 /** The placeholders every template shares; anything else in angle brackets is for the session to fill. */
 /** `keepDates`: leave every `YYYY-MM-DD` for the session to fill (a template the project copies later, whose date is its own). */
@@ -75,7 +95,7 @@ function put(rel: string, content: string | Buffer) {
   const dest = join(target, rel);
   const onPath = linkOnPath(target, rel);
   if (onPath) { kept++; return note("refused", refusal(rel, onPath)); }
-  if (existsSync(dest)) { kept++; return note("kept", rel); }
+  if (existsSync(dest)) { if (before.get(rel) != null) return; kept++; return note("kept", rel); } // a generated file: reported after its generator
   mkdirSync(dirname(dest), { recursive: true });
   try { writeNew(dest, content); } catch (e) {
     if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
@@ -184,7 +204,7 @@ else if (existsSync(ciPath)) {
   const cur = readFileSync(ciPath, "utf8");
   const tops = cur.split("\n").filter((l) => /^[A-Za-z_-]+:/.test(l));
   if (tops[tops.length - 1]?.startsWith("jobs:")) {
-    try { writeOver(ciPath, cur.replace(/\n*$/, "\n") + job); created++; note("updated", ".github/workflows/ci.yml (mandate-check job appended)"); }
+    try { writeOver(ciPath, cur.replace(/\n*$/, "\n") + job); updated++; note("updated", ".github/workflows/ci.yml (mandate-check job appended)"); }
     catch (e) { if ((e as NodeJS.ErrnoException).code !== "EMLINK") throw e; kept++; note("refused", hardLinked(CI)); }
   } else { kept++; note("kept", ".github/workflows/ci.yml; add this job by hand under jobs: (not the last key)\n" + job); }
 } else if (others.length) {
@@ -205,10 +225,11 @@ if (std && db === "yes") gen("gen-schema.ts", true); // exits 2 until a schema s
 
 // A generated document with nothing to read yet still needs its header (K4) so the lint can follow it once a generator has a source.
 const placeholder = (rel: string, what: string, gen: string) => put(rel, `<!-- layer: knowledge · status: living · generated: ${what} @ 0000000 · verified: ${date} -->\n# ${rel.endsWith("schema.md") ? "Schema" : "Code map"} — ${name}\n\nNothing to read yet. After the first ${what}, run \`bun scripts/${gen} .\` from the Mandate plugin and commit the result.\n`);
-if (std && db === "yes") placeholder("docs/architecture/schema.md", "migration", "gen-schema.ts");
-if (full) placeholder("docs/architecture/code-map.md", "code", "gen-code-map.ts");
+if (std) generated("docs/README.md");
+if (std && db === "yes") generated("docs/architecture/schema.md", () => placeholder("docs/architecture/schema.md", "migration", "gen-schema.ts"));
+if (full) generated("docs/architecture/code-map.md", () => placeholder("docs/architecture/code-map.md", "code", "gen-code-map.ts"));
 
-console.log(`\n${created} created, ${kept} kept. LICENSE: not written; the owner chooses (a public repository needs one).`);
+console.log(`\n${created} created, ${kept} kept${updated ? `, ${updated} updated` : ""}. LICENSE: not written; the owner chooses (a public repository needs one).`);
 
 // 6. The lint, last; never run through a symbolic link (it would run whatever script lies at the other end).
 const lintLink = linkOnPath(target, ".mandate/mandate-check.mjs");
@@ -218,5 +239,5 @@ else {
   const out = lint.stdout.toString() + lint.stderr.toString();
   console.log(out.trimEnd());
   const fails = Number(out.match(/(\d+) FAIL/)?.[1] ?? 0);
-  if (fails > 0 && kept === 0) { console.error("\nscaffold: the lint FAILs on a freshly scaffolded empty target; that is a template defect."); process.exit(1); }
+  if (fails > 0 && empty) { console.error("\nscaffold: the lint FAILs on a freshly scaffolded empty target; that is a template defect."); process.exit(1); }
 }
