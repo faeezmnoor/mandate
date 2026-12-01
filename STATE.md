@@ -1,16 +1,16 @@
 # STATE — mandate
 <!-- layer: state · status: living · budget: 80 lines -->
-verified: 2026-11-29 at 39848e330f80ad3c9499198031c3d017c444ea39 by `bun test scripts/ && bun run scripts/mandate-check.ts .` on the branch release (slice 041, the owner's answer A applied, not merged) on this commit's tree before this line was written (exit 0; 1247 pass, 0 fail; lint 0 FAIL, 0 WARN); the commit named is the merge-base with main
+verified: 2026-12-01 at d431aac0f05b7aaf813917a70e4912d6789e5b19 by `bun test scripts/ && bun run scripts/mandate-check.ts .` on this commit's tree before this line was written (exit 0; 1247 pass, 0 fail; lint 0 FAIL, 0 WARN); the commit named is the merge of slice 041 on main, tagged v0.2.0
 
 ## Now
 - 0.2.0: the rules (FOUNDATIONS.md and HARNESS.md), the Claude Code plugin (nine roles, fourteen skills, four hooks), the lint with its fixtures and bundle, gate-check, the generators, the scaffold, the templates and the public documents (README.md, docs/quick-start.md, the worked example, the architecture overview, docs/anatomy.md, docs/claude-code-and-models.md, CREDITS.md, CONTRIBUTING.md, SECURITY.md). The full verification passes on this tree; the verified line gives its counts.
-- The repository is private on GitHub and no version is tagged ("Visibility: public" in docs/README.md is the setting the lint checks against, not the state on GitHub); publishing it is a separate decision of the owner, taken after a pre-flight check.
+- The repository is private on GitHub ("Visibility: public" in docs/README.md is the setting the lint checks against, not the state on GitHub); publishing it is a separate decision of the owner, taken after a pre-flight check. Version 0.2.0 is tagged `v0.2.0` on d431aac, as the owner approved on 2026-11-29.
 - Merged: slice 040 (baea64b): the settings template every scaffold writes, rule H10, decision 0001 accepted when the owner gives the stack, the decision brief template; slice 042 (f581997): one written path at Minimal, docs/design/words.md at Standard with a user interface, no write through a symbolic link, the challenger's history scan; slice 043 (39848e3): the new lint rows (S1 reading Visibility, S2 under docs/, S4 in records, A4, ST4), the version notice and fleet-check's columns.
-- Built and approved, ready to merge once the answer step's commit is reviewed: slice 041 on the branch release (draft pull request 14, branch release-held): version 0.2.0 on every version line in one commit, decision 0009 accepted (FOUNDATIONS.md names no version number), the upgrade steps (docs/quick-start.md section 6), the issue and pull-request templates, the lint reading regular files only, and the scaffold printing `updated`; review rounds 1 to 4 answered. The owner approved the release and the tag v0.2.0 on 2026-11-29 (answer A). Nothing is merged or tagged yet.
+- Merged: slice 041 (d431aac, pull request 15): version 0.2.0 on every version line, decision 0009 accepted (FOUNDATIONS.md names no version number), the upgrade steps (docs/quick-start.md section 6), the issue and pull-request templates, the lint reading regular files only, and the scaffold printing `updated`. Both review lanes approved the merged tree and its check passed on the merge commit.
 - Known gaps: the requirements without a full mechanism are listed in docs/roadmap.md, "Known gaps".
 
 ## Next
-1. Slice 041: a review of the answer step's commit in both review lanes, this tree on release-held with CI passing on it, then the merge of pull request 14 and the tag v0.2.0 on the merge commit, as the owner approved (waits on: the two reviews and CI).
+1. A project on 0.1.0 moves to 0.2.0 by the upgrade steps (docs/quick-start.md section 6) and the CHANGELOG's "Adopters must" list (waits on: nothing here; each project does it in its own pull request).
 2. The roadmap's Later items, in the order docs/roadmap.md gives. The first is the two lint groups not built yet, Planning and Design (waits on: nothing). Two later items, rule ids for HARNESS.md and the install rule, each wait on a new decision record.
 
 ## Blocked
@@ -28,6 +28,6 @@ verified: 2026-11-29 at 39848e330f80ad3c9499198031c3d017c444ea39 by `bun test sc
 | Slice | Builder tokens | Reviewer tokens | Fix rounds |
 | --- | --- | --- | --- |
 | none yet | | | |
-Owner minutes this week: not measured yet. Last cold-start test: 2026-11-24, pass on both tiers at the second run.
-- Run 1, tier C (haiku) and tier A (opus): fail; 142 lines, 1,564 words read. "What waits on the owner" could not be answered: this file only pointed to docs/OWNER-QUEUE.md. Corrected here the same day.
-- Run 2, tier C and tier A: pass; 144 lines, 1,666 words read. Both tiers held the user-level instruction file and the memory index before reading; tier A also held its role file and connector instructions.
+Owner minutes this week: not measured yet. Last cold-start test: 2026-12-01, pass on both tiers.
+- 2026-12-01, after 0.2.0 merged, tier C (haiku) and tier A (opus): pass; 144 lines, 1,895 words read. Both said what is live, what is next, what waits on the owner and the full verification command. Both pointed at the verified line, which then still named the run before the merge; it is rewritten in the same change. Both tiers held the user-level instruction file and the memory index before reading.
+- 2026-11-24, two runs on both tiers: the first failed ("what waits on the owner" could not be answered from this file), corrected the same day; the second passed.
